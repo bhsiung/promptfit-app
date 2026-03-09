@@ -168,7 +168,7 @@ export default function WorkoutPlayer() {
                 {plan.description}
               </p>
             )}
-            <p className="text-[#6E6E73] text-xs mt-1">
+            <p className="text-[#6E6E73] text-xs mt-1" data-testid="workout-duration-summary">
               {totalSteps} exercise{totalSteps !== 1 ? 's' : ''} · ~{Math.round(state.workoutTotal / 60)} min
               {estimatedCalories > 0 && (
                 <span className="ml-2 inline-flex items-center gap-0.5">

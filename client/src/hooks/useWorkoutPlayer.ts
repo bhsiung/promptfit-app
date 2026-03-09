@@ -206,6 +206,11 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     countdownRemaining: START_COUNTDOWN_SEC,
   });
 
+  // Sync workoutTotal into state when plan loads (useState ignores new initial values)
+  useEffect(() => {
+    setState((prev) => prev.workoutTotal === workoutTotal ? prev : { ...prev, workoutTotal });
+  }, [workoutTotal]);
+
   // Single countdown timer ref
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
   // Frame animation timer ref

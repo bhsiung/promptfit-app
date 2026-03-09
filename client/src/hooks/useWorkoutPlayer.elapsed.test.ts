@@ -79,6 +79,30 @@ describe('estimateWorkoutTotal — workout total time (no countdown)', () => {
     const steps = expandUnilateralSteps(workoutD) as InternalStep[];
     expect(estimateWorkoutTotal(steps)).toBe(10);
   });
+
+  it('U-Elapsed-E: multi-exercise workout returns > 0 minutes when divided by 60', () => {
+    // Regression: workoutTotal was 0 on Get Ready screen because useState
+    // initial value was set when plan was null. This test ensures the pure
+    // function returns a non-zero value that rounds to > 0 min.
+    const longWorkout: WorkoutPlan = {
+      title: '20-Minute Full Body',
+      description: '',
+      steps: [
+        { type: 'warmup', exercise_id: 'high_knees', duration_sec: 60, sets: 1, set_rest_sec: 0, rest_after_sec: 15 },
+        { type: 'work', exercise_id: 'bodyweight_squat', duration_sec: 36, reps: 12, sets: 3, set_rest_sec: 20, rest_after_sec: 30 },
+        { type: 'work', exercise_id: 'push_up', duration_sec: 30, reps: 10, sets: 3, set_rest_sec: 20, rest_after_sec: 30 },
+        { type: 'work', exercise_id: 'glute_bridge', duration_sec: 45, reps: 15, sets: 3, set_rest_sec: 20, rest_after_sec: 30 },
+        { type: 'work', exercise_id: 'mountain_climber', duration_sec: 40, sets: 3, set_rest_sec: 20, rest_after_sec: 30 },
+        { type: 'work', exercise_id: 'plank', duration_sec: 45, sets: 2, set_rest_sec: 20, rest_after_sec: 30 },
+        { type: 'work', exercise_id: 'burpee', duration_sec: 30, sets: 3, set_rest_sec: 20, rest_after_sec: 0 },
+      ],
+    };
+    const steps = expandUnilateralSteps(longWorkout) as InternalStep[];
+    const totalSec = estimateWorkoutTotal(steps);
+    // Should be > 60s so Math.round(total / 60) > 0
+    expect(totalSec).toBeGreaterThan(60);
+    expect(Math.round(totalSec / 60)).toBeGreaterThan(0);
+  });
 });
 
 // ─── U-Elapsed: elapsed timer state machine ───────────────────────────────────
