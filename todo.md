@@ -17,8 +17,8 @@
 ## Features Backlog
 - [ ] Generate remaining ~98 exercise animations via Replicate flux-kontext-pro
 - [ ] Voice TTS upgrade (OpenAI TTS or ElevenLabs)
-- [ ] Single-sided exercise support (left/right separate sets)
-- [ ] GPT Custom Action OpenAPI spec
+- [x] Single-sided exercise support (left/right separate sets)
+- [x] GPT Custom Action OpenAPI spec
 
 ## Deployment
 - [ ] Deploy to permanent Manus URL
@@ -165,20 +165,20 @@
 ## Workout Player Improvements (Phase 2)
 
 ### C. Overall Timer Fix
-- [ ] Fix workoutElapsed to increment every second regardless of status (playing or rest), only pause when status === 'paused'
-- [ ] U-Timer1: unit test — elapsed increments during rest status
-- [ ] U-Timer2: unit test — elapsed pauses when status === 'paused'
+- [x] Fix workoutElapsed to increment every second regardless of status (playing or rest), only pause when status === 'paused'
+- [x] U-Timer1: unit test — elapsed increments during rest status
+- [x] U-Timer2: unit test — elapsed pauses when status === 'paused'
 
 ### B. Calorie Data
-- [ ] Add MET value to each exercise in exercises.ts
-- [ ] Add calorie estimation helper: calories = MET × weight(kg) × duration(hours)
-- [ ] U-Cal1: unit test for calorie calculation helper
+- [x] Add MET value to each exercise in exercises.ts
+- [x] Add calorie estimation helper: calories = MET × weight(kg) × duration(hours)
+- [x] U-Cal1: unit test for calorie calculation helper
 
 ### A. Get Ready Screen Upgrade
-- [ ] Display exercise checklist: name, sets × reps/duration, set_rest_sec, rest_after_sec
-- [ ] Display two time totals: pure workout time (no rest) vs total time (with rest)
-- [ ] Display estimated calorie burn (footnote: based on 70kg adult)
-- [ ] E-GetReady1: E2E — get-ready screen shows exercise list and time estimates
+- [x] Display exercise checklist: name, sets × reps/duration, set_rest_sec, rest_after_sec
+- [x] Display two time totals: pure workout time (no rest) vs total time (with rest)
+- [x] Display estimated calorie burn (footnote: based on 70kg adult)
+- [x] E-GetReady1: E2E — get-ready screen shows exercise list and time estimates
 
 ### D. Rest Screen Redesign (inline, future ad slot)
 - [x] Remove full-screen dark rest screen (data-testid="rest-screen" removed)
@@ -268,11 +268,11 @@
 ## Get Ready Screen Checklist + Prev Elapsed Test
 
 ### Get Ready Screen Upgrade
-- [ ] Show exercise checklist below Start button (exercise name, sets, duration/reps)
-- [ ] Show total pure exercise time vs total time (including rests)
-- [ ] E2E: E-GetReady1: checklist shows correct exercise count and names
+- [x] Show exercise checklist below Start button (exercise name, sets, duration/reps)
+- [x] Show total pure exercise time vs total time (including rests)
+- [x] E2E: E-GetReady1: checklist shows correct exercise count and names
 
 ### Prev Button + Elapsed Test
-- [ ] Add data-testid="prev-exercise-btn" to prev button in ExerciseInfoCard
-- [ ] E2E: E-Prev1: press prev mid-exercise → goes back to previous exercise, elapsed does NOT decrease
-- [ ] E2E: E-Prev1: elapsed after prev >= elapsed before prev (monotonically non-decreasing)
+- [x] Add data-testid="prev-exercise-btn" to prev button in ExerciseInfoCard
+- [x] E2E: E-Prev1: press prev mid-exercise → goes back to previous exercise, elapsed does NOT decrease
+- [x] E2E: E-Prev1: elapsed after prev >= elapsed before prev (monotonically non-decreasing)
