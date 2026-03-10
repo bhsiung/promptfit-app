@@ -117,7 +117,7 @@ export default function Home() {
       {/* Header */}
       <header className="bg-white border-b border-[#F0F0F5]">
         <div className="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between">
-          <SiteLogo size={36} />
+          <SiteLogo />
           <div className="flex items-center gap-4">
             <a href="/library" className="flex items-center gap-1.5 text-[#007AFF] text-sm font-medium hover:opacity-70 transition-opacity">
               <BookOpen className="w-4 h-4" />

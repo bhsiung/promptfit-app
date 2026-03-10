@@ -148,7 +148,7 @@ export default function Library() {
       <header className="bg-white/80 backdrop-blur-xl sticky top-0 z-10 border-b border-[#F0F0F5]">
         <div className="max-w-5xl mx-auto px-5 pt-5 pb-3">
           <div className="flex items-center justify-between mb-4">
-          <SiteLogo size={32} />
+          <SiteLogo />
 
           </div>
 

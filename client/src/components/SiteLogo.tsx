@@ -6,8 +6,7 @@
 import { Link } from 'wouter';
 import { cn } from '@/lib/utils';
 
-const LOGO_URL =
-  'https://d2xsxph8kpxj0f.cloudfront.net/310519663298408851/YygnMjeghyFLcTLEuY2iNZ/promptfit-logo-v2-hGDfCkwKFgzdUa7FbN4xWe.webp';
+const LOGO_URL = '/logo.png';
 
 interface SiteLogoProps {
   /** Size of the logo icon in pixels. Defaults to 32. */
@@ -18,12 +17,12 @@ interface SiteLogoProps {
   className?: string;
 }
 
-export default function SiteLogo({ size = 32, showWordmark = true, className }: SiteLogoProps) {
+export default function SiteLogo({ size = 44, showWordmark = true, className }: SiteLogoProps) {
   return (
     <Link href="/">
       <a
         className={cn(
-          'flex items-center gap-2 hover:opacity-80 transition-opacity select-none',
+          'flex items-center gap-2.5 hover:opacity-80 transition-opacity select-none',
           className,
         )}
         aria-label="PromptFit — go to home"
@@ -33,11 +32,11 @@ export default function SiteLogo({ size = 32, showWordmark = true, className }: 
           alt="PromptFit"
           width={size}
           height={size}
-          className="rounded-xl object-cover flex-shrink-0"
+          className="rounded-2xl object-cover flex-shrink-0 drop-shadow-sm"
           style={{ width: size, height: size }}
         />
         {showWordmark && (
-          <span className="text-[17px] font-bold text-[#1D1D1F] leading-none tracking-tight">
+          <span className="text-[20px] font-bold text-[#1D1D1F] leading-none tracking-tight">
             PromptFit
           </span>
         )}

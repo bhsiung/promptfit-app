@@ -148,7 +148,7 @@ export default function WorkoutPlayer() {
     return (
       <div className="h-screen bg-[#F5F5F7] flex flex-col overflow-hidden">
         <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
-          <SiteLogo size={28} />
+          <SiteLogo size={40} />
           {plan.title && (
             <h1 className="text-sm font-semibold text-[#1D1D1F] truncate max-w-[180px]">
               {plan.title}
@@ -277,7 +277,7 @@ export default function WorkoutPlayer() {
     <div className="h-screen bg-[#F5F5F7] flex flex-col overflow-hidden">
       {/* Header */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
-        <SiteLogo size={28} />
+        <SiteLogo size={40} />
         {plan?.title && (
           <h1 className="text-sm font-semibold text-[#1D1D1F] truncate max-w-[180px]">
             {plan.title}
