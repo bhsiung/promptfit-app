@@ -539,7 +539,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Alternate elbow-to-opposite-knee with controlled rotation.',
     primary_muscles: ['Obliques', 'Upper Abs'], secondary_muscles: ['Hip Flexors'],
     equipment: ['Bodyweight'], pro_tips: ['Keep low back close to floor; don\'t yank neck.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'mountain_climber', name: 'Mountain Climber', category: 'core', met: 6.0,
@@ -574,7 +574,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Roll forward keeping ribs down, return by bracing abs and lats.',
     primary_muscles: ['Core'], secondary_muscles: ['Lats', 'Front Delts'],
     equipment: ['Machine', 'Barbell'], pro_tips: ['Don\'t let low back sag; keep posterior pelvic tilt.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'cable_crunch', name: 'Cable Crunch', category: 'core', met: 3.5,
@@ -588,7 +588,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'On all fours, extend opposite arm and leg, hold, alternate.',
     primary_muscles: ['Core'], secondary_muscles: ['Erectors', 'Glutes'],
     equipment: ['Bodyweight'], pro_tips: ['Keep hips square; imagine balancing a glass on your back.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'superman_hold', name: 'Superman Hold', category: 'core', met: 3.0,
@@ -649,7 +649,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Jump onto box, land softly, step down safely.',
     primary_muscles: ['Glutes', 'Quads'], secondary_muscles: ['Calves'],
     equipment: ['Box'], pro_tips: ['Step down, don\'t jump down for repeat volume.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'high_knees', name: 'High Knees', category: 'conditioning', met: 8.0,
@@ -670,7 +670,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Create alternating rope waves with athletic stance.',
     primary_muscles: ['Full Body'], secondary_muscles: ['Front Delts', 'Core', 'Forearms'],
     equipment: ['Battle Rope'], pro_tips: ['Breathe rhythmically; keep ribs down.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'kb_clean', name: 'Kettlebell Clean', category: 'conditioning', met: 7.5,
@@ -720,7 +720,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Hands and feet on floor, knees hover, crawl with tight core.',
     primary_muscles: ['Core'], secondary_muscles: ['Front Delts', 'Quads'],
     equipment: ['Bodyweight'], pro_tips: ['Small steps; keep hips low and stable.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'crab_walk', name: 'Crab Walk', category: 'conditioning', met: 5.5,

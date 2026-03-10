@@ -62,7 +62,7 @@ function placeholderPair(frame1Url: string, frame2Url: string): ExerciseFramePai
 }
 
 // ─── Bilateral exercises with real images ───────────────────────────────────
-// (23 exercises, 92 WebP files — includes 5 kettlebell exercises from Run #022/#023)
+// (23 exercises from Run #001–#023, 12 from Run #024 as local PNG)
 const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   // ─── Kettlebell exercises — E2 flat vector style (Run #022/#023) ───────────
   goblet_squat: {
@@ -136,6 +136,50 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     },
   },
   // ─── End kettlebell exercises ──────────────────────────────────────────────
+
+  // ─── Run #024 exercises — local PNG (Stage 3 calibrated) ───────────────────
+  ab_rollout: {
+    frame1: placeholderSet('/images/exercises/ab_rollout_f1_stage3_b0dd299f.png'),
+    frame2: placeholderSet('/images/exercises/ab_rollout_f2_stage3_c1af3187.png'),
+  },
+  assisted_pull_up: {
+    frame1: placeholderSet('/images/exercises/assisted_pull_up_f1_stage3_b49d6029.png'),
+    frame2: placeholderSet('/images/exercises/assisted_pull_up_f2_stage3_ed64c635.png'),
+  },
+  band_pull_apart: {
+    frame1: placeholderSet('/images/exercises/band_pull_apart_f1_stage2_4258bc1c.png'),
+    frame2: placeholderSet('/images/exercises/band_pull_apart_f2_stage2_2936ccfd.png'),
+  },
+  battle_rope_wave: {
+    frame1: placeholderSet('/images/exercises/battle_rope_wave_f1_stage3_239806ca.png'),
+    frame2: placeholderSet('/images/exercises/battle_rope_wave_f2_stage3_91fea4d7.png'),
+  },
+  bear_crawl: {
+    frame1: placeholderSet('/images/exercises/bear_crawl_f1_stage3_dae8999f.png'),
+    frame2: placeholderSet('/images/exercises/bear_crawl_f2_stage3_1be120c3.png'),
+  },
+  bicep_curl: {
+    frame1: placeholderSet('/images/exercises/bicep_curl_f1_stage2_7e0a31dd.png'),
+    frame2: placeholderSet('/images/exercises/bicep_curl_f2_stage2_ffcf50b2_d345e86a.png'),
+  },
+  bicycle_crunch: {
+    frame1: placeholderSet('/images/exercises/bicycle_crunch_f2_stage2_try4_f75902e9.png'),
+    frame2: placeholderSet('/images/exercises/bicycle_crunch_f2_stage2_try4_f75902e9.png'),
+  },
+  bird_dog: {
+    frame1: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png'),
+    frame2: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png'),
+  },
+  bodyweight_squat: {
+    frame1: placeholderSet('/images/exercises/bodyweight_squat_f1_stage3_008fc6cf.png'),
+    frame2: placeholderSet('/images/exercises/bodyweight_squat_f2_stage3_a11035ed.png'),
+  },
+  box_jump: {
+    frame1: placeholderSet('/images/exercises/box_jump_f1_stage3_f15188a3.png'),
+    frame2: placeholderSet('/images/exercises/box_jump_f2_stage3_b8fc4e28.png'),
+  },
+  // ─── End Run #024 ──────────────────────────────────────────────────────────
+
   preacher_curl: {
     frame1: {
       mobile_2x: `${CDN}/preacher_curl_frame1_mobile_2x_3be47a68.webp`,
@@ -151,18 +195,8 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     },
   },
   pull_up: {
-    frame1: {
-      mobile_2x: `${CDN}/pull_up_frame1_mobile_2x_b862e16c.webp`,
-      mobile_1x: `${CDN}/pull_up_frame1_mobile_1x_342892d6.webp`,
-      thumb_2x:  `${CDN}/pull_up_frame1_thumb_2x_af8e767d.webp`,
-      thumb_1x:  `${CDN}/pull_up_frame1_thumb_1x_3d4f4f1c.webp`,
-    },
-    frame2: {
-      mobile_2x: `${CDN}/pull_up_frame2_mobile_2x_4f257e54.webp`,
-      mobile_1x: `${CDN}/pull_up_frame2_mobile_1x_b0fcc0b5.webp`,
-      thumb_2x:  `${CDN}/pull_up_frame2_thumb_2x_298870ac.webp`,
-      thumb_1x:  `${CDN}/pull_up_frame2_thumb_1x_288daba6.webp`,
-    },
+    frame1: placeholderSet('/images/exercises/pull_up_f1_stage3_2009eb82.png'),
+    frame2: placeholderSet('/images/exercises/pull_up_f2_stage3_24896e5e.png'),
   },
   push_up: {
     frame1: {
