@@ -588,7 +588,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'On all fours, extend opposite arm and leg, hold, alternate.',
     primary_muscles: ['Core'], secondary_muscles: ['Erectors', 'Glutes'],
     equipment: ['Bodyweight'], pro_tips: ['Keep hips square; imagine balancing a glass on your back.'],
-    hasAnimation: true,
+    hasAnimation: true, unilateral: true,
   },
   {
     exercise_id: 'superman_hold', name: 'Superman Hold', category: 'core', met: 3.0,

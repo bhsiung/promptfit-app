@@ -166,10 +166,6 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame1: placeholderSet('/images/exercises/bicycle_crunch_f2_stage2_try4_f75902e9.png'),
     frame2: placeholderSet('/images/exercises/bicycle_crunch_f2_stage2_try4_f75902e9.png'),
   },
-  bird_dog: {
-    frame1: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png'),
-    frame2: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png'),
-  },
   bodyweight_squat: {
     frame1: placeholderSet('/images/exercises/bodyweight_squat_f1_stage3_008fc6cf.png'),
     frame2: placeholderSet('/images/exercises/bodyweight_squat_f2_stage3_a11035ed.png'),
@@ -179,6 +175,7 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame2: placeholderSet('/images/exercises/box_jump_f2_stage3_b8fc4e28.png'),
   },
   // ─── End Run #024 ──────────────────────────────────────────────────────────
+  // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
   preacher_curl: {
     frame1: {
@@ -291,6 +288,11 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
 // TODO: All entries below use placeholder URLs — replace with real CDN URLs
 //       after generating left/right oriented animations via exercise-animation skill.
 const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: ExerciseFramePair }> = {
+  bird_dog: {
+    left:  { frame1: placeholderSet('/images/exercises/bird_dog_left_f1_stage2_de1cb7e7.png'), frame2: placeholderSet('/images/exercises/bird_dog_left_f1_stage2_de1cb7e7.png') },
+    right: { frame1: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png'), frame2: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png') },
+  },
+  // ─── UNILATERAL_DEPLOY_ANCHOR ────────────────────────────────────────────────
   // ── Lower Body ──────────────────────────────────────────────────────────────
   split_squat: {
     // TODO: generate split_squat_left_frame1/2 and split_squat_right_frame1/2
