@@ -41,7 +41,12 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   const [, navigate] = useLocation();
   const [loading, setLoading] = useState(false);
 
-  const handlePlay = useCallback(async () => {
+  const handleCardClick = useCallback(() => {
+    navigate(`/exercise/${exercise.exercise_id}`);
+  }, [exercise.exercise_id, navigate]);
+
+  const handlePlay = useCallback(async (e: React.MouseEvent) => {
+    e.stopPropagation();
     if (loading) return;
     setLoading(true);
     try {
@@ -61,7 +66,10 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   }, [exercise.exercise_id, loading, navigate]);
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-[0_1px_8px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)] transition-shadow group">
+    <div
+      onClick={handleCardClick}
+      className="bg-white rounded-2xl overflow-hidden shadow-[0_1px_8px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)] transition-shadow group cursor-pointer"
+    >
       {/* Image */}
       <div className="relative aspect-square bg-[#F5F5F7] overflow-hidden">
         <img
@@ -83,17 +91,15 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
             <span className="text-[9px] font-medium text-[#6E6E73]">Preview</span>
           </div>
         )}
-        {/* Demo button on hover */}
+        {/* Quick demo play button on hover */}
         <button
           onClick={handlePlay}
-          className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/10 transition-colors"
-          aria-label={`Preview ${exercise.name}`}
+          className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8 rounded-full bg-[#007AFF] flex items-center justify-center shadow-lg"
+          aria-label={`Quick demo ${exercise.name}`}
         >
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-[#007AFF] flex items-center justify-center shadow-lg">
-            {loading
-              ? <Loader2 className="w-4 h-4 text-white animate-spin" />
-              : <Play className="w-4 h-4 text-white fill-white ml-0.5" />}
-          </div>
+          {loading
+            ? <Loader2 className="w-3.5 h-3.5 text-white animate-spin" />
+            : <Play className="w-3.5 h-3.5 text-white fill-white ml-0.5" />}
         </button>
       </div>
 

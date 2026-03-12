@@ -5,7 +5,8 @@
  *   /         → Landing page (public-facing)
  *   /compile  → JSON Compiler (developer/GPT tool)
  *   /play     → WorkoutPlayer (via ?id=<planId>)
- *   /library  → Exercise Library
+ *   /library              → Exercise Library
+ *   /exercise/:id         → Exercise detail page (SEO)
  *   /about    → About PromptFit
  *   /privacy  → Privacy Policy
  *   /terms    → Terms of Service
@@ -21,6 +22,7 @@ import Landing from './pages/Landing';
 import Home from './pages/Home';
 import WorkoutPlayer from './pages/WorkoutPlayer';
 import Library from './pages/Library';
+import ExercisePage from './pages/ExercisePage';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -40,6 +42,7 @@ function Router() {
       <Route path="/play" component={WorkoutPlayer} />
       <Route path="/workout" component={WorkoutPlayer} />
       <Route path="/library" component={Library} />
+      <Route path="/exercise/:exercise_id" component={ExercisePage} />
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
