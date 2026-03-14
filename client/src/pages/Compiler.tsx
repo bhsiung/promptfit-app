@@ -7,7 +7,6 @@ import { useState, useCallback } from 'react';
 import { useLocation } from 'wouter';
 import { BookOpen, Play, AlertCircle, CheckCircle2, ChevronDown, Loader2 } from 'lucide-react';
 import Footer from '@/components/Footer';
-import SiteLogo from '@/components/SiteLogo';
 import { parseAndValidateWorkout } from '@/lib/workoutSchema';
 import { cn } from '@/lib/utils';
 
@@ -117,7 +116,6 @@ export default function Compiler() {
       {/* Header */}
       <header className="bg-white border-b border-[#F0F0F5]">
         <div className="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between">
-          <SiteLogo />
           <div className="flex items-center gap-4">
             <a href="/library" className="flex items-center gap-1.5 text-[#007AFF] text-sm font-medium hover:opacity-70 transition-opacity">
               <BookOpen className="w-4 h-4" />

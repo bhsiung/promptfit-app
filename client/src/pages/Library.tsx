@@ -8,7 +8,6 @@ import { useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
 import Footer from '@/components/Footer';
-import SiteLogo from '@/components/SiteLogo';
 import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
 
 const DEMO_PLAN_TEMPLATE = (exerciseId: string) =>
@@ -172,7 +171,6 @@ export default function Library() {
         <div>
           {/* Top row: logo + title */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <SiteLogo />
             <span style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 400,
               color: '#2C2018', letterSpacing: '0.02em',

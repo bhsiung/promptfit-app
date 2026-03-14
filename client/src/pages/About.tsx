@@ -4,7 +4,6 @@
 
 import { Zap, Link2, Dumbbell, Code2 } from 'lucide-react';
 import Footer from '@/components/Footer';
-import SiteLogo from '@/components/SiteLogo';
 
 export default function About() {
   return (
@@ -12,7 +11,6 @@ export default function About() {
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-xl border-b border-[#F0F0F5] sticky top-0 z-10">
         <div className="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
-          <SiteLogo />
           <a href="/" className="text-sm text-[#007AFF] font-medium hover:opacity-70 transition-opacity">
             ← Back
           </a>

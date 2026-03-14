@@ -9,7 +9,6 @@ import { useParams, useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISE_MAP } from '@/lib/exercises';
 import { getActiveFramePair } from '@/lib/imageAssets';
-import SiteLogo from '@/components/SiteLogo';
 import Footer from '@/components/Footer';
 
 const DEMO_PLAN = (exerciseId: string) => ({
@@ -88,7 +87,6 @@ export default function Detail() {
     return (
       <div style={{ background: '#F9F5EE', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <header style={{ background: 'rgba(249,245,238,0.92)', borderBottom: '1px solid #DDD0BA', padding: '16px 48px' }}>
-          <SiteLogo />
         </header>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
           <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: '#2C2018' }}>Exercise not found</p>
@@ -120,7 +118,6 @@ export default function Detail() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <SiteLogo />
           <span style={{ color: '#DDD0BA', fontFamily: "'Outfit', sans-serif", fontSize: 14, margin: '0 4px' }}>›</span>
           <button onClick={() => navigate('/library')} style={{
             background: 'none', border: 'none', cursor: 'pointer',

@@ -24,7 +24,6 @@ import { AlertCircle, CheckCircle2, Dumbbell, Flame, Loader2, Play } from 'lucid
 import { getExercise } from '@/lib/exercises';
 import { estimateCalories, formatCalories } from '@/lib/calories';
 import { Link } from 'wouter';
-import SiteLogo from '@/components/SiteLogo';
 
 type LoadState =
   | { status: 'loading' }
@@ -147,8 +146,7 @@ export default function Player() {
   if (state.status === 'idle' && plan) {
     return (
       <div className="h-screen bg-[#F9F5EE] flex flex-col overflow-hidden">
-        <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
-          <SiteLogo size={40} />
+        <header className="flex-none flex items-center justify-end px-5 pt-4 pb-2">
           <VoicePicker />
         </header>
 
@@ -286,8 +284,7 @@ export default function Player() {
   return (
     <div className="h-screen bg-[#F9F5EE] flex flex-col overflow-hidden">
       {/* Header */}
-      <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
-        <SiteLogo size={40} />
+      <header className="flex-none flex items-center justify-end px-5 pt-4 pb-2">
         <VoicePicker />
       </header>
 
@@ -420,9 +417,6 @@ export default function Player() {
 function PlayerShell({ children }: { children: ReactNode }) {
   return (
     <div className="h-screen bg-[#F9F5EE] flex flex-col overflow-hidden">
-      <header className="flex-none flex items-center px-5 pt-4 pb-3" style={{ borderBottom: '1px solid rgba(210,196,174,0.3)' }}>
-        <SiteLogo size={36} />
-      </header>
       <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
         {children}
       </div>

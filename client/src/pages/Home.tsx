@@ -4,7 +4,6 @@
  */
 
 import Footer from '@/components/Footer';
-import SiteLogo from '@/components/SiteLogo';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
@@ -25,7 +24,6 @@ export default function Home() {
         background: 'rgba(249,245,238,0.92)', backdropFilter: 'blur(18px)',
         borderBottom: '1px solid rgba(210,196,174,0.3)',
       }}>
-        <SiteLogo />
         <nav style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
           <a href="/library" style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 400, fontSize: 13,
