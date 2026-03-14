@@ -167,9 +167,8 @@ export default function Library() {
         background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
         borderBottom: '1px solid #DDD0BA',
         position: 'sticky', top: 0, zIndex: 100,
-        padding: '14px 48px',
       }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '14px 48px' }}>
           {/* Top row: logo + title */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <SiteLogo />
