@@ -9,7 +9,7 @@
  */
 
 import { cn } from '@/lib/utils';
-import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
+import { getActiveFrames, getExerciseFrames } from '@/lib/imageAssets';
 
 const FALLBACK_URL = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663298408851/XyFvSN3VK3nvaXR5w2ESua/push_up_frame1_mobile_1x_95235f5b.webp';
 
@@ -20,7 +20,7 @@ function handleImgError(e: React.SyntheticEvent<HTMLImageElement>) {
 
 interface ExerciseAnimationProps {
   exerciseId: string;
-  frameIndex: number; // 0 or 1
+  frameIndex: number; // 0..N-1
   isPlaying: boolean;
   side?: 'left' | 'right'; // for unilateral exercises
   className?: string;
@@ -35,7 +35,7 @@ export function ExerciseAnimation({
   className,
   style,
 }: ExerciseAnimationProps) {
-  const framePair = getActiveFramePair(exerciseId, side);
+  const frames = getActiveFrames(exerciseId, side);
   const meta = getExerciseFrames(exerciseId, side);
 
   return (
@@ -48,53 +48,34 @@ export function ExerciseAnimation({
       )}
       style={style}
     >
-      {/* Frame 1 */}
-      <img
-        src={framePair.frame1.mobile_1x}
-        srcSet={`${framePair.frame1.mobile_1x} 1x, ${framePair.frame1.mobile_2x} 2x`}
-        alt={`${exerciseId} frame 1`}
-        loading="eager"
-        draggable={false}
-        onError={handleImgError}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'contain',
-          padding: '2.5rem',
-          // GPU compositing — forces mobile browser to honour the transition
-          willChange: 'opacity',
-          transform: 'translateZ(0)',
-          transition: 'opacity 250ms ease-in-out',
-          opacity: frameIndex === 0 && isPlaying ? 1 : 0,
-        }}
-      />
-      {/* Frame 2 */}
-      <img
-        src={framePair.frame2.mobile_1x}
-        srcSet={`${framePair.frame2.mobile_1x} 1x, ${framePair.frame2.mobile_2x} 2x`}
-        alt={`${exerciseId} frame 2`}
-        loading="eager"
-        draggable={false}
-        onError={handleImgError}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'contain',
-          padding: '2.5rem',
-          willChange: 'opacity',
-          transform: 'translateZ(0)',
-          transition: 'opacity 250ms ease-in-out',
-          opacity: frameIndex === 1 && isPlaying ? 1 : 0,
-        }}
-      />
+      {/* Animated frames — cycle through all N frames */}
+      {frames.map((frame, i) => (
+        <img
+          key={i}
+          src={frame.mobile_1x}
+          srcSet={`${frame.mobile_1x} 1x, ${frame.mobile_2x} 2x`}
+          alt={`${exerciseId} frame ${i + 1}`}
+          loading="eager"
+          draggable={false}
+          onError={handleImgError}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            padding: '2.5rem',
+            willChange: 'opacity',
+            transform: 'translateZ(0)',
+            transition: 'opacity 250ms ease-in-out',
+            opacity: frameIndex === i && isPlaying ? 1 : 0,
+          }}
+        />
+      ))}
       {/* Static frame when paused — always visible, no transition */}
       <img
-        src={framePair.frame1.mobile_1x}
-        srcSet={`${framePair.frame1.mobile_1x} 1x, ${framePair.frame1.mobile_2x} 2x`}
+        src={frames[0].mobile_1x}
+        srcSet={`${frames[0].mobile_1x} 1x, ${frames[0].mobile_2x} 2x`}
         alt={`${exerciseId} preview`}
         loading="eager"
         draggable={false}

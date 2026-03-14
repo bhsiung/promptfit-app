@@ -27,6 +27,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, cancelSpeech } from '@/lib/tts';
 import type { WorkoutPlan, WorkoutStep } from '@/lib/workoutSchema';
 import { getExercise } from '@/lib/exercises';
+import { getActiveFrames } from '@/lib/imageAssets';
 
 // ─── Internal step type (extends WorkoutStep with runtime-only side field) ───
 
@@ -118,7 +119,8 @@ export interface PlayerState {
   nextStepName: string | null; // name of the next exercise (for rest preview)
   repCount: number;
   isLastThreeSeconds: boolean;
-  frameIndex: number;    // 0 or 1 for animation frame switching
+  frameIndex: number;    // 0..frameCount-1 for animation frame switching
+  frameCount: number;    // total frames for current exercise (2 for most, 4 for some)
   currentSet: number;    // 1-based current set number
   totalSets: number;     // total sets for current step
   side?: ExerciseSide;   // 'left' | 'right' for unilateral steps
@@ -198,6 +200,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     repCount: 0,
     isLastThreeSeconds: false,
     frameIndex: 0,
+    frameCount: 2,
     currentSet: 1,
     totalSets: 1,
     side: undefined,
@@ -265,7 +268,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
   const startFrameAnimation = useCallback(() => {
     clearFrameTimer();
     frameTimerRef.current = setInterval(() => {
-      setState(prev => ({ ...prev, frameIndex: prev.frameIndex === 0 ? 1 : 0 }));
+      setState(prev => ({ ...prev, frameIndex: (prev.frameIndex + 1) % prev.frameCount }));
     }, FRAME_SWITCH_INTERVAL);
   }, [clearFrameTimer]);
 
@@ -341,6 +344,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     const step = steps[stepIndex];
     const totalTime = step.duration_sec;
     const totalSets = step.sets;
+    const frameCount = getActiveFrames(step.exercise_id, step._side).length;
 
     announcedRef.current.clear();
     clearAllTimers();
@@ -363,6 +367,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
       repCount: 0,
       isLastThreeSeconds: false,
       frameIndex: 0,
+      frameCount,
       currentSet: setNumber,
       pendingNextSet: undefined,
       pendingNextIndex: undefined,
@@ -605,6 +610,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
         resolvedSet = 1;
         const totalTime = step.duration_sec;
         const totalSets = step.sets;
+        const frameCount0 = getActiveFrames(step.exercise_id, step._side).length;
         // elapsed starts at 0 (first exercise, no prior steps)
         return {
           ...prev,
@@ -616,6 +622,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
           repCount: 0,
           isLastThreeSeconds: false,
           frameIndex: 0,
+          frameCount: frameCount0,
           currentSet: 1,
           totalSets,
           side: step._side,
@@ -650,6 +657,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
 
       const totalTime = step.duration_sec;
       const totalSets = step.sets;
+      const frameCountNext = getActiveFrames(step.exercise_id, step._side).length;
       // Jump elapsed to the timeline position at the start of the next step/set
       const jumpElapsed = computeElapsedBase(steps, nextStepIndex, nextSetNumber);
 
@@ -663,6 +671,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
         repCount: 0,
         isLastThreeSeconds: false,
         frameIndex: 0,
+        frameCount: frameCountNext,
         currentSet: nextSetNumber,
         totalSets,
         side: step._side,
@@ -731,6 +740,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
       repCount: 0,
       isLastThreeSeconds: false,
       frameIndex: 0,
+      frameCount: 2,
       currentSet: 1,
       totalSets: 1,
       side: undefined,

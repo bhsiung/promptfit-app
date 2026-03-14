@@ -175,6 +175,34 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame2: placeholderSet('/images/exercises/box_jump_f2_stage3_b8fc4e28.png'),
   },
   // ─── End Run #024 ──────────────────────────────────────────────────────────
+  dead_bug: {
+    frame1: placeholderSet('/images/exercises/animation_dead_bug_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_dead_bug_bilateral_stage3_f2.png'),
+  },
+  glute_bridge: {
+    frame1: placeholderSet('/images/exercises/animation_glute_bridge_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_glute_bridge_bilateral_stage3_f2.png'),
+  },
+  high_knees: {
+    frame1: placeholderSet('/images/exercises/animation_high_knees_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_high_knees_bilateral_stage3_f2.png'),
+  },
+  hip_thrust: {
+    frame1: placeholderSet('/images/exercises/animation_hip_thrust_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_hip_thrust_bilateral_stage3_f2.png'),
+  },
+  mountain_climber: {
+    frame1: placeholderSet('/images/exercises/animation_mountain_climber_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_mountain_climber_bilateral_stage3_f2.png'),
+  },
+  russian_twist: {
+    frame1: placeholderSet('/images/exercises/animation_russian_twist_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_russian_twist_bilateral_stage3_f2.png'),
+  },
+  squat_jump: {
+    frame1: placeholderSet('/images/exercises/animation_squat_jump_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_squat_jump_bilateral_stage3_f2.png'),
+  },
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
   preacher_curl: {
@@ -305,9 +333,8 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
     right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
   },
   reverse_lunge: {
-    // TODO: generate reverse_lunge_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_reverse_lunge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_reverse_lunge_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_reverse_lunge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_reverse_lunge_right_stage3_f2.png') },
   },
   forward_lunge: {
     // TODO: generate forward_lunge_left_frame1/2 and _right_frame1/2
@@ -437,6 +464,43 @@ export function getActiveFramePair(exerciseId: string, side?: 'left' | 'right'):
     return frames[side ?? 'left'];
   }
   return frames.neutral;
+}
+
+// ─── Extra frames for exercises with > 2 animation frames ────────────────────
+const EXTRA_FRAMES: Record<string, {
+  neutral?: ExerciseFrameSet[];
+  left?: ExerciseFrameSet[];
+  right?: ExerciseFrameSet[];
+}> = {
+  dead_bug: {
+    neutral: [
+      placeholderSet('/images/exercises/animation_dead_bug_bilateral_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_dead_bug_bilateral_stage3_f4.png'),
+    ],
+  },
+  reverse_lunge: {
+    left: [
+      placeholderSet('/images/exercises/animation_reverse_lunge_left_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_reverse_lunge_left_stage3_f4.png'),
+    ],
+    right: [
+      placeholderSet('/images/exercises/animation_reverse_lunge_right_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_reverse_lunge_right_stage3_f4.png'),
+    ],
+  },
+};
+
+/**
+ * Get all animation frames for an exercise as a flat array.
+ * 2-frame exercises return [frame1, frame2]; 4-frame exercises return [f1,f2,f3,f4].
+ */
+export function getActiveFrames(exerciseId: string, side?: 'left' | 'right'): ExerciseFrameSet[] {
+  const pair = getActiveFramePair(exerciseId, side);
+  const base: ExerciseFrameSet[] = [pair.frame1, pair.frame2];
+  const extra = EXTRA_FRAMES[exerciseId];
+  if (!extra) return base;
+  const extras = (side === 'left' || side === 'right') ? (extra[side] ?? extra.neutral) : extra.neutral;
+  return extras ? [...base, ...extras] : base;
 }
 
 export function hasRealImage(exerciseId: string): boolean {
