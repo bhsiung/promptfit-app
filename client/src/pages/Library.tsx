@@ -71,7 +71,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
       {/* Image */}
       <div style={{
         position: 'relative', aspectRatio: '1',
-        background: 'linear-gradient(135deg,#EDE4D4,#DDD0BA)',
+        background: '#FFFFFF',
         overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
         <img
