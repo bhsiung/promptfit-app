@@ -167,8 +167,9 @@ export default function Library() {
         background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
         borderBottom: '1px solid #DDD0BA',
         position: 'sticky', top: 0, zIndex: 100,
+        padding: '14px 48px',
       }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '14px 48px' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
           {/* Top row: logo + title */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <SiteLogo />
@@ -226,34 +227,36 @@ export default function Library() {
       </header>
 
       {/* Grid */}
-      <main style={{ maxWidth: 1200, margin: '0 auto', padding: '32px 48px 64px' }}>
-        {filtered.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '80px 0' }}>
-            <p style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878', fontSize: 14 }}>
-              No exercises found for "{searchQuery}"
-            </p>
-            <button
-              onClick={() => setSearchQuery('')}
-              style={{
-                marginTop: 12, background: 'none', border: '1px solid #DDD0BA',
-                borderRadius: 8, padding: '7px 16px', cursor: 'pointer',
-                fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
-              }}
-            >
-              Clear search
-            </button>
-          </div>
-        ) : (
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-            gap: 20,
-          }}>
-            {filtered.map(ex => (
-              <ExerciseCard key={ex.exercise_id} exercise={ex} />
-            ))}
-          </div>
-        )}
+      <main style={{ padding: '32px 48px 64px' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          {filtered.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '80px 0' }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878', fontSize: 14 }}>
+                No exercises found for "{searchQuery}"
+              </p>
+              <button
+                onClick={() => setSearchQuery('')}
+                style={{
+                  marginTop: 12, background: 'none', border: '1px solid #DDD0BA',
+                  borderRadius: 8, padding: '7px 16px', cursor: 'pointer',
+                  fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+                }}
+              >
+                Clear search
+              </button>
+            </div>
+          ) : (
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+              gap: 20,
+            }}>
+              {filtered.map(ex => (
+                <ExerciseCard key={ex.exercise_id} exercise={ex} />
+              ))}
+            </div>
+          )}
+        </div>
       </main>
 
       <Footer />
