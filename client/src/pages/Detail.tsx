@@ -8,21 +8,15 @@ import { useEffect, useState, useCallback } from 'react';
 import { useParams, useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISE_MAP } from '@/lib/exercises';
-import { getActiveFramePair } from '@/lib/imageAssets';
+import { getActiveFrames } from '@/lib/imageAssets';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
+import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
 
 const DEMO_PLAN = (exerciseId: string) => ({
   title: 'Demo',
   steps: [{ type: 'work', exercise_id: exerciseId, duration_sec: 30, sets: 1, set_rest_sec: 0, rest_after_sec: 0 }],
 });
-
-const FALLBACK_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663298408851/XyFvSN3VK3nvaXR5w2ESua/push_up_frame1_thumb_2x_1ba804a2.webp';
-
-function handleImgError(e: React.SyntheticEvent<HTMLImageElement>) {
-  const img = e.currentTarget;
-  if (img.src !== FALLBACK_IMG) img.src = FALLBACK_IMG;
-}
 
 type Tab = 'about' | 'tips' | 'id';
 
@@ -32,7 +26,7 @@ export default function Detail() {
   const exerciseId = params.exercise_id ?? '';
   const exercise = EXERCISE_MAP.get(exerciseId);
   const [loading, setLoading] = useState(false);
-  const [frame, setFrame] = useState<1 | 2>(1);
+  const [frameIndex, setFrameIndex] = useState(0);
   const [tab, setTab] = useState<Tab>('about');
   const [copied, setCopied] = useState(false);
 
@@ -50,14 +44,13 @@ export default function Detail() {
     return () => { document.title = 'PromptFit'; };
   }, [exercise]);
 
-  const framePair = exercise ? getActiveFramePair(exerciseId) : null;
-  const isAnimated = framePair ? framePair.frame1.mobile_2x !== framePair.frame2.mobile_2x : false;
-
+  // Drive frame cycling — respects N frames via getActiveFrames
+  const frameCount = exercise ? getActiveFrames(exerciseId).length : 1;
   useEffect(() => {
-    if (!isAnimated) return;
-    const id = setInterval(() => setFrame(f => f === 1 ? 2 : 1), 800);
+    if (frameCount <= 1) return;
+    const id = setInterval(() => setFrameIndex(i => (i + 1) % frameCount), 800);
     return () => clearInterval(id);
-  }, [isAnimated]);
+  }, [frameCount]);
 
   const handleTryIt = useCallback(async () => {
     if (!exercise || loading) return;
@@ -102,7 +95,6 @@ export default function Detail() {
     );
   }
 
-  const currentFrame = frame === 1 ? framePair!.frame1 : framePair!.frame2;
   const tabs: Array<{ key: Tab; label: string }> = [
     { key: 'about', label: 'About' },
     { key: 'tips', label: 'Pro Tips' },
@@ -137,22 +129,14 @@ export default function Detail() {
 
           {/* LEFT — animation + meta */}
           <div>
-            <div style={{
-              width: '100%', aspectRatio: '4/3',
-              background: 'linear-gradient(135deg,#EDE4D4,#DDD0BA)',
-              borderRadius: 20, marginBottom: 18,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              border: '1px solid #DDD0BA', overflow: 'hidden',
-            }}>
-              <img
-                src={currentFrame.mobile_2x}
-                srcSet={`${currentFrame.mobile_1x} 1x, ${currentFrame.mobile_2x} 2x`}
-                alt={exercise.name}
-                style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 16 }}
-                onError={handleImgError}
+            <div style={{ width: '100%', aspectRatio: '4/3', marginBottom: 18, border: '1px solid #DDD0BA', borderRadius: 20, overflow: 'hidden' }}>
+              <ExerciseAnimation
+                exerciseId={exerciseId}
+                frameIndex={frameIndex}
+                isPlaying={frameCount > 1}
               />
             </div>
-            {isAnimated && (
+            {frameCount > 1 && (
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 11,
                 color: '#B09878', letterSpacing: '0.1em', textAlign: 'center',
