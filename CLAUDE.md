@@ -38,11 +38,14 @@ All new logic must follow Test-Driven Development. No exceptions.
 
 **Steps for every code change:**
 
-1. **Write the test first** — declare all test cases before touching implementation. Tests must fail at this point (red).
-2. **Confirm failure** — run the test suite and verify the new tests fail for the right reason, not due to a syntax/compile error.
-3. **Implement the minimum code** to make one failing test pass (green).
-4. **Repeat** — fix tests one by one until all pass.
-5. **Refactor** if needed, keeping tests green throughout.
+1. **Check existing tests first** — before writing anything, run the relevant test file(s) and read them. If the bug or feature is already described by a test, start from there. If not, that absence is the first thing to fix.
+2. **Write the test first** — declare all test cases before touching implementation. Tests must fail at this point (red). A test that passes before the code change means it wasn't testing the right thing.
+3. **Confirm failure** — run the suite and verify the new tests fail for the right reason (wrong behaviour), not a compile/import error.
+4. **Implement the minimum code** to make one failing test pass (green).
+5. **Repeat** — fix tests one by one until all pass.
+6. **Refactor** if needed, keeping tests green throughout.
+
+> **Why step 1 matters:** The Detail page's 2-frame bug survived the N-frame refactor because nobody checked whether Detail had tests. It didn't. A 30-second `grep` for existing coverage would have surfaced the gap immediately.
 
 **What counts as "logic":**
 - Any new function, module, or utility

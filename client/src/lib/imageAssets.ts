@@ -499,7 +499,9 @@ export function getActiveFrames(exerciseId: string, side?: 'left' | 'right'): Ex
   const base: ExerciseFrameSet[] = [pair.frame1, pair.frame2];
   const extra = EXTRA_FRAMES[exerciseId];
   if (!extra) return base;
-  const extras = (side === 'left' || side === 'right') ? (extra[side] ?? extra.neutral) : extra.neutral;
+  const extras = (side === 'left' || side === 'right')
+    ? (extra[side] ?? extra.neutral)
+    : (extra.neutral ?? extra.left ?? extra.right); // no side: neutral → left → right
   return extras ? [...base, ...extras] : base;
 }
 
