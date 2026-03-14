@@ -95,6 +95,24 @@ const options = [
     label: 'Option 15 — Side by side, washed window',
     desc: '1:1, side profile, 80mm. Both facing same direction, blown-out curtain light.',
   },
+  {
+    id: 16,
+    src: '/hero-opt16.jpg',
+    label: 'Option 16 — 45° toward woman, washed light',
+    desc: 'Ultra quality. Good angle on woman. Messy floor, KB form off (overhead).',
+  },
+  {
+    id: 17,
+    src: '/hero-opt17.jpg',
+    label: 'Option 17 — Side profile, linen backlight',
+    desc: 'Ultra quality. Strong linen glow, clean composition. KB overhead not swing. Guy shirtless.',
+  },
+  {
+    id: 18,
+    src: '/hero-opt18.jpg',
+    label: 'Option 18 — Woman foreground, 45° angle',
+    desc: 'Ultra quality. Best camera angle — woman close, man behind. Warm peach light. KB overhead.',
+  },
 ];
 
 export default function HeroProto() {
