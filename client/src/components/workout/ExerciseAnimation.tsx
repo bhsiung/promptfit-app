@@ -47,7 +47,6 @@ export function ExerciseAnimation({
         className,
       )}
       style={style}
-      style={style}
     >
       {/* Frame 1 */}
       <img
