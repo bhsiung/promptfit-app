@@ -113,6 +113,18 @@ const options = [
     label: 'Option 18 — Woman foreground, 45° angle',
     desc: 'Ultra quality. Best camera angle — woman close, man behind. Warm peach light. KB overhead.',
   },
+  {
+    id: 19,
+    src: '/hero-opt19.jpg',
+    label: 'Option 19 — 45° woman foreground, 2K',
+    desc: 'nano-banana 2K. Correct swing form, teal sports bra, cozy home gym. Woman faces camera.',
+  },
+  {
+    id: 21,
+    src: '/hero-opt21.jpg',
+    label: 'Option 21 — Linen backlight, 2K',
+    desc: 'nano-banana 2K. Woman in foreground, man behind in profile. Clean linen curtain glow.',
+  },
 ];
 
 export default function HeroProto() {
