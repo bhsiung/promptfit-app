@@ -32,6 +32,38 @@ Use the `/new-proto` skill, or manually:
 
 ---
 
+## Workflow — TDD
+
+All new logic must follow Test-Driven Development. No exceptions.
+
+**Steps for every code change:**
+
+1. **Write the test first** — declare all test cases before touching implementation. Tests must fail at this point (red).
+2. **Confirm failure** — run the test suite and verify the new tests fail for the right reason, not due to a syntax/compile error.
+3. **Implement the minimum code** to make one failing test pass (green).
+4. **Repeat** — fix tests one by one until all pass.
+5. **Refactor** if needed, keeping tests green throughout.
+
+**What counts as "logic":**
+- Any new function, module, or utility
+- Changes to existing business logic (parsing, state transitions, data transforms)
+- Bug fixes — write a failing test that reproduces the bug first, then fix it
+
+**What doesn't require a test:**
+- Pure style/CSS changes
+- Renaming or moving files with no logic change
+- Adding new image assets or static content
+
+**Test locations by layer:**
+
+| Layer | Test location | Run command |
+|-------|--------------|-------------|
+| Rust tools (`tools/*/`) | `src/main.rs` `#[cfg(test)]` block | `cargo test` inside the tool dir |
+| Client logic (`client/src/lib/`) | `*.test.ts` alongside the file | `npm test` |
+| E2E / player flows | `e2e/*.spec.ts` | `npx playwright test` |
+
+---
+
 ## Design System — Morning Linen
 
 | Token | Value | Usage |
