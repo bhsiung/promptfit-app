@@ -6,22 +6,29 @@ The `/proto` route hosts long-lived design prototype pages for component explora
 
 **Never remove proto pages.** They are permanent design artifacts.
 
+**File location:** `client/src/pages/[Name]Proto.tsx`
+**Route pattern:** `/proto/demo{x}` — use the next available number (check table below)
+
 ### Current proto pages
 
 | Route | File | Description |
 |-------|------|-------------|
 | `/proto` | `client/src/pages/PlayerProto.tsx` | Player card variants — B: square perimeter timer, C: liquid fill timer |
+| `/proto/hero` | `client/src/pages/HeroProto.tsx` | Hero image candidates — 6 AI-generated options |
+| *(next)* | — | Use `/proto/demo1` for the next new proto |
 
 ### Adding a new proto page
+
+Use the `/new-proto` skill, or manually:
 
 1. Create `client/src/pages/[Name]Proto.tsx`
 2. Register the route in `client/src/App.tsx`:
    ```tsx
    import [Name]Proto from './pages/[Name]Proto';
    // ...
-   <Route path="/proto/[name]" component={[Name]Proto} />
+   <Route path="/proto/demo{x}" component={[Name]Proto} />
    ```
-3. Add a row to the table above
+3. Add a row to the table above — **never remove existing rows**
 
 ---
 
