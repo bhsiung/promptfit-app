@@ -66,6 +66,127 @@ fn split_last<'a>(s: &'a str, sep: &str) -> Option<(&'a str, &'a str)> {
     Some((&s[..pos], &s[pos + sep.len()..]))
 }
 
+// ─── Tests ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // ── split_last ────────────────────────────────────────────────────────────
+
+    #[test]
+    fn split_last_basic() {
+        assert_eq!(split_last("foo_stage3_f1", "_f"), Some(("foo_stage3", "1")));
+    }
+
+    #[test]
+    fn split_last_picks_rightmost() {
+        // "_f" appears twice — should split on the last one
+        assert_eq!(split_last("a_f2_stage3_f4", "_f"), Some(("a_f2_stage3", "4")));
+    }
+
+    #[test]
+    fn split_last_missing_sep() {
+        assert_eq!(split_last("no_separator_here", "_f"), None);
+    }
+
+    // ── parse_filename — valid bilateral ─────────────────────────────────────
+
+    #[test]
+    fn parse_bilateral_2_frames() {
+        let f = parse_filename(Path::new("animation_dead_bug_bilateral_stage3_f1.png")).unwrap();
+        assert_eq!(f.exercise_id, "dead_bug");
+        assert_eq!(f.lateral, "bilateral");
+        assert_eq!(f.stage, 3);
+        assert_eq!(f.frame, 1);
+        assert_eq!(f.basename, "animation_dead_bug_bilateral_stage3_f1.png");
+    }
+
+    #[test]
+    fn parse_bilateral_4th_frame() {
+        let f = parse_filename(Path::new("animation_dead_bug_bilateral_stage3_f4.png")).unwrap();
+        assert_eq!(f.frame, 4);
+        assert_eq!(f.exercise_id, "dead_bug");
+        assert_eq!(f.lateral, "bilateral");
+    }
+
+    #[test]
+    fn parse_bilateral_multi_word_id() {
+        let f = parse_filename(Path::new("animation_mountain_climber_bilateral_stage2_f2.png")).unwrap();
+        assert_eq!(f.exercise_id, "mountain_climber");
+        assert_eq!(f.lateral, "bilateral");
+        assert_eq!(f.stage, 2);
+        assert_eq!(f.frame, 2);
+    }
+
+    // ── parse_filename — valid unilateral ─────────────────────────────────────
+
+    #[test]
+    fn parse_unilateral_left() {
+        let f = parse_filename(Path::new("animation_reverse_lunge_left_stage3_f3.png")).unwrap();
+        assert_eq!(f.exercise_id, "reverse_lunge");
+        assert_eq!(f.lateral, "left");
+        assert_eq!(f.stage, 3);
+        assert_eq!(f.frame, 3);
+    }
+
+    #[test]
+    fn parse_unilateral_right() {
+        let f = parse_filename(Path::new("animation_reverse_lunge_right_stage3_f4.png")).unwrap();
+        assert_eq!(f.exercise_id, "reverse_lunge");
+        assert_eq!(f.lateral, "right");
+        assert_eq!(f.frame, 4);
+    }
+
+    #[test]
+    fn parse_full_path_strips_to_basename() {
+        let f = parse_filename(Path::new(
+            "/some/long/path/animation_squat_jump_bilateral_stage3_f2.png",
+        ))
+        .unwrap();
+        assert_eq!(f.exercise_id, "squat_jump");
+        assert_eq!(f.frame, 2);
+        assert_eq!(f.basename, "animation_squat_jump_bilateral_stage3_f2.png");
+    }
+
+    // ── parse_filename — invalid inputs ──────────────────────────────────────
+
+    #[test]
+    fn parse_missing_animation_prefix() {
+        assert!(parse_filename(Path::new("dead_bug_bilateral_stage3_f1.png")).is_none());
+    }
+
+    #[test]
+    fn parse_wrong_extension() {
+        assert!(parse_filename(Path::new("animation_dead_bug_bilateral_stage3_f1.jpg")).is_none());
+    }
+
+    #[test]
+    fn parse_unknown_lateral() {
+        // "center" is not a valid lateral type
+        assert!(parse_filename(Path::new("animation_dead_bug_center_stage3_f1.png")).is_none());
+    }
+
+    #[test]
+    fn parse_non_numeric_stage() {
+        assert!(parse_filename(Path::new("animation_dead_bug_bilateral_stageX_f1.png")).is_none());
+    }
+
+    #[test]
+    fn parse_non_numeric_frame() {
+        assert!(parse_filename(Path::new("animation_dead_bug_bilateral_stage3_fa.png")).is_none());
+    }
+
+    #[test]
+    fn parse_attempt_suffix_rejected() {
+        // Old iteration files like _f2_attempt4 should not match
+        assert!(parse_filename(Path::new(
+            "animation_dead_bug_bilateral_stage2_f2_attempt4.png"
+        ))
+        .is_none());
+    }
+}
+
 // ─── CLI arg parsing ──────────────────────────────────────────────────────────
 
 struct Opts {
