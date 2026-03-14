@@ -169,7 +169,7 @@ export default function Library() {
         position: 'sticky', top: 0, zIndex: 100,
         padding: '14px 48px',
       }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        <div>
           {/* Top row: logo + title */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <SiteLogo />
@@ -228,7 +228,7 @@ export default function Library() {
 
       {/* Grid */}
       <main style={{ padding: '32px 48px 64px' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        <div>
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
               <p style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878', fontSize: 14 }}>
