@@ -1,16 +1,12 @@
 /**
  * PromptFit — App Router
- * Design: Luminous Minimal — Apple Fitness+ inspired
- * Routes:
- *   /         → Landing page (public-facing)
- *   /compile  → JSON Compiler (developer/GPT tool)
- *   /play     → WorkoutPlayer (via ?id=<planId>)
- *   /library              → Exercise Library
- *   /exercise/:id         → Exercise detail page (SEO)
- *   /about    → About PromptFit
- *   /privacy  → Privacy Policy
- *   /terms    → Terms of Service
- *   /404      → Not Found
+ * Pages:
+ *   /            → Home     (public landing page)
+ *   /library     → Library  (exercise browser)
+ *   /exercise/:id → Detail  (exercise detail + SEO)
+ *   /play        → Player   (workout playback)
+ *   /compile     → Compiler (JSON compiler / developer tool)
+ *   /about, /privacy, /terms → static pages
  */
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -18,14 +14,15 @@ import NotFound from '@/pages/NotFound';
 import { Route, Switch } from 'wouter';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ThemeProvider } from './contexts/ThemeContext';
-import Landing from './pages/Landing';
 import Home from './pages/Home';
-import WorkoutPlayer from './pages/WorkoutPlayer';
+import Compiler from './pages/Compiler';
+import Player from './pages/Player';
 import Library from './pages/Library';
-import ExercisePage from './pages/ExercisePage';
+import Detail from './pages/Detail';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import PlayerProto from './pages/PlayerProto';
 
 function Router() {
   // Check if #data= hash, ?data= query, or ?id= query is present to decide which page to show at /compile
@@ -37,15 +34,16 @@ function Router() {
 
   return (
     <Switch>
-      <Route path="/" component={Landing} />
-      <Route path="/compile" component={hasData ? WorkoutPlayer : Home} />
-      <Route path="/play" component={WorkoutPlayer} />
-      <Route path="/workout" component={WorkoutPlayer} />
+      <Route path="/" component={Home} />
       <Route path="/library" component={Library} />
-      <Route path="/exercise/:exercise_id" component={ExercisePage} />
+      <Route path="/exercise/:exercise_id" component={Detail} />
+      <Route path="/play" component={Player} />
+      <Route path="/workout" component={Player} />
+      <Route path="/compile" component={hasData ? Player : Compiler} />
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/proto" component={PlayerProto} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

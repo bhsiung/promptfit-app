@@ -1,27 +1,40 @@
 /**
  * Footer — Global footer for all public pages
- * Minimal single-line design matching the Apple Minimal theme
+ * Design: Morning Linen
  */
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#F0F0F5] bg-white">
-      <div className="max-w-5xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="text-xs text-[#8E8E93]">
+    <footer style={{ borderTop: '1px solid #DDD0BA', background: '#F3EDE3' }}>
+      <div style={{
+        maxWidth: 1100, margin: '0 auto', padding: '20px 40px',
+        display: 'flex', flexDirection: 'row', alignItems: 'center',
+        justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
+      }}>
+        <p style={{
+          fontFamily: "'Outfit', sans-serif", fontSize: 12,
+          color: '#B09878', fontWeight: 300,
+        }}>
           © {year} PromptFit. All rights reserved.
         </p>
-        <nav className="flex items-center gap-5">
-          <a href="/about" className="text-xs text-[#8E8E93] hover:text-[#1D1D1F] transition-colors">
-            About
-          </a>
-          <a href="/privacy" className="text-xs text-[#8E8E93] hover:text-[#1D1D1F] transition-colors">
-            Privacy
-          </a>
-          <a href="/terms" className="text-xs text-[#8E8E93] hover:text-[#1D1D1F] transition-colors">
-            Terms
-          </a>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+          {[['About', '/about'], ['Privacy', '/privacy'], ['Terms', '/terms']].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              style={{
+                fontFamily: "'Outfit', sans-serif", fontSize: 12,
+                color: '#B09878', textDecoration: 'none',
+                transition: 'color .2s',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.color = '#2C2018')}
+              onMouseLeave={e => (e.currentTarget.style.color = '#B09878')}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
       </div>
     </footer>

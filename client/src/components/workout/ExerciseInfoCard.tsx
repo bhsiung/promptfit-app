@@ -1,29 +1,30 @@
 /**
- * ExerciseInfoCard — Shows exercise name, muscles, tips, controls, timer
- * Design: Luminous Minimal — compact card, no separators, tight spacing
- * Goal: All content fits in one screen without scrolling
+ * ExerciseInfoCard — Variant C: editorial split
+ * Left column: exercise name. Right column: LiquidFill timer widget.
+ * Design: Morning Linen — warm cream card, espresso controls.
  */
 
 import { cn } from '@/lib/utils';
-import { getExercise, CATEGORY_CONFIG } from '@/lib/exercises';
+import { getExercise } from '@/lib/exercises';
 import type { WorkoutStep } from '@/lib/workoutSchema';
 import type { ExerciseSide, InternalStep } from '@/hooks/useWorkoutPlayer';
-import { TimerBar } from './TimerBar';
+import { LiquidFill } from './LiquidFill';
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
+
+// Liquid widget dimensions — right column
+const LQ_W = 132;
+const LQ_H = 110;
 
 interface ExerciseInfoCardProps {
   step: WorkoutStep | InternalStep;
-  side?: ExerciseSide; // 'left' | 'right' for unilateral steps
+  side?: ExerciseSide;
   className?: string;
-  // Set progress (1-based)
   currentSet?: number;
   totalSets?: number;
-  // Timer props
   timeRemaining?: number;
   totalTime?: number;
   isLastThree?: boolean;
   isPlaying?: boolean;
-  // Playback controls
   canGoPrev?: boolean;
   canGoNext?: boolean;
   onPlay?: () => void;
@@ -34,7 +35,6 @@ interface ExerciseInfoCardProps {
 
 export function ExerciseInfoCard({
   step,
-  side,
   className,
   currentSet,
   totalSets,
@@ -50,129 +50,127 @@ export function ExerciseInfoCard({
   onNext,
 }: ExerciseInfoCardProps) {
   const exercise = getExercise(step.exercise_id);
-  const category = exercise?.category ?? 'conditioning';
-  const config = CATEGORY_CONFIG[category];
-  // For unilateral steps, _displayName already includes " - Left" / " - Right"
   const internalStep = step as InternalStep;
   const displayName = internalStep._displayName ?? step.label ?? exercise?.name ?? step.exercise_id.replace(/_/g, ' ');
 
-  // Determine set badge display:
-  // - multi-set in progress → "Set X / Y"  (blue pill)
-  // - single set or no set info → nothing
   const hasMultipleSets = totalSets !== undefined && totalSets > 1;
-  const setLabel = hasMultipleSets && currentSet
-    ? `Set ${currentSet} / ${totalSets}`
-    : null;
+  const setLabel = hasMultipleSets && currentSet ? `Set ${currentSet} / ${totalSets}` : null;
+
+  const hasTimer = timeRemaining !== undefined && totalTime !== undefined && totalTime > 0;
+  const progress = hasTimer ? Math.max(0, Math.min(1, 1 - timeRemaining! / totalTime!)) : 0;
 
   return (
     <div
-      className={cn(
-        'rounded-2xl bg-white border border-[#F0F0F5]',
-        'shadow-[0_1px_8px_rgba(0,0,0,0.06)]',
-        'px-4 py-3 flex flex-col gap-2',
-        className,
-      )}
+      className={cn('rounded-2xl overflow-hidden', className)}
+      style={{
+        background: '#FDFAF5',
+        border: '1px solid #DDD0BA',
+        boxShadow: '0 1px 8px rgba(44,32,24,0.06)',
+      }}
     >
-      {/* Row 1: Category badge + set progress */}
-      <div className="flex items-center gap-2">
-        <div
-          className="w-2 h-2 rounded-full flex-shrink-0"
-          style={{ backgroundColor: config.color }}
-        />
-        <span
-          className="text-[11px] font-semibold uppercase tracking-wider"
-          style={{ color: config.color }}
-        >
-          {config.label}
+      {/* Header: category + set badge */}
+      <div style={{
+        padding: '12px 16px 10px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        borderBottom: '1px solid #EDE4D4',
+      }}>
+        <span style={{
+          fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 500,
+          letterSpacing: '0.14em', textTransform: 'uppercase', color: '#B09878',
+        }}>
+          {exercise?.category ?? 'exercise'}
         </span>
         {setLabel && (
-          <span data-testid="set-badge" className="ml-auto text-[11px] font-semibold text-[#007AFF] bg-[#EAF3FF] px-2 py-0.5 rounded-full">
+          <span
+            data-testid="set-badge"
+            style={{
+              fontSize: 11, fontWeight: 500, fontFamily: "'Outfit', sans-serif",
+              color: '#8B6F47', background: 'rgba(139,111,71,0.1)',
+              padding: '2px 8px', borderRadius: 99,
+            }}
+          >
             {setLabel}
           </span>
         )}
       </div>
 
-      {/* Row 2: Exercise name + reps goal (when present) */}
-      <div className="flex items-baseline gap-3">
-        <h2 data-testid="exercise-name" className="text-lg font-bold text-[#1D1D1F] leading-tight flex-1">
-          {displayName}
-        </h2>
-        <div className="flex items-baseline gap-1 flex-shrink-0">
-          {step.reps && (
-            <>
-              <span className="text-xl font-bold text-[#007AFF]">{step.reps}</span>
-              <span className="text-xs text-[#6E6E73] font-medium">reps</span>
-            </>
-          )}
-          {!step.reps && step.duration_sec && (
-            <>
-              <span className="text-xl font-bold text-[#007AFF]">{step.duration_sec}</span>
-              <span className="text-xs text-[#6E6E73] font-medium">sec</span>
-            </>
-          )}
+      {/* Editorial split: name left | liquid timer right */}
+      <div style={{ display: 'grid', gridTemplateColumns: hasTimer ? `1fr ${LQ_W}px` : '1fr' }}>
+        {/* Left: exercise name */}
+        <div style={{
+          padding: '16px 0 14px 16px',
+          borderRight: hasTimer ? '1px solid #EDE4D4' : 'none',
+          display: 'flex', alignItems: 'center',
+          minHeight: LQ_H,
+        }}>
+          <h2
+            data-testid="exercise-name"
+            style={{
+              fontFamily: "'Cormorant Garamond', serif", fontSize: 24, fontWeight: 400,
+              color: '#2C2018', lineHeight: 1.15,
+            }}
+          >
+            {displayName}
+          </h2>
         </div>
+
+        {/* Right: liquid fill widget */}
+        {hasTimer && (
+          <div
+            data-testid="step-timer-container"
+            style={{
+              position: 'relative', width: LQ_W, height: LQ_H,
+              overflow: 'hidden',
+            }}
+          >
+            <LiquidFill
+              progress={progress}
+              remaining={timeRemaining!}
+              isLastThree={isLastThree}
+              w={LQ_W}
+              h={LQ_H}
+            />
+          </div>
+        )}
       </div>
 
-      {/* Row 3: Muscle tags */}
-      {exercise?.primary_muscles && exercise.primary_muscles.length > 0 && (
-        <div className="flex flex-wrap gap-1">
-          {exercise.primary_muscles.slice(0, 4).map(muscle => (
-            <span
-              key={muscle}
-              className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[#3C3C43]"
-            >
-              {muscle}
-            </span>
-          ))}
-          {step.set_rest_sec > 0 && step.sets > 1 && (
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#FFF3E0] text-[#FF9500]">
-              Set rest {step.set_rest_sec}s
-            </span>
-          )}
-          {step.rest_after_sec > 0 && (
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#E8F5E9] text-[#34C759] ml-auto">
-              Rest after {step.rest_after_sec}s
-            </span>
-          )}
-        </div>
-      )}
-
-      {/* Row 4: Controls (no separator, just spacing from gap-2) */}
+      {/* Controls */}
       {(onPlay || onPause) && (
-        <div className="flex items-center justify-center gap-3 py-1">
+        <div style={{
+          padding: '12px 16px',
+          borderTop: '1px solid #EDE4D4',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12,
+        }}>
           <button
             data-testid="prev-exercise-btn"
             onClick={onPrev}
             disabled={!canGoPrev}
             aria-label="Previous exercise"
-            className={cn(
-              'w-9 h-9 rounded-full flex items-center justify-center',
-              'bg-[#F5F5F7] text-[#1D1D1F]',
-              'transition-all duration-150',
-              'hover:bg-[#E8E8ED] hover:scale-105 active:scale-95',
-              'disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100',
-            )}
+            style={{
+              width: 36, height: 36, borderRadius: '50%',
+              background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              cursor: canGoPrev ? 'pointer' : 'default',
+              opacity: canGoPrev ? 1 : 0.3, transition: 'all .15s',
+            }}
           >
-            <SkipBack className="w-4 h-4" />
+            <SkipBack style={{ width: 15, height: 15 }} />
           </button>
 
           <button
             onClick={isPlaying ? onPause : onPlay}
             aria-label={isPlaying ? 'Pause workout' : 'Play workout'}
-            className={cn(
-              'w-13 h-13 rounded-full flex items-center justify-center',
-              'bg-[#007AFF] text-white',
-              'shadow-[0_4px_14px_rgba(0,122,255,0.35)]',
-              'transition-all duration-150',
-              'hover:bg-[#0066DD] hover:scale-105 active:scale-95',
-            )}
-            style={{ width: 52, height: 52 }}
+            style={{
+              width: 52, height: 52, borderRadius: '50%',
+              background: '#2C2018', border: 'none', color: '#F9F5EE',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              cursor: 'pointer', transition: 'all .15s',
+              boxShadow: '0 4px 14px rgba(44,32,24,0.28)',
+            }}
           >
-            {isPlaying ? (
-              <Pause className="w-5 h-5 fill-white" />
-            ) : (
-              <Play className="w-5 h-5 fill-white ml-0.5" />
-            )}
+            {isPlaying
+              ? <Pause style={{ width: 18, height: 18, fill: '#F9F5EE' }} />
+              : <Play style={{ width: 18, height: 18, fill: '#F9F5EE', marginLeft: 1 }} />}
           </button>
 
           <button
@@ -180,40 +178,18 @@ export function ExerciseInfoCard({
             onClick={onNext}
             disabled={!canGoNext}
             aria-label="Next exercise"
-            className={cn(
-              'w-9 h-9 rounded-full flex items-center justify-center',
-              'bg-[#F5F5F7] text-[#1D1D1F]',
-              'transition-all duration-150',
-              'hover:bg-[#E8E8ED] hover:scale-105 active:scale-95',
-              'disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100',
-            )}
+            style={{
+              width: 36, height: 36, borderRadius: '50%',
+              background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              cursor: canGoNext ? 'pointer' : 'default',
+              opacity: canGoNext ? 1 : 0.3, transition: 'all .15s',
+            }}
           >
-            <SkipForward className="w-4 h-4" />
+            <SkipForward style={{ width: 15, height: 15 }} />
           </button>
         </div>
       )}
-
-      {/* Row 5: Timer bar */}
-      {timeRemaining !== undefined && totalTime !== undefined && totalTime > 0 && (
-        <div data-testid="step-timer-container">
-          <TimerBar
-            timeRemaining={timeRemaining}
-            totalTime={totalTime}
-            isLastThree={isLastThree}
-            mode={step.reps !== undefined ? 'reps' : 'timer'}
-          />
-        </div>
-      )}
-
-      {/* Row 6: Pro tip (compact, no separator) */}
-      {exercise?.pro_tips && exercise.pro_tips.length > 0 && (
-        <p className="text-[11px] text-[#6E6E73] leading-relaxed">
-          <span className="font-semibold text-[#3C3C43]">Tip: </span>
-          {exercise.pro_tips[0]}
-        </p>
-      )}
-
-
     </div>
   );
 }

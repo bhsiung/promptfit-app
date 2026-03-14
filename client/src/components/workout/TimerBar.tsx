@@ -1,8 +1,6 @@
 /**
- * TimerBar — Horizontal media-player style progress bar
- * Design: Luminous Minimal — thin scrubber line with elapsed/remaining labels
- *
- * Layout:  5s ███████|────────────────────── 25s
+ * TimerBar — Horizontal progress bar with countdown number
+ * Design: Morning Linen — warm tan track, espresso text
  */
 
 import { cn } from '@/lib/utils';
@@ -18,57 +16,47 @@ interface TimerBarProps {
 export function TimerBar({ timeRemaining, totalTime, isLastThree, mode, className }: TimerBarProps) {
   const progress = totalTime > 0 ? Math.max(0, Math.min(1, timeRemaining / totalTime)) : 1;
   const elapsed = totalTime - timeRemaining;
-  // reps mode uses seconds countdown (3s per rep estimate), so always show 's'
   const unit = 's';
-
-  const trackColor = isLastThree ? '#FF3B30' : '#007AFF';
+  const trackColor = isLastThree ? '#C04A35' : '#8B6F47';
 
   return (
     <div className={cn('w-full', className)}>
       {/* Labels row */}
       <div className="flex items-center justify-between mb-1.5">
-        {/* Elapsed */}
-        <span
-          className="text-xs font-semibold tabular-nums"
-          style={{ color: isLastThree ? '#FF3B30' : '#007AFF' }}
-        >
+        <span style={{
+          fontFamily: "'Outfit', sans-serif", fontSize: 11, fontWeight: 500,
+          color: isLastThree ? '#C04A35' : '#B09878',
+        }}>
           {elapsed}{unit}
         </span>
 
-        {/* Big countdown number in centre */}
-        <span
-          className={cn(
-            'text-2xl font-bold tabular-nums leading-none tracking-tight',
-            isLastThree ? 'text-[#FF3B30] animate-pulse' : 'text-[#1D1D1F]',
-          )}
-        >
+        {/* Big countdown */}
+        <span style={{
+          fontFamily: "'Cormorant Garamond', serif", fontSize: 26, fontWeight: 400,
+          lineHeight: 1, letterSpacing: '-0.01em',
+          color: isLastThree ? '#C04A35' : '#2C2018',
+          animation: isLastThree ? 'pulse 1s infinite' : 'none',
+        }}>
           {timeRemaining}
-          <span className="text-sm font-medium text-[#6E6E73] ml-0.5">{unit}</span>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 300, color: '#B09878', marginLeft: 2 }}>{unit}</span>
         </span>
 
-        {/* Total */}
-        <span className="text-xs font-medium text-[#AEAEB2] tabular-nums">
+        <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#C4A882' }}>
           {totalTime}{unit}
         </span>
       </div>
 
       {/* Progress track */}
-      <div className="relative h-1 rounded-full bg-[#E5E7EB] overflow-hidden">
-        {/* Filled portion (elapsed) */}
+      <div className="relative h-1 rounded-full overflow-hidden" style={{ background: '#E8DECE' }}>
+        {/* Filled (elapsed) */}
         <div
           className="absolute inset-y-0 left-0 rounded-full transition-all duration-1000 ease-linear"
-          style={{
-            width: `${(1 - progress) * 100}%`,
-            backgroundColor: trackColor,
-          }}
+          style={{ width: `${(1 - progress) * 100}%`, backgroundColor: trackColor }}
         />
         {/* Playhead dot */}
         <div
-          className="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full shadow-sm border-2 border-white transition-all duration-1000 ease-linear"
-          style={{
-            left: `calc(${(1 - progress) * 100}% - 5px)`,
-            backgroundColor: trackColor,
-          }}
+          className="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full border-2 border-white transition-all duration-1000 ease-linear"
+          style={{ left: `calc(${(1 - progress) * 100}% - 5px)`, backgroundColor: trackColor }}
         />
       </div>
     </div>

@@ -10,7 +10,7 @@ import { test, expect, type Page } from '@playwright/test';
 import workoutC from './fixtures/workout-c-sets.json' assert { type: 'json' };
 import workoutB from './fixtures/workout-b-timer.json' assert { type: 'json' };
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = 'http://localhost:8787';
 
 function encodeWorkout(plan: object): string {
   return btoa(JSON.stringify(plan));

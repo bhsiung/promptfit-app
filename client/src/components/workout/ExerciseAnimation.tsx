@@ -43,10 +43,10 @@ export function ExerciseAnimation({
       data-testid="exercise-animation"
       className={cn(
         'relative overflow-hidden rounded-3xl bg-white',
-        'shadow-[0_2px_20px_rgba(0,0,0,0.08)]',
         'w-full h-full',
         className,
       )}
+      style={style}
       style={style}
     >
       {/* Frame 1 */}

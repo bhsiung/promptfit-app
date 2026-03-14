@@ -1,30 +1,20 @@
 /**
- * Library — Exercise Library page showing all 100 supported exercises
- * Design: Luminous Minimal — grid layout with category filter tabs
+ * Library — Exercise Library page
+ * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
  */
 
 import { useState, useMemo, useCallback } from 'react';
 import { useLocation } from 'wouter';
-import { Search, Play, Loader2 } from 'lucide-react';
+import { Loader2, Play } from 'lucide-react';
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
-import { cn } from '@/lib/utils';
 
 const DEMO_PLAN_TEMPLATE = (exerciseId: string) =>
   JSON.stringify({
     title: 'Demo',
-    steps: [
-      {
-        type: 'work',
-        exercise_id: exerciseId,
-        duration_sec: 30,
-        sets: 1,
-        set_rest_sec: 0,
-        rest_after_sec: 0,
-      },
-    ],
+    steps: [{ type: 'work', exercise_id: exerciseId, duration_sec: 30, sets: 1, set_rest_sec: 0, rest_after_sec: 0 }],
   });
 
 const FALLBACK_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663298408851/XyFvSN3VK3nvaXR5w2ESua/push_up_frame1_thumb_2x_1ba804a2.webp';
@@ -37,9 +27,9 @@ function handleLibImgError(e: React.SyntheticEvent<HTMLImageElement>) {
 function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   const framePair = getActiveFramePair(exercise.exercise_id);
   const meta = getExerciseFrames(exercise.exercise_id);
-  const config = CATEGORY_CONFIG[exercise.category];
   const [, navigate] = useLocation();
   const [loading, setLoading] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   const handleCardClick = useCallback(() => {
     navigate(`/exercise/${exercise.exercise_id}`);
@@ -68,54 +58,76 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   return (
     <div
       onClick={handleCardClick}
-      className="bg-white rounded-2xl overflow-hidden shadow-[0_1px_8px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)] transition-shadow group cursor-pointer"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        background: '#FDFAF5',
+        border: `1px solid ${hovered ? '#C4A882' : '#E8DECE'}`,
+        borderRadius: 16, overflow: 'hidden', cursor: 'pointer',
+        transition: 'border-color .2s, box-shadow .2s',
+        boxShadow: hovered ? '0 4px 20px rgba(44,32,24,0.1)' : '0 1px 4px rgba(44,32,24,0.04)',
+      }}
     >
       {/* Image */}
-      <div className="relative aspect-square bg-[#F5F5F7] overflow-hidden">
+      <div style={{
+        position: 'relative', aspectRatio: '1',
+        background: 'linear-gradient(135deg,#EDE4D4,#DDD0BA)',
+        overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}>
         <img
           src={framePair.frame1.thumb_2x}
           srcSet={`${framePair.frame1.thumb_1x} 1x, ${framePair.frame1.thumb_2x} 2x`}
           alt={exercise.name}
-          className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
+          style={{
+            width: '100%', height: '100%', objectFit: 'contain', padding: 10,
+            transform: hovered ? 'scale(1.06)' : 'scale(1)', transition: 'transform .3s',
+          }}
           loading="lazy"
           onError={handleLibImgError}
         />
-        {/* Category dot */}
-        <div
-          className="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full"
-          style={{ backgroundColor: config.color }}
-        />
-        {/* Placeholder badge */}
         {meta.isPlaceholder && (
-          <div className="absolute top-2 right-2 bg-white/80 backdrop-blur-sm rounded-full px-1.5 py-0.5">
-            <span className="text-[9px] font-medium text-[#6E6E73]">Preview</span>
+          <div style={{
+            position: 'absolute', top: 7, right: 7,
+            background: 'rgba(249,245,238,0.9)', borderRadius: 99, padding: '2px 7px',
+          }}>
+            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#B09878' }}>Preview</span>
           </div>
         )}
-        {/* Quick demo play button on hover */}
+        {/* Play button — visible on hover */}
         <button
           onClick={handlePlay}
-          className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8 rounded-full bg-[#007AFF] flex items-center justify-center shadow-lg"
-          aria-label={`Quick demo ${exercise.name}`}
+          style={{
+            position: 'absolute', bottom: 7, right: 7,
+            width: 34, height: 34, borderRadius: '50%',
+            background: '#2C2018', border: 'none',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            opacity: hovered ? 1 : 0, transition: 'opacity .2s',
+            boxShadow: '0 2px 10px rgba(44,32,24,0.3)',
+          }}
+          aria-label={`Play ${exercise.name}`}
         >
           {loading
-            ? <Loader2 className="w-3.5 h-3.5 text-white animate-spin" />
-            : <Play className="w-3.5 h-3.5 text-white fill-white ml-0.5" />}
+            ? <Loader2 style={{ width: 13, height: 13, color: '#F9F5EE' }} className="animate-spin" />
+            : <Play style={{ width: 13, height: 13, color: '#F9F5EE', fill: '#F9F5EE', marginLeft: 1 }} />}
         </button>
       </div>
 
       {/* Info */}
-      <div className="p-3">
-        <h3 className="text-sm font-semibold text-[#1D1D1F] leading-tight mb-1 line-clamp-1">
+      <div style={{ padding: '12px 14px 14px' }}>
+        <h3 style={{
+          fontFamily: "'Cormorant Garamond', serif", fontSize: 15, fontWeight: 500,
+          color: '#2C2018', marginBottom: 5, lineHeight: 1.3,
+          display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+        }}>
           {exercise.name}
         </h3>
-        <div className="flex flex-wrap gap-1">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
           {exercise.primary_muscles.slice(0, 2).map(m => (
-            <span
-              key={m}
-              className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#6E6E73]"
-            >
-              {m}
-            </span>
+            <span key={m} style={{
+              fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#8B6F47',
+              background: '#F3EDE3', border: '1px solid #DDD0BA',
+              borderRadius: 4, padding: '2px 7px',
+            }}>{m}</span>
           ))}
         </div>
       </div>
@@ -149,64 +161,102 @@ export default function Library() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7]">
-      {/* Header */}
-      <header className="bg-white/80 backdrop-blur-xl sticky top-0 z-10 border-b border-[#F0F0F5]">
-        <div className="max-w-5xl mx-auto px-5 pt-5 pb-3">
-          <div className="flex items-center justify-between mb-4">
-          <SiteLogo />
-
+    <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
+      {/* Sticky header */}
+      <header style={{
+        background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
+        borderBottom: '1px solid #DDD0BA',
+        position: 'sticky', top: 0, zIndex: 100,
+        padding: '14px 48px',
+      }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          {/* Top row: logo + title */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+            <SiteLogo />
+            <span style={{
+              fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 400,
+              color: '#2C2018', letterSpacing: '0.02em',
+            }}>Exercise Library</span>
           </div>
-
-          {/* Search */}
-          <div className="relative mb-3">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6E6E73]" />
-            <input
-              type="text"
-              placeholder="Search exercises, muscles..."
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-[#F5F5F7] rounded-xl text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30"
-            />
-          </div>
-
-          {/* Category tabs */}
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-            {categories.map(cat => (
-              <button
-                key={cat.key}
-                onClick={() => setActiveCategory(cat.key)}
-                className={cn(
-                  'flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150',
-                  activeCategory === cat.key
-                    ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.3)]'
-                    : 'bg-[#F5F5F7] text-[#3C3C43] hover:bg-[#E8E8ED]',
-                )}
+          {/* Search + filters */}
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            {/* Search with icon */}
+            <div style={{ position: 'relative', flexShrink: 0 }}>
+              <svg
+                style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
+                width="14" height="14" viewBox="0 0 16 16" fill="none"
               >
-                {cat.label}
-                <span className={cn('ml-1', activeCategory === cat.key ? 'opacity-80' : 'opacity-50')}>
-                  {cat.count}
-                </span>
-              </button>
-            ))}
+                <circle cx="7" cy="7" r="5.5" stroke="#B09878" strokeWidth="1.5" />
+                <line x1="11" y1="11" x2="15" y2="15" stroke="#B09878" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              <input
+                type="text"
+                placeholder="Search exercises, muscles..."
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                style={{
+                  width: 230, background: '#F3EDE3', border: '1px solid #DDD0BA',
+                  borderRadius: 9, padding: '7px 12px 7px 30px',
+                  fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 13,
+                  color: '#2C2018', outline: 'none',
+                }}
+              />
+            </div>
+            {/* Category filters */}
+            <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+              {categories.map(cat => (
+                <button
+                  key={cat.key}
+                  onClick={() => setActiveCategory(cat.key)}
+                  style={{
+                    background: activeCategory === cat.key ? '#2C2018' : 'transparent',
+                    color: activeCategory === cat.key ? '#F9F5EE' : '#8B6F47',
+                    border: `1px solid ${activeCategory === cat.key ? '#2C2018' : '#DDD0BA'}`,
+                    borderRadius: 7, padding: '6px 14px',
+                    fontFamily: "'Outfit', sans-serif", fontSize: 12,
+                    cursor: 'pointer', transition: 'all .15s', fontWeight: 400,
+                  }}
+                >
+                  {cat.label}
+                  <span style={{ marginLeft: 4, opacity: 0.55, fontSize: 10 }}>{cat.count}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </header>
 
       {/* Grid */}
-      <main className="max-w-5xl mx-auto px-5 py-5">
+      <main style={{ maxWidth: 1200, margin: '0 auto', padding: '32px 48px 64px' }}>
         {filtered.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-[#6E6E73] text-sm">No exercises found for "{searchQuery}"</p>
+          <div style={{ textAlign: 'center', padding: '80px 0' }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878', fontSize: 14 }}>
+              No exercises found for "{searchQuery}"
+            </p>
+            <button
+              onClick={() => setSearchQuery('')}
+              style={{
+                marginTop: 12, background: 'none', border: '1px solid #DDD0BA',
+                borderRadius: 8, padding: '7px 16px', cursor: 'pointer',
+                fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+              }}
+            >
+              Clear search
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+            gap: 20,
+          }}>
             {filtered.map(ex => (
               <ExerciseCard key={ex.exercise_id} exercise={ex} />
             ))}
           </div>
         )}
       </main>
+
       <Footer />
     </div>
   );
