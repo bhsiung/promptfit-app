@@ -94,6 +94,47 @@ describe('getActiveFramePair', () => {
   });
 });
 
+// ─── isPlaceholder contract ───────────────────────────────────────────────────
+//
+// Bug: reverse_lunge always showed "Preview" badge during workout because
+// getExerciseFrames() hardcoded isPlaceholder: true for ALL unilateral exercises,
+// even those with real stage3 images.
+//
+// Rule: isPlaceholder must be false for exercises with real images,
+// and true only for exercises still using the PLACEHOLDER_URL fallback.
+
+describe('isPlaceholder correctness', () => {
+  it('reverse_lunge with side=left is NOT a placeholder (has real stage3 images)', () => {
+    const meta = getExerciseFrames('reverse_lunge', 'left');
+    expect(meta.isPlaceholder).toBe(false);
+  });
+
+  it('reverse_lunge with side=right is NOT a placeholder', () => {
+    const meta = getExerciseFrames('reverse_lunge', 'right');
+    expect(meta.isPlaceholder).toBe(false);
+  });
+
+  it('reverse_lunge without side is NOT a placeholder', () => {
+    const meta = getExerciseFrames('reverse_lunge');
+    expect(meta.isPlaceholder).toBe(false);
+  });
+
+  it('split_squat IS a placeholder (still using fallback images)', () => {
+    const meta = getExerciseFrames('split_squat', 'left');
+    expect(meta.isPlaceholder).toBe(true);
+  });
+
+  it('push_up (bilateral real) is NOT a placeholder', () => {
+    const meta = getExerciseFrames('push_up');
+    expect(meta.isPlaceholder).toBe(false);
+  });
+
+  it('unknown exercise IS a placeholder', () => {
+    const meta = getExerciseFrames('nonexistent_exercise');
+    expect(meta.isPlaceholder).toBe(true);
+  });
+});
+
 // ─── Detail-page regression: frame cycling must reach index N-1 ──────────────
 //
 // This is the class of bug that was missed before: Detail used a hardcoded

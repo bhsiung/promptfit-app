@@ -435,11 +435,14 @@ export function getExerciseFrames(exerciseId: string, side?: 'left' | 'right'): 
   if (UNILATERAL_REAL[exerciseId]) {
     const entry = UNILATERAL_REAL[exerciseId];
     const resolvedSide = side ?? 'left'; // default to left if side not specified
+    const isPlaceholder =
+      entry.left.frame1.mobile_1x === PLACEHOLDER_URL ||
+      entry.right.frame1.mobile_1x === PLACEHOLDER_URL;
     return {
       kind: 'unilateral',
       left: entry.left,
       right: entry.right,
-      isPlaceholder: true, // all unilateral are placeholders until real art is generated
+      isPlaceholder,
       // Convenience: expose the active side's frames as neutral for backwards compat
       ...{ neutral: entry[resolvedSide] },
     } as UnilateralFrames;
