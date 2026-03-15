@@ -174,160 +174,160 @@
       "name": "Calf Raise",
       "category": "lower",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-calf-raise-hero.jpg"
     },
     {
       "exercise_id": "single_leg_calf_raise",
       "name": "Single-Leg Calf Raise",
       "category": "lower",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-single-leg-calf-raise-hero.jpg"
     },
     {
       "exercise_id": "wall_sit",
       "name": "Wall Sit",
       "category": "lower",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-wall-sit-hero.jpg"
     },
     {
       "exercise_id": "kb_swing",
       "name": "Kettlebell Swing",
       "category": "lower",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-kb-swing-hero.jpg"
     },
     {
       "exercise_id": "push_up",
       "name": "Push-Up",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-push-up-hero.jpg"
     },
     {
       "exercise_id": "incline_push_up",
       "name": "Incline Push-Up",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-incline-push-up-hero.jpg"
     },
     {
       "exercise_id": "decline_push_up",
       "name": "Decline Push-Up",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-decline-push-up-hero.jpg"
     },
     {
       "exercise_id": "diamond_push_up",
       "name": "Diamond Push-Up",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-diamond-push-up-hero.jpg"
     },
     {
       "exercise_id": "db_floor_press",
       "name": "Dumbbell Floor Press",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-db-floor-press-hero.jpg"
     },
     {
       "exercise_id": "db_bench_press",
       "name": "Dumbbell Bench Press",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-db-bench-press-hero.jpg"
     },
     {
       "exercise_id": "incline_db_press",
       "name": "Incline DB Press",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-incline-db-press-hero.jpg"
     },
     {
       "exercise_id": "db_shoulder_press",
       "name": "Dumbbell Shoulder Press",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-db-shoulder-press-hero.jpg"
     },
     {
       "exercise_id": "arnold_press",
       "name": "Arnold Press",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-arnold-press-hero.jpg"
     },
     {
       "exercise_id": "lateral_raise",
       "name": "Lateral Raise",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-lateral-raise-hero.jpg"
     },
     {
       "exercise_id": "front_raise",
       "name": "Front Raise",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-front-raise-hero.jpg"
     },
     {
       "exercise_id": "pike_push_up",
       "name": "Pike Push-Up",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-pike-push-up-hero.jpg"
     },
     {
       "exercise_id": "tricep_dip",
       "name": "Tricep Dip",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-tricep-dip-hero.jpg"
     },
     {
       "exercise_id": "overhead_tricep_extension",
       "name": "Overhead Tricep Extension",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-overhead-tricep-extension-hero.jpg"
     },
     {
       "exercise_id": "close_grip_press",
       "name": "Close Grip Press",
       "category": "push",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-close-grip-press-hero.jpg"
     },
     {
       "exercise_id": "pull_up",
       "name": "Pull-Up",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-pull-up-hero.jpg"
     },
     {
       "exercise_id": "chin_up",

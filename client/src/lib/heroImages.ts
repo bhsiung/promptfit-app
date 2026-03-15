@@ -20,6 +20,7 @@ export const HERO_FALLBACK = '/exercise-reverse-lunge-hero.jpg';
 /** Map of exercise_id → public image path. Add entries here as images are generated. */
 export const HERO_IMAGE_MAP: Record<string, string> = {
 
+
   reverse_lunge: '/exercise-reverse-lunge-hero.jpg',
   bodyweight_squat: '/exercise-bodyweight-squat-hero.jpg',
   goblet_squat: '/exercise-goblet-squat-hero.jpg',
@@ -41,6 +42,26 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   single_leg_rdl: '/exercise-single-leg-rdl-hero.jpg',
   kb_deadlift: '/exercise-kb-deadlift-hero.jpg',
   sumo_deadlift: '/exercise-sumo-deadlift-hero.jpg',
+  calf_raise: '/exercise-calf-raise-hero.jpg',
+  single_leg_calf_raise: '/exercise-single-leg-calf-raise-hero.jpg',
+  wall_sit: '/exercise-wall-sit-hero.jpg',
+  kb_swing: '/exercise-kb-swing-hero.jpg',
+  push_up: '/exercise-push-up-hero.jpg',
+  incline_push_up: '/exercise-incline-push-up-hero.jpg',
+  decline_push_up: '/exercise-decline-push-up-hero.jpg',
+  diamond_push_up: '/exercise-diamond-push-up-hero.jpg',
+  db_floor_press: '/exercise-db-floor-press-hero.jpg',
+  db_bench_press: '/exercise-db-bench-press-hero.jpg',
+  incline_db_press: '/exercise-incline-db-press-hero.jpg',
+  db_shoulder_press: '/exercise-db-shoulder-press-hero.jpg',
+  arnold_press: '/exercise-arnold-press-hero.jpg',
+  lateral_raise: '/exercise-lateral-raise-hero.jpg',
+  front_raise: '/exercise-front-raise-hero.jpg',
+  pike_push_up: '/exercise-pike-push-up-hero.jpg',
+  tricep_dip: '/exercise-tricep-dip-hero.jpg',
+  overhead_tricep_extension: '/exercise-overhead-tricep-extension-hero.jpg',
+  close_grip_press: '/exercise-close-grip-press-hero.jpg',
+  pull_up: '/exercise-pull-up-hero.jpg',
 };
 
 /** Returns the hero image path for an exercise, falling back to HERO_FALLBACK. */
