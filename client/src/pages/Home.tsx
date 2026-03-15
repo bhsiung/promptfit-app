@@ -14,20 +14,90 @@ const STEPS = [
   { n: '03', t: 'Tap and go', b: 'Open on any device. Animated, timed, guided — starts immediately.' },
 ];
 
+const CSS = `
+  .home-header {
+    position: sticky; top: 0; z-index: 200;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px;
+    background: rgba(249,245,238,0.92); backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(210,196,174,0.3);
+  }
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 65px);
+    overflow: hidden;
+  }
+  .home-hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 64px;
+  }
+  .home-hero-img {
+    position: relative; overflow: hidden;
+  }
+  .home-hero-img img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+  }
+  .home-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .home-cta-btns {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+
+  @media (max-width: 760px) {
+    .home-header {
+      padding: 14px 24px;
+    }
+    .home-header-nav-text {
+      display: none;
+    }
+    .home-hero {
+      grid-template-columns: 1fr;
+      min-height: unset;
+    }
+    .home-hero-text {
+      padding: 52px 24px 44px;
+    }
+    .home-hero-img {
+      height: 280px;
+    }
+    .home-how-section {
+      padding: 64px 24px !important;
+    }
+    .home-library-cta {
+      padding: 64px 24px !important;
+    }
+    .home-cta-btns {
+      flex-direction: column;
+    }
+    .home-cta-btns a {
+      text-align: center; justify-content: center;
+    }
+  }
+
+  @media (min-width: 761px) and (max-width: 1024px) {
+    .home-header {
+      padding: 16px 32px;
+    }
+    .home-hero-text {
+      padding: 60px 40px 60px 48px;
+    }
+  }
+`;
+
 export default function Home() {
   return (
     <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
+      <style>{CSS}</style>
+
       {/* Header */}
-      <header style={{
-        position: 'sticky', top: 0, zIndex: 200,
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '18px 48px',
-        background: 'rgba(249,245,238,0.92)', backdropFilter: 'blur(18px)',
-        borderBottom: '1px solid rgba(210,196,174,0.3)',
-      }}>
+      <header className="home-header">
         <SiteLogo />
         <nav style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
-          <a href="/library" style={{
+          <a href="/library" className="home-header-nav-text" style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 400, fontSize: 13,
             letterSpacing: '0.05em', color: '#B09878', textDecoration: 'none',
           }}>Library</a>
@@ -40,6 +110,7 @@ export default function Home() {
               fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
               letterSpacing: '0.07em', textDecoration: 'none',
               display: 'inline-flex', alignItems: 'center',
+              whiteSpace: 'nowrap',
             }}
           >
             Open in ChatGPT ↗
@@ -48,16 +119,9 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <div style={{
-        display: 'grid', gridTemplateColumns: '1fr 1fr',
-        minHeight: 'calc(100vh - 65px)',
-        overflow: 'hidden',
-      }}>
+      <div className="home-hero">
         {/* Left — text */}
-        <div style={{
-          display: 'flex', flexDirection: 'column', justifyContent: 'center',
-          padding: '80px 60px 80px 64px',
-        }}>
+        <div className="home-hero-text">
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10,
             letterSpacing: '0.26em', color: '#B09878',
@@ -67,7 +131,7 @@ export default function Home() {
           </p>
           <h1 style={{
             fontFamily: "'Cormorant Garamond', serif", fontWeight: 400,
-            fontSize: 'clamp(40px, 5vw, 72px)', lineHeight: 1.1,
+            fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.1,
             color: '#2C2018', marginBottom: 24,
           }}>
             Tell GPT<br />
@@ -80,7 +144,7 @@ export default function Home() {
           }}>
             PromptFit connects ChatGPT to a live workout renderer. No app, no account required. Describe your session and move.
           </p>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div className="home-cta-btns">
             <a
               href={GPT_URL}
               target="_blank" rel="noopener noreferrer"
@@ -109,11 +173,10 @@ export default function Home() {
         </div>
 
         {/* Right — hero photo */}
-        <div style={{ position: 'relative', overflow: 'hidden' }}>
+        <div className="home-hero-img">
           <img
             src="/hero-linen.jpg"
             alt="Morning workout with matcha and dumbbells on linen"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
           />
           {/* Left fade to cream */}
           <div style={{
@@ -131,7 +194,7 @@ export default function Home() {
       </div>
 
       {/* How It Works */}
-      <div style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA' }}>
+      <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA' }}>
         <div style={{ maxWidth: 960, margin: '0 auto' }}>
           <div style={{
             display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
@@ -150,7 +213,7 @@ export default function Home() {
               Three steps, zero friction. You describe, GPT plans, PromptFit plays.
             </p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24 }}>
+          <div className="home-steps-grid">
             {STEPS.map(s => (
               <div key={s.n} style={{
                 padding: '32px 28px', background: '#F9F5EE', borderRadius: 18,
@@ -181,7 +244,7 @@ export default function Home() {
       </div>
 
       {/* Library CTA */}
-      <div style={{ padding: '96px 64px', background: '#F9F5EE', textAlign: 'center' }}>
+      <div className="home-library-cta" style={{ padding: '96px 64px', background: '#F9F5EE', textAlign: 'center' }}>
         <p style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
           color: '#C4A882', textTransform: 'uppercase', marginBottom: 18,
