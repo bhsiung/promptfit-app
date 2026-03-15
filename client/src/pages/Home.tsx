@@ -59,10 +59,25 @@ const CSS = `
       min-height: unset;
     }
     .home-hero-text {
-      padding: 52px 24px 44px;
+      padding: 52px 24px 64px;
+      position: relative;
+    }
+    .home-hero-text::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('/hero-linen.jpg');
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.3;
+      z-index: 0;
+    }
+    .home-hero-text > * {
+      position: relative;
+      z-index: 1;
     }
     .home-hero-img {
-      height: 280px;
+      display: none;
     }
     .home-how-section {
       padding: 64px 24px !important;
