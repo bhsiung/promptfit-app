@@ -21,8 +21,8 @@
 - [x] GPT Custom Action OpenAPI spec
 
 ## Deployment
-- [ ] Deploy to permanent Manus URL
-- [ ] Configure promptfit.coach CNAME to point to new Manus URL
+- [x] Deploy to permanent Manus URL (migrated to Cloudflare Workers)
+- [x] Configure promptfit.coach CNAME to point to new Manus URL (DNS fixed 2026-03-15)
 
 ## Active Bugs
 - [x] Redis connection fails in Manus managed environment — fixed by setting REDIS_URL (Upstash)
