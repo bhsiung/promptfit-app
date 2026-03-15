@@ -8,6 +8,8 @@
  * organic feel. wl = w/2 ensures translation w = 2 wavelengths → seamless loop.
  */
 
+import { useState, useEffect, useRef } from 'react';
+
 interface LiquidFillProps {
   /** Elapsed / total (0 → 1) */
   progress: number;
@@ -21,6 +23,18 @@ interface LiquidFillProps {
 }
 
 export function LiquidFill({ progress, remaining, isLastThree, w, h }: LiquidFillProps) {
+  const [exitingNum, setExitingNum] = useState<number | null>(null);
+  const prevRemaining = useRef(remaining);
+
+  useEffect(() => {
+    if (remaining !== prevRemaining.current) {
+      setExitingNum(prevRemaining.current);
+      prevRemaining.current = remaining;
+      const t = setTimeout(() => setExitingNum(null), 300);
+      return () => clearTimeout(t);
+    }
+  }, [remaining]);
+
   const color = isLastThree ? 'rgba(192,74,53,' : 'rgba(122,144,112,';
   const svgW = w * 2;
   const amp = 5;
@@ -45,7 +59,8 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h }: LiquidFil
     <>
       <style>{`
         @keyframes lf-left-${w} { to { transform: translateX(-${w}px); } }
-        @keyframes lf-tick { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes lf-fade-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes lf-fade-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(6px); } }
       `}</style>
 
       {/* Solid fill below the wave crest */}
@@ -71,19 +86,35 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h }: LiquidFil
 
       {/* Countdown number */}
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        <span
-          key={remaining}
-          style={{
-            fontFamily: "'Cormorant Garamond', serif", fontSize: 38, fontWeight: 300, lineHeight: 1,
-            color: isLastThree ? 'rgba(192,74,53,0.9)' : 'rgba(44,32,24,0.65)',
-            transition: 'color .3s', userSelect: 'none',
-            animation: 'lf-tick 0.25s ease-out',
-          }}
-        >{remaining}</span>
+        <div style={{ position: 'relative', height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {exitingNum !== null && (
+            <span
+              key={`exit-${exitingNum}`}
+              style={{
+                position: 'absolute',
+                fontFamily: "'Cormorant Garamond', serif", fontSize: 38, fontWeight: 300, lineHeight: 1,
+                color: isLastThree ? 'rgba(192,74,53,0.9)' : 'rgba(44,32,24,0.65)',
+                userSelect: 'none',
+                animation: 'lf-fade-out 0.3s ease-out forwards',
+              }}
+            >{exitingNum}</span>
+          )}
+          <span
+            key={`enter-${remaining}`}
+            style={{
+              position: 'absolute',
+              fontFamily: "'Cormorant Garamond', serif", fontSize: 38, fontWeight: 300, lineHeight: 1,
+              color: isLastThree ? 'rgba(192,74,53,0.9)' : 'rgba(44,32,24,0.65)',
+              transition: 'color .3s', userSelect: 'none',
+              animation: 'lf-fade-in 0.3s ease-out',
+            }}
+          >{remaining}</span>
+        </div>
         <span style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase',
           color: isLastThree ? 'rgba(192,74,53,0.55)' : 'rgba(44,32,24,0.3)',
           transition: 'color .3s',
+          marginTop: 2,
         }}>sec</span>
       </div>
     </>

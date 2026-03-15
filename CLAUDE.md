@@ -16,7 +16,8 @@ The `/proto` route hosts long-lived design prototype pages for component explora
 | `/proto` | `client/src/pages/PlayerProto.tsx` | Player card variants — B: square perimeter timer, C: liquid fill timer |
 | `/proto/hero` | `client/src/pages/HeroProto.tsx` | Hero image candidates — 6 AI-generated options |
 | `/proto/how-it-works` | `client/src/pages/HowItWorksProto.tsx` | How It Works section — step mockups (Variant A: alternating rows, Variant B: horizontal cards) |
-| *(next)* | — | Use `/proto/demo1` for the next new proto |
+| `/proto/demo1` | `client/src/pages/WorkoutDetailProto.tsx` | Workout detail hero image variants — A: full-bleed, B: editorial split, C: cinematic overlay |
+| *(next)* | — | Use `/proto/demo2` for the next new proto |
 
 ### Adding a new proto page
 

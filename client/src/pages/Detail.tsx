@@ -1,6 +1,7 @@
 /**
  * ExercisePage — Dedicated SEO-friendly page for each exercise
  * Route: /exercise/:exercise_id
+ * Layout: Variant C — cinematic full-bleed hero + animation/content side-by-side below
  * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
  */
 
@@ -9,6 +10,7 @@ import { useParams, useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISE_MAP } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
+import { getExerciseHeroImage } from '@/lib/heroImages';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
@@ -18,7 +20,59 @@ const DEMO_PLAN = (exerciseId: string) => ({
   steps: [{ type: 'work', exercise_id: exerciseId, duration_sec: 30, sets: 1, set_rest_sec: 0, rest_after_sec: 0 }],
 });
 
-type Tab = 'about' | 'tips' | 'id';
+const CSS = `
+  .detail-body {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    padding: 32px 48px 48px;
+    align-items: start;
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+  .detail-anim {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #EDE4D4;
+  }
+  .detail-meta-chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .detail-hero-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 28px 48px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  @media (max-width: 680px) {
+    .detail-body {
+      grid-template-columns: 1fr;
+      padding: 24px 20px 36px;
+      gap: 24px;
+    }
+    .detail-meta-chips {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .detail-hero-bottom {
+      padding: 20px 20px 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .detail-hero-title {
+      font-size: 28px !important;
+    }
+    .detail-header {
+      padding: 14px 20px !important;
+    }
+  }
+`;
 
 export default function Detail() {
   const params = useParams<{ exercise_id: string }>();
@@ -27,8 +81,6 @@ export default function Detail() {
   const exercise = EXERCISE_MAP.get(exerciseId);
   const [loading, setLoading] = useState(false);
   const [frameIndex, setFrameIndex] = useState(0);
-  const [tab, setTab] = useState<Tab>('about');
-  const [copied, setCopied] = useState(false);
 
   // SEO
   useEffect(() => {
@@ -44,7 +96,7 @@ export default function Detail() {
     return () => { document.title = 'PromptFit'; };
   }, [exercise]);
 
-  // Drive frame cycling — respects N frames via getActiveFrames
+  // Frame cycling
   const frameCount = exercise ? getActiveFrames(exerciseId).length : 1;
   useEffect(() => {
     if (frameCount <= 1) return;
@@ -70,13 +122,6 @@ export default function Detail() {
     }
   }, [exercise, exerciseId, loading, navigate]);
 
-  const handleCopyId = useCallback(() => {
-    navigator.clipboard.writeText(exerciseId).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    });
-  }, [exerciseId]);
-
   if (!exercise) {
     return (
       <div style={{ background: '#F9F5EE', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -95,16 +140,15 @@ export default function Detail() {
     );
   }
 
-  const tabs: Array<{ key: Tab; label: string }> = [
-    { key: 'about', label: 'About' },
-    { key: 'tips', label: 'Pro Tips' },
-    { key: 'id', label: 'Exercise ID' },
-  ];
+  const heroSrc = getExerciseHeroImage(exerciseId);
+  const categoryLabel = { lower: 'Lower Body', push: 'Push', pull: 'Pull', core: 'Core', conditioning: 'Conditioning' }[exercise.category];
 
   return (
     <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
-      {/* Sticky header — breadcrumb */}
-      <header style={{
+      <style>{CSS}</style>
+
+      {/* Sticky header */}
+      <header className="detail-header" style={{
         background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
         borderBottom: '1px solid #DDD0BA',
         position: 'sticky', top: 0, zIndex: 100,
@@ -123,13 +167,74 @@ export default function Detail() {
         </div>
       </header>
 
-      {/* Body */}
-      <main style={{ maxWidth: 1060, margin: '0 auto', padding: '52px 48px 80px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: 60, alignItems: 'start' }}>
+      <main>
+        {/* ── Cinematic hero ──────────────────────────────────────── */}
+        <div data-testid="exercise-hero-section" style={{ position: 'relative', width: '100%', aspectRatio: '16/9', maxHeight: 520, overflow: 'hidden' }}>
+          <img
+            data-testid="exercise-hero-img"
+            src={heroSrc}
+            alt={`${exercise.name} hero`}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+          {/* Dark gradient overlay */}
+          <div style={{
+            position: 'absolute', inset: 0,
+            background: 'linear-gradient(to bottom, rgba(0,0,0,0.04) 0%, rgba(44,32,24,0.68) 100%)',
+          }} />
+          {/* Floating content */}
+          <div className="detail-hero-bottom">
+            <div>
+              <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
+                <span style={{
+                  fontFamily: "'Outfit', sans-serif", fontSize: 10,
+                  color: 'rgba(253,250,245,0.75)', border: '1px solid rgba(253,250,245,0.28)',
+                  borderRadius: 6, padding: '3px 9px',
+                }}>{categoryLabel}</span>
+                {exercise.primary_muscles.slice(0, 2).map(m => (
+                  <span key={m} style={{
+                    fontFamily: "'Outfit', sans-serif", fontSize: 10,
+                    color: 'rgba(253,250,245,0.65)', border: '1px solid rgba(253,250,245,0.2)',
+                    borderRadius: 6, padding: '3px 9px',
+                  }}>{m}</span>
+                ))}
+              </div>
+              <h1
+                data-testid="exercise-hero-title"
+                className="detail-hero-title"
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif", fontSize: 46,
+                  fontWeight: 400, color: '#FDFAF5', lineHeight: 1.05, margin: 0,
+                  textShadow: '0 2px 14px rgba(0,0,0,0.3)',
+                }}
+              >{exercise.name}</h1>
+            </div>
+            <button
+              data-testid="exercise-hero-cta"
+              onClick={handleTryIt}
+              disabled={loading}
+              style={{
+                background: '#F9F5EE', color: '#2C2018', border: 'none',
+                borderRadius: 12, padding: '12px 26px',
+                fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
+                cursor: loading ? 'default' : 'pointer', flexShrink: 0,
+                boxShadow: '0 4px 20px rgba(0,0,0,0.28)',
+                display: 'inline-flex', alignItems: 'center', gap: 8,
+                opacity: loading ? 0.7 : 1, transition: 'opacity .2s',
+              }}
+            >
+              {loading
+                ? <Loader2 style={{ width: 15, height: 15 }} className="animate-spin" />
+                : <Play style={{ width: 15, height: 15, fill: '#2C2018' }} />}
+              {loading ? 'Loading…' : 'Try 30s Demo'}
+            </button>
+          </div>
+        </div>
 
-          {/* LEFT — animation + meta */}
+        {/* ── Animation + content ─────────────────────────────────── */}
+        <div className="detail-body">
+          {/* Left — animation */}
           <div>
-            <div style={{ width: '100%', aspectRatio: '4/3', marginBottom: 18, border: '1px solid #DDD0BA', borderRadius: 20, overflow: 'hidden' }}>
+            <div className="detail-anim">
               <ExerciseAnimation
                 exerciseId={exerciseId}
                 frameIndex={frameIndex}
@@ -140,24 +245,24 @@ export default function Detail() {
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 11,
                 color: '#B09878', letterSpacing: '0.1em', textAlign: 'center',
-                marginBottom: 16, textTransform: 'uppercase',
+                marginTop: 10, textTransform: 'uppercase',
               }}>↻ Live preview</p>
             )}
 
             {/* Meta chips */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+            <div className="detail-meta-chips" style={{ marginTop: 16 }}>
               {[
                 ['Equipment', exercise.equipment.join(', ') || 'Bodyweight'],
                 ['Primary', exercise.primary_muscles.join(', ')],
-                ['Category', exercise.category],
+                ['Category', categoryLabel],
               ].map(([k, v]) => (
                 <div key={k} style={{
                   background: '#F3EDE3', border: '1px solid #DDD0BA',
-                  borderRadius: 10, padding: '12px 14px', textAlign: 'center',
+                  borderRadius: 10, padding: '10px 12px', textAlign: 'center',
                 }}>
                   <div style={{
                     fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.15em',
-                    color: '#B09878', textTransform: 'uppercase', marginBottom: 5,
+                    color: '#B09878', textTransform: 'uppercase', marginBottom: 4,
                   }}>{k}</div>
                   <div style={{
                     fontFamily: "'Cormorant Garamond', serif", fontSize: 13,
@@ -169,16 +274,16 @@ export default function Detail() {
             </div>
           </div>
 
-          {/* RIGHT — info */}
-          <div>
-            {/* Muscle tags with Primary/Secondary labels */}
+          {/* Right — info */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {/* Muscle tags */}
             {(exercise.primary_muscles.length > 0 || exercise.secondary_muscles.length > 0) && (
-              <div style={{ marginBottom: 24 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {exercise.primary_muscles.length > 0 && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{
                       fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#B09878',
-                      letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 52,
+                      letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 56,
                     }}>Primary</span>
                     {exercise.primary_muscles.map(m => (
                       <span key={m} style={{
@@ -192,7 +297,7 @@ export default function Detail() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{
                       fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#B09878',
-                      letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 52,
+                      letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 56,
                     }}>Secondary</span>
                     {exercise.secondary_muscles.map(m => (
                       <span key={m} style={{
@@ -205,44 +310,27 @@ export default function Detail() {
               </div>
             )}
 
-            <h1 style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 400,
-              color: '#2C2018', lineHeight: 1.1, marginBottom: 28,
-            }}>{exercise.name}</h1>
+            {/* Description */}
+            <p style={{
+              fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
+              color: '#2C2018', lineHeight: 1.85, margin: 0,
+            }}>{exercise.description}</p>
 
-            {/* Tabs */}
-            <div style={{ display: 'flex', borderBottom: '1px solid #DDD0BA', marginBottom: 22 }}>
-              {tabs.map(t => (
-                <button key={t.key} onClick={() => setTab(t.key)} style={{
-                  background: 'none', border: 'none', cursor: 'pointer',
-                  fontFamily: "'Outfit', sans-serif", fontSize: 13,
-                  color: tab === t.key ? '#2C2018' : '#B09878',
-                  padding: '9px 20px 9px 0',
-                  borderBottom: `2px solid ${tab === t.key ? '#8B6F47' : 'transparent'}`,
-                  marginBottom: -1, transition: 'color .15s',
-                  fontWeight: tab === t.key ? 400 : 300,
-                }}>{t.label}</button>
-              ))}
-            </div>
-
-            {/* Tab content */}
-            <div style={{ minHeight: 100 }}>
-              {tab === 'about' && (
+            {/* Pro tips */}
+            {exercise.pro_tips.length > 0 && (
+              <div>
                 <p style={{
-                  fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
-                  color: '#2C2018', lineHeight: 1.85,
-                }}>{exercise.description}</p>
-              )}
-              {tab === 'tips' && exercise.pro_tips.length > 0 && (
-                <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.15em',
+                  color: '#B09878', textTransform: 'uppercase', marginBottom: 12,
+                }}>Pro Tips</p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {exercise.pro_tips.map((tip, i) => (
-                    <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                    <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                       <span style={{
                         width: 20, height: 20, borderRadius: '50%', flexShrink: 0,
                         background: '#8B6F47', color: '#F9F5EE',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 600, marginTop: 3,
+                        fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 600, marginTop: 2,
                       }}>{i + 1}</span>
                       <span style={{
                         fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 15,
@@ -251,54 +339,23 @@ export default function Detail() {
                     </li>
                   ))}
                 </ul>
-              )}
-              {tab === 'tips' && exercise.pro_tips.length === 0 && (
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#B09878' }}>No tips available.</p>
-              )}
-              {tab === 'id' && (
-                <div>
-                  <p style={{
-                    fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 13,
-                    color: '#B09878', marginBottom: 10, lineHeight: 1.6,
-                  }}>Copy this ID when prompting GPT:</p>
-                  <div style={{
-                    background: '#2C2018', borderRadius: 10, padding: '13px 18px',
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  }}>
-                    <code style={{ fontFamily: 'monospace', fontSize: 13, color: '#F9F5EE', letterSpacing: '0.03em' }}>
-                      {exerciseId}
-                    </code>
-                    <button onClick={handleCopyId} style={{
-                      background: copied ? 'rgba(122,144,112,0.2)' : 'rgba(255,255,255,0.1)',
-                      border: 'none', borderRadius: 6, padding: '4px 11px',
-                      color: copied ? '#7A9070' : '#C4A882', cursor: 'pointer',
-                      fontSize: 11, fontFamily: "'Outfit', sans-serif", transition: 'all .2s',
-                    }}>{copied ? 'Copied ✓' : 'Copy'}</button>
-                  </div>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
 
-            {/* CTA */}
-            <div style={{ marginTop: 36 }}>
-              <button
-                onClick={handleTryIt}
-                disabled={loading}
-                style={{
-                  background: '#2C2018', color: '#F9F5EE', border: 'none',
-                  borderRadius: 12, padding: '13px 30px',
-                  fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
-                  cursor: loading ? 'default' : 'pointer',
-                  boxShadow: '0 4px 18px rgba(44,32,24,0.2)',
-                  display: 'inline-flex', alignItems: 'center', gap: 8,
-                  opacity: loading ? 0.7 : 1, transition: 'opacity .2s',
-                }}
-              >
-                {loading
-                  ? <Loader2 style={{ width: 15, height: 15 }} className="animate-spin" />
-                  : <Play style={{ width: 15, height: 15, fill: '#F9F5EE' }} />}
-                {loading ? 'Loading…' : 'Try 30s Demo'}
-              </button>
+            {/* Exercise ID */}
+            <div style={{ marginTop: 4 }}>
+              <p style={{
+                fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 13,
+                color: '#B09878', marginBottom: 10, lineHeight: 1.6,
+              }}>Copy this ID when prompting GPT:</p>
+              <div style={{
+                background: '#2C2018', borderRadius: 10, padding: '13px 18px',
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+              }}>
+                <code style={{ fontFamily: 'monospace', fontSize: 13, color: '#F9F5EE', letterSpacing: '0.03em' }}>
+                  {exerciseId}
+                </code>
+              </div>
             </div>
           </div>
         </div>
