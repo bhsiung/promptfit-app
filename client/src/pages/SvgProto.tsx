@@ -336,24 +336,56 @@ export default function SvgProto() {
           }}>
             Findings & Recommendation
           </h2>
+          {/* Tool comparison table */}
+          <div style={{ overflowX: 'auto', marginBottom: 20 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, fontFamily: "'Outfit', sans-serif" }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid #DDD0BA' }}>
+                  {['Frame', 'PNG', 'vtracer raw', 'vtracer gzip', 'autotrace raw', 'autotrace gzip'].map(h => (
+                    <th key={h} style={{ padding: '6px 10px', textAlign: 'left', color: '#B09878', fontWeight: 500 }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { frame: 'bodyweight_squat f1', png: '124K', vtRaw: '124K', vtGzip: '41K', atRaw: '244K', atGzip: '41K' },
+                  { frame: 'reverse_lunge left f1', png: '120K', vtRaw: '100K', vtGzip: '34K', atRaw: '236K', atGzip: '39K' },
+                  { frame: 'reverse_lunge left f3', png: '548K', vtRaw: '176K', vtGzip: '58K', atRaw: '320K', atGzip: '55K' },
+                ].map((row, i) => (
+                  <tr key={i} style={{ borderBottom: '1px solid #EDE4D4' }}>
+                    <td style={{ padding: '7px 10px', color: '#6B5035' }}>{row.frame}</td>
+                    <td style={{ padding: '7px 10px', color: '#B09878' }}>{row.png}</td>
+                    <td style={{ padding: '7px 10px', color: '#4A7060', fontWeight: 500 }}>{row.vtRaw}</td>
+                    <td style={{ padding: '7px 10px', color: '#4A7060', fontWeight: 700 }}>{row.vtGzip}</td>
+                    <td style={{ padding: '7px 10px', color: '#8B6F47' }}>{row.atRaw}</td>
+                    <td style={{ padding: '7px 10px', color: '#8B6F47' }}>{row.atGzip}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style={{ fontSize: 11, color: '#B09878', marginTop: 6 }}>
+              autotrace also reports "wrong version of pstoedit" — not fully supported on Apple Silicon.
+            </p>
+          </div>
+
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#4A7060', marginBottom: 8 }}>✓ SVG Wins</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#4A7060', marginBottom: 8 }}>✓ vtracer wins</div>
               <ul style={{ fontSize: 13, color: '#6B5035', lineHeight: 1.9, paddingLeft: 16, margin: 0 }}>
                 <li>60–89% smaller after gzip (HTTP2 serves gzip by default)</li>
                 <li>Infinitely sharp — one file covers 1×, 2×, 3× displays</li>
                 <li>Eliminates mobile_1x / mobile_2x / thumb variants</li>
-                <li>Flat-vector style illustrations trace cleanly</li>
-                <li>Can be CSS-animated natively (future: no frame-swap)</li>
+                <li>Raw SVG 2× smaller than autotrace; gzip ties or wins</li>
+                <li>Native macOS Apple Silicon binary, no pstoedit dependency</li>
               </ul>
             </div>
             <div>
               <div style={{ fontSize: 12, fontWeight: 600, color: '#C04A35', marginBottom: 8 }}>⚠ Caveats</div>
               <ul style={{ fontSize: 13, color: '#6B5035', lineHeight: 1.9, paddingLeft: 16, margin: 0 }}>
-                <li>Raw SVG (uncompressed) ≈ same or slightly larger than PNG</li>
+                <li>Raw SVG ≈ same or larger than PNG (gzip required for win)</li>
                 <li>Depends on Cloudflare gzip — local dev may serve raw size</li>
-                <li>Quality check needed: fine details like hair/face edges</li>
-                <li>Conversion needs automation (vtracer CLI → deploy-exercise skill)</li>
+                <li>Quality check: inspect fine edges (hair, face) before shipping</li>
+                <li>Conversion must be automated into deploy-exercise skill</li>
               </ul>
             </div>
           </div>
