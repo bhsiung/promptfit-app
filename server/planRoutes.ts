@@ -29,7 +29,7 @@ function logError(fields: Record<string, unknown>, err: unknown) {
 
 // Production hostname — used as the canonical base URL for play_url in API responses.
 // This ensures GPT callers (which don't send an Origin header) always get the correct URL.
-const PRODUCTION_HOSTNAME = "http://localhost:3000";
+const PRODUCTION_HOSTNAME = "https://promptfit.coach";
 
 function buildBaseUrl(req: Request): string {
   // Prefer origin header from browser/GPT caller

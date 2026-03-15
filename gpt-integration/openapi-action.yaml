@@ -4,7 +4,7 @@ info:
   description: API for generating a workout plan ID and play URL.
   version: 1.0.0
 servers:
-  - url: https://promptfit.bear2029.workers.dev
+  - url: https://promptfit.coach
     description: Production server
 paths:
   /api/get-plan-id:
@@ -80,7 +80,7 @@ paths:
                     example: ZQt9ptveQQnLwSL7nXK4Ns
                   play_url:
                     type: string
-                    example: https://promptfit.bear2029.workers.dev/play?id=ZQt9ptveQQnLwSL7nXK4Ns
+                    example: https://promptfit.coach/play?id=ZQt9ptveQQnLwSL7nXK4Ns
         "422":
           description: Validation failed
           content:
