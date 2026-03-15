@@ -1,109 +1,805 @@
 {
   "_comment": "Hero image generation tracker. Statuses: done | missing. character: male (push/pull) | female (lower/core/conditioning). Run scripts/generate-heroes.mjs to batch-generate the next 20 missing.",
   "exercises": [
-    { "exercise_id": "bodyweight_squat",       "name": "Bodyweight Squat",          "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "goblet_squat",            "name": "Goblet Squat",              "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "db_back_squat",           "name": "Dumbbell Back Squat",       "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "kb_front_squat",          "name": "Kettlebell Front Squat",    "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "sumo_squat",              "name": "Sumo Squat",                "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "split_squat",             "name": "Split Squat",               "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "bulgarian_split_squat",   "name": "Bulgarian Split Squat",     "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "reverse_lunge",           "name": "Reverse Lunge",             "category": "lower",        "character": "female", "hero_status": "done",    "hero_path": "/exercise-reverse-lunge-hero.jpg" },
-    { "exercise_id": "forward_lunge",           "name": "Forward Lunge",             "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "walking_lunge",           "name": "Walking Lunge",             "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "lateral_lunge",           "name": "Lateral Lunge",             "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "curtsy_lunge",            "name": "Curtsy Lunge",              "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "step_up",                 "name": "Step-Up",                   "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "box_step_up",             "name": "Box Step-Up",               "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "glute_bridge",            "name": "Glute Bridge",              "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "single_leg_glute_bridge", "name": "Single-Leg Glute Bridge",   "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "hip_thrust",              "name": "Hip Thrust",                "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "db_rdl",                  "name": "Romanian Deadlift",         "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "single_leg_rdl",          "name": "Single-Leg RDL",            "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "kb_deadlift",             "name": "Kettlebell Deadlift",       "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "sumo_deadlift",           "name": "Sumo Deadlift",             "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "calf_raise",              "name": "Calf Raise",                "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "single_leg_calf_raise",   "name": "Single-Leg Calf Raise",     "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "wall_sit",                "name": "Wall Sit",                  "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "kb_swing",                "name": "Kettlebell Swing",          "category": "lower",        "character": "female", "hero_status": "missing", "hero_path": null },
-
-    { "exercise_id": "push_up",                  "name": "Push-Up",                      "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "incline_push_up",          "name": "Incline Push-Up",              "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "decline_push_up",          "name": "Decline Push-Up",              "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "diamond_push_up",          "name": "Diamond Push-Up",              "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "db_floor_press",           "name": "Dumbbell Floor Press",         "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "db_bench_press",           "name": "Dumbbell Bench Press",         "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "incline_db_press",         "name": "Incline DB Press",             "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "db_shoulder_press",        "name": "Dumbbell Shoulder Press",      "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "arnold_press",             "name": "Arnold Press",                 "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "lateral_raise",            "name": "Lateral Raise",                "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "front_raise",              "name": "Front Raise",                  "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "pike_push_up",             "name": "Pike Push-Up",                 "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "tricep_dip",               "name": "Tricep Dip",                   "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "overhead_tricep_extension","name": "Overhead Tricep Extension",    "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "close_grip_press",         "name": "Close Grip Press",             "category": "push", "character": "male", "hero_status": "missing", "hero_path": null },
-
-    { "exercise_id": "pull_up",            "name": "Pull-Up",               "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "chin_up",            "name": "Chin-Up",               "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "neutral_grip_pull_up","name": "Neutral Grip Pull-Up", "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "assisted_pull_up",   "name": "Assisted Pull-Up",      "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "inverted_row",       "name": "Inverted Row",          "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "db_row",             "name": "Dumbbell Row",          "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "single_arm_db_row",  "name": "Single-Arm DB Row",     "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "renegade_row",       "name": "Renegade Row",          "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "face_pull",          "name": "Face Pull",             "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "rear_delt_raise",    "name": "Rear Delt Raise",       "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "hammer_curl",        "name": "Hammer Curl",           "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "bicep_curl",         "name": "Bicep Curl",            "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "concentration_curl", "name": "Concentration Curl",    "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "preacher_curl",      "name": "Preacher Curl",         "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "upright_row",        "name": "Upright Row",           "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "lat_pulldown",       "name": "Lat Pulldown",          "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "band_pull_apart",    "name": "Band Pull Apart",       "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "dead_hang",          "name": "Dead Hang",             "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "scapular_pull_up",   "name": "Scapular Pull-Up",      "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "high_row",           "name": "High Row",              "category": "pull", "character": "male", "hero_status": "missing", "hero_path": null },
-
-    { "exercise_id": "plank",             "name": "Plank",              "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "side_plank",        "name": "Side Plank",         "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "hollow_hold",       "name": "Hollow Hold",        "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "dead_bug",          "name": "Dead Bug",           "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "hanging_leg_raise", "name": "Hanging Leg Raise",  "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "hanging_knee_raise","name": "Hanging Knee Raise", "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "lying_leg_raise",   "name": "Lying Leg Raise",    "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "reverse_crunch",    "name": "Reverse Crunch",     "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "russian_twist",     "name": "Russian Twist",      "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "bicycle_crunch",    "name": "Bicycle Crunch",     "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "mountain_climber",  "name": "Mountain Climber",   "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "v_up",              "name": "V-Up",               "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "toe_touch_crunch",  "name": "Toe-Touch Crunch",   "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "flutter_kick",      "name": "Flutter Kick",       "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "ab_rollout",        "name": "Ab Rollout",         "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "cable_crunch",      "name": "Cable Crunch",       "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "bird_dog",          "name": "Bird Dog",           "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "superman_hold",     "name": "Superman Hold",      "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "side_plank_reach",  "name": "Side Plank Reach",   "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "woodchopper",       "name": "Woodchopper",        "category": "core", "character": "female", "hero_status": "missing", "hero_path": null },
-
-    { "exercise_id": "burpee",           "name": "Burpee",             "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "squat_jump",       "name": "Squat Jump",         "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "lunge_jump",       "name": "Jump Lunge",         "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "skater_jump",      "name": "Skater Jump",        "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "box_jump",         "name": "Box Jump",           "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "high_knees",       "name": "High Knees",         "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "butt_kicks",       "name": "Butt Kicks",         "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "battle_rope_wave", "name": "Battle Rope Waves",  "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "kb_clean",         "name": "Kettlebell Clean",   "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "kb_snatch",        "name": "Kettlebell Snatch",  "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "db_thruster",      "name": "Dumbbell Thruster",  "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "clean_and_press",  "name": "Clean and Press",    "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "farmer_carry",     "name": "Farmer Carry",       "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "suitcase_carry",   "name": "Suitcase Carry",     "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "bear_crawl",       "name": "Bear Crawl",         "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "crab_walk",        "name": "Crab Walk",          "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "sled_push",        "name": "Sled Push",          "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "sled_pull",        "name": "Sled Pull",          "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "rowing_machine",   "name": "Rowing Machine",     "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null },
-    { "exercise_id": "jump_rope",        "name": "Jump Rope",          "category": "conditioning", "character": "female", "hero_status": "missing", "hero_path": null }
+    {
+      "exercise_id": "bodyweight_squat",
+      "name": "Bodyweight Squat",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-bodyweight-squat-hero.jpg"
+    },
+    {
+      "exercise_id": "goblet_squat",
+      "name": "Goblet Squat",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-goblet-squat-hero.jpg"
+    },
+    {
+      "exercise_id": "db_back_squat",
+      "name": "Dumbbell Back Squat",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-db-back-squat-hero.jpg"
+    },
+    {
+      "exercise_id": "kb_front_squat",
+      "name": "Kettlebell Front Squat",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-kb-front-squat-hero.jpg"
+    },
+    {
+      "exercise_id": "sumo_squat",
+      "name": "Sumo Squat",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-sumo-squat-hero.jpg"
+    },
+    {
+      "exercise_id": "split_squat",
+      "name": "Split Squat",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-split-squat-hero.jpg"
+    },
+    {
+      "exercise_id": "bulgarian_split_squat",
+      "name": "Bulgarian Split Squat",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-bulgarian-split-squat-hero.jpg"
+    },
+    {
+      "exercise_id": "reverse_lunge",
+      "name": "Reverse Lunge",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-reverse-lunge-hero.jpg"
+    },
+    {
+      "exercise_id": "forward_lunge",
+      "name": "Forward Lunge",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-forward-lunge-hero.jpg"
+    },
+    {
+      "exercise_id": "walking_lunge",
+      "name": "Walking Lunge",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-walking-lunge-hero.jpg"
+    },
+    {
+      "exercise_id": "lateral_lunge",
+      "name": "Lateral Lunge",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-lateral-lunge-hero.jpg"
+    },
+    {
+      "exercise_id": "curtsy_lunge",
+      "name": "Curtsy Lunge",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-curtsy-lunge-hero.jpg"
+    },
+    {
+      "exercise_id": "step_up",
+      "name": "Step-Up",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-step-up-hero.jpg"
+    },
+    {
+      "exercise_id": "box_step_up",
+      "name": "Box Step-Up",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-box-step-up-hero.jpg"
+    },
+    {
+      "exercise_id": "glute_bridge",
+      "name": "Glute Bridge",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-glute-bridge-hero.jpg"
+    },
+    {
+      "exercise_id": "single_leg_glute_bridge",
+      "name": "Single-Leg Glute Bridge",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-single-leg-glute-bridge-hero.jpg"
+    },
+    {
+      "exercise_id": "hip_thrust",
+      "name": "Hip Thrust",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-hip-thrust-hero.jpg"
+    },
+    {
+      "exercise_id": "db_rdl",
+      "name": "Romanian Deadlift",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-db-rdl-hero.jpg"
+    },
+    {
+      "exercise_id": "single_leg_rdl",
+      "name": "Single-Leg RDL",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-single-leg-rdl-hero.jpg"
+    },
+    {
+      "exercise_id": "kb_deadlift",
+      "name": "Kettlebell Deadlift",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-kb-deadlift-hero.jpg"
+    },
+    {
+      "exercise_id": "sumo_deadlift",
+      "name": "Sumo Deadlift",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "done",
+      "hero_path": "/exercise-sumo-deadlift-hero.jpg"
+    },
+    {
+      "exercise_id": "calf_raise",
+      "name": "Calf Raise",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "single_leg_calf_raise",
+      "name": "Single-Leg Calf Raise",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "wall_sit",
+      "name": "Wall Sit",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "kb_swing",
+      "name": "Kettlebell Swing",
+      "category": "lower",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "push_up",
+      "name": "Push-Up",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "incline_push_up",
+      "name": "Incline Push-Up",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "decline_push_up",
+      "name": "Decline Push-Up",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "diamond_push_up",
+      "name": "Diamond Push-Up",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "db_floor_press",
+      "name": "Dumbbell Floor Press",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "db_bench_press",
+      "name": "Dumbbell Bench Press",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "incline_db_press",
+      "name": "Incline DB Press",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "db_shoulder_press",
+      "name": "Dumbbell Shoulder Press",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "arnold_press",
+      "name": "Arnold Press",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "lateral_raise",
+      "name": "Lateral Raise",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "front_raise",
+      "name": "Front Raise",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "pike_push_up",
+      "name": "Pike Push-Up",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "tricep_dip",
+      "name": "Tricep Dip",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "overhead_tricep_extension",
+      "name": "Overhead Tricep Extension",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "close_grip_press",
+      "name": "Close Grip Press",
+      "category": "push",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "pull_up",
+      "name": "Pull-Up",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "chin_up",
+      "name": "Chin-Up",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "neutral_grip_pull_up",
+      "name": "Neutral Grip Pull-Up",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "assisted_pull_up",
+      "name": "Assisted Pull-Up",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "inverted_row",
+      "name": "Inverted Row",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "db_row",
+      "name": "Dumbbell Row",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "single_arm_db_row",
+      "name": "Single-Arm DB Row",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "renegade_row",
+      "name": "Renegade Row",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "face_pull",
+      "name": "Face Pull",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "rear_delt_raise",
+      "name": "Rear Delt Raise",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "hammer_curl",
+      "name": "Hammer Curl",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "bicep_curl",
+      "name": "Bicep Curl",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "concentration_curl",
+      "name": "Concentration Curl",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "preacher_curl",
+      "name": "Preacher Curl",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "upright_row",
+      "name": "Upright Row",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "lat_pulldown",
+      "name": "Lat Pulldown",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "band_pull_apart",
+      "name": "Band Pull Apart",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "dead_hang",
+      "name": "Dead Hang",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "scapular_pull_up",
+      "name": "Scapular Pull-Up",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "high_row",
+      "name": "High Row",
+      "category": "pull",
+      "character": "male",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "plank",
+      "name": "Plank",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "side_plank",
+      "name": "Side Plank",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "hollow_hold",
+      "name": "Hollow Hold",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "dead_bug",
+      "name": "Dead Bug",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "hanging_leg_raise",
+      "name": "Hanging Leg Raise",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "hanging_knee_raise",
+      "name": "Hanging Knee Raise",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "lying_leg_raise",
+      "name": "Lying Leg Raise",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "reverse_crunch",
+      "name": "Reverse Crunch",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "russian_twist",
+      "name": "Russian Twist",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "bicycle_crunch",
+      "name": "Bicycle Crunch",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "mountain_climber",
+      "name": "Mountain Climber",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "v_up",
+      "name": "V-Up",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "toe_touch_crunch",
+      "name": "Toe-Touch Crunch",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "flutter_kick",
+      "name": "Flutter Kick",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "ab_rollout",
+      "name": "Ab Rollout",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "cable_crunch",
+      "name": "Cable Crunch",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "bird_dog",
+      "name": "Bird Dog",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "superman_hold",
+      "name": "Superman Hold",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "side_plank_reach",
+      "name": "Side Plank Reach",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "woodchopper",
+      "name": "Woodchopper",
+      "category": "core",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "burpee",
+      "name": "Burpee",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "squat_jump",
+      "name": "Squat Jump",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "lunge_jump",
+      "name": "Jump Lunge",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "skater_jump",
+      "name": "Skater Jump",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "box_jump",
+      "name": "Box Jump",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "high_knees",
+      "name": "High Knees",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "butt_kicks",
+      "name": "Butt Kicks",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "battle_rope_wave",
+      "name": "Battle Rope Waves",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "kb_clean",
+      "name": "Kettlebell Clean",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "kb_snatch",
+      "name": "Kettlebell Snatch",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "db_thruster",
+      "name": "Dumbbell Thruster",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "clean_and_press",
+      "name": "Clean and Press",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "farmer_carry",
+      "name": "Farmer Carry",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "suitcase_carry",
+      "name": "Suitcase Carry",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "bear_crawl",
+      "name": "Bear Crawl",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "crab_walk",
+      "name": "Crab Walk",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "sled_push",
+      "name": "Sled Push",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "sled_pull",
+      "name": "Sled Pull",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "rowing_machine",
+      "name": "Rowing Machine",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    },
+    {
+      "exercise_id": "jump_rope",
+      "name": "Jump Rope",
+      "category": "conditioning",
+      "character": "female",
+      "hero_status": "missing",
+      "hero_path": null
+    }
   ]
 }

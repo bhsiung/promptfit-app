@@ -19,7 +19,28 @@ export const HERO_FALLBACK = '/exercise-reverse-lunge-hero.jpg';
 
 /** Map of exercise_id → public image path. Add entries here as images are generated. */
 export const HERO_IMAGE_MAP: Record<string, string> = {
+
   reverse_lunge: '/exercise-reverse-lunge-hero.jpg',
+  bodyweight_squat: '/exercise-bodyweight-squat-hero.jpg',
+  goblet_squat: '/exercise-goblet-squat-hero.jpg',
+  db_back_squat: '/exercise-db-back-squat-hero.jpg',
+  kb_front_squat: '/exercise-kb-front-squat-hero.jpg',
+  sumo_squat: '/exercise-sumo-squat-hero.jpg',
+  split_squat: '/exercise-split-squat-hero.jpg',
+  bulgarian_split_squat: '/exercise-bulgarian-split-squat-hero.jpg',
+  forward_lunge: '/exercise-forward-lunge-hero.jpg',
+  walking_lunge: '/exercise-walking-lunge-hero.jpg',
+  lateral_lunge: '/exercise-lateral-lunge-hero.jpg',
+  curtsy_lunge: '/exercise-curtsy-lunge-hero.jpg',
+  step_up: '/exercise-step-up-hero.jpg',
+  box_step_up: '/exercise-box-step-up-hero.jpg',
+  glute_bridge: '/exercise-glute-bridge-hero.jpg',
+  single_leg_glute_bridge: '/exercise-single-leg-glute-bridge-hero.jpg',
+  hip_thrust: '/exercise-hip-thrust-hero.jpg',
+  db_rdl: '/exercise-db-rdl-hero.jpg',
+  single_leg_rdl: '/exercise-single-leg-rdl-hero.jpg',
+  kb_deadlift: '/exercise-kb-deadlift-hero.jpg',
+  sumo_deadlift: '/exercise-sumo-deadlift-hero.jpg',
 };
 
 /** Returns the hero image path for an exercise, falling back to HERO_FALLBACK. */
