@@ -66,9 +66,9 @@ const CSS = `
       content: '';
       position: absolute;
       inset: 0;
-      background-image: url('/hero-linen.jpg');
+      background-image: url('/hero-opt19.jpg');
       background-size: cover;
-      background-position: center top;
+      background-position: center 33%;
       opacity: 0.3;
       z-index: 0;
     }
@@ -190,8 +190,9 @@ export default function Home() {
         {/* Right — hero photo */}
         <div className="home-hero-img">
           <img
-            src="/hero-linen.jpg"
+            src="/hero-opt19.jpg"
             alt="Morning workout with matcha and dumbbells on linen"
+            style={{ objectPosition: 'center 33%' }}
           />
           {/* Left fade to cream */}
           <div style={{

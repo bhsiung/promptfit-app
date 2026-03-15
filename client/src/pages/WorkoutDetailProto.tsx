@@ -190,7 +190,7 @@ function VariantA() {
       <SectionLabel letter="A" title="Full-Bleed Hero" desc="16:9 image at top, content card below. Clean magazine-style, good for SEO pages." />
       <div className="vA-card" style={{ background: '#FDFAF5', border: '1px solid #DDD0BA', borderRadius: 20, overflow: 'hidden' }}>
         <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9' }}>
-          <img src={HERO_WIDE} alt="Reverse Lunge" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={HERO_WIDE} alt="Reverse Lunge" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }} />
           <span style={{
             position: 'absolute', top: 14, left: 14,
             background: 'rgba(249,245,238,0.88)', backdropFilter: 'blur(8px)',
@@ -219,7 +219,7 @@ function VariantB() {
       <SectionLabel letter="B" title="Editorial Split" desc="Portrait image left, content right. Magazine spread feel at full width." />
       <div className="vB-grid">
         <div className="vB-img" style={{ position: 'relative', overflow: 'hidden' }}>
-          <img src={HERO_PORTRAIT} alt="Reverse Lunge" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={HERO_PORTRAIT} alt="Reverse Lunge" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }} />
           <div style={{
             position: 'absolute', bottom: 0, left: 0, right: 0,
             background: 'linear-gradient(to top, rgba(44,32,24,0.55), transparent)',
@@ -272,7 +272,7 @@ function VariantC() {
 
         {/* ── Cinematic hero ─────────────────────────────────────── */}
         <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9' }}>
-          <img src={HERO_WIDE} alt="Reverse Lunge" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={HERO_WIDE} alt="Reverse Lunge" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }} />
           <div style={{
             position: 'absolute', inset: 0,
             background: 'linear-gradient(to bottom, rgba(0,0,0,0.04) 0%, rgba(44,32,24,0.68) 100%)',

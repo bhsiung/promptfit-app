@@ -174,7 +174,7 @@ export default function Detail() {
             data-testid="exercise-hero-img"
             src={heroSrc}
             alt={`${exercise.name} hero`}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }}
           />
           {/* Dark gradient overlay */}
           <div style={{

@@ -1,6 +1,7 @@
 /**
  * Library — Exercise Library page
  * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
+ * Hero: Variant B — full overlay with search + filters inside the image
  */
 
 import { useState, useMemo, useCallback } from 'react';
@@ -10,6 +11,42 @@ import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercis
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
+
+const LIBRARY_CSS = `
+  .lib-hero-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0 48px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .lib-search-box {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 10px 14px 10px 36px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: #FDFAF5;
+    outline: none;
+  }
+  .lib-search-box::placeholder { color: rgba(253,250,245,0.55); }
+  .lib-search-box:focus {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.4);
+  }
+  .lib-filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  @media (max-width: 680px) {
+    .lib-hero-bottom { padding: 0 20px 24px; gap: 12px; }
+    .lib-search-box { max-width: 100%; }
+    .lib-hero-title { font-size: 32px !important; }
+    .lib-header { padding: 12px 20px !important; }
+    .lib-main { padding: 20px 20px 56px !important; }
+  }
+`;
 
 const DEMO_PLAN_TEMPLATE = (exerciseId: string) =>
   JSON.stringify({
@@ -162,72 +199,83 @@ export default function Library() {
 
   return (
     <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
-      {/* Sticky header */}
-      <header style={{
+      <style>{LIBRARY_CSS}</style>
+
+      {/* Sticky header — logo only */}
+      <header className="lib-header" style={{
         background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
         borderBottom: '1px solid #DDD0BA',
         position: 'sticky', top: 0, zIndex: 100,
         padding: '14px 48px',
+        display: 'flex', alignItems: 'center',
       }}>
-        <div>
-          {/* Top row: logo + title */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <SiteLogo />
-            <span style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 400,
-              color: '#2C2018', letterSpacing: '0.02em',
-            }}>Exercise Library</span>
+        <SiteLogo />
+      </header>
+
+      {/* Hero — full overlay */}
+      <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', maxHeight: 440, overflow: 'hidden' }}>
+        <img
+          src="/library-hero-tall.jpg"
+          alt="Exercise Library"
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }}
+        />
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(to bottom, rgba(44,32,24,0.15) 0%, rgba(44,32,24,0.78) 100%)',
+        }} />
+        <div className="lib-hero-bottom">
+          <div>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: 'rgba(253,250,245,0.6)', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: 6 }}>
+              {EXERCISES.length} Exercises
+            </p>
+            <h1 className="lib-hero-title" style={{
+              fontFamily: "'Cormorant Garamond', serif", fontSize: 46,
+              fontWeight: 400, color: '#FDFAF5', lineHeight: 1.05, margin: 0,
+              textShadow: '0 2px 14px rgba(0,0,0,0.3)',
+            }}>Exercise Library</h1>
           </div>
-          {/* Search + filters */}
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            {/* Search with icon */}
-            <div style={{ position: 'relative', flexShrink: 0 }}>
-              <svg
-                style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
-                width="14" height="14" viewBox="0 0 16 16" fill="none"
-              >
-                <circle cx="7" cy="7" r="5.5" stroke="#B09878" strokeWidth="1.5" />
-                <line x1="11" y1="11" x2="15" y2="15" stroke="#B09878" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Search inside hero */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ position: 'relative' }}>
+              <svg style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
+                width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <circle cx="7" cy="7" r="5.5" stroke="rgba(253,250,245,0.6)" strokeWidth="1.5" />
+                <line x1="11" y1="11" x2="15" y2="15" stroke="rgba(253,250,245,0.6)" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
               <input
+                className="lib-search-box"
                 type="text"
-                placeholder="Search exercises, muscles..."
+                placeholder="Search exercises, muscles…"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                style={{
-                  width: 230, background: '#F3EDE3', border: '1px solid #DDD0BA',
-                  borderRadius: 9, padding: '7px 12px 7px 30px',
-                  fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 13,
-                  color: '#2C2018', outline: 'none',
-                }}
               />
             </div>
-            {/* Category filters */}
-            <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+            <div className="lib-filter-row">
               {categories.map(cat => (
                 <button
                   key={cat.key}
                   onClick={() => setActiveCategory(cat.key)}
                   style={{
-                    background: activeCategory === cat.key ? '#2C2018' : 'transparent',
-                    color: activeCategory === cat.key ? '#F9F5EE' : '#8B6F47',
-                    border: `1px solid ${activeCategory === cat.key ? '#2C2018' : '#DDD0BA'}`,
-                    borderRadius: 7, padding: '6px 14px',
+                    background: activeCategory === cat.key ? 'rgba(253,250,245,0.9)' : 'rgba(255,255,255,0.1)',
+                    color: activeCategory === cat.key ? '#2C2018' : 'rgba(253,250,245,0.75)',
+                    border: `1px solid ${activeCategory === cat.key ? 'transparent' : 'rgba(255,255,255,0.2)'}`,
+                    borderRadius: 8, padding: '6px 12px',
                     fontFamily: "'Outfit', sans-serif", fontSize: 12,
                     cursor: 'pointer', transition: 'all .15s', fontWeight: 400,
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {cat.label}
-                  <span style={{ marginLeft: 4, opacity: 0.55, fontSize: 10 }}>{cat.count}</span>
+                  <span style={{ marginLeft: 4, opacity: 0.6, fontSize: 10 }}>{cat.count}</span>
                 </button>
               ))}
             </div>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Grid */}
-      <main style={{ padding: '32px 48px 64px' }}>
+      <main className="lib-main" style={{ padding: '32px 48px 64px' }}>
         <div>
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
