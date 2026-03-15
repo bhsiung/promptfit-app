@@ -462,35 +462,40 @@ test.describe('Regression — Bug Fixes', () => {
 async function injectTTSMock(page: Page) {
   await page.addInitScript(() => {
     (window as any).__ttsLog = [];
+
+    // Mock speechSynthesis (fallback path — still intercepted for safety)
     const mockSynth = {
       cancel: () => {},
       speak: (utterance: SpeechSynthesisUtterance) => {
         (window as any).__ttsLog.push(utterance.text);
       },
       getVoices: () => [],
-      speaking: false,
-      pending: false,
-      paused: false,
-      onvoiceschanged: null,
-      pause: () => {},
-      resume: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
+      speaking: false, pending: false, paused: false, onvoiceschanged: null,
+      pause: () => {}, resume: () => {},
+      addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => false,
     };
-    Object.defineProperty(window, 'speechSynthesis', {
-      get: () => mockSynth,
-      configurable: true,
-    });
-    // Mock SpeechSynthesisUtterance
+    Object.defineProperty(window, 'speechSynthesis', { get: () => mockSynth, configurable: true });
     (window as any).SpeechSynthesisUtterance = class {
-      text: string;
-      lang = 'en-US';
-      rate = 1;
-      pitch = 1;
-      volume = 1;
-      voice = null;
+      text: string; lang = 'en-US'; rate = 1; pitch = 1; volume = 1; voice = null;
       constructor(text: string) { this.text = text; }
+    };
+
+    // Mock Audio (primary MP3 path) — log the src so assertions can inspect filenames
+    (window as any).Audio = class MockAudio {
+      src: string;
+      onended: (() => void) | null = null;
+      constructor(src: string) { this.src = src; }
+      play() {
+        (window as any).__ttsLog.push(this.src);
+        // Fire onended synchronously so chained clips also get logged
+        if (this.onended) this.onended();
+        return Promise.resolve();
+      }
+      pause() {}
+      addEventListener(evt: string, fn: () => void) {
+        if (evt === 'ended') this.onended = fn;
+      }
+      removeEventListener() {}
     };
   });
 }
@@ -509,11 +514,11 @@ test.describe('TTS Announcements', () => {
     await page.waitForTimeout(500);
 
     const log = await getTTSLog(page);
-    // The first announcement should contain "get ready" (case-insensitive)
+    // The first announcement should reference "get_ready" (MP3 path) or "get ready" (fallback TTS)
     expect(log.length).toBeGreaterThan(0);
     const firstAnnouncement = log[0].toLowerCase();
-    expect(firstAnnouncement).toContain('get ready');
-    expect(firstAnnouncement).not.toContain('rest');
+    expect(firstAnnouncement).toMatch(/get.?ready/); // matches "get_ready" or "get ready"
+    expect(firstAnnouncement).not.toContain('/phrase_rest');
   });
 
   test('E1: Skip rest — next exercise TTS fires immediately after skip', async ({ page }) => {

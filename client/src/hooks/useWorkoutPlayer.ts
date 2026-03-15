@@ -383,6 +383,8 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
         step.reps !== undefined ? 'reps' : 'timer',
         step.reps,
         step.duration_sec,
+        step.exercise_id,
+        step._side,
       );
     }
   }, [clearAllTimers, startElapsedTimer]);
@@ -696,6 +698,8 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
           stepToAnnounce.reps !== undefined ? 'reps' : 'timer',
           stepToAnnounce.reps,
           stepToAnnounce.duration_sec,
+          stepToAnnounce.exercise_id,
+          stepToAnnounce._side,
         );
       }, 50);
     }
