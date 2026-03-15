@@ -24,6 +24,7 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import PlayerProto from './pages/PlayerProto';
 import HeroProto from './pages/HeroProto';
+import HowItWorksProto from './pages/HowItWorksProto';
 
 function Router() {
   // Check if #data= hash, ?data= query, or ?id= query is present to decide which page to show at /compile
@@ -46,6 +47,7 @@ function Router() {
       <Route path="/terms" component={Terms} />
       <Route path="/proto" component={PlayerProto} />
       <Route path="/proto/hero" component={HeroProto} />
+      <Route path="/proto/how-it-works" component={HowItWorksProto} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
