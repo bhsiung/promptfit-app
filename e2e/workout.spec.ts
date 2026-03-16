@@ -19,6 +19,7 @@ import workoutA from './fixtures/workout-a-reps.json' assert { type: 'json' };
 import workoutB from './fixtures/workout-b-timer.json' assert { type: 'json' };
 import workoutC from './fixtures/workout-c-sets.json' assert { type: 'json' };
 import workoutD from './fixtures/workout-d-unilateral.json' assert { type: 'json' };
+import workoutE from './fixtures/workout-e-unilateral-multiset.json' assert { type: 'json' };
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -397,6 +398,79 @@ test.describe('WorkoutPlayer — Unilateral Mode (Workout D)', () => {
     await waitForCompleteScreen(page, 30000);
     // D1-T4: complete — elapsed = 10 (±1)
     await assertElapsedInRange(page, 9, 11, 'D1: complete');
+  });
+
+  /**
+   * D2: Multi-set unilateral must interleave L/R per set.
+   * Fixture: side_plank sets=2 (6s → 3s L + 3s R), set_rest_sec=2 (L→R switching), rest_after_sec=0
+   * Expected sequence: Left(3s) → rest(2s) → Right(3s) → Left(3s) → rest(2s) → Right(3s) → push_up(4s)
+   * Bug sequence was: Left(3s) → Left(3s) → rest(2s?) → Right(3s) → Right(3s)
+   */
+  test('D2: Multi-set unilateral interleaves L/R per set (not all-L then all-R)', async ({ page }) => {
+    await loadWorkout(page, workoutE);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+
+    const exerciseName = page.getByTestId('exercise-name');
+
+    // Step 1: Left (set 1)
+    await waitForExerciseName(page, 12000);
+    const name1 = await exerciseName.textContent();
+    expect(name1?.toLowerCase()).toContain('left');
+    expect(name1?.toLowerCase()).toContain('plank');
+    // D2-T1: Left set1 start — elapsed in [0, 3]
+    await assertElapsedInRange(page, 0, 3, 'D2: Left set1 start');
+
+    // After Left, switching rest (2s) appears
+    await waitForRestScreen(page, 10000);
+    // D2-T2: switching rest after Left set1 — elapsed in [3, 5]
+    await assertElapsedInRange(page, 3, 5, 'D2: switching rest after Left set1');
+
+    // Step 2: Right (set 1) — must appear BEFORE second Left
+    await page.waitForSelector('[data-testid="rest-label"]', { state: 'hidden', timeout: 10000 });
+    await waitForExerciseName(page, 5000);
+    const name2 = await exerciseName.textContent();
+    expect(name2?.toLowerCase()).toContain('right');
+    expect(name2?.toLowerCase()).toContain('plank');
+    // D2-T3: Right set1 start — elapsed in [5, 8]
+    await assertElapsedInRange(page, 5, 8, 'D2: Right set1 start');
+
+    // Step 3: Left (set 2) — no rest between R and next L (rest_after_sec=0 for Right)
+    await expect(async () => {
+      const text = await exerciseName.textContent();
+      expect(text?.toLowerCase()).toContain('left');
+    }).toPass({ timeout: 15000 });
+    const name3 = await exerciseName.textContent();
+    expect(name3?.toLowerCase()).toContain('plank');
+    // D2-T4: Left set2 start — elapsed in [8, 11]
+    await assertElapsedInRange(page, 8, 11, 'D2: Left set2 start');
+
+    // After Left set2, switching rest (2s) appears again
+    await waitForRestScreen(page, 10000);
+    // D2-T5: switching rest after Left set2 — elapsed in [11, 14]
+    await assertElapsedInRange(page, 11, 14, 'D2: switching rest after Left set2');
+
+    // Step 4: Right (set 2) — must appear after rest
+    await page.waitForSelector('[data-testid="rest-label"]', { state: 'hidden', timeout: 10000 });
+    await waitForExerciseName(page, 5000);
+    const name4 = await exerciseName.textContent();
+    expect(name4?.toLowerCase()).toContain('right');
+    expect(name4?.toLowerCase()).toContain('plank');
+    // D2-T6: Right set2 start — elapsed in [13, 16]
+    await assertElapsedInRange(page, 13, 16, 'D2: Right set2 start');
+
+    // Step 5: push_up (bilateral, no rest_after from Right)
+    await expect(async () => {
+      const text = await exerciseName.textContent();
+      expect(text?.toLowerCase()).toContain('push');
+    }).toPass({ timeout: 20000 });
+    // D2-T7: push_up start — elapsed in [16, 20]
+    await assertElapsedInRange(page, 16, 20, 'D2: push_up start');
+
+    // Completion
+    await waitForCompleteScreen(page, 30000);
+    // D2-T8: complete — elapsed = 20 (±1)
+    await assertElapsedInRange(page, 19, 21, 'D2: complete');
   });
 });
 

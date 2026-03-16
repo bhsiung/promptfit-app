@@ -1,0 +1,22 @@
+{
+  "title": "Multi-Set Unilateral Test",
+  "description": "Tests that sets>1 unilateral exercises interleave L/R per set (not all-L then all-R)",
+  "steps": [
+    {
+      "type": "work",
+      "exercise_id": "side_plank",
+      "duration_sec": 6,
+      "sets": 2,
+      "set_rest_sec": 2,
+      "rest_after_sec": 0
+    },
+    {
+      "type": "work",
+      "exercise_id": "push_up",
+      "duration_sec": 4,
+      "sets": 1,
+      "set_rest_sec": 0,
+      "rest_after_sec": 0
+    }
+  ]
+}

@@ -28,6 +28,7 @@ import HowItWorksProto from './pages/HowItWorksProto';
 import WorkoutDetailProto from './pages/WorkoutDetailProto';
 import LibraryHeroProto from './pages/LibraryHeroProto';
 import SvgProto from './pages/SvgProto';
+import PlayPageDistanceProto from './pages/PlayPageDistanceProto';
 
 function Router() {
   // Check if #data= hash, ?data= query, or ?id= query is present to decide which page to show at /compile
@@ -54,6 +55,7 @@ function Router() {
       <Route path="/proto/demo1" component={WorkoutDetailProto} />
       <Route path="/proto/demo2" component={LibraryHeroProto} />
       <Route path="/proto/demo3" component={SvgProto} />
+      <Route path="/proto/demo4" component={PlayPageDistanceProto} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

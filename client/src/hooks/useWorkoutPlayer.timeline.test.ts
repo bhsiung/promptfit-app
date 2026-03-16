@@ -148,6 +148,65 @@ describe('computeElapsedBase — Workout C (2 sets, set_rest=2, rest_after=2)', 
   });
 });
 
+// ─── Bug regression: multi-set unilateral must interleave L/R per set ────────
+//
+// Before fix: expandUnilateralSteps produced 2 steps (L, R) both with sets=N,
+// causing the player to run ALL lefts first, then ALL rights.
+// After fix:  N set pairs produced — L1,R1,L2,R2,...,LN,RN each with sets=1.
+
+const workoutE_multiset: WorkoutPlan = {
+  title: 'Multi-set Unilateral',
+  description: '',
+  steps: [
+    // side_plank: sets=3, switching rest=2s (set_rest_sec), between-pair rest=4s (rest_after_sec)
+    { type: 'work', exercise_id: 'side_plank', duration_sec: 6, sets: 3, set_rest_sec: 2, rest_after_sec: 4 },
+    { type: 'work', exercise_id: 'push_up', duration_sec: 4, sets: 1, set_rest_sec: 0, rest_after_sec: 0 },
+  ],
+};
+
+describe('expandUnilateralSteps — multi-set unilateral (Bug: all-left then all-right)', () => {
+  const steps = expandUnilateralSteps(workoutE_multiset) as InternalStep[];
+
+  it('produces 2×sets L/R pairs + bilateral steps (7 total, not 3)', () => {
+    // side_plank sets=3 → 6 steps; push_up sets=1 → 1 step; total = 7
+    expect(steps).toHaveLength(7);
+  });
+
+  it('sides alternate L,R,L,R,L,R for the first 6 steps', () => {
+    const sides = steps.slice(0, 6).map(s => s._side);
+    expect(sides).toEqual(['left', 'right', 'left', 'right', 'left', 'right']);
+  });
+
+  it('each unilateral step has sets=1 (not sets=3)', () => {
+    for (const step of steps.slice(0, 6)) {
+      expect(step.sets).toBe(1);
+    }
+  });
+
+  it('Left steps get rest_after_sec = set_rest_sec (switching rest = 2s)', () => {
+    const leftSteps = steps.filter(s => s._side === 'left');
+    for (const step of leftSteps) {
+      expect(step.rest_after_sec).toBe(2);
+    }
+  });
+
+  it('Right steps get rest_after_sec = original rest_after_sec (between-pair rest = 4s)', () => {
+    const rightSteps = steps.filter(s => s._side === 'right');
+    for (const step of rightSteps) {
+      expect(step.rest_after_sec).toBe(4);
+    }
+  });
+
+  it('sets=1 unilateral (workoutD) is unchanged — Left rest=0 (set_rest_sec=0)', () => {
+    const dSteps = expandUnilateralSteps(workoutD) as InternalStep[];
+    expect(dSteps).toHaveLength(3); // L, R, push_up
+    expect(dSteps[0]._side).toBe('left');
+    expect(dSteps[0].rest_after_sec).toBe(0); // set_rest_sec=0
+    expect(dSteps[1]._side).toBe('right');
+    expect(dSteps[1].rest_after_sec).toBe(0); // rest_after_sec=0
+  });
+});
+
 describe('computeElapsedBase — Workout D (unilateral, no rest)', () => {
   const steps = expandUnilateralSteps(workoutD) as InternalStep[];
   // Expanded: side_plank-Left(3) → side_plank-Right(3) → push_up(4) = 10s total

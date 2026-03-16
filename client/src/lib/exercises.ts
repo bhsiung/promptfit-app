@@ -87,7 +87,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Step back, lower until both knees bend, push through front foot to return.',
     primary_muscles: ['Glutes', 'Quads'], secondary_muscles: ['Core', 'Adductors'],
     equipment: ['Bodyweight', 'Dumbbell', 'Kettlebell'], pro_tips: ['Keep front shin relatively vertical if knees feel cranky.'],
-    hasAnimation: false,
+    hasAnimation: true,
     unilateral: true,
   },
   {

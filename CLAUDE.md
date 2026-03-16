@@ -19,7 +19,8 @@ The `/proto` route hosts long-lived design prototype pages for component explora
 | `/proto/demo1` | `client/src/pages/WorkoutDetailProto.tsx` | Workout detail hero image variants — A: full-bleed, B: editorial split, C: cinematic overlay |
 | `/proto/demo2` | `client/src/pages/LibraryHeroProto.tsx` | Library page hero variants — A: slim banner, B: full overlay with search, C: asymmetric split |
 | `/proto/demo3` | `client/src/pages/SvgProto.tsx` | SVG vs PNG — vtracer raster→vector comparison for 2 exercises |
-| *(next)* | — | Use `/proto/demo4` for the next new proto |
+| `/proto/demo4` | `client/src/pages/PlayPageDistanceProto.tsx` | Play page distance-readability redesign — A: dark mode, B: split layout, C: minimal card stack |
+| *(next)* | — | Use `/proto/demo5` for the next new proto |
 
 ### Adding a new proto page
 

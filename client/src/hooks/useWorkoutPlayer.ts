@@ -44,12 +44,16 @@ export interface InternalStep extends WorkoutStep {
 // ─── Unilateral expansion ────────────────────────────────────────────────────
 
 /**
- * Expand unilateral steps into left + right halves.
- * Each half gets:
- *   - duration_sec = Math.ceil(original / 2) for left, Math.floor(original / 2) for right
- *   - reps = Math.ceil(original / 2) for left, Math.floor(original / 2) for right (if set)
- *   - rest_after_sec = 0 for left (no rest between sides), original value for right
- *   - sets, set_rest_sec unchanged (each side does the same number of sets)
+ * Expand unilateral steps into interleaved left/right pairs, one pair per set.
+ *
+ * For a step with sets=N, produces 2×N internal steps: L1,R1,L2,R2,...,LN,RN.
+ * Each step has sets=1 so the player advances step-by-step without looping.
+ *
+ * Rest semantics:
+ *   - Left  → rest_after_sec = set_rest_sec  (switching rest before flipping sides)
+ *   - Right → rest_after_sec = rest_after_sec (between-pair rest, same for all including last)
+ *
+ * For sets=1 this is identical to the old behaviour (set_rest_sec is typically 0).
  */
 export function expandUnilateralSteps(plan: WorkoutPlan): InternalStep[] {
   const result: InternalStep[] = [];
@@ -69,25 +73,28 @@ export function expandUnilateralSteps(plan: WorkoutPlan): InternalStep[] {
     const halfRepsLeft = step.reps !== undefined ? Math.ceil(step.reps / 2) : undefined;
     const halfRepsRight = step.reps !== undefined ? Math.floor(step.reps / 2) : undefined;
 
-    const leftStep: InternalStep = {
-      ...step,
-      duration_sec: halfDurLeft,
-      reps: halfRepsLeft,
-      rest_after_sec: 0, // no rest between left and right
-      _side: 'left',
-      _displayName: `${baseName} - Left`,
-    };
-
-    const rightStep: InternalStep = {
-      ...step,
-      duration_sec: halfDurRight,
-      reps: halfRepsRight,
-      rest_after_sec: step.rest_after_sec, // original rest after right side
-      _side: 'right',
-      _displayName: `${baseName} - Right`,
-    };
-
-    result.push(leftStep, rightStep);
+    for (let i = 0; i < step.sets; i++) {
+      result.push({
+        ...step,
+        sets: 1,
+        set_rest_sec: 0,
+        duration_sec: halfDurLeft,
+        reps: halfRepsLeft,
+        rest_after_sec: step.set_rest_sec, // switching rest L→R
+        _side: 'left',
+        _displayName: `${baseName} - Left`,
+      });
+      result.push({
+        ...step,
+        sets: 1,
+        set_rest_sec: 0,
+        duration_sec: halfDurRight,
+        reps: halfRepsRight,
+        rest_after_sec: step.rest_after_sec, // between-pair rest (and after-exercise for last pair)
+        _side: 'right',
+        _displayName: `${baseName} - Right`,
+      });
+    }
   }
 
   return result;
