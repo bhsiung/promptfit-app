@@ -45,12 +45,12 @@ describe('getExerciseHeroImage', () => {
     expect(getExerciseHeroImage('reverse_lunge')).toBe('/exercise-reverse-lunge-hero.jpg');
   });
 
-  it('returns the fallback for bodyweight_squat (no hero yet)', () => {
-    expect(getExerciseHeroImage('bodyweight_squat')).toBe(HERO_FALLBACK);
+  it('returns the specific hero path for bodyweight_squat', () => {
+    expect(getExerciseHeroImage('bodyweight_squat')).toBe('/exercise-bodyweight-squat-hero.jpg');
   });
 
-  it('returns the fallback for push_up (no hero yet)', () => {
-    expect(getExerciseHeroImage('push_up')).toBe(HERO_FALLBACK);
+  it('returns the specific hero path for push_up', () => {
+    expect(getExerciseHeroImage('push_up')).toBe('/exercise-push-up-hero.jpg');
   });
 
   it('returns the fallback for any unknown exercise id', () => {

@@ -28,6 +28,7 @@ import { announceCountdown, announceCongrats, announceExercise, announceGetReady
 import type { WorkoutPlan, WorkoutStep } from '@/lib/workoutSchema';
 import { getExercise } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
+import { prefetchWorkoutAssets } from '@/lib/prefetch';
 
 // ─── Internal step type (extends WorkoutStep with runtime-only side field) ───
 
@@ -229,6 +230,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
 
   useEffect(() => {
     stepsRef.current = expandedSteps;
+    if (expandedSteps.length > 0) prefetchWorkoutAssets(expandedSteps);
   }, [plan]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Keep stateRef in sync with state for synchronous reads
