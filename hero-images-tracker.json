@@ -494,312 +494,312 @@
       "name": "Side Plank",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-side-plank-hero.jpg"
     },
     {
       "exercise_id": "hollow_hold",
       "name": "Hollow Hold",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-hollow-hold-hero.jpg"
     },
     {
       "exercise_id": "dead_bug",
       "name": "Dead Bug",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-dead-bug-hero.jpg"
     },
     {
       "exercise_id": "hanging_leg_raise",
       "name": "Hanging Leg Raise",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-hanging-leg-raise-hero.jpg"
     },
     {
       "exercise_id": "hanging_knee_raise",
       "name": "Hanging Knee Raise",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-hanging-knee-raise-hero.jpg"
     },
     {
       "exercise_id": "lying_leg_raise",
       "name": "Lying Leg Raise",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-lying-leg-raise-hero.jpg"
     },
     {
       "exercise_id": "reverse_crunch",
       "name": "Reverse Crunch",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-reverse-crunch-hero.jpg"
     },
     {
       "exercise_id": "russian_twist",
       "name": "Russian Twist",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-russian-twist-hero.jpg"
     },
     {
       "exercise_id": "bicycle_crunch",
       "name": "Bicycle Crunch",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-bicycle-crunch-hero.jpg"
     },
     {
       "exercise_id": "mountain_climber",
       "name": "Mountain Climber",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-mountain-climber-hero.jpg"
     },
     {
       "exercise_id": "v_up",
       "name": "V-Up",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-v-up-hero.jpg"
     },
     {
       "exercise_id": "toe_touch_crunch",
       "name": "Toe-Touch Crunch",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-toe-touch-crunch-hero.jpg"
     },
     {
       "exercise_id": "flutter_kick",
       "name": "Flutter Kick",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-flutter-kick-hero.jpg"
     },
     {
       "exercise_id": "ab_rollout",
       "name": "Ab Rollout",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-ab-rollout-hero.jpg"
     },
     {
       "exercise_id": "cable_crunch",
       "name": "Cable Crunch",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-cable-crunch-hero.jpg"
     },
     {
       "exercise_id": "bird_dog",
       "name": "Bird Dog",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-bird-dog-hero.jpg"
     },
     {
       "exercise_id": "superman_hold",
       "name": "Superman Hold",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-superman-hold-hero.jpg"
     },
     {
       "exercise_id": "side_plank_reach",
       "name": "Side Plank Reach",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-side-plank-reach-hero.jpg"
     },
     {
       "exercise_id": "woodchopper",
       "name": "Woodchopper",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-woodchopper-hero.jpg"
     },
     {
       "exercise_id": "burpee",
       "name": "Burpee",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-burpee-hero.jpg"
     },
     {
       "exercise_id": "squat_jump",
       "name": "Squat Jump",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-squat-jump-hero.jpg"
     },
     {
       "exercise_id": "lunge_jump",
       "name": "Jump Lunge",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-lunge-jump-hero.jpg"
     },
     {
       "exercise_id": "skater_jump",
       "name": "Skater Jump",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-skater-jump-hero.jpg"
     },
     {
       "exercise_id": "box_jump",
       "name": "Box Jump",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-box-jump-hero.jpg"
     },
     {
       "exercise_id": "high_knees",
       "name": "High Knees",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-high-knees-hero.jpg"
     },
     {
       "exercise_id": "butt_kicks",
       "name": "Butt Kicks",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-butt-kicks-hero.jpg"
     },
     {
       "exercise_id": "battle_rope_wave",
       "name": "Battle Rope Waves",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-battle-rope-wave-hero.jpg"
     },
     {
       "exercise_id": "kb_clean",
       "name": "Kettlebell Clean",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-kb-clean-hero.jpg"
     },
     {
       "exercise_id": "kb_snatch",
       "name": "Kettlebell Snatch",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-kb-snatch-hero.jpg"
     },
     {
       "exercise_id": "db_thruster",
       "name": "Dumbbell Thruster",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-db-thruster-hero.jpg"
     },
     {
       "exercise_id": "clean_and_press",
       "name": "Clean and Press",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-clean-and-press-hero.jpg"
     },
     {
       "exercise_id": "farmer_carry",
       "name": "Farmer Carry",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-farmer-carry-hero.jpg"
     },
     {
       "exercise_id": "suitcase_carry",
       "name": "Suitcase Carry",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-suitcase-carry-hero.jpg"
     },
     {
       "exercise_id": "bear_crawl",
       "name": "Bear Crawl",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-bear-crawl-hero.jpg"
     },
     {
       "exercise_id": "crab_walk",
       "name": "Crab Walk",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-crab-walk-hero.jpg"
     },
     {
       "exercise_id": "sled_push",
       "name": "Sled Push",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-sled-push-hero.jpg"
     },
     {
       "exercise_id": "sled_pull",
       "name": "Sled Pull",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-sled-pull-hero.jpg"
     },
     {
       "exercise_id": "rowing_machine",
       "name": "Rowing Machine",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-rowing-machine-hero.jpg"
     },
     {
       "exercise_id": "jump_rope",
       "name": "Jump Rope",
       "category": "conditioning",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-jump-rope-hero.jpg"
     }
   ]
 }
