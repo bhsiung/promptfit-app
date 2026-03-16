@@ -17,6 +17,7 @@
 ## Features Backlog
 - [ ] Generate remaining ~98 exercise animations via Replicate flux-kontext-pro
 - [ ] Voice TTS upgrade (OpenAI TTS or ElevenLabs)
+- [ ] PRD4: SVG animation pipeline — integrate vtracer into deploy-exercise skill; proto at /proto/demo3; vtracer chosen over autotrace; blocked on visual quality (output not smooth enough for production yet)
 - [x] Single-sided exercise support (left/right separate sets)
 - [x] GPT Custom Action OpenAPI spec
 

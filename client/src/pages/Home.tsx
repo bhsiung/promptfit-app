@@ -91,6 +91,10 @@ const CSS = `
     .home-cta-btns a {
       text-align: center; justify-content: center;
     }
+    .home-browse-btn {
+      color: #2C2018 !important;
+      border-color: #2C2018 !important;
+    }
   }
 
   @media (min-width: 761px) and (max-width: 1024px) {
@@ -175,6 +179,7 @@ export default function Home() {
             </a>
             <a
               href="/library"
+              className="home-browse-btn"
               style={{
                 background: 'transparent', color: '#8B6F47',
                 border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
