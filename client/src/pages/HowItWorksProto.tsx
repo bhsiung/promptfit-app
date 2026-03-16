@@ -93,17 +93,42 @@ function PhoneShell({ children }: { children: React.ReactNode }) {
 }
 
 /** Screenshot frame — steps 1 & 2 */
-function ScreenshotFrame({ src, alt }: { src: string; alt: string }) {
+function ScreenshotFrame({ src, alt, highlight }: {
+  src: string; alt: string;
+  highlight?: { top: number; left: number; width: number; height: number; label?: string };
+}) {
   return (
     <PhoneShell>
-      <img
-        src={`${src}@1x.png`}
-        srcSet={`${src}@1x.png 1x, ${src}@2x.png 2x`}
-        alt={alt}
-        width={FRAME_W}
-        height={FRAME_H}
-        style={{ width: '100%', display: 'block' }}
-      />
+      <div style={{ position: 'relative', lineHeight: 0 }}>
+        <img
+          src={`${src}@1x.png`}
+          srcSet={`${src}@1x.png 1x, ${src}@2x.png 2x`}
+          alt={alt}
+          width={FRAME_W}
+          height={FRAME_H}
+          style={{ width: '100%', display: 'block' }}
+        />
+        {highlight && (
+          <div style={{
+            position: 'absolute',
+            top: highlight.top, left: highlight.left,
+            width: highlight.width, height: highlight.height,
+            borderRadius: 6,
+            border: '2px solid #C04A35',
+            boxShadow: '0 0 0 3px rgba(192,74,53,0.25)',
+            pointerEvents: 'none',
+          }}>
+            {highlight.label && (
+              <span style={{
+                position: 'absolute', top: -10, right: 0,
+                fontFamily: "'Outfit', sans-serif", fontSize: 9,
+                fontWeight: 600, color: '#C04A35', whiteSpace: 'nowrap',
+                letterSpacing: '0.05em', textTransform: 'uppercase',
+              }}>{highlight.label}</span>
+            )}
+          </div>
+        )}
+      </div>
     </PhoneShell>
   );
 }
@@ -345,7 +370,7 @@ const STEPS = [
   {
     n: '02', label: 'GPT builds the plan',
     caption: 'ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.',
-    visual: <ScreenshotFrame src="/hiw-step2-reply" alt="ChatGPT responding with workout plan and start link" />,
+    visual: <ScreenshotFrame src="/hiw-step2-reply" alt="ChatGPT responding with workout plan and start link" highlight={{ top: 301, left: 5, width: 162, height: 22, label: 'Tap to open' }} />,
   },
   {
     n: '03', label: 'Review the workout',
