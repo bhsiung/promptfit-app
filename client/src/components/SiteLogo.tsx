@@ -12,7 +12,7 @@ interface SiteLogoProps {
   className?: string;
 }
 
-export default function SiteLogo({ size: _size = 44, showWordmark = true, className }: SiteLogoProps) {
+export default function SiteLogo({ size = 44, showWordmark = true, className }: SiteLogoProps) {
   return (
     <Link href="/">
       <a
@@ -22,6 +22,7 @@ export default function SiteLogo({ size: _size = 44, showWordmark = true, classN
         )}
         aria-label="PromptFit — go to home"
       >
+        <img src="/logo.svg" alt="" width={size * 0.5} height={size * 0.44} style={{ display: 'block' }} />
         {showWordmark && (
           <span style={{ display: 'flex', alignItems: 'baseline', gap: 0 }}>
             <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 20, color: '#2C2018', lineHeight: 1 }}>Prompt</span>
