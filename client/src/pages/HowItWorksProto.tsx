@@ -1,10 +1,11 @@
 /**
- * HowItWorksProto — Step-by-step "How it works" section with real phone screenshots
- * Prototype for embedding into the home page
+ * HowItWorksProto — Step-by-step "How it works" section
+ * Steps 1-2: real phone screenshots (ChatGPT UI)
+ * Steps 3-4: live iframes of our actual app pages (auto-updates with UI changes)
  * Route: /proto/how-it-works
  */
 
-import React from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 // ─── Responsive styles ────────────────────────────────────────────────────────
 
@@ -60,40 +61,78 @@ const CSS = `
   }
 `;
 
-// ─── Phone frame with real screenshot ─────────────────────────────────────────
+// ─── Phone frame ──────────────────────────────────────────────────────────────
 
-function PhoneFrame({ src, alt }: { src: string; alt: string }) {
-  const src1x = src.replace('.png', '@1x.png');
-  const src2x = src.replace('.png', '@2x.png');
+const FRAME_W = 224;
+const FRAME_H = 485;
+
+function PhoneShell({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
-      width: '100%', maxWidth: 240, margin: '0 auto',
+      width: FRAME_W, margin: '0 auto',
       borderRadius: 36, border: '8px solid #1a1a1a',
       boxShadow: '0 24px 64px rgba(0,0,0,0.22), inset 0 0 0 1px rgba(255,255,255,0.06)',
       overflow: 'hidden', background: '#1a1a1a',
-      position: 'relative',
     }}>
-      {/* Notch */}
-      <div style={{
-        position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
-        width: 80, height: 22, background: '#1a1a1a', borderRadius: '0 0 14px 14px',
-        zIndex: 2,
-      }} />
-      <img
-        src={src1x}
-        srcSet={`${src1x} 1x, ${src2x} 2x`}
-        alt={alt}
-        width={240}
-        style={{ width: '100%', display: 'block', aspectRatio: '9/19.5', objectFit: 'cover', objectPosition: 'top' }}
-      />
+      {children}
     </div>
+  );
+}
+
+/** Screenshot frame — steps 1 & 2 */
+function ScreenshotFrame({ src, alt }: { src: string; alt: string }) {
+  return (
+    <PhoneShell>
+      <img
+        src={`${src}@1x.png`}
+        srcSet={`${src}@1x.png 1x, ${src}@2x.png 2x`}
+        alt={alt}
+        width={FRAME_W}
+        height={FRAME_H}
+        style={{ width: '100%', display: 'block' }}
+      />
+    </PhoneShell>
+  );
+}
+
+/** Live iframe frame — steps 3 & 4 */
+function LiveFrame({ url, label }: { url: string | null; label: string }) {
+  const PHONE_W = 390;
+  const scale = FRAME_W / PHONE_W;
+  const iframeH = Math.ceil(FRAME_H / scale);
+
+  return (
+    <PhoneShell>
+      <div style={{ width: FRAME_W, height: FRAME_H, overflow: 'hidden', position: 'relative', background: '#F9F5EE' }}>
+        {url ? (
+          <iframe
+            src={url}
+            title={label}
+            style={{
+              width: PHONE_W,
+              height: iframeH,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+              border: 'none',
+              pointerEvents: 'none',
+            }}
+          />
+        ) : (
+          <div style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            height: '100%',
+            fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878',
+          }}>Loading…</div>
+        )}
+      </div>
+    </PhoneShell>
   );
 }
 
 // ─── Layout helpers ───────────────────────────────────────────────────────────
 
-function StepRow({ n, label, caption, flip, src, alt }: {
-  n: string; label: string; caption: string; flip: boolean; src: string; alt: string;
+function StepRow({ n, label, caption, flip, visual }: {
+  n: string; label: string; caption: string; flip: boolean; visual: React.ReactNode;
 }) {
   return (
     <div className={`hiw-step-row${flip ? ' hiw-step-row--flip' : ''}`}>
@@ -116,7 +155,7 @@ function StepRow({ n, label, caption, flip, src, alt }: {
         }}>{caption}</p>
       </div>
       <div className="hiw-step-visual" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <PhoneFrame src={src} alt={alt} />
+        {visual}
       </div>
     </div>
   );
@@ -126,59 +165,78 @@ function Connector() {
   return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 40, gap: 8 }}>
       <div style={{ width: 1, height: 40, background: 'linear-gradient(to bottom, transparent, #DDD0BA, transparent)' }} />
-      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#C4A882', letterSpacing: '0.1em' }}>↓</div>
+      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#C4A882' }}>↓</div>
     </div>
   );
 }
 
-// ─── Steps data ───────────────────────────────────────────────────────────────
-
-const STEPS = [
-  {
-    n: '01',
-    label: 'Ask ChatGPT',
-    caption: 'Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That\'s expected — we only receive your workout description, nothing personal.',
-    src: '/hiw-step1-prompt.png',
-    alt: 'Typing a workout request into ChatGPT',
-  },
-  {
-    n: '02',
-    label: 'GPT builds the plan',
-    caption: 'ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.',
-    src: '/hiw-step2-reply.png',
-    alt: 'ChatGPT responding with workout plan and start link',
-  },
-  {
-    n: '03',
-    label: 'Review the workout',
-    caption: 'See every exercise, set, and duration at a glance. Then hit Start Workout when you\'re ready.',
-    src: '/hiw-step3-plan.png',
-    alt: 'PromptFit showing the generated workout plan',
-  },
-  {
-    n: '04',
-    label: 'Move',
-    caption: 'Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.',
-    src: '/hiw-step4-player.png',
-    alt: 'PromptFit player running a High Knees exercise',
-  },
-];
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+const DEMO_PLAN = {
+  title: '30-Min Kettlebell + Dumbbell Leg Builder',
+  steps: [
+    { type: 'work', exercise_id: 'high_knees',       duration_sec: 60, sets: 1, set_rest_sec: 0,  rest_after_sec: 10 },
+    { type: 'work', exercise_id: 'bodyweight_squat', duration_sec: 45, sets: 1, set_rest_sec: 0,  rest_after_sec: 10 },
+    { type: 'work', exercise_id: 'goblet_squat',     duration_sec: 45, sets: 3, set_rest_sec: 30, rest_after_sec: 60 },
+    { type: 'work', exercise_id: 'db_rdl',           duration_sec: 45, sets: 3, set_rest_sec: 30, rest_after_sec: 60 },
+    { type: 'work', exercise_id: 'reverse_lunge',    duration_sec: 60, sets: 3, set_rest_sec: 30, rest_after_sec: 60 },
+    { type: 'work', exercise_id: 'kb_swing',         duration_sec: 40, sets: 4, set_rest_sec: 20, rest_after_sec: 0  },
+  ],
+};
+
 export default function HowItWorksProto() {
+  const [planUrl, setPlanUrl] = useState<string | null>(null);
+  const fetched = useRef(false);
+
+  useEffect(() => {
+    if (fetched.current) return;
+    fetched.current = true;
+    fetch('/api/get-plan-id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(DEMO_PLAN),
+    })
+      .then(r => r.json())
+      .then(({ id }) => setPlanUrl(`/play?id=${encodeURIComponent(id)}`))
+      .catch(() => {});
+  }, []);
+
+  const steps: Array<{ n: string; label: string; caption: string; visual: React.ReactNode }> = [
+    {
+      n: '01',
+      label: 'Ask ChatGPT',
+      caption: 'Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That\'s expected — we only receive your workout description, nothing personal.',
+      visual: <ScreenshotFrame src="/hiw-step1-prompt" alt="Typing a workout request into ChatGPT" />,
+    },
+    {
+      n: '02',
+      label: 'GPT builds the plan',
+      caption: 'ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.',
+      visual: <ScreenshotFrame src="/hiw-step2-reply" alt="ChatGPT responding with workout plan and start link" />,
+    },
+    {
+      n: '03',
+      label: 'Review the workout',
+      caption: 'See every exercise, set, and duration at a glance. Then hit Start Workout when you\'re ready.',
+      visual: <LiveFrame url={planUrl} label="PromptFit workout plan" />,
+    },
+    {
+      n: '04',
+      label: 'Move',
+      caption: 'Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.',
+      visual: <LiveFrame url="/exercise/high_knees" label="PromptFit exercise player" />,
+    },
+  ];
+
   return (
     <div style={{ background: '#F9F5EE', minHeight: '100vh', fontFamily: "'Outfit', sans-serif" }}>
       <style>{CSS}</style>
 
       {/* Proto header */}
-      <div style={{
-        background: '#2C2018', padding: '10px 32px',
-        display: 'flex', alignItems: 'center', gap: 12,
-      }}>
+      <div style={{ background: '#2C2018', padding: '10px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <span style={{ color: '#C4A882', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Proto</span>
         <span style={{ color: '#6B5035', fontSize: 11 }}>·</span>
-        <span style={{ color: '#F9F5EE', fontSize: 11 }}>How It Works — Real phone screenshots</span>
+        <span style={{ color: '#F9F5EE', fontSize: 11 }}>How It Works — Screenshots + Live renders</span>
       </div>
 
       <div className="hiw-wrap">
@@ -205,11 +263,11 @@ export default function HowItWorksProto() {
 
         {/* Variant A — alternating rows */}
         <div className="hiw-steps">
-          {STEPS.map((s, i) => (
-            <React.Fragment key={s.n}>
+          {steps.map((s, i) => (
+            <div key={s.n}>
               {i > 0 && <Connector />}
               <StepRow {...s} flip={i % 2 === 1} />
-            </React.Fragment>
+            </div>
           ))}
         </div>
 
@@ -221,14 +279,12 @@ export default function HowItWorksProto() {
           }}>Variant B — horizontal compact</p>
 
           <div className="hiw-b-grid">
-            {STEPS.map((s) => (
+            {steps.map((s) => (
               <div key={s.n} style={{
                 background: '#FDFAF5', border: '1px solid #DDD0BA',
                 borderRadius: 20, overflow: 'hidden',
               }}>
-                <div style={{ padding: '20px 20px 0', background: '#F3EDE3' }}>
-                  <PhoneFrame src={s.src} alt={s.alt} />
-                </div>
+                <div style={{ padding: '20px 20px 0', background: '#F3EDE3' }}>{s.visual}</div>
                 <div style={{ padding: '16px 20px 20px' }}>
                   <div style={{
                     fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.2em',
