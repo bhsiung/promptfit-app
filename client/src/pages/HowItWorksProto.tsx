@@ -63,6 +63,8 @@ const CSS = `
 // ─── Phone frame with real screenshot ─────────────────────────────────────────
 
 function PhoneFrame({ src, alt }: { src: string; alt: string }) {
+  const src1x = src.replace('.png', '@1x.png');
+  const src2x = src.replace('.png', '@2x.png');
   return (
     <div style={{
       width: '100%', maxWidth: 240, margin: '0 auto',
@@ -78,8 +80,10 @@ function PhoneFrame({ src, alt }: { src: string; alt: string }) {
         zIndex: 2,
       }} />
       <img
-        src={src}
+        src={src1x}
+        srcSet={`${src1x} 1x, ${src2x} 2x`}
         alt={alt}
+        width={240}
         style={{ width: '100%', display: 'block', aspectRatio: '9/19.5', objectFit: 'cover', objectPosition: 'top' }}
       />
     </div>
@@ -133,7 +137,7 @@ const STEPS = [
   {
     n: '01',
     label: 'Ask ChatGPT',
-    caption: 'Tell ChatGPT what you want — muscles, duration, equipment, intensity. Just describe it like a conversation.',
+    caption: 'Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That\'s expected — we only receive your workout description, nothing personal.',
     src: '/hiw-step1-prompt.png',
     alt: 'Typing a workout request into ChatGPT',
   },
