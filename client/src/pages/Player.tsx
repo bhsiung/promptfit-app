@@ -2,7 +2,7 @@
  * WorkoutPlayer — Main workout playback page
  * Design: Luminous Minimal — Apple Fitness+ inspired
  * Layout: h-screen overflow-hidden — everything fits in one viewport, no scroll
- *   Header (fixed height) → WorkoutProgressBar → StepProgressBar → Animation → InfoCard
+ *   Header (fixed height) → WorkoutProgressBar → Animation → InfoCard
  *
  * Data sources (priority order):
  *   1. ?id=<planId>  → fetch from /api/get-plan/:id (Redis)
@@ -16,7 +16,6 @@ import { parseWorkoutFromUrl, validateWorkoutPlan, WorkoutPlan } from '@/lib/wor
 import { useWorkoutPlayer, START_COUNTDOWN_SEC } from '@/hooks/useWorkoutPlayer';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
-import { StepProgressBar } from '@/components/workout/StepProgressBar';
 import { ExerciseInfoCard } from '@/components/workout/ExerciseInfoCard';
 import { CompletionScreen } from '@/components/workout/CompletionScreen';
 import { VoicePicker, MuteButton } from '@/components/workout/VoicePicker';
@@ -309,13 +308,6 @@ export default function Player() {
         </div>
       </div>
 
-      {/* Step progress bar */}
-      <div className="flex-none px-5 pb-3">
-        <StepProgressBar
-          currentStep={state.currentStepIndex}
-          totalSteps={totalSteps}
-        />
-      </div>
 
       {/* Main content: animation + info card, fills remaining viewport exactly */}
       <div className="flex-1 min-h-0 flex flex-col px-5 py-3">
