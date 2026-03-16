@@ -21,6 +21,7 @@ export const HERO_FALLBACK = '/exercise-reverse-lunge-hero.jpg';
 export const HERO_IMAGE_MAP: Record<string, string> = {
 
 
+
   reverse_lunge: '/exercise-reverse-lunge-hero.jpg',
   bodyweight_squat: '/exercise-bodyweight-squat-hero.jpg',
   goblet_squat: '/exercise-goblet-squat-hero.jpg',
@@ -62,6 +63,26 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   overhead_tricep_extension: '/exercise-overhead-tricep-extension-hero.jpg',
   close_grip_press: '/exercise-close-grip-press-hero.jpg',
   pull_up: '/exercise-pull-up-hero.jpg',
+  chin_up: '/exercise-chin-up-hero.jpg',
+  neutral_grip_pull_up: '/exercise-neutral-grip-pull-up-hero.jpg',
+  assisted_pull_up: '/exercise-assisted-pull-up-hero.jpg',
+  inverted_row: '/exercise-inverted-row-hero.jpg',
+  db_row: '/exercise-db-row-hero.jpg',
+  single_arm_db_row: '/exercise-single-arm-db-row-hero.jpg',
+  renegade_row: '/exercise-renegade-row-hero.jpg',
+  face_pull: '/exercise-face-pull-hero.jpg',
+  rear_delt_raise: '/exercise-rear-delt-raise-hero.jpg',
+  hammer_curl: '/exercise-hammer-curl-hero.jpg',
+  bicep_curl: '/exercise-bicep-curl-hero.jpg',
+  concentration_curl: '/exercise-concentration-curl-hero.jpg',
+  preacher_curl: '/exercise-preacher-curl-hero.jpg',
+  upright_row: '/exercise-upright-row-hero.jpg',
+  lat_pulldown: '/exercise-lat-pulldown-hero.jpg',
+  band_pull_apart: '/exercise-band-pull-apart-hero.jpg',
+  dead_hang: '/exercise-dead-hang-hero.jpg',
+  scapular_pull_up: '/exercise-scapular-pull-up-hero.jpg',
+  high_row: '/exercise-high-row-hero.jpg',
+  plank: '/exercise-plank-hero.jpg',
 };
 
 /** Returns the hero image path for an exercise, falling back to HERO_FALLBACK. */

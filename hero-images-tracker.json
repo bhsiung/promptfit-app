@@ -334,160 +334,160 @@
       "name": "Chin-Up",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-chin-up-hero.jpg"
     },
     {
       "exercise_id": "neutral_grip_pull_up",
       "name": "Neutral Grip Pull-Up",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-neutral-grip-pull-up-hero.jpg"
     },
     {
       "exercise_id": "assisted_pull_up",
       "name": "Assisted Pull-Up",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-assisted-pull-up-hero.jpg"
     },
     {
       "exercise_id": "inverted_row",
       "name": "Inverted Row",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-inverted-row-hero.jpg"
     },
     {
       "exercise_id": "db_row",
       "name": "Dumbbell Row",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-db-row-hero.jpg"
     },
     {
       "exercise_id": "single_arm_db_row",
       "name": "Single-Arm DB Row",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-single-arm-db-row-hero.jpg"
     },
     {
       "exercise_id": "renegade_row",
       "name": "Renegade Row",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-renegade-row-hero.jpg"
     },
     {
       "exercise_id": "face_pull",
       "name": "Face Pull",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-face-pull-hero.jpg"
     },
     {
       "exercise_id": "rear_delt_raise",
       "name": "Rear Delt Raise",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-rear-delt-raise-hero.jpg"
     },
     {
       "exercise_id": "hammer_curl",
       "name": "Hammer Curl",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-hammer-curl-hero.jpg"
     },
     {
       "exercise_id": "bicep_curl",
       "name": "Bicep Curl",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-bicep-curl-hero.jpg"
     },
     {
       "exercise_id": "concentration_curl",
       "name": "Concentration Curl",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-concentration-curl-hero.jpg"
     },
     {
       "exercise_id": "preacher_curl",
       "name": "Preacher Curl",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-preacher-curl-hero.jpg"
     },
     {
       "exercise_id": "upright_row",
       "name": "Upright Row",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-upright-row-hero.jpg"
     },
     {
       "exercise_id": "lat_pulldown",
       "name": "Lat Pulldown",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-lat-pulldown-hero.jpg"
     },
     {
       "exercise_id": "band_pull_apart",
       "name": "Band Pull Apart",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-band-pull-apart-hero.jpg"
     },
     {
       "exercise_id": "dead_hang",
       "name": "Dead Hang",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-dead-hang-hero.jpg"
     },
     {
       "exercise_id": "scapular_pull_up",
       "name": "Scapular Pull-Up",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-scapular-pull-up-hero.jpg"
     },
     {
       "exercise_id": "high_row",
       "name": "High Row",
       "category": "pull",
       "character": "male",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-high-row-hero.jpg"
     },
     {
       "exercise_id": "plank",
       "name": "Plank",
       "category": "core",
       "character": "female",
-      "hero_status": "missing",
-      "hero_path": null
+      "hero_status": "done",
+      "hero_path": "/exercise-plank-hero.jpg"
     },
     {
       "exercise_id": "side_plank",
