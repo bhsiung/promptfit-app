@@ -99,7 +99,8 @@ function ScreenshotFrame({ src, alt }: { src: string; alt: string }) {
 function LiveFrame({ url, label }: { url: string | null; label: string }) {
   const PHONE_W = 390;
   const scale = FRAME_W / PHONE_W;
-  const iframeH = Math.ceil(FRAME_H / scale);
+  // Make iframe very tall so content never scrolls (scrollbar would shift content ~15px)
+  const IFRAME_H = 2400;
 
   return (
     <PhoneShell>
@@ -110,11 +111,12 @@ function LiveFrame({ url, label }: { url: string | null; label: string }) {
             title={label}
             style={{
               width: PHONE_W,
-              height: iframeH,
+              height: IFRAME_H,
               transform: `scale(${scale})`,
               transformOrigin: 'top left',
               border: 'none',
               pointerEvents: 'none',
+              display: 'block',
             }}
           />
         ) : (
@@ -224,7 +226,7 @@ export default function HowItWorksProto() {
       n: '04',
       label: 'Move',
       caption: 'Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.',
-      visual: <LiveFrame url="/exercise/high_knees" label="PromptFit exercise player" />,
+      visual: <LiveFrame url={planUrl} label="PromptFit workout player" />,
     },
   ];
 
