@@ -1,5 +1,5 @@
 /**
- * HowItWorksProto — Step-by-step "How it works" section with UI mockups
+ * HowItWorksProto — Step-by-step "How it works" section with real phone screenshots
  * Prototype for embedding into the home page
  * Route: /proto/how-it-works
  */
@@ -32,276 +32,64 @@ const CSS = `
   }
   .hiw-step-text--left  { padding: 0 40px 0 0; }
   .hiw-step-text--right { padding: 0 0 0 40px; }
-  /* flip: visual col-1, text col-2 */
   .hiw-step-row--flip .hiw-step-visual { order: -1; }
-  .hiw-variant-b-grid {
+  .hiw-b-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
   }
 
   @media (max-width: 760px) {
-    .hiw-wrap {
-      padding: 40px 24px 72px;
-    }
-    .hiw-steps {
-      gap: 48px;
-    }
+    .hiw-wrap { padding: 40px 24px 72px; }
+    .hiw-steps { gap: 48px; }
     .hiw-step-row {
       grid-template-columns: 1fr;
       gap: 28px;
     }
-    /* On mobile, text always first, visual always second */
     .hiw-step-text--left,
-    .hiw-step-text--right {
-      padding: 0;
-      order: 0;
-    }
-    .hiw-step-visual {
-      order: 1 !important;
-    }
-    .hiw-ghost-num {
-      font-size: 56px !important;
-      margin-bottom: -12px !important;
-    }
-    .hiw-variant-b-grid {
-      grid-template-columns: 1fr;
-    }
+    .hiw-step-text--right { padding: 0; order: 0; }
+    .hiw-step-visual { order: 1 !important; }
+    .hiw-ghost-num { font-size: 56px !important; margin-bottom: -12px !important; }
+    .hiw-b-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (min-width: 761px) and (max-width: 1024px) {
     .hiw-step-text--left  { padding: 0 24px 0 0; }
     .hiw-step-text--right { padding: 0 0 0 24px; }
-    .hiw-variant-b-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @keyframes typing-dot {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
-    30% { transform: translateY(-5px); opacity: 1; }
+    .hiw-b-grid { grid-template-columns: repeat(2, 1fr); }
   }
 `;
 
-// ─── Mockup components ────────────────────────────────────────────────────────
+// ─── Phone frame with real screenshot ─────────────────────────────────────────
 
-function ChatMockup() {
-  return (
-    <MockupShell title="ChatGPT">
-      <div style={{ display: 'flex', gap: 8, marginBottom: 14, opacity: 0.5 }}>
-        <Avatar bg="#7A9070" initials="G" />
-        <Bubble bg="#F3EDE3" color="#2C2018" maxWidth={200}>
-          Hey! I'm PromptFit. Describe the workout you want.
-        </Bubble>
-      </div>
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginBottom: 14 }}>
-        <Bubble bg="#2C2018" color="#F9F5EE" maxWidth={210}>
-          Give me a 20-min HIIT. No equipment, legs + core. Medium intensity.
-        </Bubble>
-        <Avatar bg="#B09878" initials="Y" />
-      </div>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <Avatar bg="#7A9070" initials="G" />
-        <div style={{
-          background: '#F3EDE3', borderRadius: '4px 12px 12px 12px',
-          padding: '10px 16px', display: 'flex', gap: 5, alignItems: 'center',
-        }}>
-          {[0, 1, 2].map(i => (
-            <div key={i} style={{
-              width: 7, height: 7, borderRadius: '50%', background: '#B09878',
-              animation: `typing-dot 1.2s ${i * 0.2}s ease-in-out infinite`,
-            }} />
-          ))}
-        </div>
-      </div>
-    </MockupShell>
-  );
-}
-
-function ReplyMockup() {
-  return (
-    <MockupShell title="ChatGPT">
-      <div style={{ display: 'flex', gap: 8, marginBottom: 14, opacity: 0.4 }}>
-        <Avatar bg="#B09878" initials="Y" />
-        <Bubble bg="#2C2018" color="#F9F5EE" maxWidth={180}>
-          Give me a 20-min HIIT. No equipment…
-        </Bubble>
-      </div>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <Avatar bg="#7A9070" initials="G" />
-        <div style={{ flex: 1 }}>
-          <Bubble bg="#F3EDE3" color="#2C2018" maxWidth="100%">
-            <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, lineHeight: 1.7 }}>
-              <p style={{ margin: '0 0 10px' }}>
-                Here's your 20-minute lower-body HIIT — 6 exercises, 40s on / 20s off:
-              </p>
-              <div style={{ fontWeight: 500, marginBottom: 8 }}>
-                Squat jump · Reverse lunge · Plank · Dead bug · Mountain climber · High knees
-              </div>
-              <div style={{
-                background: '#2C2018', borderRadius: 8, padding: '10px 14px',
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10,
-              }}>
-                <span style={{ color: '#F9F5EE', fontSize: 11, fontFamily: 'monospace' }}>
-                  promptfit.coach/play?id=…
-                </span>
-                <span style={{
-                  background: '#8B6F47', color: '#F9F5EE', borderRadius: 6,
-                  padding: '4px 10px', fontSize: 10, fontWeight: 600,
-                }}>Open ↗</span>
-              </div>
-            </div>
-          </Bubble>
-        </div>
-      </div>
-    </MockupShell>
-  );
-}
-
-function PlayerMockup() {
-  return (
-    <MockupShell title="PromptFit" chrome="phone">
-      <div style={{ padding: '0 4px' }}>
-        <div style={{ height: 3, background: '#DDD0BA', borderRadius: 2, marginBottom: 16, overflow: 'hidden' }}>
-          <div style={{ width: '38%', height: '100%', background: '#8B6F47', borderRadius: 2 }} />
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.15em', color: '#B09878', textTransform: 'uppercase' }}>
-            3 of 6 · Work
-          </span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#B09878' }}>8 min left</span>
-        </div>
-        <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 400, color: '#2C2018', marginBottom: 10 }}>
-          Dead Bug
-        </div>
-        <div style={{
-          width: '100%', aspectRatio: '4/3', background: '#F3EDE3',
-          borderRadius: 12, border: '1px solid #DDD0BA',
-          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-          marginBottom: 12, overflow: 'hidden', position: 'relative',
-        }}>
-          <StickFigure />
-          <div style={{
-            position: 'absolute', bottom: 8,
-            fontFamily: "'Outfit', sans-serif", fontSize: 9,
-            color: '#B09878', letterSpacing: '0.1em', textTransform: 'uppercase',
-          }}>↻ Live preview</div>
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
-          <svg width={60} height={60} viewBox="0 0 60 60">
-            <circle cx={30} cy={30} r={26} fill="none" stroke="#DDD0BA" strokeWidth={4} />
-            <circle cx={30} cy={30} r={26} fill="none" stroke="#8B6F47" strokeWidth={4}
-              strokeDasharray={`${2 * Math.PI * 26}`}
-              strokeDashoffset={`${2 * Math.PI * 26 * 0.55}`}
-              strokeLinecap="round" transform="rotate(-90 30 30)"
-            />
-            <text x={30} y={35} textAnchor="middle" fill="#2C2018"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 16 }}>18</text>
-          </svg>
-        </div>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
-          {['Core', 'Hip flexors', 'Spine'].map(m => (
-            <span key={m} style={{
-              fontFamily: "'Outfit', sans-serif", fontSize: 9,
-              border: '1px solid #B0C4A8', borderRadius: 6, padding: '2px 8px', color: '#7A9070',
-            }}>{m}</span>
-          ))}
-        </div>
-      </div>
-    </MockupShell>
-  );
-}
-
-// ─── Shared sub-components ────────────────────────────────────────────────────
-
-function MockupShell({ title, chrome = 'browser', children }: {
-  title: string;
-  chrome?: 'browser' | 'phone';
-  children: React.ReactNode;
-}) {
-  if (chrome === 'phone') {
-    return (
-      <div style={{
-        width: '100%', maxWidth: 280, margin: '0 auto',
-        background: '#FDFAF5', borderRadius: 28, border: '6px solid #2C2018',
-        overflow: 'hidden', boxShadow: '0 20px 60px rgba(44,32,24,0.18)',
-      }}>
-        <div style={{ background: '#2C2018', height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ width: 60, height: 8, background: '#3D3028', borderRadius: 4 }} />
-        </div>
-        <div style={{ background: '#F9F5EE', padding: '6px 16px 0', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#B09878' }}>9:41</span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#B09878' }}>●●●</span>
-        </div>
-        <div style={{ background: '#F9F5EE', padding: '8px 14px 16px' }}>{children}</div>
-      </div>
-    );
-  }
+function PhoneFrame({ src, alt }: { src: string; alt: string }) {
   return (
     <div style={{
-      width: '100%', background: '#FDFAF5', borderRadius: 16,
-      border: '1px solid #DDD0BA', overflow: 'hidden',
-      boxShadow: '0 12px 48px rgba(44,32,24,0.1)',
+      width: '100%', maxWidth: 240, margin: '0 auto',
+      borderRadius: 36, border: '8px solid #1a1a1a',
+      boxShadow: '0 24px 64px rgba(0,0,0,0.22), inset 0 0 0 1px rgba(255,255,255,0.06)',
+      overflow: 'hidden', background: '#1a1a1a',
+      position: 'relative',
     }}>
+      {/* Notch */}
       <div style={{
-        background: '#F3EDE3', padding: '10px 14px',
-        borderBottom: '1px solid #DDD0BA',
-        display: 'flex', alignItems: 'center', gap: 8,
-      }}>
-        <div style={{ display: 'flex', gap: 5 }}>
-          {['#C04A35', '#C4A882', '#7A9070'].map((c, i) => (
-            <div key={i} style={{ width: 9, height: 9, borderRadius: '50%', background: c }} />
-          ))}
-        </div>
-        <div style={{
-          flex: 1, background: '#FDFAF5', borderRadius: 6,
-          padding: '4px 10px', fontFamily: 'monospace', fontSize: 10, color: '#B09878',
-        }}>{title}</div>
-      </div>
-      <div style={{ padding: '16px 14px' }}>{children}</div>
+        position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
+        width: 80, height: 22, background: '#1a1a1a', borderRadius: '0 0 14px 14px',
+        zIndex: 2,
+      }} />
+      <img
+        src={src}
+        alt={alt}
+        style={{ width: '100%', display: 'block', aspectRatio: '9/19.5', objectFit: 'cover', objectPosition: 'top' }}
+      />
     </div>
-  );
-}
-
-function Avatar({ bg, initials }: { bg: string; initials: string }) {
-  return (
-    <div style={{
-      width: 26, height: 26, borderRadius: '50%', background: bg, flexShrink: 0,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#F9F5EE', fontWeight: 600,
-    }}>{initials}</div>
-  );
-}
-
-function Bubble({ bg, color, maxWidth, children }: {
-  bg: string; color: string; maxWidth: number | string; children: React.ReactNode;
-}) {
-  return (
-    <div style={{
-      background: bg, color, borderRadius: 12,
-      padding: '9px 12px', maxWidth,
-      fontFamily: "'Outfit', sans-serif", fontSize: 12, lineHeight: 1.6,
-    }}>{children}</div>
-  );
-}
-
-function StickFigure() {
-  return (
-    <svg width={80} height={100} viewBox="0 0 80 100" style={{ opacity: 0.4 }}>
-      <circle cx={40} cy={18} r={10} fill="none" stroke="#8B6F47" strokeWidth={2.5} />
-      <line x1={40} y1={28} x2={40} y2={58} stroke="#8B6F47" strokeWidth={2.5} strokeLinecap="round" />
-      <line x1={40} y1={35} x2={18} y2={50} stroke="#8B6F47" strokeWidth={2.5} strokeLinecap="round" />
-      <line x1={40} y1={35} x2={62} y2={28} stroke="#8B6F47" strokeWidth={2.5} strokeLinecap="round" />
-      <line x1={40} y1={58} x2={24} y2={80} stroke="#8B6F47" strokeWidth={2.5} strokeLinecap="round" />
-      <line x1={40} y1={58} x2={58} y2={72} stroke="#8B6F47" strokeWidth={2.5} strokeLinecap="round" />
-    </svg>
   );
 }
 
 // ─── Layout helpers ───────────────────────────────────────────────────────────
 
-function StepRow({ n, label, caption, flip, screen }: {
-  n: string; label: string; caption: string; flip: boolean; screen: React.ReactNode;
+function StepRow({ n, label, caption, flip, src, alt }: {
+  n: string; label: string; caption: string; flip: boolean; src: string; alt: string;
 }) {
   return (
     <div className={`hiw-step-row${flip ? ' hiw-step-row--flip' : ''}`}>
@@ -324,7 +112,7 @@ function StepRow({ n, label, caption, flip, screen }: {
         }}>{caption}</p>
       </div>
       <div className="hiw-step-visual" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        {screen}
+        <PhoneFrame src={src} alt={alt} />
       </div>
     </div>
   );
@@ -338,6 +126,39 @@ function Connector() {
     </div>
   );
 }
+
+// ─── Steps data ───────────────────────────────────────────────────────────────
+
+const STEPS = [
+  {
+    n: '01',
+    label: 'Ask ChatGPT',
+    caption: 'Tell ChatGPT what you want — muscles, duration, equipment, intensity. Just describe it like a conversation.',
+    src: '/hiw-step1-prompt.png',
+    alt: 'Typing a workout request into ChatGPT',
+  },
+  {
+    n: '02',
+    label: 'GPT builds the plan',
+    caption: 'ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.',
+    src: '/hiw-step2-reply.png',
+    alt: 'ChatGPT responding with workout plan and start link',
+  },
+  {
+    n: '03',
+    label: 'Review the workout',
+    caption: 'See every exercise, set, and duration at a glance. Then hit Start Workout when you\'re ready.',
+    src: '/hiw-step3-plan.png',
+    alt: 'PromptFit showing the generated workout plan',
+  },
+  {
+    n: '04',
+    label: 'Move',
+    caption: 'Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.',
+    src: '/hiw-step4-player.png',
+    alt: 'PromptFit player running a High Knees exercise',
+  },
+];
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -353,7 +174,7 @@ export default function HowItWorksProto() {
       }}>
         <span style={{ color: '#C4A882', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Proto</span>
         <span style={{ color: '#6B5035', fontSize: 11 }}>·</span>
-        <span style={{ color: '#F9F5EE', fontSize: 11 }}>How It Works — Screenshot mockups</span>
+        <span style={{ color: '#F9F5EE', fontSize: 11 }}>How It Works — Real phone screenshots</span>
       </div>
 
       <div className="hiw-wrap">
@@ -368,56 +189,49 @@ export default function HowItWorksProto() {
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20,
           }}>
-            Three steps,<br /><em style={{ color: '#8B6F47' }}>zero friction.</em>
+            Four steps,<br /><em style={{ color: '#8B6F47' }}>zero friction.</em>
           </h1>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
             color: '#8B6F47', lineHeight: 1.8, maxWidth: 460, margin: '0 auto',
           }}>
-            You describe. GPT plans. PromptFit plays. No app, no account, no friction.
+            You describe. GPT plans. PromptFit plays. No app, no account, no setup.
           </p>
         </div>
 
-        {/* Steps — Variant A */}
+        {/* Variant A — alternating rows */}
         <div className="hiw-steps">
-          <StepRow n="01" label="Describe your workout"
-            caption="Tell ChatGPT what you need — muscles, duration, equipment, intensity. It's just a conversation."
-            flip={false} screen={<ChatMockup />} />
-          <Connector />
-          <StepRow n="02" label="GPT builds & links"
-            caption="GPT calls the PromptFit API, compiles your plan, and returns a single tap-to-play link."
-            flip={true} screen={<ReplyMockup />} />
-          <Connector />
-          <StepRow n="03" label="Tap and move"
-            caption="Open on any device. Animated exercise demos, precise timers, automatic rest breaks."
-            flip={false} screen={<PlayerMockup />} />
+          {STEPS.map((s, i) => (
+            <React.Fragment key={s.n}>
+              {i > 0 && <Connector />}
+              <StepRow {...s} flip={i % 2 === 1} />
+            </React.Fragment>
+          ))}
         </div>
 
-        {/* Variant B: horizontal cards */}
+        {/* Variant B — horizontal 4-up */}
         <div style={{ marginTop: 120, paddingTop: 80, borderTop: '1px solid #DDD0BA' }}>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.2em',
-            color: '#C4A882', textTransform: 'uppercase', marginBottom: 32, textAlign: 'center',
+            color: '#C4A882', textTransform: 'uppercase', marginBottom: 48, textAlign: 'center',
           }}>Variant B — horizontal compact</p>
 
-          <div className="hiw-variant-b-grid">
-            {[
-              { n: '01', label: 'Describe', screen: <ChatMockup /> },
-              { n: '02', label: 'GPT plans', screen: <ReplyMockup /> },
-              { n: '03', label: 'Tap & go', screen: <PlayerMockup /> },
-            ].map((s, i) => (
-              <div key={i} style={{
+          <div className="hiw-b-grid">
+            {STEPS.map((s) => (
+              <div key={s.n} style={{
                 background: '#FDFAF5', border: '1px solid #DDD0BA',
                 borderRadius: 20, overflow: 'hidden',
               }}>
-                <div style={{ padding: '20px 20px 0', background: '#F3EDE3' }}>{s.screen}</div>
-                <div style={{ padding: '18px 22px 22px' }}>
+                <div style={{ padding: '20px 20px 0', background: '#F3EDE3' }}>
+                  <PhoneFrame src={s.src} alt={s.alt} />
+                </div>
+                <div style={{ padding: '16px 20px 20px' }}>
                   <div style={{
                     fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.2em',
-                    color: '#B09878', textTransform: 'uppercase', marginBottom: 6,
+                    color: '#B09878', textTransform: 'uppercase', marginBottom: 5,
                   }}>{s.n}</div>
                   <div style={{
-                    fontFamily: "'Cormorant Garamond', serif", fontSize: 20, fontWeight: 500, color: '#2C2018',
+                    fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 500, color: '#2C2018',
                   }}>{s.label}</div>
                 </div>
               </div>
