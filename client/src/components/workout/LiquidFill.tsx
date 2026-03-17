@@ -20,9 +20,13 @@ interface LiquidFillProps {
   w: number;
   /** Must match parent container's pixel height */
   h: number;
+  /** Countdown number font size (default 38) */
+  fontSize?: number;
+  /** Countdown number font weight (default 300) */
+  fontWeight?: number;
 }
 
-export function LiquidFill({ progress, remaining, isLastThree, w, h }: LiquidFillProps) {
+export function LiquidFill({ progress, remaining, isLastThree, w, h, fontSize = 38, fontWeight = 300 }: LiquidFillProps) {
   const [exitingNum, setExitingNum] = useState<number | null>(null);
   const prevRemaining = useRef(remaining);
 
@@ -86,13 +90,13 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h }: LiquidFil
 
       {/* Countdown number */}
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ position: 'relative', height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'relative', height: fontSize * 1.2, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {exitingNum !== null && (
             <span
               key={`exit-${exitingNum}`}
               style={{
                 position: 'absolute',
-                fontFamily: "'Cormorant Garamond', serif", fontSize: 38, fontWeight: 300, lineHeight: 1,
+                fontFamily: "'Cormorant Garamond', serif", fontSize, fontWeight, lineHeight: 1,
                 color: isLastThree ? 'rgba(192,74,53,0.9)' : 'rgba(44,32,24,0.65)',
                 userSelect: 'none',
                 animation: 'lf-fade-out 0.3s ease-out forwards',
@@ -103,7 +107,7 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h }: LiquidFil
             key={`enter-${remaining}`}
             style={{
               position: 'absolute',
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 38, fontWeight: 300, lineHeight: 1,
+              fontFamily: "'Cormorant Garamond', serif", fontSize, fontWeight, lineHeight: 1,
               color: isLastThree ? 'rgba(192,74,53,0.9)' : 'rgba(44,32,24,0.65)',
               transition: 'color .3s', userSelect: 'none',
               animation: 'lf-fade-in 0.3s ease-out',

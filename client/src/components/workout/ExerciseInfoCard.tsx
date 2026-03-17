@@ -13,7 +13,7 @@ import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 
 // Liquid widget dimensions — right column
 const LQ_W = 132;
-const LQ_H = 110;
+const LQ_H = 124;
 
 interface ExerciseInfoCardProps {
   step: WorkoutStep | InternalStep;
@@ -73,6 +73,7 @@ export function ExerciseInfoCard({
         padding: '12px 16px 10px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         borderBottom: '1px solid #EDE4D4',
+        opacity: 0.4,
       }}>
         <span style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 500,
@@ -98,17 +99,21 @@ export function ExerciseInfoCard({
       <div style={{ display: 'grid', gridTemplateColumns: hasTimer ? `1fr ${LQ_W}px` : '1fr' }}>
         {/* Left: exercise name */}
         <div style={{
-          padding: '16px 0 14px 16px',
+          padding: '16px 12px 14px 16px',
           borderRight: hasTimer ? '1px solid #EDE4D4' : 'none',
           display: 'flex', alignItems: 'center',
-          minHeight: LQ_H,
+          minHeight: LQ_H, overflow: 'hidden',
         }}>
           <h2
             data-testid="exercise-name"
             style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 24, fontWeight: 400,
-              color: '#2C2018', lineHeight: 1.15,
-            }}
+              fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 400,
+              color: '#2C2018', lineHeight: 1.1, margin: 0,
+              display: '-webkit-box',
+              WebkitLineClamp: 3,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+            } as React.CSSProperties}
           >
             {displayName}
           </h2>
@@ -129,6 +134,8 @@ export function ExerciseInfoCard({
               isLastThree={isLastThree}
               w={LQ_W}
               h={LQ_H}
+              fontSize={52}
+              fontWeight={400}
             />
           </div>
         )}
@@ -151,7 +158,7 @@ export function ExerciseInfoCard({
               background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: canGoPrev ? 'pointer' : 'default',
-              opacity: canGoPrev ? 1 : 0.3, transition: 'all .15s',
+              opacity: canGoPrev ? 0.45 : 0.2, transition: 'all .15s',
             }}
           >
             <SkipBack style={{ width: 15, height: 15 }} />
@@ -183,7 +190,7 @@ export function ExerciseInfoCard({
               background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: canGoNext ? 'pointer' : 'default',
-              opacity: canGoNext ? 1 : 0.3, transition: 'all .15s',
+              opacity: canGoNext ? 0.45 : 0.2, transition: 'all .15s',
             }}
           >
             <SkipForward style={{ width: 15, height: 15 }} />
