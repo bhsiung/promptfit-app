@@ -110,3 +110,7 @@ temp/
 # Webdev artifacts (checkpoint zips, migrations, etc.)
 .webdev/
 tools/animation-migrate/target/
+
+# Playwright test reports (generated artifacts)
+playwright-report/
+test-results/
