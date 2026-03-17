@@ -142,7 +142,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Lie on back, feet planted, drive hips up by squeezing glutes, lower under control.',
     primary_muscles: ['Glutes'], secondary_muscles: ['Hamstrings', 'Core'],
     equipment: ['Bodyweight', 'Dumbbell'], pro_tips: ['Posterior pelvic tilt at top; squeeze glutes hard.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'single_leg_glute_bridge', name: 'Single-Leg Glute Bridge', category: 'lower', met: 4.0,
@@ -482,7 +482,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Lateral plank on one forearm, hips elevated.',
     primary_muscles: ['Obliques'], secondary_muscles: ['Core', 'Glutes'],
     equipment: ['Bodyweight'], pro_tips: ['Stack feet or stagger for balance; keep hips high.'],
-    hasAnimation: false,
+    hasAnimation: true,
     unilateral: true,
   },
   {
@@ -490,7 +490,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Lower back pressed to floor, legs extended, arms overhead, hold tight.',
     primary_muscles: ['Core'], secondary_muscles: ['Hip Flexors'],
     equipment: ['Bodyweight'], pro_tips: ['If low back lifts, regress immediately.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'dead_bug', name: 'Dead Bug', category: 'core', met: 3.0,
@@ -518,14 +518,14 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'On back, legs straight, lift and lower without arching low back.',
     primary_muscles: ['Lower Abs'], secondary_muscles: ['Hip Flexors'],
     equipment: ['Bodyweight'], pro_tips: ['Stop lowering before low back lifts.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'reverse_crunch', name: 'Reverse Crunch', category: 'core', met: 3.5,
     description: 'Curl pelvis up bringing knees toward chest, lower slowly.',
     primary_muscles: ['Lower Abs'], secondary_muscles: [],
     equipment: ['Bodyweight'], pro_tips: ['Think "roll pelvis" not "swing legs".'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'russian_twist', name: 'Russian Twist', category: 'core', met: 4.0,
@@ -553,21 +553,21 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Simultaneously raise legs and torso to meet at top.',
     primary_muscles: ['Upper Abs', 'Lower Abs'], secondary_muscles: ['Hip Flexors'],
     equipment: ['Bodyweight'], pro_tips: ['Exhale at top; keep movement smooth.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'toe_touch_crunch', name: 'Toe-Touch Crunch', category: 'core', met: 3.5,
     description: 'Legs up, reach hands toward toes by curling upper back.',
     primary_muscles: ['Upper Abs'], secondary_muscles: [],
     equipment: ['Bodyweight'], pro_tips: ['Small controlled curl; avoid swinging arms.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'flutter_kick', name: 'Flutter Kick', category: 'core', met: 4.0,
     description: 'On back, alternate small kicks with legs extended while bracing abs.',
     primary_muscles: ['Lower Abs'], secondary_muscles: ['Hip Flexors'],
     equipment: ['Bodyweight'], pro_tips: ['Hands under hips if low back complains.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'ab_rollout', name: 'Ab Rollout', category: 'core', met: 4.5,
@@ -595,7 +595,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Prone, lift arms and legs slightly, hold with glutes and back engaged.',
     primary_muscles: ['Erectors'], secondary_muscles: ['Glutes'],
     equipment: ['Bodyweight'], pro_tips: ['Small lift is enough; avoid cranking neck.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'side_plank_reach', name: 'Side Plank Reach', category: 'core', met: 4.0,

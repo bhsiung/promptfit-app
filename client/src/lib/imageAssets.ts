@@ -203,6 +203,34 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame1: placeholderSet('/images/exercises/animation_squat_jump_bilateral_stage3_f1.png'),
     frame2: placeholderSet('/images/exercises/animation_squat_jump_bilateral_stage3_f2.png'),
   },
+  flutter_kick: {
+    frame1: placeholderSet('/images/exercises/animation_flutter_kick_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_flutter_kick_bilateral_stage3_f2.png'),
+  },
+  hollow_hold: {
+    frame1: placeholderSet('/images/exercises/animation_hollow_hold_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_hollow_hold_bilateral_stage3_f2.png'),
+  },
+  superman_hold: {
+    frame1: placeholderSet('/images/exercises/animation_superman_hold_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_superman_hold_bilateral_stage3_f2.png'),
+  },
+  v_up: {
+    frame1: placeholderSet('/images/exercises/animation_v_up_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_v_up_bilateral_stage3_f2.png'),
+  },
+  lying_leg_raise: {
+    frame1: placeholderSet('/images/exercises/animation_lying_leg_raise_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_lying_leg_raise_bilateral_stage3_f2.png'),
+  },
+  reverse_crunch: {
+    frame1: placeholderSet('/images/exercises/animation_reverse_crunch_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_reverse_crunch_bilateral_stage3_f2.png'),
+  },
+  toe_touch_crunch: {
+    frame1: placeholderSet('/images/exercises/animation_toe_touch_crunch_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_toe_touch_crunch_bilateral_stage3_f2.png'),
+  },
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
   preacher_curl: {
@@ -491,6 +519,13 @@ const EXTRA_FRAMES: Record<string, {
       placeholderSet('/images/exercises/animation_reverse_lunge_right_stage3_f4.png'),
     ],
   },
+  flutter_kick: {
+    neutral: [
+      placeholderSet('/images/exercises/animation_flutter_kick_bilateral_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_flutter_kick_bilateral_stage3_f4.png'),
+    ],
+  },
+  // ─── EXTRA_FRAMES_DEPLOY_ANCHOR ──────────────────────────────────────────────
 };
 
 /**
