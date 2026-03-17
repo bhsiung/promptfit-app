@@ -1,5 +1,6 @@
 /**
  * Privacy — Privacy Policy page
+ * Design: Morning Linen
  */
 
 import Footer from '@/components/Footer';
@@ -9,33 +10,49 @@ const LAST_UPDATED = 'March 8, 2026';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-8">
-      <h3 className="text-lg font-bold text-[#1D1D1F] mb-3">{title}</h3>
-      <div className="text-[#3C3C43] leading-relaxed space-y-3 text-sm">{children}</div>
+    <div style={{ marginBottom: 32 }}>
+      <h3 style={{
+        fontFamily: "'Cormorant Garamond', serif", fontSize: 19, fontWeight: 500,
+        color: '#2C2018', marginBottom: 10,
+      }}>{title}</h3>
+      <div style={{
+        fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018',
+        lineHeight: 1.75, display: 'flex', flexDirection: 'column', gap: 10,
+      }}>{children}</div>
     </div>
   );
 }
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen bg-[#F5F5F7] flex flex-col">
+    <div style={{ background: '#F9F5EE', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-xl border-b border-[#F0F0F5] sticky top-0 z-10">
-        <div className="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
-          <SiteLogo />
-          <a href="/" className="text-sm text-[#007AFF] font-medium hover:opacity-70 transition-opacity">
-            ← Back
-          </a>
-        </div>
+      <header style={{
+        background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
+        borderBottom: '1px solid #DDD0BA',
+        position: 'sticky', top: 0, zIndex: 100,
+        padding: '14px 48px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      }}>
+        <SiteLogo />
+        <a href="/" style={{
+          fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+          textDecoration: 'none', fontWeight: 500,
+        }}>← Back</a>
       </header>
 
-      <main className="flex-1 max-w-3xl mx-auto w-full px-5 py-12">
-        <div className="mb-10">
-          <h2 className="text-4xl font-bold text-[#1D1D1F] tracking-tight mb-3">Privacy Policy</h2>
-          <p className="text-sm text-[#8E8E93]">Last updated: {LAST_UPDATED}</p>
+      <main style={{ flex: 1, maxWidth: 720, margin: '0 auto', width: '100%', padding: '48px 32px 64px' }}>
+        <div style={{ marginBottom: 32 }}>
+          <h1 style={{
+            fontFamily: "'Cormorant Garamond', serif", fontSize: 42, fontWeight: 400,
+            color: '#2C2018', lineHeight: 1.1, marginBottom: 8,
+          }}>Privacy Policy</h1>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#B09878' }}>
+            Last updated: {LAST_UPDATED}
+          </p>
         </div>
 
-        <div className="bg-white rounded-3xl p-8 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
+        <div style={{ background: '#FDFAF5', border: '1px solid #EDE4D4', borderRadius: 16, padding: '32px 36px' }}>
           <Section title="Overview">
             <p>
               PromptFit ("we", "our", or "us") is committed to protecting your privacy. This policy explains what information we collect when you use PromptFit, how we use it, and your rights regarding that information.
@@ -47,19 +64,19 @@ export default function Privacy() {
 
           <Section title="Information We Collect">
             <p>
-              <strong className="text-[#1D1D1F]">Workout plan data.</strong> When you or a GPT Action submits a workout plan via the API (<code className="bg-[#F5F5F7] px-1 rounded font-mono text-xs">POST /api/get-plan-id</code>), we store the plan JSON in a Redis cache. Plans are identified by a content-addressed hash (SHA-256 Base62) and are retained for up to 30 days with sliding expiration. We do not associate plans with individual users.
+              <strong style={{ color: '#2C2018', fontWeight: 600 }}>Workout plan data.</strong> When you or a GPT Action submits a workout plan via the API (<code style={{ fontFamily: 'monospace', fontSize: 11, background: '#F3EDE3', border: '1px solid #DDD0BA', borderRadius: 3, padding: '1px 5px' }}>POST /api/get-plan-id</code>), we store the plan JSON in a Redis cache. Plans are identified by a content-addressed hash (SHA-256 Base62) and are retained for up to 30 days with sliding expiration. We do not associate plans with individual users.
             </p>
             <p>
-              <strong className="text-[#1D1D1F]">Server logs.</strong> Our servers automatically record standard HTTP request metadata including IP address, user agent, request path, and timestamp. These logs are used for debugging and security purposes and are retained for a limited period.
+              <strong style={{ color: '#2C2018', fontWeight: 600 }}>Server logs.</strong> Our servers automatically record standard HTTP request metadata including IP address, user agent, request path, and timestamp. These logs are used for debugging and security purposes and are retained for a limited period.
             </p>
             <p>
-              <strong className="text-[#1D1D1F]">Analytics.</strong> We may collect anonymised usage analytics (page views, session counts) to understand how PromptFit is used. No personally identifiable information is included in these analytics.
+              <strong style={{ color: '#2C2018', fontWeight: 600 }}>Analytics.</strong> We may collect anonymised usage analytics (page views, session counts) to understand how PromptFit is used. No personally identifiable information is included in these analytics.
             </p>
           </Section>
 
           <Section title="Information We Do Not Collect">
             <p>We do not collect, store, or process:</p>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul style={{ paddingLeft: 18, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               <li>Names, email addresses, or contact information</li>
               <li>Payment information</li>
               <li>Health or biometric data</li>
@@ -70,7 +87,7 @@ export default function Privacy() {
 
           <Section title="How We Use Your Information">
             <p>The information we collect is used solely to:</p>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul style={{ paddingLeft: 18, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               <li>Serve workout plans when you visit a play URL</li>
               <li>Maintain system reliability and diagnose errors</li>
               <li>Understand aggregate usage patterns to improve the service</li>
@@ -80,7 +97,7 @@ export default function Privacy() {
 
           <Section title="Third-Party Services">
             <p>
-              PromptFit is integrated with <strong className="text-[#1D1D1F]">OpenAI's ChatGPT</strong> via a GPT Action. When you use the PromptFit GPT, your conversation is subject to OpenAI's Privacy Policy. PromptFit only receives the structured workout plan data that GPT sends to our API — we do not receive your conversation history.
+              PromptFit is integrated with <strong style={{ color: '#2C2018', fontWeight: 600 }}>OpenAI's ChatGPT</strong> via a GPT Action. When you use the PromptFit GPT, your conversation is subject to OpenAI's Privacy Policy. PromptFit only receives the structured workout plan data that GPT sends to our API — we do not receive your conversation history.
             </p>
           </Section>
 

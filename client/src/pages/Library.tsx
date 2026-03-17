@@ -112,8 +112,8 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
         overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
         <img
-          src={framePair.frame1.thumb_2x}
-          srcSet={`${framePair.frame1.thumb_1x} 1x, ${framePair.frame1.thumb_2x} 2x`}
+          src={framePair.frame1.mobile_1x}
+          srcSet={`${framePair.frame1.thumb_2x} 1x, ${framePair.frame1.mobile_1x} 2x`}
           alt={exercise.name}
           style={{
             width: '100%', height: '100%', objectFit: 'contain', padding: 10,

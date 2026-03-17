@@ -1,5 +1,6 @@
 /**
  * Terms — Terms of Service page
+ * Design: Morning Linen
  */
 
 import Footer from '@/components/Footer';
@@ -9,33 +10,49 @@ const LAST_UPDATED = 'March 8, 2026';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-8">
-      <h3 className="text-lg font-bold text-[#1D1D1F] mb-3">{title}</h3>
-      <div className="text-[#3C3C43] leading-relaxed space-y-3 text-sm">{children}</div>
+    <div style={{ marginBottom: 32 }}>
+      <h3 style={{
+        fontFamily: "'Cormorant Garamond', serif", fontSize: 19, fontWeight: 500,
+        color: '#2C2018', marginBottom: 10,
+      }}>{title}</h3>
+      <div style={{
+        fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018',
+        lineHeight: 1.75, display: 'flex', flexDirection: 'column', gap: 10,
+      }}>{children}</div>
     </div>
   );
 }
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-[#F5F5F7] flex flex-col">
+    <div style={{ background: '#F9F5EE', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-xl border-b border-[#F0F0F5] sticky top-0 z-10">
-        <div className="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
-          <SiteLogo />
-          <a href="/" className="text-sm text-[#007AFF] font-medium hover:opacity-70 transition-opacity">
-            ← Back
-          </a>
-        </div>
+      <header style={{
+        background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
+        borderBottom: '1px solid #DDD0BA',
+        position: 'sticky', top: 0, zIndex: 100,
+        padding: '14px 48px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      }}>
+        <SiteLogo />
+        <a href="/" style={{
+          fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+          textDecoration: 'none', fontWeight: 500,
+        }}>← Back</a>
       </header>
 
-      <main className="flex-1 max-w-3xl mx-auto w-full px-5 py-12">
-        <div className="mb-10">
-          <h2 className="text-4xl font-bold text-[#1D1D1F] tracking-tight mb-3">Terms of Service</h2>
-          <p className="text-sm text-[#8E8E93]">Last updated: {LAST_UPDATED}</p>
+      <main style={{ flex: 1, maxWidth: 720, margin: '0 auto', width: '100%', padding: '48px 32px 64px' }}>
+        <div style={{ marginBottom: 32 }}>
+          <h1 style={{
+            fontFamily: "'Cormorant Garamond', serif", fontSize: 42, fontWeight: 400,
+            color: '#2C2018', lineHeight: 1.1, marginBottom: 8,
+          }}>Terms of Service</h1>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#B09878' }}>
+            Last updated: {LAST_UPDATED}
+          </p>
         </div>
 
-        <div className="bg-white rounded-3xl p-8 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
+        <div style={{ background: '#FDFAF5', border: '1px solid #EDE4D4', borderRadius: 16, padding: '32px 36px' }}>
           <Section title="Acceptance of Terms">
             <p>
               By accessing or using PromptFit ("the Service"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Service.
@@ -50,7 +67,7 @@ export default function Terms() {
 
           <Section title="Use of the Service">
             <p>You may use PromptFit for personal, non-commercial fitness purposes. You agree not to:</p>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul style={{ paddingLeft: 18, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               <li>Use the API to submit abusive, harmful, or illegal content</li>
               <li>Attempt to overload, disrupt, or reverse-engineer the Service</li>
               <li>Use automated scripts to submit excessive API requests</li>
@@ -60,7 +77,7 @@ export default function Terms() {
 
           <Section title="API Usage">
             <p>
-              The PromptFit API (<code className="bg-[#F5F5F7] px-1 rounded font-mono text-xs">POST /api/get-plan-id</code>) is provided as-is for integration with GPT Actions and personal use. We reserve the right to rate-limit, restrict, or terminate API access at any time without notice.
+              The PromptFit API (<code style={{ fontFamily: 'monospace', fontSize: 11, background: '#F3EDE3', border: '1px solid #DDD0BA', borderRadius: 3, padding: '1px 5px' }}>POST /api/get-plan-id</code>) is provided as-is for integration with GPT Actions and personal use. We reserve the right to rate-limit, restrict, or terminate API access at any time without notice.
             </p>
             <p>
               Workout plans submitted to the API are cached for 30 days. We do not guarantee the availability or persistence of any specific plan URL beyond this period.
@@ -69,7 +86,7 @@ export default function Terms() {
 
           <Section title="Health and Fitness Disclaimer">
             <p>
-              <strong className="text-[#1D1D1F]">PromptFit is not a medical service.</strong> The workout plans generated by GPT and rendered by PromptFit are for general fitness purposes only and are not a substitute for professional medical advice, diagnosis, or treatment.
+              <strong style={{ color: '#2C2018', fontWeight: 600 }}>PromptFit is not a medical service.</strong> The workout plans generated by GPT and rendered by PromptFit are for general fitness purposes only and are not a substitute for professional medical advice, diagnosis, or treatment.
             </p>
             <p>
               Before beginning any exercise program, consult with a qualified healthcare professional, especially if you have any pre-existing medical conditions, injuries, or health concerns. You exercise at your own risk.
