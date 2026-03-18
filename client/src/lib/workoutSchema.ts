@@ -8,12 +8,12 @@
  */
 
 export const ALLOWED_EXERCISE_IDS = [
-  // Lower Body (23)
+  // Lower Body (21)
   'bodyweight_squat', 'goblet_squat', 'kb_front_squat',
   'sumo_squat', 'bulgarian_split_squat', 'reverse_lunge',
   'forward_lunge', 'walking_lunge', 'lateral_lunge', 'curtsy_lunge',
-  'step_up', 'box_step_up', 'glute_bridge', 'single_leg_glute_bridge',
-  'hip_thrust', 'db_rdl', 'single_leg_rdl', 'kb_deadlift', 'sumo_deadlift',
+  'step_up', 'glute_bridge', 'single_leg_glute_bridge',
+  'hip_thrust', 'db_rdl', 'single_leg_rdl', 'sumo_deadlift',
   'calf_raise', 'single_leg_calf_raise', 'wall_sit', 'kb_swing',
   // Push Upper (15)
   'push_up', 'incline_push_up', 'decline_push_up', 'diamond_push_up',
@@ -55,7 +55,7 @@ export interface WorkoutStep {
   /** Step category. Use "work" for main exercises, "warmup"/"core" for blocks. */
   type: StepType;
 
-  /** Exercise identifier. Must be one of the 98 allowed IDs. */
+  /** Exercise identifier. Must be one of the 96 allowed IDs. */
   exercise_id: ExerciseId;
 
   /**

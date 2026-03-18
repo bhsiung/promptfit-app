@@ -107,34 +107,6 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
       thumb_1x:  `${CDN2}/arnold_press_frame2_thumb_1x_289ba997.webp`,
     },
   },
-  kb_deadlift: {
-    frame1: {
-      mobile_2x: `${CDN2}/kb_deadlift_frame1_mobile_2x_3aefd20c.webp`,
-      mobile_1x: `${CDN2}/kb_deadlift_frame1_mobile_1x_feaadee5.webp`,
-      thumb_2x:  `${CDN2}/kb_deadlift_frame1_thumb_2x_4f2789f7.webp`,
-      thumb_1x:  `${CDN2}/kb_deadlift_frame1_thumb_1x_afdc9868.webp`,
-    },
-    frame2: {
-      mobile_2x: `${CDN2}/kb_deadlift_frame2_mobile_2x_bdbd8ed7.webp`,
-      mobile_1x: `${CDN2}/kb_deadlift_frame2_mobile_1x_7bc455f9.webp`,
-      thumb_2x:  `${CDN2}/kb_deadlift_frame2_thumb_2x_114946db.webp`,
-      thumb_1x:  `${CDN2}/kb_deadlift_frame2_thumb_1x_7bc67cea.webp`,
-    },
-  },
-  clean_and_press: {
-    frame1: {
-      mobile_2x: `${CDN2}/clean_and_press_frame1_mobile_2x_5b32acb4.webp`,
-      mobile_1x: `${CDN2}/clean_and_press_frame1_mobile_1x_bb7f6552.webp`,
-      thumb_2x:  `${CDN2}/clean_and_press_frame1_thumb_2x_cf640c74.webp`,
-      thumb_1x:  `${CDN2}/clean_and_press_frame1_thumb_1x_ed2c8272.webp`,
-    },
-    frame2: {
-      mobile_2x: `${CDN2}/clean_and_press_frame2_mobile_2x_c974a727.webp`,
-      mobile_1x: `${CDN2}/clean_and_press_frame2_mobile_1x_77d97367.webp`,
-      thumb_2x:  `${CDN2}/clean_and_press_frame2_thumb_2x_08b5ce8f.webp`,
-      thumb_1x:  `${CDN2}/clean_and_press_frame2_thumb_1x_ac7f013c.webp`,
-    },
-  },
   // ─── End kettlebell exercises ──────────────────────────────────────────────
 
   // ─── Run #024 exercises — local PNG (Stage 3 calibrated) ───────────────────
@@ -283,6 +255,22 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame1: placeholderSet('/images/exercises/animation_sumo_squat_bilateral_stage3_f1.png'),
     frame2: placeholderSet('/images/exercises/animation_sumo_squat_bilateral_stage3_f2.png'),
   },
+  kb_front_squat: {
+    frame1: placeholderSet('/images/exercises/animation_kb_front_squat_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_kb_front_squat_bilateral_stage3_f2.png'),
+  },
+  db_rdl: {
+    frame1: placeholderSet('/images/exercises/animation_db_rdl_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_db_rdl_bilateral_stage3_f2.png'),
+  },
+  sumo_deadlift: {
+    frame1: placeholderSet('/images/exercises/animation_sumo_deadlift_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_sumo_deadlift_bilateral_stage3_f2.png'),
+  },
+  calf_raise: {
+    frame1: placeholderSet('/images/exercises/animation_calf_raise_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_calf_raise_bilateral_stage3_f2.png'),
+  },
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
   preacher_curl: {
@@ -400,56 +388,47 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
     left:  { frame1: placeholderSet('/images/exercises/bird_dog_left_f1_stage2_de1cb7e7.png'), frame2: placeholderSet('/images/exercises/bird_dog_left_f1_stage2_de1cb7e7.png') },
     right: { frame1: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png'), frame2: placeholderSet('/images/exercises/bird_dog_f1_stage2_3e73cffa_3681800b.png') },
   },
+  walking_lunge: {
+    left:  { frame1: placeholderSet('/images/exercises/animation_walking_lunge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_walking_lunge_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_walking_lunge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_walking_lunge_right_stage3_f2.png') },
+  },
   // ─── UNILATERAL_DEPLOY_ANCHOR ────────────────────────────────────────────────
   // ── Lower Body ──────────────────────────────────────────────────────────────
   bulgarian_split_squat: {
-    // TODO: generate bulgarian_split_squat_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_bulgarian_split_squat_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_bulgarian_split_squat_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_bulgarian_split_squat_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_bulgarian_split_squat_right_stage3_f2.png') },
   },
   reverse_lunge: {
     left:  { frame1: placeholderSet('/images/exercises/animation_reverse_lunge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_reverse_lunge_left_stage3_f2.png') },
     right: { frame1: placeholderSet('/images/exercises/animation_reverse_lunge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_reverse_lunge_right_stage3_f2.png') },
   },
   forward_lunge: {
-    // TODO: generate forward_lunge_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_forward_lunge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_forward_lunge_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_forward_lunge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_forward_lunge_right_stage3_f2.png') },
   },
   lateral_lunge: {
-    // TODO: generate lateral_lunge_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_lateral_lunge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_lateral_lunge_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_lateral_lunge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_lateral_lunge_right_stage3_f2.png') },
   },
   curtsy_lunge: {
-    // TODO: generate curtsy_lunge_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f2.png') },
   },
   step_up: {
-    // TODO: generate step_up_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_step_up_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_step_up_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_step_up_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_step_up_right_stage3_f2.png') },
   },
-  box_step_up: {
-    // TODO: generate box_step_up_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-  },
-  single_leg_glute_bridge: {
     // TODO: generate single_leg_glute_bridge_left_frame1/2 and _right_frame1/2
     left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
     right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
   },
   single_leg_rdl: {
-    // TODO: generate single_leg_rdl_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_single_leg_rdl_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_single_leg_rdl_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_single_leg_rdl_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_single_leg_rdl_right_stage3_f2.png') },
   },
   single_leg_calf_raise: {
-    // TODO: generate single_leg_calf_raise_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_single_leg_calf_raise_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_single_leg_calf_raise_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_single_leg_calf_raise_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_single_leg_calf_raise_right_stage3_f2.png') },
   },
   // ── Pull / Upper ────────────────────────────────────────────────────────────
   single_arm_db_row: {
@@ -570,6 +549,58 @@ const EXTRA_FRAMES: Record<string, {
     neutral: [
       placeholderSet('/images/exercises/animation_flutter_kick_bilateral_stage3_f3.png'),
       placeholderSet('/images/exercises/animation_flutter_kick_bilateral_stage3_f4.png'),
+    ],
+  },
+  forward_lunge: {
+    left: [
+      placeholderSet('/images/exercises/animation_forward_lunge_left_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_forward_lunge_left_stage3_f4.png'),
+    ],
+    right: [
+      placeholderSet('/images/exercises/animation_forward_lunge_right_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_forward_lunge_right_stage3_f4.png'),
+    ],
+  },
+  walking_lunge: {
+    left: [
+      placeholderSet('/images/exercises/animation_walking_lunge_left_stage3_f3.png'),
+    ],
+    right: [
+      placeholderSet('/images/exercises/animation_walking_lunge_right_stage3_f3.png'),
+    ],
+  },
+  lateral_lunge: {
+    left: [
+      placeholderSet('/images/exercises/animation_lateral_lunge_left_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_lateral_lunge_left_stage3_f4.png'),
+    ],
+    right: [
+      placeholderSet('/images/exercises/animation_lateral_lunge_right_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_lateral_lunge_right_stage3_f4.png'),
+    ],
+  },
+  curtsy_lunge: {
+    left: [
+      placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f4.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f5.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f6.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f7.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_left_stage3_f8.png'),
+    ],
+    right: [
+      placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f4.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f5.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f6.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f7.png'),
+      placeholderSet('/images/exercises/animation_curtsy_lunge_right_stage3_f8.png'),
+    ],
+  },
+  db_rdl: {
+    neutral: [
+      placeholderSet('/images/exercises/animation_db_rdl_bilateral_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_db_rdl_bilateral_stage3_f4.png'),
     ],
   },
   // ─── EXTRA_FRAMES_DEPLOY_ANCHOR ──────────────────────────────────────────────
