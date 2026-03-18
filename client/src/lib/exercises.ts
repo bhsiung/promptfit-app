@@ -64,7 +64,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Wide stance, toes out, sit between hips, drive knees out as you stand.',
     primary_muscles: ['Glutes', 'Adductors'], secondary_muscles: ['Quads', 'Core'],
     equipment: ['Bodyweight', 'Dumbbell', 'Kettlebell'], pro_tips: ['Keep knees tracking with toes; avoid collapsing arches.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'split_squat', name: 'Split Squat', category: 'lower', met: 5.0,
@@ -149,7 +149,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Same as glute bridge but one leg extended; more glute isolation.',
     primary_muscles: ['Glutes'], secondary_muscles: ['Hamstrings', 'Core'],
     equipment: ['Bodyweight'], pro_tips: ['Keep hips level; don\'t let the non-working hip drop.'],
-    hasAnimation: false,
+    hasAnimation: true,
     unilateral: true,
   },
   {

@@ -231,6 +231,58 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame1: placeholderSet('/images/exercises/animation_toe_touch_crunch_bilateral_stage3_f1.png'),
     frame2: placeholderSet('/images/exercises/animation_toe_touch_crunch_bilateral_stage3_f2.png'),
   },
+  incline_push_up: {
+    frame1: placeholderSet('/images/exercises/animation_incline_push_up_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_incline_push_up_bilateral_stage3_f2.png'),
+  },
+  decline_push_up: {
+    frame1: placeholderSet('/images/exercises/animation_decline_push_up_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_decline_push_up_bilateral_stage3_f2.png'),
+  },
+  diamond_push_up: {
+    frame1: placeholderSet('/images/exercises/animation_diamond_push_up_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_diamond_push_up_bilateral_stage3_f2.png'),
+  },
+  pike_push_up: {
+    frame1: placeholderSet('/images/exercises/animation_pike_push_up_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_pike_push_up_bilateral_stage3_f2.png'),
+  },
+  db_floor_press: {
+    frame1: placeholderSet('/images/exercises/animation_db_floor_press_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_db_floor_press_bilateral_stage3_f2.png'),
+  },
+  db_bench_press: {
+    frame1: placeholderSet('/images/exercises/animation_db_bench_press_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_db_bench_press_bilateral_stage3_f2.png'),
+  },
+  incline_db_press: {
+    frame1: placeholderSet('/images/exercises/animation_incline_db_press_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_incline_db_press_bilateral_stage3_f2.png'),
+  },
+  db_shoulder_press: {
+    frame1: placeholderSet('/images/exercises/animation_db_shoulder_press_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_db_shoulder_press_bilateral_stage3_f2.png'),
+  },
+  lateral_raise: {
+    frame1: placeholderSet('/images/exercises/animation_lateral_raise_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_lateral_raise_bilateral_stage3_f2.png'),
+  },
+  front_raise: {
+    frame1: placeholderSet('/images/exercises/animation_front_raise_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_front_raise_bilateral_stage3_f2.png'),
+  },
+  overhead_tricep_extension: {
+    frame1: placeholderSet('/images/exercises/animation_overhead_tricep_extension_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_overhead_tricep_extension_bilateral_stage3_f2.png'),
+  },
+  close_grip_press: {
+    frame1: placeholderSet('/images/exercises/animation_close_grip_press_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_close_grip_press_bilateral_stage3_f2.png'),
+  },
+  sumo_squat: {
+    frame1: placeholderSet('/images/exercises/animation_sumo_squat_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_sumo_squat_bilateral_stage3_f2.png'),
+  },
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
   preacher_curl: {
