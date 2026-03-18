@@ -46,13 +46,6 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: false,
   },
   {
-    exercise_id: 'db_back_squat', name: 'Dumbbell Back Squat', category: 'lower', met: 6.0,
-    description: 'Use dumbbells in front rack or suitcase style; squat with stable torso and controlled depth.',
-    primary_muscles: ['Quads', 'Glutes'], secondary_muscles: ['Core', 'Adductors'],
-    equipment: ['Dumbbell', 'Bench'], pro_tips: ['If grip limits you, use front rack or goblet for safer loading.'],
-    hasAnimation: false,
-  },
-  {
     exercise_id: 'kb_front_squat', name: 'Kettlebell Front Squat', category: 'lower', met: 6.0,
     description: 'Front rack kettlebell(s), elbows forward, squat down, stand without losing rack position.',
     primary_muscles: ['Quads', 'Glutes'], secondary_muscles: ['Core', 'Upper Back'],

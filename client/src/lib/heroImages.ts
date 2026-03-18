@@ -27,7 +27,6 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   reverse_lunge: '/exercise-reverse-lunge-hero.jpg',
   bodyweight_squat: '/exercise-bodyweight-squat-hero.jpg',
   goblet_squat: '/exercise-goblet-squat-hero.jpg',
-  db_back_squat: '/exercise-db-back-squat-hero.jpg',
   kb_front_squat: '/exercise-kb-front-squat-hero.jpg',
   sumo_squat: '/exercise-sumo-squat-hero.jpg',
   split_squat: '/exercise-split-squat-hero.jpg',

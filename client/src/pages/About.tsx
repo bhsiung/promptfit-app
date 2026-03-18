@@ -76,7 +76,7 @@ export default function About() {
               {
                 icon: <Link2 style={{ width: 18, height: 18, color: '#7A9070' }} />,
                 title: 'GPT calls the API',
-                desc: 'GPT uses the PromptFit Action to POST the plan to our API. The API validates every exercise ID against a whitelist of 100 supported exercises, then returns a stable plan ID.',
+                desc: 'GPT uses the PromptFit Action to POST the plan to our API. The API validates every exercise ID against a whitelist of 99 supported exercises, then returns a stable plan ID.',
               },
               {
                 icon: <Dumbbell style={{ width: 18, height: 18, color: '#8B6F47' }} />,
@@ -109,7 +109,7 @@ export default function About() {
             color: '#2C2018', marginBottom: 14,
           }}>Exercise Library</h2>
           <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#2C2018', lineHeight: 1.75, marginBottom: 14 }}>
-            PromptFit supports 100 exercises across five categories: Lower Body, Push, Pull, Core, and Conditioning. Every exercise has a unique ID, a two-frame animation, and is categorised by primary muscle group.
+            PromptFit supports 99 exercises across five categories: Lower Body, Push, Pull, Core, and Conditioning. Every exercise has a unique ID, a two-frame animation, and is categorised by primary muscle group.
           </p>
           <a href="/library" style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
