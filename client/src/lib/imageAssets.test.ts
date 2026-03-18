@@ -119,10 +119,6 @@ describe('isPlaceholder correctness', () => {
     expect(meta.isPlaceholder).toBe(false);
   });
 
-  it('split_squat IS a placeholder (still using fallback images)', () => {
-    const meta = getExerciseFrames('split_squat', 'left');
-    expect(meta.isPlaceholder).toBe(true);
-  });
 
   it('push_up (bilateral real) is NOT a placeholder', () => {
     const meta = getExerciseFrames('push_up');

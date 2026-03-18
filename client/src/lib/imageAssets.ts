@@ -402,11 +402,6 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
   },
   // ─── UNILATERAL_DEPLOY_ANCHOR ────────────────────────────────────────────────
   // ── Lower Body ──────────────────────────────────────────────────────────────
-  split_squat: {
-    // TODO: generate split_squat_left_frame1/2 and split_squat_right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-  },
   bulgarian_split_squat: {
     // TODO: generate bulgarian_split_squat_left_frame1/2 and _right_frame1/2
     left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),

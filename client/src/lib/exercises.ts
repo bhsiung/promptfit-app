@@ -60,14 +60,6 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: true,
   },
   {
-    exercise_id: 'split_squat', name: 'Split Squat', category: 'lower', met: 5.0,
-    description: 'Stagger stance, drop back knee toward floor, front foot stable, stand through front leg.',
-    primary_muscles: ['Quads', 'Glutes'], secondary_muscles: ['Adductors', 'Core'],
-    equipment: ['Bodyweight', 'Dumbbell', 'Kettlebell'], pro_tips: ['Keep front heel down; control the bottom to avoid bouncing.'],
-    hasAnimation: false,
-    unilateral: true,
-  },
-  {
     exercise_id: 'bulgarian_split_squat', name: 'Bulgarian Split Squat', category: 'lower', met: 6.0,
     description: 'Rear foot on bench, lower under control, stand by driving through front foot.',
     primary_muscles: ['Quads', 'Glutes'], secondary_muscles: ['Adductors', 'Core'],
