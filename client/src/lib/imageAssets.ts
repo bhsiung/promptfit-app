@@ -418,9 +418,9 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
     left:  { frame1: placeholderSet('/images/exercises/animation_step_up_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_step_up_left_stage3_f2.png') },
     right: { frame1: placeholderSet('/images/exercises/animation_step_up_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_step_up_right_stage3_f2.png') },
   },
-    // TODO: generate single_leg_glute_bridge_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+  single_leg_glute_bridge: {
+    left:  { frame1: placeholderSet('/images/exercises/animation_single_leg_glute_bridge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_single_leg_glute_bridge_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_single_leg_glute_bridge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_single_leg_glute_bridge_right_stage3_f2.png') },
   },
   single_leg_rdl: {
     left:  { frame1: placeholderSet('/images/exercises/animation_single_leg_rdl_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_single_leg_rdl_left_stage3_f2.png') },
