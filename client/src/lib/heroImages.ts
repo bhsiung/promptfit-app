@@ -58,6 +58,7 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   front_raise: '/exercise-front-raise-hero.jpg',
   pike_push_up: '/exercise-pike-push-up-hero.jpg',
   tricep_dip: '/exercise-tricep-dip-hero.jpg',
+  dip: '/exercise-dip-hero.jpg',
   overhead_tricep_extension: '/exercise-overhead-tricep-extension-hero.jpg',
   close_grip_press: '/exercise-close-grip-press-hero.jpg',
   pull_up: '/exercise-pull-up-hero.jpg',

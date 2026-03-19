@@ -281,6 +281,13 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: true,
   },
   {
+    exercise_id: 'dip', name: 'Dip', category: 'push', met: 5.0,
+    description: 'Grip parallel bars, lower body until elbows reach 90°, press back up to start.',
+    primary_muscles: ['Chest', 'Triceps'], secondary_muscles: ['Front Delts'],
+    equipment: ['Parallel Bars'], pro_tips: ['Lean forward slightly for more chest; stay upright for more tricep focus.'],
+    hasAnimation: false,
+  },
+  {
     exercise_id: 'overhead_tricep_extension', name: 'Overhead Tricep Extension', category: 'push', met: 3.5,
     description: 'Hold dumbbell overhead with both hands, lower behind head, extend back up.',
     primary_muscles: ['Triceps'], secondary_muscles: [],
