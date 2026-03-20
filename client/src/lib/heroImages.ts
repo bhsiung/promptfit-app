@@ -108,7 +108,7 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   farmer_carry: '/exercise-farmer-carry-hero.jpg',
   suitcase_carry: '/exercise-suitcase-carry-hero.jpg',
   bear_crawl: '/exercise-bear-crawl-hero.jpg',
-  crab_walk: '/exercise-crab-walk-hero.jpg',
+
   sled_push: '/exercise-sled-push-hero.jpg',
   sled_pull: '/exercise-sled-pull-hero.jpg',
   rowing_machine: '/exercise-rowing-machine-hero.jpg',

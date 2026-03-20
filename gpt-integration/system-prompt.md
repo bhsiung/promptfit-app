@@ -135,6 +135,6 @@ bird_dog            superman_hold        side_plank_reach      woodchopper
 burpee              squat_jump           lunge_jump            skater_jump
 box_jump            high_knees           butt_kicks            battle_rope_wave
 kb_clean            kb_snatch            db_thruster           clean_and_press
-farmer_carry        suitcase_carry       bear_crawl            crab_walk
+farmer_carry        suitcase_carry       bear_crawl
 sled_push           sled_pull            rowing_machine        jump_rope
 ```

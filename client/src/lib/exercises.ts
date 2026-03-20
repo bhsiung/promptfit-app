@@ -706,13 +706,7 @@ export const EXERCISES: ExerciseInfo[] = [
     equipment: ['Bodyweight'], pro_tips: ['Small steps; keep hips low and stable.'],
     hasAnimation: true,
   },
-  {
-    exercise_id: 'crab_walk', name: 'Crab Walk', category: 'conditioning', met: 5.5,
-    description: 'Hands behind, hips up, walk keeping glutes engaged.',
-    primary_muscles: ['Triceps', 'Glutes'], secondary_muscles: ['Core', 'Rear Delts'],
-    equipment: ['Bodyweight'], pro_tips: ['Keep fingers pointing away if wrists allow; move smoothly.'],
-    hasAnimation: false,
-  },
+
   {
     exercise_id: 'sled_push', name: 'Sled Push', category: 'conditioning', met: 9.0,
     description: 'Drive sled forward with strong knee and hip extension.',
