@@ -319,6 +319,10 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame1: placeholderSet('/images/exercises/animation_jump_rope_bilateral_stage3_f1.png'),
     frame2: placeholderSet('/images/exercises/animation_jump_rope_bilateral_stage3_f2.png'),
   },
+  skater_jump: {
+    frame1: placeholderSet('/images/exercises/animation_skater_jump_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_skater_jump_bilateral_stage3_f2.png'),
+  },
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
   preacher_curl: {
@@ -491,27 +495,20 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
     right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
   },
   side_plank_reach: {
-    // TODO: generate side_plank_reach_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_side_plank_reach_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_side_plank_reach_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_side_plank_reach_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_side_plank_reach_right_stage3_f2.png') },
   },
   woodchopper: {
-    // TODO: generate woodchopper_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_woodchopper_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_woodchopper_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_woodchopper_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_woodchopper_right_stage3_f2.png') },
   },
   // ── Conditioning ────────────────────────────────────────────────────────────
   suitcase_carry: {
-    // TODO: generate suitcase_carry_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-  },
-  skater_jump: {
-    // TODO: generate skater_jump_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_suitcase_carry_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_suitcase_carry_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_suitcase_carry_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_suitcase_carry_right_stage3_f2.png') },
   },
 };
+
 
 // ─── Fallback placeholder for bilateral exercises without real images ─────────
 const BILATERAL_PLACEHOLDER: ExerciseFramePair = {
