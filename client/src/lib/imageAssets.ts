@@ -283,6 +283,10 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame1: placeholderSet('/images/exercises/animation_hanging_leg_raise_bilateral_stage3_f1.png'),
     frame2: placeholderSet('/images/exercises/animation_hanging_leg_raise_bilateral_stage3_f2.png'),
   },
+  dead_hang: {
+    frame1: placeholderSet('/images/exercises/animation_hanging_leg_raise_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_hanging_leg_raise_bilateral_stage3_f1.png'),
+  },
   hanging_knee_raise: {
     frame1: placeholderSet('/images/exercises/animation_hanging_knee_raise_bilateral_stage3_f1.png'),
     frame2: placeholderSet('/images/exercises/animation_hanging_knee_raise_bilateral_stage3_f2.png'),
