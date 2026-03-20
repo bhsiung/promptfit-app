@@ -494,9 +494,8 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
   },
   // ── Core ────────────────────────────────────────────────────────────────────
   side_plank: {
-    // TODO: generate side_plank_left_frame1/2 and _right_frame1/2
-    left:  placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
-    right: placeholderPair(PLACEHOLDER_URL, PLACEHOLDER_URL),
+    left:  { frame1: placeholderSet('/images/exercises/animation_side_plank_reach_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_side_plank_reach_left_stage3_f1.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_side_plank_reach_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_side_plank_reach_right_stage3_f1.png') },
   },
   side_plank_reach: {
     left:  { frame1: placeholderSet('/images/exercises/animation_side_plank_reach_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_side_plank_reach_left_stage3_f2.png') },
