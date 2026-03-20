@@ -178,7 +178,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Back against wall, thighs parallel to floor, hold position.',
     primary_muscles: ['Quads'], secondary_muscles: ['Glutes', 'Core'],
     equipment: ['Bodyweight'], pro_tips: ['Keep knees at 90°; don\'t let them cave inward.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'kb_swing', name: 'Kettlebell Swing', category: 'lower', met: 8.0,
@@ -285,7 +285,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Grip parallel bars, lower body until elbows reach 90°, press back up to start.',
     primary_muscles: ['Chest', 'Triceps'], secondary_muscles: ['Front Delts'],
     equipment: ['Parallel Bars'], pro_tips: ['Lean forward slightly for more chest; stay upright for more tricep focus.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'overhead_tricep_extension', name: 'Overhead Tricep Extension', category: 'push', met: 3.5,
@@ -481,7 +481,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Hang, raise straight legs, control down without swinging.',
     primary_muscles: ['Lower Abs'], secondary_muscles: ['Hip Flexors', 'Forearms'],
     equipment: ['Pullup Bar'], pro_tips: ['Slight curl at top increases ab emphasis.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'toes_to_bar', name: 'Toes to Bar', category: 'core', met: 5.0,
@@ -495,7 +495,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Hang, lift knees toward chest, control down.',
     primary_muscles: ['Lower Abs'], secondary_muscles: ['Hip Flexors'],
     equipment: ['Pullup Bar'], pro_tips: ['Exhale at top; keep shoulders active.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'lying_leg_raise', name: 'Lying Leg Raise', category: 'core', met: 3.5,
@@ -565,7 +565,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Kneel, crunch ribs toward pelvis against cable tension.',
     primary_muscles: ['Upper Abs'], secondary_muscles: [],
     equipment: ['Cable'], pro_tips: ['Focus on spine flexion, not hip hinge.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'bird_dog', name: 'Bird Dog', category: 'core', met: 3.0,
@@ -586,7 +586,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'From side plank, reach top arm under body then open back up.',
     primary_muscles: ['Obliques'], secondary_muscles: ['Core', 'Rear Delts'],
     equipment: ['Bodyweight'], pro_tips: ['Move from thoracic spine; keep hips elevated.'],
-    hasAnimation: false,
+    hasAnimation: true,
     unilateral: true,
   },
   {
@@ -594,7 +594,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Rotate torso diagonally across body under tension.',
     primary_muscles: ['Obliques'], secondary_muscles: ['Core'],
     equipment: ['Cable', 'Band', 'Dumbbell'], pro_tips: ['Rotate ribs, keep hips mostly stable.'],
-    hasAnimation: false,
+    hasAnimation: true,
     unilateral: true,
   },
 
@@ -618,14 +618,14 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Split stance, jump and switch legs in air, land softly.',
     primary_muscles: ['Quads', 'Glutes'], secondary_muscles: ['Calves', 'Core'],
     equipment: ['Bodyweight'], pro_tips: ['Keep torso tall; don\'t slam the landing.'],
-    hasAnimation: false,
+    hasAnimation: true, unilateral: true,
   },
   {
     exercise_id: 'skater_jump', name: 'Skater Jump', category: 'conditioning', met: 7.0,
     description: 'Lateral bound from one foot to the other, stick landing.',
     primary_muscles: ['Glutes', 'Abductors'], secondary_muscles: ['Quads', 'Core'],
     equipment: ['Bodyweight'], pro_tips: ['Knee stays aligned; don\'t collapse inward.'],
-    hasAnimation: false,
+    hasAnimation: true,
     unilateral: true,
   },
   {
@@ -647,7 +647,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Run in place kicking heels toward glutes.',
     primary_muscles: ['Full Body'], secondary_muscles: ['Hamstrings', 'Calves'],
     equipment: ['Bodyweight'], pro_tips: ['Keep knees pointing down; don\'t arch back.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'battle_rope_wave', name: 'Battle Rope Waves', category: 'conditioning', met: 8.5,
@@ -661,7 +661,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Hinge and drive hips to bring kettlebell to rack position.',
     primary_muscles: ['Glutes', 'Hamstrings'], secondary_muscles: ['Core', 'Forearms'],
     equipment: ['Kettlebell'], pro_tips: ['Keep bell close; rotate around hand, not over it.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'kb_snatch', name: 'Kettlebell Snatch', category: 'conditioning', met: 8.5,
@@ -675,7 +675,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Front rack dumbbells, squat then drive to overhead press in one motion.',
     primary_muscles: ['Quads', 'Front Delts'], secondary_muscles: ['Glutes', 'Triceps'],
     equipment: ['Dumbbell'], pro_tips: ['Use legs to start the press; keep elbows up in rack.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'clean_and_press', name: 'Clean and Press', category: 'conditioning', met: 7.5,
@@ -689,14 +689,14 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Walk holding weights at sides with tall posture.',
     primary_muscles: ['Forearms', 'Core'], secondary_muscles: ['Upper Traps', 'Glutes'],
     equipment: ['Dumbbell', 'Kettlebell'], pro_tips: ['Ribs down, chin neutral; don\'t let shoulders creep up.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'suitcase_carry', name: 'Suitcase Carry', category: 'conditioning', met: 5.0,
     description: 'Carry weight on one side, resist leaning.',
     primary_muscles: ['Obliques', 'Core'], secondary_muscles: ['Forearms', 'Glutes'],
     equipment: ['Dumbbell', 'Kettlebell'], pro_tips: ['Stay tall; imagine balancing a book on your head.'],
-    hasAnimation: false,
+    hasAnimation: true,
     unilateral: true,
   },
   {
@@ -712,28 +712,28 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Drive sled forward with strong knee and hip extension.',
     primary_muscles: ['Quads', 'Glutes'], secondary_muscles: ['Calves', 'Core'],
     equipment: ['Sled'], pro_tips: ['Short powerful steps; keep spine neutral.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'sled_pull', name: 'Sled Pull', category: 'conditioning', met: 8.0,
     description: 'Pull sled backward or via strap with steady steps.',
     primary_muscles: ['Hamstrings', 'Glutes'], secondary_muscles: ['Quads', 'Core'],
     equipment: ['Sled'], pro_tips: ['Keep hips down and steps consistent; avoid rounding.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'rowing_machine', name: 'Rowing Machine', category: 'conditioning', met: 7.0,
     description: 'Drive with legs, hinge, pull handle to ribs, reverse smoothly.',
     primary_muscles: ['Full Body'], secondary_muscles: ['Lats', 'Quads', 'Glutes'],
     equipment: ['Rowing Machine'], pro_tips: ['Legs first, then hips, then arms; reverse on return.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'jump_rope', name: 'Jump Rope', category: 'conditioning', met: 10.0,
     description: 'Small quick jumps, wrists turn rope, keep posture tall.',
     primary_muscles: ['Full Body'], secondary_muscles: ['Calves', 'Core'],
     equipment: ['Jump Rope'], pro_tips: ['Jump low; let wrists do the work, not shoulders.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
 ];
 

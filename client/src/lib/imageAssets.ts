@@ -271,6 +271,54 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
     frame1: placeholderSet('/images/exercises/animation_calf_raise_bilateral_stage3_f1.png'),
     frame2: placeholderSet('/images/exercises/animation_calf_raise_bilateral_stage3_f2.png'),
   },
+  wall_sit: {
+    frame1: placeholderSet('/images/exercises/animation_wall_sit_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_wall_sit_bilateral_stage3_f2.png'),
+  },
+  kb_clean: {
+    frame1: placeholderSet('/images/exercises/animation_kb_clean_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_kb_clean_bilateral_stage3_f2.png'),
+  },
+  hanging_leg_raise: {
+    frame1: placeholderSet('/images/exercises/animation_hanging_leg_raise_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_hanging_leg_raise_bilateral_stage3_f2.png'),
+  },
+  hanging_knee_raise: {
+    frame1: placeholderSet('/images/exercises/animation_hanging_knee_raise_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_hanging_knee_raise_bilateral_stage3_f2.png'),
+  },
+  cable_crunch: {
+    frame1: placeholderSet('/images/exercises/animation_cable_crunch_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_cable_crunch_bilateral_stage3_f2.png'),
+  },
+  butt_kicks: {
+    frame1: placeholderSet('/images/exercises/animation_butt_kicks_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_butt_kicks_bilateral_stage3_f2.png'),
+  },
+  db_thruster: {
+    frame1: placeholderSet('/images/exercises/animation_db_thruster_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_db_thruster_bilateral_stage3_f2.png'),
+  },
+  farmer_carry: {
+    frame1: placeholderSet('/images/exercises/animation_farmer_carry_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_farmer_carry_bilateral_stage3_f2.png'),
+  },
+  sled_push: {
+    frame1: placeholderSet('/images/exercises/animation_sled_push_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_sled_push_bilateral_stage3_f2.png'),
+  },
+  sled_pull: {
+    frame1: placeholderSet('/images/exercises/animation_sled_pull_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_sled_pull_bilateral_stage3_f2.png'),
+  },
+  rowing_machine: {
+    frame1: placeholderSet('/images/exercises/animation_rowing_machine_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_rowing_machine_bilateral_stage3_f2.png'),
+  },
+  jump_rope: {
+    frame1: placeholderSet('/images/exercises/animation_jump_rope_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_jump_rope_bilateral_stage3_f2.png'),
+  },
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
   preacher_curl: {
@@ -347,19 +395,9 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
       thumb_1x:  `${CDN}/scapular_pull_up_frame2_thumb_1x_cef96c25.webp`,
     },
   },
-  tricep_dip: {
-    frame1: {
-      mobile_2x: `${CDN}/tricep_dip_frame1_mobile_2x_cb30deb0.webp`,
-      mobile_1x: `${CDN}/tricep_dip_frame1_mobile_1x_917b4aba.webp`,
-      thumb_2x:  `${CDN}/tricep_dip_frame1_thumb_2x_4ced9c02.webp`,
-      thumb_1x:  `${CDN}/tricep_dip_frame1_thumb_1x_733a9a28.webp`,
-    },
-    frame2: {
-      mobile_2x: `${CDN}/tricep_dip_frame2_mobile_2x_2e215b6c.webp`,
-      mobile_1x: `${CDN}/tricep_dip_frame2_mobile_1x_eac918b4.webp`,
-      thumb_2x:  `${CDN}/tricep_dip_frame2_thumb_2x_e3cc63bc.webp`,
-      thumb_1x:  `${CDN}/tricep_dip_frame2_thumb_1x_3e8be5a3.webp`,
-    },
+  dip: {
+    frame1: placeholderSet('/images/exercises/animation_dips_bilateral_stage3_f1.png'),
+    frame2: placeholderSet('/images/exercises/animation_dips_bilateral_stage3_f2.png'),
   },
   upright_row: {
     frame1: {
@@ -391,6 +429,10 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
   walking_lunge: {
     left:  { frame1: placeholderSet('/images/exercises/animation_walking_lunge_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_walking_lunge_left_stage3_f2.png') },
     right: { frame1: placeholderSet('/images/exercises/animation_walking_lunge_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_walking_lunge_right_stage3_f2.png') },
+  },
+  lunge_jump: {
+    left:  { frame1: placeholderSet('/images/exercises/animation_lunge_jump_left_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_lunge_jump_left_stage3_f2.png') },
+    right: { frame1: placeholderSet('/images/exercises/animation_lunge_jump_right_stage3_f1.png'), frame2: placeholderSet('/images/exercises/animation_lunge_jump_right_stage3_f2.png') },
   },
   // ─── UNILATERAL_DEPLOY_ANCHOR ────────────────────────────────────────────────
   // ── Lower Body ──────────────────────────────────────────────────────────────
@@ -601,6 +643,12 @@ const EXTRA_FRAMES: Record<string, {
     neutral: [
       placeholderSet('/images/exercises/animation_db_rdl_bilateral_stage3_f3.png'),
       placeholderSet('/images/exercises/animation_db_rdl_bilateral_stage3_f4.png'),
+    ],
+  },
+  skater_jump: {
+    neutral: [
+      placeholderSet('/images/exercises/animation_skater_jump_bilateral_stage3_f3.png'),
+      placeholderSet('/images/exercises/animation_skater_jump_bilateral_stage3_f4.png'),
     ],
   },
   // ─── EXTRA_FRAMES_DEPLOY_ANCHOR ──────────────────────────────────────────────
