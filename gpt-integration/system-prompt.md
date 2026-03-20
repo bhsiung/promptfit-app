@@ -116,8 +116,8 @@ dip
 pull_up             chin_up              neutral_grip_pull_up  assisted_pull_up
 inverted_row        db_row               single_arm_db_row     renegade_row
 face_pull           rear_delt_raise      hammer_curl           bicep_curl
-concentration_curl  preacher_curl        upright_row           lat_pulldown
-band_pull_apart     dead_hang            scapular_pull_up      high_row
+concentration_curl  upright_row           lat_pulldown
+band_pull_apart     dead_hang            scapular_pull_up
 ```
 
 ### Core (20)

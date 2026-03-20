@@ -397,13 +397,6 @@ export const EXERCISES: ExerciseInfo[] = [
     unilateral: true,
   },
   {
-    exercise_id: 'preacher_curl', name: 'Preacher Curl', category: 'pull', met: 3.5,
-    description: 'Arm on preacher pad, curl from full extension.',
-    primary_muscles: ['Biceps'], secondary_muscles: ['Brachialis'],
-    equipment: ['Dumbbell', 'Barbell'], pro_tips: ['Don\'t hyperextend at bottom; control the eccentric.'],
-    hasAnimation: true,
-  },
-  {
     exercise_id: 'upright_row', name: 'Upright Row', category: 'pull', met: 4.0,
     description: 'Pull bar/dumbbells up along body to chin level, elbows high.',
     primary_muscles: ['Side Delts', 'Upper Traps'], secondary_muscles: ['Biceps'],
@@ -438,14 +431,6 @@ export const EXERCISES: ExerciseInfo[] = [
     equipment: ['Pullup Bar'], pro_tips: ['Small movement; think "put shoulder blades in back pockets".'],
     hasAnimation: true,
   },
-  {
-    exercise_id: 'high_row', name: 'High Row', category: 'pull', met: 4.0,
-    description: 'Row with elbows high, targeting upper back and rear delts.',
-    primary_muscles: ['Rear Delts', 'Upper Traps'], secondary_muscles: ['Rhomboids', 'Biceps'],
-    equipment: ['Cable', 'Band'], pro_tips: ['Elbows above shoulders; squeeze at end range.'],
-    hasAnimation: true,
-  },
-
   // ─── CORE (20) ──────────────────────────────────────────────────────────────
   {
     exercise_id: 'plank', name: 'Plank', category: 'core', met: 3.5,

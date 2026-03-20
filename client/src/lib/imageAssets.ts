@@ -329,20 +329,6 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   },
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 
-  preacher_curl: {
-    frame1: {
-      mobile_2x: `${CDN}/preacher_curl_frame1_mobile_2x_3be47a68.webp`,
-      mobile_1x: `${CDN}/preacher_curl_frame1_mobile_1x_64a3ca1f.webp`,
-      thumb_2x:  `${CDN}/preacher_curl_frame1_thumb_2x_0e9d2fab.webp`,
-      thumb_1x:  `${CDN}/preacher_curl_frame1_thumb_1x_8c224b07.webp`,
-    },
-    frame2: {
-      mobile_2x: `${CDN}/preacher_curl_frame2_mobile_2x_0acfb223.webp`,
-      mobile_1x: `${CDN}/preacher_curl_frame2_mobile_1x_d65c4bc5.webp`,
-      thumb_2x:  `${CDN}/preacher_curl_frame2_thumb_2x_00029308.webp`,
-      thumb_1x:  `${CDN}/preacher_curl_frame2_thumb_1x_a4f6ce2b.webp`,
-    },
-  },
   pull_up: {
     frame1: placeholderSet('/images/exercises/pull_up_f1_stage3_2009eb82.png'),
     frame2: placeholderSet('/images/exercises/pull_up_f2_stage3_24896e5e.png'),
