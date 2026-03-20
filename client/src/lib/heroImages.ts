@@ -86,6 +86,7 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   hollow_hold: '/exercise-hollow-hold-hero.jpg',
   dead_bug: '/exercise-dead-bug-hero.jpg',
   hanging_leg_raise: '/exercise-hanging-leg-raise-hero.jpg',
+  toes_to_bar: '/exercise-toes-to-bar-hero.jpg',
   hanging_knee_raise: '/exercise-hanging-knee-raise-hero.jpg',
   lying_leg_raise: '/exercise-lying-leg-raise-hero.jpg',
   reverse_crunch: '/exercise-reverse-crunch-hero.jpg',

@@ -484,6 +484,13 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: false,
   },
   {
+    exercise_id: 'toes_to_bar', name: 'Toes to Bar', category: 'core', met: 5.0,
+    description: 'Hang from a pull-up bar, keep legs straight, raise toes up to touch the bar, lower with control.',
+    primary_muscles: ['Abs', 'Hip Flexors'], secondary_muscles: ['Lats', 'Forearms'],
+    equipment: ['Pullup Bar'], pro_tips: ['Engage lats to keep shoulders active; avoid kipping until core is strong enough.'],
+    hasAnimation: false,
+  },
+  {
     exercise_id: 'hanging_knee_raise', name: 'Hanging Knee Raise', category: 'core', met: 4.0,
     description: 'Hang, lift knees toward chest, control down.',
     primary_muscles: ['Lower Abs'], secondary_muscles: ['Hip Flexors'],
