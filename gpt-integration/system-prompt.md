@@ -108,6 +108,7 @@ push_up             incline_push_up      decline_push_up       diamond_push_up
 db_floor_press      db_bench_press       incline_db_press      db_shoulder_press
 arnold_press        lateral_raise        front_raise           pike_push_up
 tricep_dip          overhead_tricep_extension  close_grip_press
+dip
 ```
 
 ### Pull — Back, Biceps, Rear Delts (20)
@@ -122,7 +123,8 @@ band_pull_apart     dead_hang            scapular_pull_up      high_row
 ### Core (20)
 ```
 plank               side_plank           hollow_hold           dead_bug
-hanging_leg_raise   hanging_knee_raise   lying_leg_raise       reverse_crunch
+hanging_leg_raise   toes_to_bar          hanging_knee_raise    lying_leg_raise
+reverse_crunch
 russian_twist       bicycle_crunch       mountain_climber      v_up
 toe_touch_crunch    flutter_kick         ab_rollout            cable_crunch
 bird_dog            superman_hold        side_plank_reach      woodchopper
