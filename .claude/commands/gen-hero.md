@@ -109,10 +109,12 @@ Read the image file so you can see it. Check:
 
 If any check fails, regenerate with a more specific prompt. Do not save a bad image.
 
-### Step 5 — Save
+### Step 5 — Save & compress
 ```bash
-cp /tmp/exercise-{id}-hero.jpg client/public/exercise-{id}-hero.jpg
+# Compress to quality 85 (keeps ~120-160KB, matches other hero images)
+node -e "require('sharp')('/tmp/exercise-{id}-hero.jpg').jpeg({quality:85}).toFile('client/public/exercise-{id}-hero.jpg')"
 ```
+Replicate outputs can be 1MB+. This step ensures all hero images stay in the 100–170KB range.
 
 ### Step 6 — Register in heroImages.ts
 Add to `HERO_IMAGE_MAP` in `client/src/lib/heroImages.ts`:
