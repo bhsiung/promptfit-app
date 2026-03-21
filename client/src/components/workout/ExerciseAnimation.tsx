@@ -2,6 +2,11 @@
  * ExerciseAnimation — Displays exercise illustration with frame switching
  * Design: Luminous Minimal — clean white card with smooth opacity crossfade
  *
+ * `size` prop controls which responsive tier is loaded:
+ *   150 → sm_1x (150px) / sm_2x (300px) — library cards
+ *   300 → md_1x (300px) / md_2x (600px) — detail / player mobile
+ *   512 → lg_1x (512px) / lg_2x (1024px) — player desktop
+ *
  * Mobile fix: Pixel/Android Chrome can skip CSS transitions on opacity changes
  * when the element is not composited. Using `will-change: opacity` + a GPU-
  * compositing hint (`translateZ(0)`) forces the browser to promote each frame
@@ -10,12 +15,25 @@
 
 import { cn } from '@/lib/utils';
 import { getActiveFrames, getExerciseFrames } from '@/lib/imageAssets';
+import type { ExerciseFrameSet } from '@/lib/imageAssets';
 
-const FALLBACK_URL = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663298408851/XyFvSN3VK3nvaXR5w2ESua/push_up_frame1_mobile_1x_95235f5b.webp';
+// Local fallback — incline_push_up bilateral f1 at 300px
+const FALLBACK_URL = '/images/exercises/incline_push_up_bilateral_f1_300.webp';
 
 function handleImgError(e: React.SyntheticEvent<HTMLImageElement>) {
   const img = e.currentTarget;
   if (img.src !== FALLBACK_URL) img.src = FALLBACK_URL;
+}
+
+/** Map size → [1x slot, 2x slot] */
+function getSrcSetForSize(frame: ExerciseFrameSet, size: number): { src: string; srcSet: string } {
+  if (size >= 512) {
+    return { src: frame.lg_1x, srcSet: `${frame.lg_1x} 1x, ${frame.lg_2x} 2x` };
+  }
+  if (size >= 300) {
+    return { src: frame.md_1x, srcSet: `${frame.md_1x} 1x, ${frame.md_2x} 2x` };
+  }
+  return { src: frame.sm_1x, srcSet: `${frame.sm_1x} 1x, ${frame.sm_2x} 2x` };
 }
 
 interface ExerciseAnimationProps {
@@ -23,6 +41,7 @@ interface ExerciseAnimationProps {
   frameIndex: number; // 0..N-1
   isPlaying: boolean;
   side?: 'left' | 'right'; // for unilateral exercises
+  size?: number; // 150 | 300 | 512 — controls responsive tier
   className?: string;
   style?: React.CSSProperties;
 }
@@ -32,6 +51,7 @@ export function ExerciseAnimation({
   frameIndex,
   isPlaying,
   side,
+  size = 300,
   className,
   style,
 }: ExerciseAnimationProps) {
@@ -42,56 +62,72 @@ export function ExerciseAnimation({
     <div
       data-testid="exercise-animation"
       className={cn(
-        'relative overflow-hidden rounded-3xl bg-white',
-        'w-full h-full',
+        'relative overflow-hidden rounded-3xl bg-white w-full h-full',
         className,
       )}
-      style={style}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        ...style,
+      }}
     >
       {/* Animated frames — cycle through all N frames */}
-      {frames.map((frame, i) => (
-        <img
-          key={i}
-          src={frame.mobile_1x}
-          srcSet={`${frame.mobile_1x} 1x, ${frame.mobile_2x} 2x`}
-          alt={`${exerciseId} frame ${i + 1}`}
-          loading="eager"
-          draggable={false}
-          onError={handleImgError}
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'contain',
-            padding: '2.5rem',
-            willChange: 'opacity',
-            transform: 'translateZ(0)',
-            transition: 'opacity 250ms ease-in-out',
-            opacity: frameIndex === i && isPlaying ? 1 : 0,
-          }}
-        />
-      ))}
+      {frames.map((frame, i) => {
+        const { src, srcSet } = getSrcSetForSize(frame, size);
+        return (
+          <img
+            key={i}
+            src={src}
+            srcSet={srcSet}
+            alt={`${exerciseId} frame ${i + 1}`}
+            loading="eager"
+            draggable={false}
+            onError={handleImgError}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              maxWidth: '100%',
+              maxHeight: '100%',
+              objectFit: 'contain',
+              padding: '2.5rem',
+              willChange: 'opacity',
+              transform: 'translateZ(0)',
+              transition: 'opacity 250ms ease-in-out',
+              opacity: frameIndex === i && isPlaying ? 1 : 0,
+            }}
+          />
+        );
+      })}
       {/* Static frame when paused — always visible, no transition */}
-      <img
-        src={frames[0].mobile_1x}
-        srcSet={`${frames[0].mobile_1x} 1x, ${frames[0].mobile_2x} 2x`}
-        alt={`${exerciseId} preview`}
-        loading="eager"
-        draggable={false}
-        onError={handleImgError}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'contain',
-          padding: '2.5rem',
-          transition: 'opacity 200ms ease-in-out',
-          opacity: isPlaying ? 0 : 1,
-          pointerEvents: 'none',
-        }}
-      />
+      {(() => {
+        const { src, srcSet } = getSrcSetForSize(frames[0], size);
+        return (
+          <img
+            src={src}
+            srcSet={srcSet}
+            alt={`${exerciseId} preview`}
+            loading="eager"
+            draggable={false}
+            onError={handleImgError}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              maxWidth: '100%',
+              maxHeight: '100%',
+              objectFit: 'contain',
+              padding: '2.5rem',
+              transition: 'opacity 200ms ease-in-out',
+              opacity: isPlaying ? 0 : 1,
+              pointerEvents: 'none',
+            }}
+          />
+        );
+      })()}
       {/* Placeholder badge */}
       {meta.isPlaceholder && (
         <div className="absolute top-3 right-3 bg-[#F5F5F7] rounded-full px-2 py-0.5">

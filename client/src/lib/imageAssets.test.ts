@@ -14,11 +14,125 @@ import {
   getExerciseFrames,
 } from './imageAssets';
 
+// ─── 6-slot ExerciseFrameSet contract ─────────────────────────────────────────
+//
+// Migration: ExerciseFrameSet changed from 4 legacy slots (mobile_2x, mobile_1x,
+// thumb_2x, thumb_1x) to 6 responsive slots (sm_1x, sm_2x, md_1x, md_2x,
+// lg_1x, lg_2x). All frames must carry the new slots.
+
+describe('ExerciseFrameSet — 6-slot interface', () => {
+  it('each frame has all 6 required size slots', () => {
+    const frames = getActiveFrames('dead_bug');
+    for (const frame of frames) {
+      expect(frame).toHaveProperty('sm_1x');
+      expect(frame).toHaveProperty('sm_2x');
+      expect(frame).toHaveProperty('md_1x');
+      expect(frame).toHaveProperty('md_2x');
+      expect(frame).toHaveProperty('lg_1x');
+      expect(frame).toHaveProperty('lg_2x');
+    }
+  });
+
+  it('placeholder/fallback frames also have 6 slots', () => {
+    const frames = getActiveFrames('nonexistent_exercise');
+    for (const frame of frames) {
+      expect(frame).toHaveProperty('sm_1x');
+      expect(frame).toHaveProperty('sm_2x');
+      expect(frame).toHaveProperty('md_1x');
+      expect(frame).toHaveProperty('md_2x');
+      expect(frame).toHaveProperty('lg_1x');
+      expect(frame).toHaveProperty('lg_2x');
+    }
+  });
+
+  it('no frame has legacy slot names (mobile_2x, mobile_1x, thumb_2x, thumb_1x)', () => {
+    const frames = getActiveFrames('dead_bug');
+    for (const frame of frames) {
+      expect(frame).not.toHaveProperty('mobile_2x');
+      expect(frame).not.toHaveProperty('mobile_1x');
+      expect(frame).not.toHaveProperty('thumb_2x');
+      expect(frame).not.toHaveProperty('thumb_1x');
+    }
+  });
+});
+
+// ─── WebP-only URLs ──────────────────────────────────────────────────────────
+
+describe('All frame URLs are WebP', () => {
+  it('bilateral exercise frames end in .webp', () => {
+    const frames = getActiveFrames('dead_bug');
+    for (const frame of frames) {
+      expect(frame.sm_1x).toMatch(/\.webp$/);
+      expect(frame.sm_2x).toMatch(/\.webp$/);
+      expect(frame.md_1x).toMatch(/\.webp$/);
+      expect(frame.md_2x).toMatch(/\.webp$/);
+      expect(frame.lg_1x).toMatch(/\.webp$/);
+      expect(frame.lg_2x).toMatch(/\.webp$/);
+    }
+  });
+
+  it('unilateral exercise frames end in .webp', () => {
+    const frames = getActiveFrames('reverse_lunge', 'left');
+    for (const frame of frames) {
+      expect(frame.sm_1x).toMatch(/\.webp$/);
+      expect(frame.lg_2x).toMatch(/\.webp$/);
+    }
+  });
+});
+
+// ─── Size suffix correctness ─────────────────────────────────────────────────
+
+describe('Frame URLs contain correct size suffixes', () => {
+  it('sm_1x URL contains _150', () => {
+    const frames = getActiveFrames('dead_bug');
+    expect(frames[0].sm_1x).toContain('_150');
+  });
+
+  it('sm_2x URL contains _300', () => {
+    const frames = getActiveFrames('dead_bug');
+    expect(frames[0].sm_2x).toContain('_300');
+  });
+
+  it('md_1x URL contains _300', () => {
+    const frames = getActiveFrames('dead_bug');
+    expect(frames[0].md_1x).toContain('_300');
+  });
+
+  it('md_2x URL contains _600', () => {
+    const frames = getActiveFrames('dead_bug');
+    expect(frames[0].md_2x).toContain('_600');
+  });
+
+  it('lg_1x URL contains _512', () => {
+    const frames = getActiveFrames('dead_bug');
+    expect(frames[0].lg_1x).toContain('_512');
+  });
+
+  it('lg_2x URL contains _1024', () => {
+    const frames = getActiveFrames('dead_bug');
+    expect(frames[0].lg_2x).toContain('_1024');
+  });
+});
+
+// ─── sm_2x and md_1x share the same 300px file ──────────────────────────────
+
+describe('sm_2x and md_1x share the same file', () => {
+  it('sm_2x and md_1x resolve to the same URL', () => {
+    const frames = getActiveFrames('dead_bug');
+    expect(frames[0].sm_2x).toBe(frames[0].md_1x);
+  });
+
+  it('shared URL is true for unilateral exercises too', () => {
+    const frames = getActiveFrames('reverse_lunge', 'left');
+    expect(frames[0].sm_2x).toBe(frames[0].md_1x);
+  });
+});
+
 // ─── getActiveFrames — core N-frame contract ──────────────────────────────────
 
 describe('getActiveFrames', () => {
   it('returns 2 frames for a standard bilateral exercise', () => {
-    const frames = getActiveFrames('push_up');
+    const frames = getActiveFrames('incline_push_up');
     expect(frames).toHaveLength(2);
   });
 
@@ -37,20 +151,10 @@ describe('getActiveFrames', () => {
     expect(frames).toHaveLength(4);
   });
 
-  it('each frame has the required image URL fields', () => {
-    const frames = getActiveFrames('dead_bug');
-    for (const frame of frames) {
-      expect(frame).toHaveProperty('mobile_2x');
-      expect(frame).toHaveProperty('mobile_1x');
-      expect(frame).toHaveProperty('thumb_2x');
-      expect(frame).toHaveProperty('thumb_1x');
-    }
-  });
-
   it('returns frames in order (f1 first, fN last)', () => {
     const frames = getActiveFrames('dead_bug');
     // f1 and f4 should differ — not the same image repeated
-    expect(frames[0].mobile_1x).not.toBe(frames[3].mobile_1x);
+    expect(frames[0].sm_1x).not.toBe(frames[3].sm_1x);
   });
 
   it('falls back gracefully for unknown exercise — returns 2 placeholder frames', () => {
@@ -58,15 +162,7 @@ describe('getActiveFrames', () => {
     expect(frames).toHaveLength(2);
   });
 
-  it('bilateral exercise with no extra frames returns exactly 2', () => {
-    const frames = getActiveFrames('goblet_squat');
-    expect(frames).toHaveLength(2);
-  });
-
   it('returns 4 frames for reverse_lunge with NO side specified (Detail page scenario)', () => {
-    // Detail calls getActiveFrames(exerciseId) without a side argument.
-    // reverse_lunge is unilateral with 4 frames per side but no neutral —
-    // should fall back to left-side extras rather than silently returning 2.
     const frames = getActiveFrames('reverse_lunge');
     expect(frames).toHaveLength(4);
   });
@@ -76,7 +172,7 @@ describe('getActiveFrames', () => {
 
 describe('getActiveFramePair', () => {
   it('still returns frame1 and frame2 for 2-frame exercises', () => {
-    const pair = getActiveFramePair('push_up');
+    const pair = getActiveFramePair('incline_push_up');
     expect(pair).toHaveProperty('frame1');
     expect(pair).toHaveProperty('frame2');
   });
@@ -84,24 +180,17 @@ describe('getActiveFramePair', () => {
   it('frame1 of pair matches first element of getActiveFrames', () => {
     const pair = getActiveFramePair('dead_bug');
     const frames = getActiveFrames('dead_bug');
-    expect(pair.frame1.mobile_1x).toBe(frames[0].mobile_1x);
+    expect(pair.frame1.sm_1x).toBe(frames[0].sm_1x);
   });
 
   it('frame2 of pair matches second element of getActiveFrames', () => {
     const pair = getActiveFramePair('dead_bug');
     const frames = getActiveFrames('dead_bug');
-    expect(pair.frame2.mobile_1x).toBe(frames[1].mobile_1x);
+    expect(pair.frame2.sm_1x).toBe(frames[1].sm_1x);
   });
 });
 
 // ─── isPlaceholder contract ───────────────────────────────────────────────────
-//
-// Bug: reverse_lunge always showed "Preview" badge during workout because
-// getExerciseFrames() hardcoded isPlaceholder: true for ALL unilateral exercises,
-// even those with real stage3 images.
-//
-// Rule: isPlaceholder must be false for exercises with real images,
-// and true only for exercises still using the PLACEHOLDER_URL fallback.
 
 describe('isPlaceholder correctness', () => {
   it('reverse_lunge with side=left is NOT a placeholder (has real stage3 images)', () => {
@@ -119,23 +208,13 @@ describe('isPlaceholder correctness', () => {
     expect(meta.isPlaceholder).toBe(false);
   });
 
-
-  it('push_up (bilateral real) is NOT a placeholder', () => {
-    const meta = getExerciseFrames('push_up');
-    expect(meta.isPlaceholder).toBe(false);
-  });
-
   it('unknown exercise IS a placeholder', () => {
     const meta = getExerciseFrames('nonexistent_exercise');
     expect(meta.isPlaceholder).toBe(true);
   });
 });
 
-// ─── Detail-page regression: frame cycling must reach index N-1 ──────────────
-//
-// This is the class of bug that was missed before: Detail used a hardcoded
-// 1|2 toggle instead of cycling 0..(N-1). These tests assert the contract
-// that any frame-cycling loop MUST respect.
+// ─── N-frame cycling contract ─────────────────────────────────────────────────
 
 describe('N-frame cycling contract (guards Detail / Player parity)', () => {
   it('frameCount for dead_bug is 4, so valid indices are 0,1,2,3', () => {
@@ -149,20 +228,10 @@ describe('N-frame cycling contract (guards Detail / Player parity)', () => {
     expect(visited).toEqual(new Set([0, 1, 2, 3]));
   });
 
-  it('frameCount for push_up is 2, cycling stays within 0..1', () => {
-    const frameCount = getActiveFrames('push_up').length;
-    expect(frameCount).toBe(2);
-    // A modulo-based loop must never produce index >= frameCount
-    for (let tick = 0; tick < 100; tick++) {
-      expect(tick % frameCount).toBeLessThan(frameCount);
-    }
-  });
-
   it('hardcoded toggle (i===0 ? 1 : 0) fails for 4-frame exercises', () => {
-    // This documents exactly what was wrong with the old Detail code.
     const frameCount = getActiveFrames('dead_bug').length; // 4
-    const hardcodedToggle = (i: number) => (i === 0 ? 1 : 0); // old logic
-    const correctCycle   = (i: number) => (i + 1) % frameCount; // new logic
+    const hardcodedToggle = (i: number) => (i === 0 ? 1 : 0);
+    const correctCycle   = (i: number) => (i + 1) % frameCount;
 
     let hardcoded = 0;
     let correct = 0;
@@ -178,5 +247,22 @@ describe('N-frame cycling contract (guards Detail / Player parity)', () => {
 
     expect(hardcodedVisited).toEqual(new Set([0, 1]));      // only 2 frames — BUG
     expect(correctVisited).toEqual(new Set([0, 1, 2, 3])); // all 4 frames — correct
+  });
+});
+
+// ─── No CDN URLs — all local ─────────────────────────────────────────────────
+
+describe('No CDN URLs remain', () => {
+  it('frame URLs are local paths, not cloudfront', () => {
+    const frames = getActiveFrames('dead_bug');
+    for (const frame of frames) {
+      expect(frame.sm_1x).not.toContain('cloudfront');
+      expect(frame.lg_2x).not.toContain('cloudfront');
+    }
+  });
+
+  it('placeholder frames are also local paths', () => {
+    const frames = getActiveFrames('nonexistent_exercise');
+    expect(frames[0].sm_1x).not.toContain('cloudfront');
   });
 });

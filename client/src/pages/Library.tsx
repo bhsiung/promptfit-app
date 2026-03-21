@@ -54,7 +54,7 @@ const DEMO_PLAN_TEMPLATE = (exerciseId: string) =>
     steps: [{ type: 'work', exercise_id: exerciseId, duration_sec: 30, sets: 1, set_rest_sec: 0, rest_after_sec: 0 }],
   });
 
-const FALLBACK_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663298408851/XyFvSN3VK3nvaXR5w2ESua/push_up_frame1_thumb_2x_1ba804a2.webp';
+const FALLBACK_IMG = '/images/exercises/incline_push_up_bilateral_f1_150.webp';
 
 function handleLibImgError(e: React.SyntheticEvent<HTMLImageElement>) {
   const img = e.currentTarget;
@@ -112,8 +112,9 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
         overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
         <img
-          src={framePair.frame1.mobile_1x}
-          srcSet={`${framePair.frame1.thumb_2x} 1x, ${framePair.frame1.mobile_1x} 2x`}
+          data-testid="exercise-card-img"
+          src={framePair.frame1.sm_1x}
+          srcSet={`${framePair.frame1.sm_1x} 1x, ${framePair.frame1.sm_2x} 2x`}
           alt={exercise.name}
           style={{
             width: '100%', height: '100%', objectFit: 'contain', padding: 10,

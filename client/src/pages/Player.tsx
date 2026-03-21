@@ -23,6 +23,7 @@ import { AlertCircle, CheckCircle2, Dumbbell, Flame, Loader2, Play } from 'lucid
 import { getExercise } from '@/lib/exercises';
 import { estimateCalories, formatCalories } from '@/lib/calories';
 import { Link } from 'wouter';
+import { useIsMobile } from '@/hooks/useMobile';
 import SiteLogo from '@/components/SiteLogo';
 
 type LoadState =
@@ -109,6 +110,9 @@ export default function Player() {
     reset,
     totalSteps,
   } = useWorkoutPlayer(plan);
+
+  const isMobile = useIsMobile();
+  const animSize = isMobile ? 300 : 512;
 
   // Wake lock must be called here (before any early returns) to satisfy Rules of Hooks
   // Keep wake lock active during rest too, so screen doesn't dim between sets
@@ -338,6 +342,7 @@ export default function Player() {
                     frameIndex={frameIndex}
                     isPlaying={isPlaying}
                     side={side}
+                    size={animSize}
                     style={{ width: '100%', height: '100%' }}
                   />
                   {(muscles.length > 0 || tip) && (

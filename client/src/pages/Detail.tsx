@@ -239,6 +239,7 @@ export default function Detail() {
                 exerciseId={exerciseId}
                 frameIndex={frameIndex}
                 isPlaying={frameCount > 1}
+                size={300}
               />
             </div>
             {frameCount > 1 && (

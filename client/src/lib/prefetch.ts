@@ -40,7 +40,7 @@ export function buildTTSPrefetchUrls(steps: InternalStep[]): string[] {
 }
 
 /**
- * Returns all animation frame image URLs (mobile_1x) to prefetch.
+ * Returns all animation frame image URLs (md_1x — 300px) to prefetch.
  * Handles bilateral and unilateral exercises; deduplicates by exercise+side.
  */
 export function buildAnimationPrefetchUrls(steps: InternalStep[]): string[] {
@@ -54,8 +54,8 @@ export function buildAnimationPrefetchUrls(steps: InternalStep[]): string[] {
 
     const frames = getActiveFrames(step.exercise_id, step._side);
     for (const frame of frames) {
-      if (!urls.includes(frame.mobile_1x)) {
-        urls.push(frame.mobile_1x);
+      if (!urls.includes(frame.md_1x)) {
+        urls.push(frame.md_1x);
       }
     }
   }

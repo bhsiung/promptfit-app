@@ -111,6 +111,9 @@ temp/
 .webdev/
 tools/animation-migrate/target/
 
+# Generated responsive WebP frames (regenerated from assets/exercises/*.png)
+client/public/images/exercises/*.webp
+
 # Playwright test reports (generated artifacts)
 playwright-report/
 test-results/

@@ -123,7 +123,7 @@ Note: filename uses hyphens (`exercise-cable-crunch-hero.jpg`), map key uses und
 
 ### Step 7 — Rebuild
 ```bash
-npx vite build
+pnpm build
 ```
 This is required for the dev server (`wrangler dev`) to pick up the new image — it serves from `dist/public`, not `client/public` directly.
 
@@ -143,4 +143,8 @@ Register all in `HERO_IMAGE_MAP` in a single edit after all images are saved. Th
 
 ## When adding a brand new exercise (not just regen)
 
-Also update `exercises.ts` with the new entry. Set `hasAnimation: false` until CDN frames are generated.
+Also update:
+1. `client/src/lib/exercises.ts` — add the exercise entry
+2. `client/src/lib/heroImages.ts` — register the hero image path
+3. `gpt-integration/system-prompt.md` — add to the appropriate category list
+4. Animation frames are separate — place source PNGs in `assets/exercises/` and run `node tools/resize-frames.mjs`, then add entries in `imageAssets.ts` using `bilateralPair()` / `unilateralSidePair()` helpers
