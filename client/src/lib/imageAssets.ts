@@ -89,7 +89,7 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   battle_rope_wave:            bilateralPair('battle_rope_wave'),
   bear_crawl:                  bilateralPair('bear_crawl'),
   bicep_curl:                  bilateralPair('bicep_curl'),
-  bicycle_crunch:              bilateralPair('bicycle_crunch'),
+  bicycle_crunch:              singleFramePair('bicycle_crunch', 'bilateral', 2),
   bodyweight_squat:            bilateralPair('bodyweight_squat'),
   box_jump:                    bilateralPair('box_jump'),
   butt_kicks:                  bilateralPair('butt_kicks'),
@@ -144,7 +144,7 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
 
 // ─── Unilateral exercises ───────────────────────────────────────────────────
 const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: ExerciseFramePair }> = {
-  bird_dog:                { left: unilateralSidePair('bird_dog', 'left'),                right: unilateralSidePair('bird_dog', 'right') },
+  bird_dog:                { left: singleFramePair('bird_dog', 'left', 1),               right: singleFramePair('bird_dog', 'bilateral', 1) },
   bulgarian_split_squat:   { left: unilateralSidePair('bulgarian_split_squat', 'left'),   right: unilateralSidePair('bulgarian_split_squat', 'right') },
   curtsy_lunge:            { left: unilateralSidePair('curtsy_lunge', 'left'),            right: unilateralSidePair('curtsy_lunge', 'right') },
   forward_lunge:           { left: unilateralSidePair('forward_lunge', 'left'),           right: unilateralSidePair('forward_lunge', 'right') },
