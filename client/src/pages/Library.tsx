@@ -54,7 +54,7 @@ const DEMO_PLAN_TEMPLATE = (exerciseId: string) =>
     steps: [{ type: 'work', exercise_id: exerciseId, duration_sec: 30, sets: 1, set_rest_sec: 0, rest_after_sec: 0 }],
   });
 
-const FALLBACK_IMG = '/images/exercises/incline_push_up_bilateral_f1_150.webp';
+const FALLBACK_IMG = '/images/exercises/incline_push_up_bilateral_f1_300.webp';
 
 function handleLibImgError(e: React.SyntheticEvent<HTMLImageElement>) {
   const img = e.currentTarget;
@@ -113,8 +113,8 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
       }}>
         <img
           data-testid="exercise-card-img"
-          src={framePair.frame1.sm_1x}
-          srcSet={`${framePair.frame1.sm_1x} 1x, ${framePair.frame1.sm_2x} 2x`}
+          src={framePair.frame1.md_1x}
+          srcSet={`${framePair.frame1.md_1x} 1x, ${framePair.frame1.md_2x} 2x`}
           alt={exercise.name}
           style={{
             width: '100%', height: '100%', objectFit: 'contain', padding: 10,
@@ -297,8 +297,8 @@ export default function Library() {
           ) : (
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-              gap: 20,
+              gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
+              gap: 16,
             }}>
               {filtered.map(ex => (
                 <ExerciseCard key={ex.exercise_id} exercise={ex} />

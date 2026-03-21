@@ -14,18 +14,12 @@ import {
   getExerciseFrames,
 } from './imageAssets';
 
-// ─── 6-slot ExerciseFrameSet contract ─────────────────────────────────────────
-//
-// Migration: ExerciseFrameSet changed from 4 legacy slots (mobile_2x, mobile_1x,
-// thumb_2x, thumb_1x) to 6 responsive slots (sm_1x, sm_2x, md_1x, md_2x,
-// lg_1x, lg_2x). All frames must carry the new slots.
+// ─── 4-slot ExerciseFrameSet contract ─────────────────────────────────────────
 
-describe('ExerciseFrameSet — 6-slot interface', () => {
-  it('each frame has all 6 required size slots', () => {
+describe('ExerciseFrameSet — 4-slot interface', () => {
+  it('each frame has all 4 required size slots', () => {
     const frames = getActiveFrames('dead_bug');
     for (const frame of frames) {
-      expect(frame).toHaveProperty('sm_1x');
-      expect(frame).toHaveProperty('sm_2x');
       expect(frame).toHaveProperty('md_1x');
       expect(frame).toHaveProperty('md_2x');
       expect(frame).toHaveProperty('lg_1x');
@@ -33,11 +27,9 @@ describe('ExerciseFrameSet — 6-slot interface', () => {
     }
   });
 
-  it('placeholder/fallback frames also have 6 slots', () => {
+  it('placeholder/fallback frames also have 4 slots', () => {
     const frames = getActiveFrames('nonexistent_exercise');
     for (const frame of frames) {
-      expect(frame).toHaveProperty('sm_1x');
-      expect(frame).toHaveProperty('sm_2x');
       expect(frame).toHaveProperty('md_1x');
       expect(frame).toHaveProperty('md_2x');
       expect(frame).toHaveProperty('lg_1x');
@@ -45,13 +37,15 @@ describe('ExerciseFrameSet — 6-slot interface', () => {
     }
   });
 
-  it('no frame has legacy slot names (mobile_2x, mobile_1x, thumb_2x, thumb_1x)', () => {
+  it('no frame has legacy or removed slot names', () => {
     const frames = getActiveFrames('dead_bug');
     for (const frame of frames) {
       expect(frame).not.toHaveProperty('mobile_2x');
       expect(frame).not.toHaveProperty('mobile_1x');
       expect(frame).not.toHaveProperty('thumb_2x');
       expect(frame).not.toHaveProperty('thumb_1x');
+      expect(frame).not.toHaveProperty('sm_1x');
+      expect(frame).not.toHaveProperty('sm_2x');
     }
   });
 });
@@ -62,8 +56,6 @@ describe('All frame URLs are WebP', () => {
   it('bilateral exercise frames end in .webp', () => {
     const frames = getActiveFrames('dead_bug');
     for (const frame of frames) {
-      expect(frame.sm_1x).toMatch(/\.webp$/);
-      expect(frame.sm_2x).toMatch(/\.webp$/);
       expect(frame.md_1x).toMatch(/\.webp$/);
       expect(frame.md_2x).toMatch(/\.webp$/);
       expect(frame.lg_1x).toMatch(/\.webp$/);
@@ -74,7 +66,7 @@ describe('All frame URLs are WebP', () => {
   it('unilateral exercise frames end in .webp', () => {
     const frames = getActiveFrames('reverse_lunge', 'left');
     for (const frame of frames) {
-      expect(frame.sm_1x).toMatch(/\.webp$/);
+      expect(frame.md_1x).toMatch(/\.webp$/);
       expect(frame.lg_2x).toMatch(/\.webp$/);
     }
   });
@@ -83,16 +75,6 @@ describe('All frame URLs are WebP', () => {
 // ─── Size suffix correctness ─────────────────────────────────────────────────
 
 describe('Frame URLs contain correct size suffixes', () => {
-  it('sm_1x URL contains _150', () => {
-    const frames = getActiveFrames('dead_bug');
-    expect(frames[0].sm_1x).toContain('_150');
-  });
-
-  it('sm_2x URL contains _300', () => {
-    const frames = getActiveFrames('dead_bug');
-    expect(frames[0].sm_2x).toContain('_300');
-  });
-
   it('md_1x URL contains _300', () => {
     const frames = getActiveFrames('dead_bug');
     expect(frames[0].md_1x).toContain('_300');
@@ -111,20 +93,6 @@ describe('Frame URLs contain correct size suffixes', () => {
   it('lg_2x URL contains _1024', () => {
     const frames = getActiveFrames('dead_bug');
     expect(frames[0].lg_2x).toContain('_1024');
-  });
-});
-
-// ─── sm_2x and md_1x share the same 300px file ──────────────────────────────
-
-describe('sm_2x and md_1x share the same file', () => {
-  it('sm_2x and md_1x resolve to the same URL', () => {
-    const frames = getActiveFrames('dead_bug');
-    expect(frames[0].sm_2x).toBe(frames[0].md_1x);
-  });
-
-  it('shared URL is true for unilateral exercises too', () => {
-    const frames = getActiveFrames('reverse_lunge', 'left');
-    expect(frames[0].sm_2x).toBe(frames[0].md_1x);
   });
 });
 
@@ -153,8 +121,7 @@ describe('getActiveFrames', () => {
 
   it('returns frames in order (f1 first, fN last)', () => {
     const frames = getActiveFrames('dead_bug');
-    // f1 and f4 should differ — not the same image repeated
-    expect(frames[0].sm_1x).not.toBe(frames[3].sm_1x);
+    expect(frames[0].md_1x).not.toBe(frames[3].md_1x);
   });
 
   it('falls back gracefully for unknown exercise — returns 2 placeholder frames', () => {
@@ -180,13 +147,13 @@ describe('getActiveFramePair', () => {
   it('frame1 of pair matches first element of getActiveFrames', () => {
     const pair = getActiveFramePair('dead_bug');
     const frames = getActiveFrames('dead_bug');
-    expect(pair.frame1.sm_1x).toBe(frames[0].sm_1x);
+    expect(pair.frame1.md_1x).toBe(frames[0].md_1x);
   });
 
   it('frame2 of pair matches second element of getActiveFrames', () => {
     const pair = getActiveFramePair('dead_bug');
     const frames = getActiveFrames('dead_bug');
-    expect(pair.frame2.sm_1x).toBe(frames[1].sm_1x);
+    expect(pair.frame2.md_1x).toBe(frames[1].md_1x);
   });
 });
 
@@ -229,7 +196,7 @@ describe('N-frame cycling contract (guards Detail / Player parity)', () => {
   });
 
   it('hardcoded toggle (i===0 ? 1 : 0) fails for 4-frame exercises', () => {
-    const frameCount = getActiveFrames('dead_bug').length; // 4
+    const frameCount = getActiveFrames('dead_bug').length;
     const hardcodedToggle = (i: number) => (i === 0 ? 1 : 0);
     const correctCycle   = (i: number) => (i + 1) % frameCount;
 
@@ -245,8 +212,8 @@ describe('N-frame cycling contract (guards Detail / Player parity)', () => {
       correct   = correctCycle(correct);
     }
 
-    expect(hardcodedVisited).toEqual(new Set([0, 1]));      // only 2 frames — BUG
-    expect(correctVisited).toEqual(new Set([0, 1, 2, 3])); // all 4 frames — correct
+    expect(hardcodedVisited).toEqual(new Set([0, 1]));
+    expect(correctVisited).toEqual(new Set([0, 1, 2, 3]));
   });
 });
 
@@ -256,13 +223,13 @@ describe('No CDN URLs remain', () => {
   it('frame URLs are local paths, not cloudfront', () => {
     const frames = getActiveFrames('dead_bug');
     for (const frame of frames) {
-      expect(frame.sm_1x).not.toContain('cloudfront');
+      expect(frame.md_1x).not.toContain('cloudfront');
       expect(frame.lg_2x).not.toContain('cloudfront');
     }
   });
 
   it('placeholder frames are also local paths', () => {
     const frames = getActiveFrames('nonexistent_exercise');
-    expect(frames[0].sm_1x).not.toContain('cloudfront');
+    expect(frames[0].md_1x).not.toContain('cloudfront');
   });
 });

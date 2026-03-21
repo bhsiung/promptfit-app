@@ -1,11 +1,9 @@
 /**
- * Workout Renderer — Image Asset Mapping (v4)
+ * Workout Renderer — Image Asset Mapping (v5)
  *
- * 6-slot responsive image system:
- *   sm_1x  → 150px  (library cards, standard)
- *   sm_2x  → 300px  (library cards, retina)
- *   md_1x  → 300px  (detail/player mobile, standard) — same file as sm_2x
- *   md_2x  → 600px  (detail/player mobile, retina)
+ * 4-slot responsive image system:
+ *   md_1x  → 300px  (library cards / detail / player mobile, standard)
+ *   md_2x  → 600px  (library cards / detail / player mobile, retina)
  *   lg_1x  → 512px  (player desktop, standard)
  *   lg_2x  → 1024px (player desktop, retina)
  *
@@ -20,9 +18,7 @@
 const IMG = '/images/exercises';
 
 export interface ExerciseFrameSet {
-  sm_1x: string;   // 150px
-  sm_2x: string;   // 300px
-  md_1x: string;   // 300px (same file as sm_2x)
+  md_1x: string;   // 300px
   md_2x: string;   // 600px
   lg_1x: string;   // 512px
   lg_2x: string;   // 1024px
@@ -52,12 +48,10 @@ export type ExerciseFrames = BilateralFrames | UnilateralFrames;
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
-/** Build a 6-slot frame set from a base path: {id}_{side}_f{frame} */
+/** Build a 4-slot frame set from a base path: {id}_{side}_f{frame} */
 function localSet(id: string, side: string, frame: number): ExerciseFrameSet {
   const b = `${IMG}/${id}_${side}_f${frame}`;
   return {
-    sm_1x: `${b}_150.webp`,
-    sm_2x: `${b}_300.webp`,
     md_1x: `${b}_300.webp`,
     md_2x: `${b}_600.webp`,
     lg_1x: `${b}_512.webp`,

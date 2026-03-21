@@ -103,14 +103,12 @@ Generated WebP variants live in `client/public/images/exercises/` — **gitignor
 | Source PNG | `animation_{id}_{bilateral\|left\|right}_stage{n}_f{n}.png` |
 | Generated WebP | `{id}_{side}_f{frame}_{size}.webp` |
 
-### Sizes (6-slot `ExerciseFrameSet`)
+### Sizes (4-slot `ExerciseFrameSet`)
 
 | Slot | Width | Used by |
 |------|-------|---------|
-| `sm_1x` | 150px | Library cards, 1x |
-| `sm_2x` | 300px | Library cards, 2x retina |
-| `md_1x` | 300px | Detail / Player mobile, 1x (same file as `sm_2x`) |
-| `md_2x` | 600px | Detail / Player mobile, 2x retina |
+| `md_1x` | 300px | Library / Detail / Player mobile, 1x |
+| `md_2x` | 600px | Library / Detail / Player mobile, 2x retina |
 | `lg_1x` | 512px | Player desktop, 1x |
 | `lg_2x` | 1024px | Player desktop, 2x retina |
 
@@ -134,9 +132,9 @@ Generated WebP variants live in `client/public/images/exercises/` — **gitignor
 
 | Consumer | `size` value |
 |----------|-------------|
-| Library cards | `150` |
-| Detail page | `300` |
-| Player mobile (<768px) | `300` |
+| Library cards | `300` (default) |
+| Detail page | `300` (default) |
+| Player mobile (<768px) | `300` (default) |
 | Player desktop (≥768px) | `512` |
 
 ---

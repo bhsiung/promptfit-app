@@ -45,7 +45,7 @@ async function getAnimationSrcSets(page: Page): Promise<string[]> {
 // ─── srcSet correctness — Library page ────────────────────────────────────────
 
 test.describe('Library — responsive image srcSet', () => {
-  test('library card images use sm tier (_150 as 1x, _300 as 2x)', async ({ page }) => {
+  test('library card images use md tier (_300 as 1x, _600 as 2x)', async ({ page }) => {
     await page.goto('/library');
     await page.locator('[data-testid="exercise-card-img"]').first().waitFor({ timeout: 8000 });
     await page.waitForTimeout(500); // let remaining cards render
@@ -60,13 +60,12 @@ test.describe('Library — responsive image srcSet', () => {
 
     expect(srcSets.length).toBeGreaterThan(0);
     for (const srcSet of srcSets.slice(0, 5)) {
-      expect(srcSet).toContain('_150');
       expect(srcSet).toContain('_300');
+      expect(srcSet).toContain('_600');
       expect(srcSet).toContain('1x');
       expect(srcSet).toContain('2x');
-      // Should NOT contain medium or large sizes
+      // Should NOT contain large sizes
       expect(srcSet).not.toContain('_512');
-      expect(srcSet).not.toContain('_600');
       expect(srcSet).not.toContain('_1024');
     }
   });
@@ -185,23 +184,55 @@ test.describe('No CDN URLs in rendered images', () => {
 test.describe('Visual alignment — Library mobile', () => {
   test.use({ viewport: { width: 375, height: 667 } });
 
-  test('library cards fit within viewport width (no horizontal overflow)', async ({ page }) => {
+  test('library shows 2 columns on mobile (375px)', async ({ page }) => {
     await page.goto('/library');
     await page.locator('[data-testid="exercise-card-img"]').first().waitFor({ timeout: 8000 });
 
-    const overflows = await page.evaluate(() => {
+    const layout = await page.evaluate(() => {
       const cards = document.querySelectorAll('[data-testid="exercise-card-img"]');
-      return Array.from(cards).slice(0, 6).map(img => {
-        const rect = img.getBoundingClientRect();
-        return {
-          right: rect.right,
-          overflows: rect.right > window.innerWidth,
-        };
+      const positions = Array.from(cards).slice(0, 4).map(img => {
+        const card = img.closest('[style]')?.parentElement;
+        const rect = (card ?? img).getBoundingClientRect();
+        return { left: Math.round(rect.left), top: Math.round(rect.top), width: Math.round(rect.width), right: Math.round(rect.right) };
+      });
+      return positions;
+    });
+
+    // At least 2 cards should have different left positions (= 2 columns)
+    const uniqueLefts = new Set(layout.map(p => p.left));
+    expect(uniqueLefts.size).toBeGreaterThanOrEqual(2);
+
+    // No card should overflow viewport
+    for (const card of layout) {
+      expect(card.right).toBeLessThanOrEqual(375);
+    }
+
+    // Cards should be at least 140px wide (minmax floor)
+    for (const card of layout) {
+      expect(card.width).toBeGreaterThanOrEqual(140);
+    }
+  });
+
+  test('library shows 2 columns on smallest phone (360px)', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto('/library');
+    await page.locator('[data-testid="exercise-card-img"]').first().waitFor({ timeout: 8000 });
+
+    const layout = await page.evaluate(() => {
+      const cards = document.querySelectorAll('[data-testid="exercise-card-img"]');
+      return Array.from(cards).slice(0, 4).map(img => {
+        const card = img.closest('[style]')?.parentElement;
+        const rect = (card ?? img).getBoundingClientRect();
+        return { left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
       });
     });
 
-    for (const card of overflows) {
-      expect(card.overflows).toBe(false);
+    const uniqueLefts = new Set(layout.map(p => p.left));
+    expect(uniqueLefts.size).toBeGreaterThanOrEqual(2);
+
+    for (const card of layout) {
+      expect(card.right).toBeLessThanOrEqual(360);
+      expect(card.width).toBeGreaterThanOrEqual(140);
     }
   });
 

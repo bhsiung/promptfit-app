@@ -30,10 +30,7 @@ function getSrcSetForSize(frame: ExerciseFrameSet, size: number): { src: string;
   if (size >= 512) {
     return { src: frame.lg_1x, srcSet: `${frame.lg_1x} 1x, ${frame.lg_2x} 2x` };
   }
-  if (size >= 300) {
-    return { src: frame.md_1x, srcSet: `${frame.md_1x} 1x, ${frame.md_2x} 2x` };
-  }
-  return { src: frame.sm_1x, srcSet: `${frame.sm_1x} 1x, ${frame.sm_2x} 2x` };
+  return { src: frame.md_1x, srcSet: `${frame.md_1x} 1x, ${frame.md_2x} 2x` };
 }
 
 interface ExerciseAnimationProps {
@@ -41,7 +38,7 @@ interface ExerciseAnimationProps {
   frameIndex: number; // 0..N-1
   isPlaying: boolean;
   side?: 'left' | 'right'; // for unilateral exercises
-  size?: number; // 150 | 300 | 512 — controls responsive tier
+  size?: number; // 300 | 512 — controls responsive tier
   className?: string;
   style?: React.CSSProperties;
 }

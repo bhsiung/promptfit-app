@@ -5,7 +5,7 @@
  * Input:  assets/exercises/*.png (1024×1024 source of truth)
  * Output: client/public/images/exercises/{id}_{side}_f{n}_{size}.webp
  *
- * Sizes: 150, 300, 512, 600, 1024
+ * Sizes: 300, 512, 600, 1024
  * Format: WebP quality 90
  * Idempotent: skips if output is newer than source
  *
@@ -23,7 +23,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const SRC_DIR = join(ROOT, 'assets/exercises');
 const OUT_DIR = join(ROOT, 'client/public/images/exercises');
 
-const SIZES = [150, 300, 512, 600, 1024];
+const SIZES = [300, 512, 600, 1024];
 const QUALITY = 90;
 
 /**
