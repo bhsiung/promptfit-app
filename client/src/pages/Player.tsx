@@ -1,7 +1,8 @@
 /**
  * WorkoutPlayer — Main workout playback page
  * Design: Luminous Minimal — Apple Fitness+ inspired
- * Layout: h-screen overflow-hidden — everything fits in one viewport, no scroll
+ * Layout: h-dvh overflow-hidden — everything fits in one viewport, no scroll
+ * Uses dvh (dynamic viewport height) so the layout tracks the address bar on mobile
  *   Header (fixed height) → WorkoutProgressBar → Animation → InfoCard
  *
  * Data sources (priority order):
@@ -132,7 +133,7 @@ export default function Player() {
 
   if (state.status === 'completed') {
     return (
-      <div data-testid="complete-screen" className="h-screen bg-[#F9F5EE] flex items-center justify-center overflow-hidden">
+      <div data-testid="complete-screen" className="h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-hidden">
         {/* Hidden elapsed element so E2E tests can read final elapsed value */}
         <span data-testid="workout-elapsed" className="sr-only">{formatTime(state.workoutElapsed)} elapsed</span>
         <div className="w-full max-w-md px-5">
@@ -149,7 +150,7 @@ export default function Player() {
   // ── Idle: show Start screen ────────────────────────────────────────────────
   if (state.status === 'idle' && plan) {
     return (
-      <div className="h-screen bg-[#F9F5EE] flex flex-col overflow-hidden">
+      <div className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
         <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
           <SiteLogo size={40} />
           <VoicePicker />
@@ -224,7 +225,7 @@ export default function Player() {
   if (state.status === 'countdown') {
     const cdProgress = state.countdownRemaining / START_COUNTDOWN_SEC;
     return (
-      <div className="h-screen bg-[#1A1410] flex flex-col items-center justify-center overflow-hidden px-8">
+      <div className="h-dvh bg-[#1A1410] flex flex-col items-center justify-center overflow-hidden px-8">
         <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.22em' }}>Get Ready</p>
 
         {/* Big countdown ring */}
@@ -287,7 +288,7 @@ export default function Player() {
   const canGoNext = isResting ? true : (state.currentStepIndex < totalSteps - 1 || currentSet < totalSets);
 
   return (
-    <div className="h-screen bg-[#F9F5EE] flex flex-col overflow-hidden">
+    <div className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
       {/* Header */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
         <SiteLogo size={40} />
@@ -314,7 +315,7 @@ export default function Player() {
 
 
       {/* Main content: animation + info card, fills remaining viewport exactly */}
-      <div className="flex-1 min-h-0 flex flex-col px-5 py-3">
+      <div className="flex-1 min-h-0 flex flex-col px-5 pt-3 pb-5">
         {currentStep && (
           <div className="flex flex-col gap-3 w-full flex-1 min-h-0 mx-auto" style={{ maxWidth: 640 }}>
             {/* Animation card — during rest, show large "Rest" text instead of exercise image */}
@@ -416,7 +417,7 @@ export default function Player() {
 
 function PlayerShell({ children }: { children: ReactNode }) {
   return (
-    <div className="h-screen bg-[#F9F5EE] flex flex-col overflow-hidden">
+    <div className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
       <header className="flex-none flex items-center px-5 pt-4 pb-3" style={{ borderBottom: '1px solid rgba(210,196,174,0.3)' }}>
         <SiteLogo size={36} />
       </header>
