@@ -4,13 +4,14 @@
  * Hero: Variant B — full overlay with search + filters inside the image
  */
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
+import { track } from '@/lib/analytics';
 
 const LIBRARY_CSS = `
   .lib-hero-bottom {
@@ -75,6 +76,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   const handlePlay = useCallback(async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (loading) return;
+    track('play_demo_click', { exercise_id: exercise.exercise_id });
     setLoading(true);
     try {
       const body = JSON.parse(DEMO_PLAN_TEMPLATE(exercise.exercise_id));
@@ -189,6 +191,17 @@ export default function Library() {
     });
   }, [activeCategory, searchQuery]);
 
+  // Debounced search tracking
+  const searchTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => {
+    if (!searchQuery) return;
+    clearTimeout(searchTimerRef.current);
+    searchTimerRef.current = setTimeout(() => {
+      track('library_search', { search_term: searchQuery });
+    }, 600);
+    return () => clearTimeout(searchTimerRef.current);
+  }, [searchQuery]);
+
   const categories: Array<{ key: ExerciseCategory | 'all'; label: string; count: number }> = [
     { key: 'all', label: 'All', count: EXERCISES.length },
     ...(['lower', 'push', 'pull', 'core', 'conditioning'] as ExerciseCategory[]).map(cat => ({
@@ -255,7 +268,7 @@ export default function Library() {
               {categories.map(cat => (
                 <button
                   key={cat.key}
-                  onClick={() => setActiveCategory(cat.key)}
+                  onClick={() => { track('library_filter', { category: cat.key }); setActiveCategory(cat.key); }}
                   style={{
                     background: activeCategory === cat.key ? 'rgba(253,250,245,0.9)' : 'rgba(255,255,255,0.1)',
                     color: activeCategory === cat.key ? '#2C2018' : 'rgba(253,250,245,0.75)',

@@ -11,10 +11,11 @@
  *   3. ?data=<b64>   → legacy query param fallback
  */
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { parseWorkoutFromUrl, validateWorkoutPlan, WorkoutPlan } from '@/lib/workoutSchema';
 import { useWorkoutPlayer, START_COUNTDOWN_SEC } from '@/hooks/useWorkoutPlayer';
+import { track } from '@/lib/analytics';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
 import { ExerciseInfoCard } from '@/components/workout/ExerciseInfoCard';
@@ -74,6 +75,11 @@ export default function Player() {
           if (!result.valid) {
             setLoadState({ status: 'error', errors: result.errors });
           } else {
+            track('plan_loaded', {
+              plan_id: planId ?? undefined,
+              exercise_count: result.plan!.steps.length,
+              duration_min: Math.round(result.plan!.steps.reduce((s, st) => s + st.duration_sec * st.sets, 0) / 60),
+            });
             setLoadState({ status: 'ready', plan: result.plan! });
           }
         })
@@ -114,6 +120,31 @@ export default function Player() {
 
   const isMobile = useIsMobile();
   const animSize = isMobile ? 300 : 512;
+
+  // Track exercise advancement
+  const prevStepRef = useRef(-1);
+  useEffect(() => {
+    if (state.status === 'playing' && state.currentStepIndex !== prevStepRef.current) {
+      prevStepRef.current = state.currentStepIndex;
+      if (state.currentStep) {
+        track('exercise_advanced', {
+          step_index: state.currentStepIndex,
+          total_steps: totalSteps,
+          exercise_id: state.currentStep.exercise_id,
+        });
+      }
+    }
+  }, [state.status, state.currentStepIndex, state.currentStep, totalSteps]);
+
+  // Track workout completion
+  useEffect(() => {
+    if (state.status === 'completed') {
+      track('workout_completed', {
+        exercise_count: totalSteps,
+        duration_min: Math.round(state.workoutElapsed / 60),
+      });
+    }
+  }, [state.status, totalSteps, state.workoutElapsed]);
 
   // Wake lock must be called here (before any early returns) to satisfy Rules of Hooks
   // Keep wake lock active during rest too, so screen doesn't dim between sets
@@ -178,7 +209,10 @@ export default function Player() {
             </p>
           </div>
           <button
-            onClick={start}
+            onClick={() => {
+              track('workout_started', { exercise_count: plan.steps.length });
+              start();
+            }}
             className="flex items-center gap-2 px-8 py-3.5 rounded-full active:scale-95 transition-all"
             style={{
               background: '#2C2018', color: '#F9F5EE',

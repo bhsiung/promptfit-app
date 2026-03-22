@@ -14,6 +14,7 @@ import { getExerciseHeroImage } from '@/lib/heroImages';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
+import { track } from '@/lib/analytics';
 
 const DEMO_PLAN = (exerciseId: string) => ({
   title: 'Demo',
@@ -96,6 +97,11 @@ export default function Detail() {
     return () => { document.title = 'PromptFit'; };
   }, [exercise]);
 
+  // Track detail view
+  useEffect(() => {
+    if (exercise) track('exercise_detail_view', { exercise_id: exerciseId });
+  }, [exercise, exerciseId]);
+
   // Frame cycling
   const frameCount = exercise ? getActiveFrames(exerciseId).length : 1;
   useEffect(() => {
@@ -106,6 +112,7 @@ export default function Detail() {
 
   const handleTryIt = useCallback(async () => {
     if (!exercise || loading) return;
+    track('play_demo_click', { exercise_id: exerciseId });
     setLoading(true);
     try {
       const res = await fetch('/api/get-plan-id', {

@@ -122,14 +122,8 @@ function ScaledPhone({ children }: { children: React.ReactNode }) {
 
 // ─── Mock data ────────────────────────────────────────────────────────────────
 
-const MOCK_STEPS = [
-  { type: 'work' as const, exercise_id: 'high_knees',       duration_sec: 60, sets: 1, set_rest_sec: 0,  rest_after_sec: 10, reps: undefined },
-  { type: 'work' as const, exercise_id: 'bodyweight_squat', duration_sec: 45, sets: 1, set_rest_sec: 0,  rest_after_sec: 10, reps: undefined },
-  { type: 'work' as const, exercise_id: 'goblet_squat',     duration_sec: 45, sets: 3, set_rest_sec: 30, rest_after_sec: 60, reps: undefined },
-  { type: 'work' as const, exercise_id: 'db_rdl',           duration_sec: 45, sets: 3, set_rest_sec: 30, rest_after_sec: 60, reps: undefined },
-  { type: 'work' as const, exercise_id: 'reverse_lunge',    duration_sec: 60, sets: 3, set_rest_sec: 30, rest_after_sec: 60, reps: undefined },
-  { type: 'work' as const, exercise_id: 'kb_swing',         duration_sec: 40, sets: 4, set_rest_sec: 20, rest_after_sec: 0,  reps: undefined },
-];
+import { SAMPLE_PLAN_STEPS } from '@/lib/samplePlan';
+const MOCK_STEPS = SAMPLE_PLAN_STEPS;
 
 // ─── Live screens ─────────────────────────────────────────────────────────────
 

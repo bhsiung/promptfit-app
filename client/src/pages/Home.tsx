@@ -3,9 +3,17 @@
  * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
  */
 
+import { useEffect } from 'react';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 import HowItWorksSection from '@/components/HowItWorksSection';
+import ValuePillars from '@/components/home/ValuePillars';
+import SampleWorkoutSection from '@/components/home/SampleWorkoutSection';
+import WhoItsForSection from '@/components/home/WhoItsForSection';
+import TrustSignals from '@/components/home/TrustSignals';
+import FAQSection from '@/components/home/FAQSection';
+import { track } from '@/lib/analytics';
+import { EXERCISES } from '@/lib/exercises';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
@@ -98,6 +106,8 @@ const CSS = `
 `;
 
 export default function Home() {
+  useEffect(() => { track('landing_page_view'); }, []);
+
   return (
     <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
       <style>{CSS}</style>
@@ -113,6 +123,7 @@ export default function Home() {
           <a
             href={GPT_URL}
             target="_blank" rel="noopener noreferrer"
+            onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
             style={{
               background: '#2C2018', color: '#F9F5EE',
               borderRadius: 8, padding: '8px 20px',
@@ -136,27 +147,27 @@ export default function Home() {
             letterSpacing: '0.26em', color: '#B09878',
             textTransform: 'uppercase', marginBottom: 24,
           }}>
-            Powered by GPT Actions
+            Your next workout, in seconds
           </p>
           <h1 style={{
             fontFamily: "'Cormorant Garamond', serif", fontWeight: 400,
             fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.1,
             color: '#2C2018', marginBottom: 24,
           }}>
-            Tell GPT<br />
-            <em style={{ fontStyle: 'italic', color: '#8B6F47' }}>what you want.</em><br />
-            Start instantly.
+            Say what you need.<br />
+            <em style={{ fontStyle: 'italic', color: '#8B6F47' }}>Move in seconds.</em>
           </h1>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
-            color: '#6B5035', lineHeight: 1.8, maxWidth: 380, marginBottom: 44,
+            color: '#6B5035', lineHeight: 1.8, maxWidth: 420, marginBottom: 44,
           }}>
-            PromptFit connects ChatGPT to a live workout renderer. No app, no account required. Describe your session and move.
+            Describe any workout to ChatGPT — muscles, time, equipment, intensity. PromptFit builds it live with animated demos, timers, and voice cues. No app. No account. Just go.
           </p>
           <div className="home-cta-btns">
             <a
               href={GPT_URL}
               target="_blank" rel="noopener noreferrer"
+              onClick={() => track('cta_open_chatgpt_click', { location: 'hero' })}
               style={{
                 background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
                 padding: '14px 32px', fontFamily: "'Outfit', sans-serif",
@@ -165,11 +176,12 @@ export default function Home() {
                 boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
               }}
             >
-              Open in ChatGPT →
+              Start a Workout in ChatGPT →
             </a>
             <a
               href="/library"
               className="home-browse-btn"
+              onClick={() => track('cta_library_click', { location: 'hero' })}
               style={{
                 background: 'transparent', color: '#8B6F47',
                 border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
@@ -177,7 +189,7 @@ export default function Home() {
                 textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
               }}
             >
-              Browse Library
+              Browse {EXERCISES.length} Exercises
             </a>
           </div>
         </div>
@@ -204,6 +216,9 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Value Pillars */}
+      <ValuePillars />
+
       {/* How It Works */}
       <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA' }}>
         <div style={{ textAlign: 'center', marginBottom: 72 }}>
@@ -217,6 +232,18 @@ export default function Home() {
         </div>
         <HowItWorksSection />
       </div>
+
+      {/* Sample Workout — on-site conversion path */}
+      <SampleWorkoutSection />
+
+      {/* Who It's For */}
+      <WhoItsForSection />
+
+      {/* Trust Signals */}
+      <TrustSignals />
+
+      {/* FAQ */}
+      <FAQSection />
 
       {/* Library CTA */}
       <div className="home-library-cta" style={{ padding: '96px 64px', background: '#F9F5EE', textAlign: 'center' }}>
@@ -238,6 +265,7 @@ export default function Home() {
         </p>
         <a
           href="/library"
+          onClick={() => track('cta_library_click', { location: 'cta_section' })}
           style={{
             background: 'transparent', color: '#2C2018',
             border: '1.5px solid #2C2018', borderRadius: 12, padding: '13px 36px',
