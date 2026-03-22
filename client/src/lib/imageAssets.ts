@@ -108,6 +108,7 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   farmer_carry:                bilateralPair('farmer_carry'),
   flutter_kick:                bilateralPair('flutter_kick'),
   front_raise:                 bilateralPair('front_raise'),
+  goblet_squat:                bilateralPair('goblet_squat'),
   glute_bridge:                bilateralPair('glute_bridge'),
   hanging_knee_raise:          bilateralPair('hanging_knee_raise'),
   hanging_leg_raise:           bilateralPair('hanging_leg_raise'),
@@ -120,6 +121,7 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   jump_rope:                   bilateralPair('jump_rope'),
   kb_clean:                    bilateralPair('kb_clean'),
   kb_front_squat:              bilateralPair('kb_front_squat'),
+  kb_swing:                    bilateralPair('kb_swing'),
   lateral_raise:               bilateralPair('lateral_raise'),
   lying_leg_raise:             bilateralPair('lying_leg_raise'),
   mountain_climber:            bilateralPair('mountain_climber'),
@@ -144,6 +146,7 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
 
 // ─── Unilateral exercises ───────────────────────────────────────────────────
 const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: ExerciseFramePair }> = {
+  arnold_press:            { left: bilateralPair('incline_push_up') as unknown as ExerciseFramePair, right: bilateralPair('incline_push_up') as unknown as ExerciseFramePair },
   bird_dog:                { left: singleFramePair('bird_dog', 'left', 1),               right: singleFramePair('bird_dog', 'bilateral', 1) },
   bulgarian_split_squat:   { left: unilateralSidePair('bulgarian_split_squat', 'left'),   right: unilateralSidePair('bulgarian_split_squat', 'right') },
   curtsy_lunge:            { left: unilateralSidePair('curtsy_lunge', 'left'),            right: unilateralSidePair('curtsy_lunge', 'right') },
@@ -167,7 +170,7 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
 };
 
 // ─── Placeholder-tracking set for unilateral exercises without real frames ──
-const PLACEHOLDER_UNILATERAL = new Set(['single_arm_db_row', 'concentration_curl']);
+const PLACEHOLDER_UNILATERAL = new Set(['single_arm_db_row', 'concentration_curl', 'arnold_press']);
 
 // ─── Fallback placeholder for bilateral exercises without real images ────────
 const BILATERAL_PLACEHOLDER: ExerciseFramePair = bilateralPair('incline_push_up');
