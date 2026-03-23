@@ -139,6 +139,29 @@ Generated WebP variants live in `client/public/images/exercises/` — **gitignor
 
 ---
 
+## QA Verification
+
+After completing any non-trivial task (code changes, new features, bug fixes), **spawn the QA agent** to independently verify the work. Do not self-report "done" without QA verification.
+
+**How to spawn QA:** Use the Agent tool with the `/qa` skill prompt, and **prepend the original requirements** so the agent knows what to verify. Format:
+
+```
+## Original Requirements
+{paste the user's original request verbatim}
+
+## Plan (if any)
+{paste the agreed plan or task list}
+
+## What was done
+{brief summary of changes made, files touched}
+```
+
+The QA agent has NO access to conversation history. If you don't pass the requirements, the agent is blind. **This is your responsibility.**
+
+**When to skip QA:** Pure style tweaks, adding static assets, documentation-only changes.
+
+---
+
 ## Architecture Notes
 
 - **Router:** wouter
