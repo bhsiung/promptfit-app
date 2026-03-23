@@ -85,11 +85,29 @@ app.get("/api/health", (c) => c.json({ status: "ok" }));
 
 // SPA fallback — serve index.html for all non-API, non-asset routes
 app.get("*", async (c) => {
-  // Let assets (.js, .css, .png, etc.) pass through to static serving
   const url = new URL(c.req.url);
+
+  // Static assets — add Cache-Control headers
   if (url.pathname.startsWith("/assets/") || url.pathname.includes(".")) {
-    return c.env.ASSETS.fetch(c.req.raw);
+    const response = await c.env.ASSETS.fetch(c.req.raw);
+    const headers = new Headers(response.headers);
+
+    // Fingerprinted JS/CSS bundles — immutable, cache forever
+    if (/\.(js|css)$/.test(url.pathname)) {
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    }
+    // Images — cache 1 week
+    else if (/\.(webp|jpg|jpeg|png|svg|ico|gif)$/.test(url.pathname)) {
+      headers.set("Cache-Control", "public, max-age=604800");
+    }
+    // Fonts — cache 1 year
+    else if (/\.(woff2?|ttf|otf|eot)$/.test(url.pathname)) {
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    }
+
+    return new Response(response.body, { status: response.status, headers });
   }
+
   // For SPA routes, serve index.html via ASSETS binding (avoid self-fetch loop)
   const indexUrl = new URL("/index.html", c.req.url);
   return c.env.ASSETS.fetch(indexUrl.toString());

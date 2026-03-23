@@ -250,8 +250,8 @@ export default function Library() {
           </div>
           {/* Search inside hero */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ position: 'relative' }}>
-              <svg style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
+            <div role="search" style={{ position: 'relative' }}>
+              <svg aria-hidden="true" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
                 width="14" height="14" viewBox="0 0 16 16" fill="none">
                 <circle cx="7" cy="7" r="5.5" stroke="rgba(253,250,245,0.6)" strokeWidth="1.5" />
                 <line x1="11" y1="11" x2="15" y2="15" stroke="rgba(253,250,245,0.6)" strokeWidth="1.5" strokeLinecap="round" />
@@ -259,6 +259,7 @@ export default function Library() {
               <input
                 className="lib-search-box"
                 type="text"
+                aria-label="Search exercises"
                 placeholder="Search exercises, muscles…"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
@@ -268,6 +269,8 @@ export default function Library() {
               {categories.map(cat => (
                 <button
                   key={cat.key}
+                  aria-label={`Filter by ${cat.label}`}
+                  aria-pressed={activeCategory === cat.key}
                   onClick={() => { track('library_filter', { category: cat.key }); setActiveCategory(cat.key); }}
                   style={{
                     background: activeCategory === cat.key ? 'rgba(253,250,245,0.9)' : 'rgba(255,255,255,0.1)',

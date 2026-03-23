@@ -164,7 +164,7 @@ export default function Player() {
 
   if (state.status === 'completed') {
     return (
-      <div data-testid="complete-screen" className="h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-hidden">
+      <div id="main" data-testid="complete-screen" className="h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-hidden">
         {/* Hidden elapsed element so E2E tests can read final elapsed value */}
         <span data-testid="workout-elapsed" className="sr-only">{formatTime(state.workoutElapsed)} elapsed</span>
         <div className="w-full max-w-md px-5">
@@ -181,13 +181,13 @@ export default function Player() {
   // ── Idle: show Start screen ────────────────────────────────────────────────
   if (state.status === 'idle' && plan) {
     return (
-      <div className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
+      <div id="main" className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
         <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
           <SiteLogo size={40} />
           <VoicePicker />
         </header>
 
-        <div className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-6">
+        <div className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-6 overflow-y-auto min-h-0">
           <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ background: 'rgba(139,111,71,0.1)' }}>
             <Dumbbell className="w-10 h-10" style={{ color: '#8B6F47' }} />
           </div>
@@ -230,7 +230,7 @@ export default function Player() {
             className="w-full max-w-xs text-left"
             style={{
               borderRadius: 16, background: 'rgba(249,245,238,0.8)', backdropFilter: 'blur(8px)',
-              border: '1px solid #DDD0BA', overflow: 'hidden',
+              border: '1px solid #DDD0BA', overflow: 'auto', maxHeight: '40vh',
             }}
           >
             {plan.steps.map((step, i) => {
@@ -322,7 +322,7 @@ export default function Player() {
   const canGoNext = isResting ? true : (state.currentStepIndex < totalSteps - 1 || currentSet < totalSets);
 
   return (
-    <div className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
+    <div id="main" className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
       {/* Header */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
         <SiteLogo size={40} />

@@ -109,7 +109,7 @@ export default function Home() {
   useEffect(() => { track('landing_page_view'); }, []);
 
   return (
-    <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
+    <main id="main" style={{ background: '#F9F5EE', minHeight: '100vh' }}>
       <style>{CSS}</style>
 
       {/* Header */}
@@ -278,6 +278,6 @@ export default function Home() {
       </div>
 
       <Footer />
-    </div>
+    </main>
   );
 }

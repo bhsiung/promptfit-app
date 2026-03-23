@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /proto
+Disallow: /play
+Disallow: /compile
+
+Sitemap: https://promptfit.coach/sitemap.xml
