@@ -141,12 +141,23 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   toe_touch_crunch:            bilateralPair('toe_touch_crunch'),
   v_up:                        bilateralPair('v_up'),
   wall_sit:                    bilateralPair('wall_sit'),
+  upright_row:              bilateralPair('upright_row'),
+  hammer_curl:              bilateralPair('hammer_curl'),
+  plank:                    bilateralPair('plank'),
+  toes_to_bar:              bilateralPair('toes_to_bar'),
+  rear_delt_raise:          bilateralPair('rear_delt_raise'),
+  neutral_grip_pull_up:     bilateralPair('neutral_grip_pull_up'),
+  tricep_dip:               bilateralPair('tricep_dip'),
+  db_row:                   bilateralPair('db_row'),
+  burpee:                   bilateralPair('burpee'),
+  lat_pulldown:             bilateralPair('lat_pulldown'),
+  clean_and_press:          bilateralPair('clean_and_press'),
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
 // ─── Unilateral exercises ───────────────────────────────────────────────────
 const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: ExerciseFramePair }> = {
-  arnold_press:            { left: bilateralPair('incline_push_up') as unknown as ExerciseFramePair, right: bilateralPair('incline_push_up') as unknown as ExerciseFramePair },
+  arnold_press:            { left: unilateralSidePair('arnold_press', 'left'),              right: unilateralSidePair('arnold_press', 'right') },
   bird_dog:                { left: singleFramePair('bird_dog', 'left', 1),               right: singleFramePair('bird_dog', 'bilateral', 1) },
   bulgarian_split_squat:   { left: unilateralSidePair('bulgarian_split_squat', 'left'),   right: unilateralSidePair('bulgarian_split_squat', 'right') },
   curtsy_lunge:            { left: unilateralSidePair('curtsy_lunge', 'left'),            right: unilateralSidePair('curtsy_lunge', 'right') },
@@ -163,6 +174,7 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
   suitcase_carry:          { left: unilateralSidePair('suitcase_carry', 'left'),          right: unilateralSidePair('suitcase_carry', 'right') },
   walking_lunge:           { left: unilateralSidePair('walking_lunge', 'left'),           right: unilateralSidePair('walking_lunge', 'right') },
   woodchopper:             { left: unilateralSidePair('woodchopper', 'left'),             right: unilateralSidePair('woodchopper', 'right') },
+  kb_snatch:                { left: unilateralSidePair('kb_snatch', 'left'),    right: unilateralSidePair('kb_snatch', 'right') },
   // ─── UNILATERAL_DEPLOY_ANCHOR ──────────────────────────────────────────────
   // Placeholder unilateral — no real frames yet
   single_arm_db_row:       { left: bilateralPair('incline_push_up') as unknown as ExerciseFramePair, right: bilateralPair('incline_push_up') as unknown as ExerciseFramePair },
@@ -170,7 +182,7 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
 };
 
 // ─── Placeholder-tracking set for unilateral exercises without real frames ──
-const PLACEHOLDER_UNILATERAL = new Set(['single_arm_db_row', 'concentration_curl', 'arnold_press']);
+const PLACEHOLDER_UNILATERAL = new Set(['single_arm_db_row', 'concentration_curl']);
 
 // ─── Fallback placeholder for bilateral exercises without real images ────────
 const BILATERAL_PLACEHOLDER: ExerciseFramePair = bilateralPair('incline_push_up');
@@ -288,16 +300,24 @@ const EXTRA_FRAMES: Record<string, {
       localSet('curtsy_lunge', 'right', 8),
     ],
   },
-  db_rdl: {
-    neutral: [
-      localSet('db_rdl', 'bilateral', 3),
-      localSet('db_rdl', 'bilateral', 4),
-    ],
-  },
   skater_jump: {
     neutral: [
       localSet('skater_jump', 'bilateral', 3),
       localSet('skater_jump', 'bilateral', 4),
+    ],
+  },
+  burpee: {
+    neutral: [
+      localSet('burpee', 'bilateral', 3),
+      localSet('burpee', 'bilateral', 4),
+      localSet('burpee', 'bilateral', 5),
+    ],
+  },
+  clean_and_press: {
+    neutral: [
+      localSet('clean_and_press', 'bilateral', 3),
+      localSet('clean_and_press', 'bilateral', 4),
+      localSet('clean_and_press', 'bilateral', 5),
     ],
   },
   // ─── EXTRA_FRAMES_DEPLOY_ANCHOR ──────────────────────────────────────────────

@@ -250,7 +250,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Rotating press from palms-in to palms-out as you press overhead.',
     primary_muscles: ['Front Delts', 'Side Delts'], secondary_muscles: ['Triceps', 'Rear Delts'],
     equipment: ['Dumbbell'], pro_tips: ['Smooth rotation; don\'t rush the movement.'],
-    hasAnimation: true,
+    hasAnimation: true, unilateral: true,
   },
   {
     exercise_id: 'lateral_raise', name: 'Lateral Raise', category: 'push', met: 3.5,
@@ -473,7 +473,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Hang from a pull-up bar, keep legs straight, raise toes up to touch the bar, lower with control.',
     primary_muscles: ['Abs', 'Hip Flexors'], secondary_muscles: ['Lats', 'Forearms'],
     equipment: ['Pullup Bar'], pro_tips: ['Engage lats to keep shoulders active; avoid kipping until core is strong enough.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'hanging_knee_raise', name: 'Hanging Knee Raise', category: 'core', met: 4.0,
@@ -653,7 +653,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'From swing/clean path, punch kettlebell overhead into lockout.',
     primary_muscles: ['Glutes', 'Hamstrings'], secondary_muscles: ['Front Delts', 'Core'],
     equipment: ['Kettlebell'], pro_tips: ['Lock ribs down overhead; avoid over-arching.'],
-    hasAnimation: false,
+    hasAnimation: true, unilateral: true,
   },
   {
     exercise_id: 'db_thruster', name: 'Dumbbell Thruster', category: 'conditioning', met: 8.0,
@@ -667,7 +667,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Clean weight to rack then press overhead.',
     primary_muscles: ['Glutes', 'Front Delts'], secondary_muscles: ['Hamstrings', 'Triceps'],
     equipment: ['Kettlebell', 'Dumbbell', 'Barbell'], pro_tips: ['Brace before press; keep wrist stacked.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'farmer_carry', name: 'Farmer Carry', category: 'conditioning', met: 5.0,

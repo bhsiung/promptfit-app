@@ -8,7 +8,7 @@
 //!   animation-migrate [OPTIONS] --from <dir>
 //!
 //! Options:
-//!   --dest  <dir>    Destination dir  [default: client/public/images/exercises]
+//!   --dest  <dir>    Destination dir  [default: assets/exercises]
 //!   --stage <n>      Only copy files from stage N (e.g. --stage 3)
 //!   --from  <dir>    Scan all matching files in source directory
 //!   --dry-run        Preview without copying
@@ -206,7 +206,7 @@ fn parse_args() -> Opts {
     }
 
     let mut opts = Opts {
-        dest: PathBuf::from("client/public/images/exercises"),
+        dest: PathBuf::from("assets/exercises"),
         stage_filter: None,
         from_dir: None,
         dry_run: false,
@@ -257,7 +257,7 @@ fn print_help() {
          \x20 animation-migrate [OPTIONS] --from <dir>\n\
          \n\
          OPTIONS:\n\
-         \x20 --dest  <dir>    Destination  [default: client/public/images/exercises]\n\
+         \x20 --dest  <dir>    Destination  [default: assets/exercises]\n\
          \x20 --stage <n>      Only copy files from stage N\n\
          \x20 --from  <dir>    Scan all matching files in source directory\n\
          \x20 --dry-run        Preview without copying\n\
