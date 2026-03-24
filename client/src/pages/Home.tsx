@@ -28,15 +28,21 @@ const CSS = `
   .home-hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
     min-height: calc(100vh - 65px);
     overflow: hidden;
   }
   .home-hero-text {
     display: flex; flex-direction: column; justify-content: center;
-    padding: 80px 60px 80px 64px;
+    padding: 80px 60px 20px 64px;
   }
   .home-hero-img {
     position: relative; overflow: hidden;
+    grid-row: 1 / 3; grid-column: 2;
+  }
+  .home-cta-btns {
+    padding: 0 60px 80px 64px;
+    align-self: start;
   }
   .home-hero-img img {
     width: 100%; height: 100%; object-fit: cover; object-position: center;
@@ -57,25 +63,27 @@ const CSS = `
       min-height: unset;
     }
     .home-hero-text {
-      padding: 52px 24px 64px;
+      padding: 48px 24px 32px;
       position: relative;
-    }
-    .home-hero-text::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url('/hero-opt19.jpg');
-      background-size: cover;
-      background-position: center 33%;
-      opacity: 0.3;
-      z-index: 0;
     }
     .home-hero-text > * {
       position: relative;
       z-index: 1;
     }
     .home-hero-img {
+      order: 2;
+      max-height: 360px;
+      grid-row: auto; grid-column: auto;
+    }
+    .home-hero-img img {
+      border-radius: 0;
+    }
+    .home-hero-fade-left {
       display: none;
+    }
+    .home-cta-btns {
+      order: 3;
+      padding: 24px 24px 48px;
     }
     .home-how-section {
       padding: 64px 24px !important;
@@ -163,35 +171,37 @@ export default function Home() {
           }}>
             Describe any workout to ChatGPT — muscles, time, equipment, intensity. PromptFit builds it live with animated demos, timers, and voice cues. No app. No account. Just go.
           </p>
-          <div className="home-cta-btns">
-            <a
-              href={GPT_URL}
-              target="_blank" rel="noopener noreferrer"
-              onClick={() => track('cta_open_chatgpt_click', { location: 'hero' })}
-              style={{
-                background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
-                padding: '14px 32px', fontFamily: "'Outfit', sans-serif",
-                fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
-                textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
-                boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
-              }}
-            >
-              Start a Workout in ChatGPT →
-            </a>
-            <a
-              href="/library"
-              className="home-browse-btn"
-              onClick={() => track('cta_library_click', { location: 'hero' })}
-              style={{
-                background: 'transparent', color: '#7A5F3A',
-                border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
-                fontFamily: "'Outfit', sans-serif", fontSize: 14,
-                textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
-              }}
-            >
-              Browse {EXERCISES.length} Exercises
-            </a>
-          </div>
+        </div>
+
+        {/* CTA buttons — below hero on mobile, inside text col on desktop */}
+        <div className="home-cta-btns">
+          <a
+            href={GPT_URL}
+            target="_blank" rel="noopener noreferrer"
+            onClick={() => track('cta_open_chatgpt_click', { location: 'hero' })}
+            style={{
+              background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
+              padding: '14px 32px', fontFamily: "'Outfit', sans-serif",
+              fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+              boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
+            }}
+          >
+            Start a Workout in ChatGPT →
+          </a>
+          <a
+            href="/library"
+            className="home-browse-btn"
+            onClick={() => track('cta_library_click', { location: 'hero' })}
+            style={{
+              background: 'transparent', color: '#7A5F3A',
+              border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
+              fontFamily: "'Outfit', sans-serif", fontSize: 14,
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+            }}
+          >
+            Browse {EXERCISES.length} Exercises
+          </a>
         </div>
 
         {/* Right — hero photo */}
@@ -201,8 +211,8 @@ export default function Home() {
             alt="Morning workout with matcha and dumbbells on linen"
             style={{ objectPosition: 'center 33%' }}
           />
-          {/* Left fade to cream */}
-          <div style={{
+          {/* Left fade to cream (desktop only) */}
+          <div className="home-hero-fade-left" style={{
             position: 'absolute', left: 0, top: 0, bottom: 0, width: 100,
             background: 'linear-gradient(to right, #F9F5EE, transparent)',
             pointerEvents: 'none',
