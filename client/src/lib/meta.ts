@@ -1,0 +1,150 @@
+/**
+ * meta.ts — Route-level SEO metadata for SSR
+ *
+ * Pure functions, no React. Importable by both entry-server and worker.
+ */
+
+import { EXERCISE_MAP } from './exercises';
+import { getExerciseHeroImage } from './heroImages';
+import { FAQS } from './faqData';
+
+export interface PageMeta {
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage?: string;
+  ogType: 'website' | 'article';
+  jsonLd?: object | object[];
+}
+
+const SITE_NAME = 'PromptFit';
+const SITE_DESCRIPTION = 'Turn any ChatGPT conversation into a guided workout — animated demos, countdown timers, and voice cues. No app install, 100% free.';
+
+/** Returns null for non-SSR routes (Player, Proto, Compile). */
+export function getMetaForRoute(pathname: string, origin: string): PageMeta | null {
+  // Non-SSR routes
+  if (
+    pathname.startsWith('/play') ||
+    pathname.startsWith('/workout') ||
+    pathname.startsWith('/compile') ||
+    pathname.startsWith('/proto')
+  ) {
+    return null;
+  }
+
+  if (pathname === '/') return homeMeta(origin);
+  if (pathname === '/library') return libraryMeta(origin);
+  if (pathname === '/about') return aboutMeta(origin);
+  if (pathname === '/privacy') return privacyMeta(origin);
+  if (pathname === '/terms') return termsMeta(origin);
+
+  // Exercise detail: /exercise/:id
+  const exerciseMatch = pathname.match(/^\/exercise\/([^/]+)$/);
+  if (exerciseMatch) {
+    return exerciseMeta(exerciseMatch[1], origin);
+  }
+
+  return null;
+}
+
+// ─── Route meta builders ──────────────────────────────────────────────────────
+
+function homeMeta(origin: string): PageMeta {
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map(faq => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  };
+
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: origin,
+    logo: `${origin}/logo.png`,
+    description: SITE_DESCRIPTION,
+  };
+
+  return {
+    title: `${SITE_NAME} — AI-Powered Workout Player`,
+    description: SITE_DESCRIPTION,
+    canonical: `${origin}/`,
+    ogImage: `${origin}/logo.png`,
+    ogType: 'website',
+    jsonLd: [orgJsonLd, faqJsonLd],
+  };
+}
+
+function libraryMeta(origin: string): PageMeta {
+  return {
+    title: `Exercise Library — ${SITE_NAME}`,
+    description: `Browse ${EXERCISE_MAP.size} exercises with animated demos, muscle targets, and equipment info. Filter by push, pull, lower, core, or conditioning.`,
+    canonical: `${origin}/library`,
+    ogImage: `${origin}/logo.png`,
+    ogType: 'website',
+  };
+}
+
+function exerciseMeta(exerciseId: string, origin: string): PageMeta | null {
+  const exercise = EXERCISE_MAP.get(exerciseId);
+  if (!exercise) return null;
+
+  const heroImage = getExerciseHeroImage(exerciseId);
+  const ogImage = heroImage.startsWith('/') ? `${origin}${heroImage}` : heroImage;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: exercise.name,
+    description: exercise.description,
+    image: ogImage,
+    step: exercise.pro_tips.map((tip, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      text: tip,
+    })),
+    tool: exercise.equipment.map(eq => ({ '@type': 'HowToTool', name: eq })),
+  };
+
+  return {
+    title: `${exercise.name} — ${SITE_NAME} Exercise Guide`,
+    description: exercise.description.length > 160
+      ? exercise.description.slice(0, 157) + '...'
+      : exercise.description,
+    canonical: `${origin}/exercise/${exerciseId}`,
+    ogImage,
+    ogType: 'article',
+    jsonLd,
+  };
+}
+
+function aboutMeta(origin: string): PageMeta {
+  return {
+    title: `About — ${SITE_NAME}`,
+    description: 'Learn how PromptFit turns ChatGPT conversations into guided workouts with animated demos and voice cues.',
+    canonical: `${origin}/about`,
+    ogType: 'website',
+  };
+}
+
+function privacyMeta(origin: string): PageMeta {
+  return {
+    title: `Privacy Policy — ${SITE_NAME}`,
+    description: 'PromptFit privacy policy — what data we collect, how we use it, and your rights.',
+    canonical: `${origin}/privacy`,
+    ogType: 'website',
+  };
+}
+
+function termsMeta(origin: string): PageMeta {
+  return {
+    title: `Terms of Service — ${SITE_NAME}`,
+    description: 'PromptFit terms of service — usage rules and legal information.',
+    canonical: `${origin}/terms`,
+    ogType: 'website',
+  };
+}

@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "wrangler dev",
     "dev:vite": "vite dev --config vite.config.ts",
-    "build": "vite build",
-    "deploy": "vite build && wrangler deploy",
+    "build": "vite build && vite build --ssr",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr",
+    "deploy": "vite build && vite build --ssr && wrangler deploy",
     "dev:legacy": "NODE_ENV=development tsx watch server/_core/index.ts",
     "check": "tsc --noEmit",
     "format": "prettier --write .",

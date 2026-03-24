@@ -5,8 +5,9 @@ compatibility_flags = ["nodejs_compat"]
 
 [assets]
 directory = "dist/public"
-not_found_handling = "single-page-application"
 binding = "ASSETS"
+html_handling = "none"
+# Worker handles all HTML routing (SSR + SPA fallback)
 
 [vars]
 # Non-secret env vars go here

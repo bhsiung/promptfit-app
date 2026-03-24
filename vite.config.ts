@@ -4,10 +4,8 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { defineConfig } from "vite";
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin()];
-
-export default defineConfig({
-  plugins,
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), tailwindcss(), jsxLocPlugin()],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
@@ -19,18 +17,19 @@ export default defineConfig({
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: path.resolve(import.meta.dirname, isSsrBuild ? "dist/server" : "dist/public"),
     emptyOutDir: true,
+    rollupOptions: isSsrBuild
+      ? { input: path.resolve(import.meta.dirname, "client/src/entry-server.tsx") }
+      : undefined,
+  },
+  ssr: {
+    noExternal: true,
+    target: "webworker",
   },
   server: {
     host: true,
-    allowedHosts: [
-      "localhost",
-      "127.0.0.1",
-    ],
-    fs: {
-      strict: true,
-      deny: ["**/.*"],
-    },
+    allowedHosts: ["localhost", "127.0.0.1"],
+    fs: { strict: true, deny: ["**/.*"] },
   },
-});
+}));

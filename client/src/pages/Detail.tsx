@@ -83,20 +83,6 @@ export default function Detail() {
   const [loading, setLoading] = useState(false);
   const [frameIndex, setFrameIndex] = useState(0);
 
-  // SEO
-  useEffect(() => {
-    if (!exercise) return;
-    document.title = `${exercise.name} — PromptFit Exercise Guide`;
-    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.name = 'description';
-      document.head.appendChild(meta);
-    }
-    meta.content = exercise.description;
-    return () => { document.title = 'PromptFit'; };
-  }, [exercise]);
-
   // Track detail view
   useEffect(() => {
     if (exercise) track('exercise_detail_view', { exercise_id: exerciseId });
