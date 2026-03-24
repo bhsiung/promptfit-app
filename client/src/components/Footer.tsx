@@ -15,7 +15,7 @@ export default function Footer() {
       }}>
         <p style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 12,
-          color: '#B09878', fontWeight: 300,
+          color: '#7D6340', fontWeight: 300,
         }}>
           © {year} PromptFit. All rights reserved.
         </p>
@@ -26,11 +26,11 @@ export default function Footer() {
               href={href}
               style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 12,
-                color: '#B09878', textDecoration: 'none',
+                color: '#7D6340', textDecoration: 'none',
                 transition: 'color .2s',
               }}
               onMouseEnter={e => (e.currentTarget.style.color = '#2C2018')}
-              onMouseLeave={e => (e.currentTarget.style.color = '#B09878')}
+              onMouseLeave={e => (e.currentTarget.style.color = '#7D6340')}
             >
               {label}
             </a>

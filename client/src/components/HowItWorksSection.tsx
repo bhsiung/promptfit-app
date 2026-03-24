@@ -69,14 +69,17 @@ function ScreenshotFrame({ src, alt, highlight }: {
   return (
     <PhoneShell>
       <div style={{ position: 'relative', lineHeight: 0 }}>
-        <img
-          src={`${src}@1x.png`}
-          srcSet={`${src}@1x.png 1x, ${src}@2x.png 2x`}
-          alt={alt}
-          width={FRAME_W}
-          height={FRAME_H}
-          style={{ width: '100%', display: 'block' }}
-        />
+        <picture>
+          <source type="image/webp" srcSet={`${src}@1x.webp 1x, ${src}@2x.webp 2x`} />
+          <img
+            src={`${src}@1x.png`}
+            srcSet={`${src}@1x.png 1x, ${src}@2x.png 2x`}
+            alt={alt}
+            width={FRAME_W}
+            height={FRAME_H}
+            style={{ width: '100%', display: 'block' }}
+          />
+        </picture>
         {highlight && (
           <div style={{
             position: 'absolute',
@@ -136,16 +139,16 @@ function PlanOverviewScreen() {
       </header>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 32px', textAlign: 'center', gap: 24, overflow: 'hidden' }}>
         <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'rgba(139,111,71,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Dumbbell style={{ width: 40, height: 40, color: '#8B6F47' }} />
+          <Dumbbell style={{ width: 40, height: 40, color: '#7A5F3A' }} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 32, color: '#2C2018', lineHeight: 1.2, margin: 0 }}>
             30-Min Kettlebell +<br />Dumbbell Leg Builder
           </h2>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14, color: '#8B6F47', lineHeight: 1.6, margin: 0, maxWidth: 280 }}>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14, color: '#7A5F3A', lineHeight: 1.6, margin: 0, maxWidth: 280 }}>
             Lower-body strength session using kettlebells and dumbbells.
           </p>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#B09878', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
             {MOCK_STEPS.length} exercises · ~{totalMin} min
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
               <Flame style={{ width: 12, height: 12, color: '#FF6B00' }} />
@@ -170,9 +173,9 @@ function PlanOverviewScreen() {
             const detail = step.sets > 1 ? `${step.sets} sets · ${step.duration_sec}s` : `${step.duration_sec}s`;
             return (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderBottom: i < MOCK_STEPS.length - 1 ? '1px solid #DDD0BA' : 'none' }}>
-                <CheckCircle2 style={{ width: 16, height: 16, flexShrink: 0, color: '#7A9070' }} />
+                <CheckCircle2 style={{ width: 16, height: 16, flexShrink: 0, color: '#567348' }} />
                 <span style={{ flex: 1, fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#2C2018' }}>{name}</span>
-                <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#B09878', whiteSpace: 'nowrap' }}>{detail}</span>
+                <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap' }}>{detail}</span>
               </div>
             );
           })}
@@ -194,11 +197,11 @@ function PlayerScreen() {
       </header>
       <div style={{ flexShrink: 0, padding: '0 20px 12px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878' }}>0:14 elapsed</span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878' }}>~22:12 left</span>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>0:14 elapsed</span>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>~22:12 left</span>
         </div>
         <div style={{ height: 6, borderRadius: 99, background: '#DDD0BA', overflow: 'hidden' }}>
-          <div style={{ width: '1%', height: '100%', borderRadius: 99, background: '#8B6F47' }} />
+          <div style={{ width: '1%', height: '100%', borderRadius: 99, background: '#7A5F3A' }} />
         </div>
       </div>
       <div style={{ flexShrink: 0, padding: '0 20px 12px' }}>
@@ -233,8 +236,8 @@ function StepRow({ n, label, caption, flip, visual }: {
   return (
     <div className={`hiw-step-row${flip ? ' hiw-step-row--flip' : ''}`}>
       <div className={`hiw-step-text ${flip ? 'hiw-step-text--right' : 'hiw-step-text--left'}`}>
-        <div className="hiw-ghost-num" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 80, fontWeight: 300, color: 'rgba(210,196,174,0.35)', lineHeight: 1, marginBottom: -20, userSelect: 'none' }}>{n}</div>
-        <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.2em', color: '#B09878', textTransform: 'uppercase', marginBottom: 14, fontWeight: 500 }}>Step {n}</div>
+        <div aria-hidden="true" className="hiw-ghost-num" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 80, fontWeight: 300, color: 'rgba(210,196,174,0.35)', lineHeight: 1, marginBottom: -20, userSelect: 'none' }}>{n}</div>
+        <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.2em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 14, fontWeight: 500 }}>Step {n}</div>
         <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(26px, 3vw, 40px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.2, marginBottom: 16 }}>{label}</h2>
         <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#6B5035', lineHeight: 1.85, maxWidth: 360 }}>{caption}</p>
       </div>

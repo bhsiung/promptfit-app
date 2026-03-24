@@ -8,7 +8,7 @@
  *   /compile     → Compiler (JSON compiler / developer tool)
  *   /about, /privacy, /terms → static pages
  */
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/NotFound';
@@ -68,12 +68,15 @@ function Router() {
 }
 
 function App() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <a href="#main" className="skip-link">Skip to main content</a>
-          <Toaster />
+          {mounted && <Toaster />}
           <Router />
         </TooltipProvider>
       </ThemeProvider>

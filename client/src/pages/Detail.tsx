@@ -125,7 +125,7 @@ export default function Detail() {
           <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: '#2C2018' }}>Exercise not found</p>
           <button onClick={() => navigate('/library')} style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
           }}>← Back to library</button>
         </div>
         <Footer />
@@ -153,7 +153,7 @@ export default function Detail() {
           <span style={{ color: '#DDD0BA', fontFamily: "'Outfit', sans-serif", fontSize: 14, margin: '0 4px' }}>›</span>
           <button onClick={() => navigate('/library')} style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#B09878',
+            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7D6340',
           }}>Library</button>
           <span style={{ color: '#DDD0BA', fontFamily: "'Outfit', sans-serif", fontSize: 14, margin: '0 4px' }}>›</span>
           <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018' }}>{exercise.name}</span>
@@ -238,7 +238,7 @@ export default function Detail() {
             {frameCount > 1 && (
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 11,
-                color: '#B09878', letterSpacing: '0.1em', textAlign: 'center',
+                color: '#7D6340', letterSpacing: '0.1em', textAlign: 'center',
                 marginTop: 10, textTransform: 'uppercase',
               }}>↻ Live preview</p>
             )}
@@ -256,7 +256,7 @@ export default function Detail() {
                 }}>
                   <div style={{
                     fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.15em',
-                    color: '#B09878', textTransform: 'uppercase', marginBottom: 4,
+                    color: '#7D6340', textTransform: 'uppercase', marginBottom: 4,
                   }}>{k}</div>
                   <div style={{
                     fontFamily: "'Cormorant Garamond', serif", fontSize: 13,
@@ -276,12 +276,12 @@ export default function Detail() {
                 {exercise.primary_muscles.length > 0 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{
-                      fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#B09878',
+                      fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#7D6340',
                       letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 56,
                     }}>Primary</span>
                     {exercise.primary_muscles.map(m => (
                       <span key={m} style={{
-                        fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7A9070',
+                        fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#567348',
                         border: '1px solid #B0C4A8', borderRadius: 6, padding: '3px 10px',
                       }}>{m}</span>
                     ))}
@@ -290,12 +290,12 @@ export default function Detail() {
                 {exercise.secondary_muscles.length > 0 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{
-                      fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#B09878',
+                      fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#7D6340',
                       letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 56,
                     }}>Secondary</span>
                     {exercise.secondary_muscles.map(m => (
                       <span key={m} style={{
-                        fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#8B6F47',
+                        fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7A5F3A',
                         border: '1px solid #DDD0BA', borderRadius: 6, padding: '3px 10px',
                       }}>{m}</span>
                     ))}
@@ -315,14 +315,14 @@ export default function Detail() {
               <div>
                 <p style={{
                   fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.15em',
-                  color: '#B09878', textTransform: 'uppercase', marginBottom: 12,
+                  color: '#7D6340', textTransform: 'uppercase', marginBottom: 12,
                 }}>Pro Tips</p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {exercise.pro_tips.map((tip, i) => (
                     <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                       <span style={{
                         width: 20, height: 20, borderRadius: '50%', flexShrink: 0,
-                        background: '#8B6F47', color: '#F9F5EE',
+                        background: '#7A5F3A', color: '#F9F5EE',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 600, marginTop: 2,
                       }}>{i + 1}</span>
@@ -340,7 +340,7 @@ export default function Detail() {
             <div style={{ marginTop: 4 }}>
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 13,
-                color: '#B09878', marginBottom: 10, lineHeight: 1.6,
+                color: '#7D6340', marginBottom: 10, lineHeight: 1.6,
               }}>Copy this ID when prompting GPT:</p>
               <div style={{
                 background: '#2C2018', borderRadius: 10, padding: '13px 18px',

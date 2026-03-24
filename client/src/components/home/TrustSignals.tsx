@@ -51,7 +51,7 @@ export default function TrustSignals() {
               }}>{number}</div>
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
-                color: '#8B6F47', lineHeight: 1.5, margin: 0,
+                color: '#7A5F3A', lineHeight: 1.5, margin: 0,
               }}>{label}</p>
             </div>
           ))}

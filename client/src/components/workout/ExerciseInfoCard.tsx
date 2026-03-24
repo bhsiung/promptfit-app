@@ -77,7 +77,7 @@ export function ExerciseInfoCard({
       }}>
         <span style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 500,
-          letterSpacing: '0.14em', textTransform: 'uppercase', color: '#B09878',
+          letterSpacing: '0.14em', textTransform: 'uppercase', color: '#7D6340',
         }}>
           {exercise?.category ?? 'exercise'}
         </span>
@@ -86,7 +86,7 @@ export function ExerciseInfoCard({
             data-testid="set-badge"
             style={{
               fontSize: 11, fontWeight: 500, fontFamily: "'Outfit', sans-serif",
-              color: '#8B6F47', background: 'rgba(139,111,71,0.1)',
+              color: '#7A5F3A', background: 'rgba(139,111,71,0.1)',
               padding: '2px 8px', borderRadius: 99,
             }}
           >

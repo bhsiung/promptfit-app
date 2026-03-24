@@ -33,7 +33,7 @@ const CSS = `
     text-align: left;
   }
   .faq-trigger:hover .faq-q {
-    color: #8B6F47;
+    color: #7A5F3A;
   }
   .faq-chevron {
     transition: transform .2s;
@@ -64,13 +64,13 @@ export default function FAQSection() {
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
-            color: '#B09878', textTransform: 'uppercase', marginBottom: 18,
+            color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
           }}>FAQ</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1,
           }}>
-            Common <em style={{ color: '#8B6F47' }}>questions.</em>
+            Common <em style={{ color: '#7A5F3A' }}>questions.</em>
           </h2>
         </div>
         <div className="faq-list">
@@ -84,7 +84,7 @@ export default function FAQSection() {
                 }}>{faq.q}</span>
                 <ChevronDown
                   className={`faq-chevron${openIndex === i ? ' faq-chevron--open' : ''}`}
-                  style={{ width: 18, height: 18, color: '#B09878' }}
+                  style={{ width: 18, height: 18, color: '#7D6340' }}
                 />
               </button>
               {openIndex === i && (

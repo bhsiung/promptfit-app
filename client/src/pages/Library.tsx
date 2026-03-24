@@ -130,7 +130,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
             position: 'absolute', top: 7, right: 7,
             background: 'rgba(249,245,238,0.9)', borderRadius: 99, padding: '2px 7px',
           }}>
-            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#B09878' }}>Preview</span>
+            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#7D6340' }}>Preview</span>
           </div>
         )}
         {/* Play button — visible on hover */}
@@ -164,7 +164,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
           {exercise.primary_muscles.slice(0, 2).map(m => (
             <span key={m} style={{
-              fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#8B6F47',
+              fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#7A5F3A',
               background: '#F3EDE3', border: '1px solid #DDD0BA',
               borderRadius: 4, padding: '2px 7px',
             }}>{m}</span>
@@ -296,7 +296,7 @@ export default function Library() {
         <div>
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
-              <p style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878', fontSize: 14 }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340', fontSize: 14 }}>
                 No exercises found for "{searchQuery}"
               </p>
               <button
@@ -304,7 +304,7 @@ export default function Library() {
                 style={{
                   marginTop: 12, background: 'none', border: '1px solid #DDD0BA',
                   borderRadius: 8, padding: '7px 16px', cursor: 'pointer',
-                  fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+                  fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
                 }}
               >
                 Clear search

@@ -189,16 +189,16 @@ export default function Player() {
 
         <div className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-6 overflow-y-auto min-h-0">
           <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ background: 'rgba(139,111,71,0.1)' }}>
-            <Dumbbell className="w-10 h-10" style={{ color: '#8B6F47' }} />
+            <Dumbbell className="w-10 h-10" style={{ color: '#7A5F3A' }} />
           </div>
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl font-bold text-[#2C2018]" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 32 }}>{plan.title ?? 'Workout'}</h2>
             {plan.description && (
-              <p className="text-sm leading-relaxed max-w-xs mx-auto" style={{ color: '#8B6F47', fontFamily: "'Outfit', sans-serif", fontWeight: 300 }}>
+              <p className="text-sm leading-relaxed max-w-xs mx-auto" style={{ color: '#7A5F3A', fontFamily: "'Outfit', sans-serif", fontWeight: 300 }}>
                 {plan.description}
               </p>
             )}
-            <p className="text-xs mt-1" style={{ color: '#B09878', fontFamily: "'Outfit', sans-serif" }} data-testid="workout-duration-summary">
+            <p className="text-xs mt-1" style={{ color: '#7D6340', fontFamily: "'Outfit', sans-serif" }} data-testid="workout-duration-summary">
               {totalSteps} exercise{totalSteps !== 1 ? 's' : ''} · ~{Math.round(state.workoutTotal / 60)} min
               {estimatedCalories > 0 && (
                 <span className="ml-2 inline-flex items-center gap-0.5">
@@ -243,9 +243,9 @@ export default function Player() {
               const detail = [setsLabel, durationLabel].filter(Boolean).join(' · ');
               return (
                 <div key={i} className="flex items-center gap-3 px-4 py-3" style={{ borderBottom: i < plan.steps.length - 1 ? '1px solid #DDD0BA' : 'none' }}>
-                  <CheckCircle2 className="w-4 h-4 flex-none" style={{ color: '#7A9070' }} />
+                  <CheckCircle2 className="w-4 h-4 flex-none" style={{ color: '#567348' }} />
                   <span className="text-sm flex-1" style={{ color: '#2C2018', fontFamily: "'Outfit', sans-serif", fontWeight: 400 }}>{displayName}</span>
-                  <span className="text-xs whitespace-nowrap" style={{ color: '#B09878', fontFamily: "'Outfit', sans-serif" }}>{detail}</span>
+                  <span className="text-xs whitespace-nowrap" style={{ color: '#7D6340', fontFamily: "'Outfit', sans-serif" }}>{detail}</span>
                 </div>
               );
             })}
@@ -268,7 +268,7 @@ export default function Player() {
             <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
             <circle
               cx="50" cy="50" r="44" fill="none"
-              stroke="#8B6F47"
+              stroke="#7A5F3A"
               strokeWidth="6"
               strokeLinecap="round"
               strokeDasharray={`${2 * Math.PI * 44}`}
@@ -332,17 +332,17 @@ export default function Player() {
       {/* Workout-level progress bar */}
       <div className="flex-none px-5 pb-3">
         <div className="flex items-center justify-between mb-1">
-          <span data-testid="workout-elapsed" className="text-[11px]" style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878' }}>
+          <span data-testid="workout-elapsed" className="text-[11px]" style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340' }}>
             {formatTime(workoutElapsed)} elapsed
           </span>
-          <span data-testid="workout-remaining" className="text-[11px]" style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878' }}>
+          <span data-testid="workout-remaining" className="text-[11px]" style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340' }}>
             ~{formatTime(workoutRemaining)} left
           </span>
         </div>
         <div className="h-1.5 rounded-full overflow-hidden" style={{ background: '#DDD0BA' }}>
           <div
             className="h-full rounded-full transition-all duration-1000 ease-linear"
-            style={{ width: `${workoutProgress * 100}%`, background: '#8B6F47' }}
+            style={{ width: `${workoutProgress * 100}%`, background: '#7A5F3A' }}
           />
         </div>
       </div>
@@ -361,7 +361,7 @@ export default function Player() {
               >
                 <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>Rest.</span>
                 {state.nextStepName && (
-                  <p className="mt-3 text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: '#B09878' }}>
+                  <p className="mt-3 text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340' }}>
                     Next up: <span style={{ color: '#2C2018', fontWeight: 500 }}>{state.nextStepName}</span>
                   </p>
                 )}
@@ -465,8 +465,8 @@ function PlayerShell({ children }: { children: ReactNode }) {
 function LoadingScreen() {
   return (
     <PlayerShell>
-      <Loader2 className="w-9 h-9 animate-spin mb-4" style={{ color: '#8B6F47' }} />
-      <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#B09878' }}>Loading workout...</p>
+      <Loader2 className="w-9 h-9 animate-spin mb-4" style={{ color: '#7A5F3A' }} />
+      <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#7D6340' }}>Loading workout...</p>
     </PlayerShell>
   );
 }
@@ -479,12 +479,12 @@ function NoDataScreen() {
         background: 'rgba(139,111,71,0.1)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        <Dumbbell style={{ width: 30, height: 30, color: '#8B6F47' }} />
+        <Dumbbell style={{ width: 30, height: 30, color: '#7A5F3A' }} />
       </div>
       <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 28, color: '#2C2018', marginBottom: 8 }}>
         No Workout Loaded
       </h1>
-      <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14, color: '#8B6F47', marginBottom: 24, maxWidth: 280, lineHeight: 1.7 }}>
+      <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14, color: '#7A5F3A', marginBottom: 24, maxWidth: 280, lineHeight: 1.7 }}>
         Start from ChatGPT or browse the exercise library to begin.
       </p>
       <Link href="/library">
@@ -517,7 +517,7 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
             <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: 18, color: '#2C2018' }}>
               {isNotFound ? 'Plan Not Found' : 'Invalid Workout Plan'}
             </h2>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878' }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>
               {errors.length} error{errors.length !== 1 ? 's' : ''} found
             </p>
           </div>
@@ -526,7 +526,7 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
           {errors.map((err, i) => (
             <div key={i} style={{ background: 'rgba(192,74,53,0.06)', borderRadius: 10, padding: '10px 12px' }}>
               <p style={{ fontFamily: 'monospace', fontSize: 11, color: '#C04A35', marginBottom: 3 }}>{err.path}</p>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#8B6F47' }}>{err.message}</p>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7A5F3A' }}>{err.message}</p>
             </div>
           ))}
         </div>

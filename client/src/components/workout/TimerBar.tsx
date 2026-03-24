@@ -17,7 +17,7 @@ export function TimerBar({ timeRemaining, totalTime, isLastThree, mode, classNam
   const progress = totalTime > 0 ? Math.max(0, Math.min(1, timeRemaining / totalTime)) : 1;
   const elapsed = totalTime - timeRemaining;
   const unit = 's';
-  const trackColor = isLastThree ? '#C04A35' : '#8B6F47';
+  const trackColor = isLastThree ? '#C04A35' : '#7A5F3A';
 
   return (
     <div className={cn('w-full', className)}>
@@ -25,7 +25,7 @@ export function TimerBar({ timeRemaining, totalTime, isLastThree, mode, classNam
       <div className="flex items-center justify-between mb-1.5">
         <span style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 11, fontWeight: 500,
-          color: isLastThree ? '#C04A35' : '#B09878',
+          color: isLastThree ? '#C04A35' : '#7D6340',
         }}>
           {elapsed}{unit}
         </span>
@@ -38,7 +38,7 @@ export function TimerBar({ timeRemaining, totalTime, isLastThree, mode, classNam
           animation: isLastThree ? 'pulse 1s infinite' : 'none',
         }}>
           {timeRemaining}
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 300, color: '#B09878', marginLeft: 2 }}>{unit}</span>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 300, color: '#7D6340', marginLeft: 2 }}>{unit}</span>
         </span>
 
         <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#C4A882' }}>

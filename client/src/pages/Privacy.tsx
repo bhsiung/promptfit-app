@@ -36,7 +36,7 @@ export default function Privacy() {
       }}>
         <SiteLogo />
         <a href="/" style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+          fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
           textDecoration: 'none', fontWeight: 500,
         }}>← Back</a>
       </header>
@@ -47,7 +47,7 @@ export default function Privacy() {
             fontFamily: "'Cormorant Garamond', serif", fontSize: 42, fontWeight: 400,
             color: '#2C2018', lineHeight: 1.1, marginBottom: 8,
           }}>Privacy Policy</h1>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#B09878' }}>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340' }}>
             Last updated: {LAST_UPDATED}
           </p>
         </div>

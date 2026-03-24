@@ -67,17 +67,17 @@ export default function SampleWorkoutSection() {
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
-            color: '#B09878', textTransform: 'uppercase', marginBottom: 18,
+            color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
           }}>See it in action</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
           }}>
-            One prompt. <em style={{ color: '#8B6F47' }}>Full workout.</em>
+            One prompt. <em style={{ color: '#7A5F3A' }}>Full workout.</em>
           </h2>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
-            color: '#8B6F47', lineHeight: 1.7, maxWidth: 460, margin: '0 auto',
+            color: '#7A5F3A', lineHeight: 1.7, maxWidth: 460, margin: '0 auto',
           }}>
             Animated, timed, ready to go. No ChatGPT needed to try it.
           </p>
@@ -96,10 +96,10 @@ export default function SampleWorkoutSection() {
                   background: 'rgba(139,111,71,0.1)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <MessageSquare style={{ width: 15, height: 15, color: '#8B6F47' }} />
+                  <MessageSquare style={{ width: 15, height: 15, color: '#7A5F3A' }} />
                 </div>
                 <span style={{
-                  fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878',
+                  fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340',
                   letterSpacing: '0.1em', textTransform: 'uppercase',
                 }}>Sample prompt</span>
               </div>
@@ -113,7 +113,7 @@ export default function SampleWorkoutSection() {
             </div>
             <p style={{
               fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 12,
-              color: '#B09878', marginTop: 14, lineHeight: 1.6,
+              color: '#7D6340', marginTop: 14, lineHeight: 1.6,
             }}>
               PromptFit only receives your workout description — never your conversations or personal data.
             </p>
@@ -131,7 +131,7 @@ export default function SampleWorkoutSection() {
               }}>{SAMPLE_PLAN.title}</h3>
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 12,
-                color: '#B09878', margin: 0,
+                color: '#7D6340', margin: 0,
               }}>
                 {SAMPLE_PLAN_STEPS.length} exercises · ~{totalMin} min
               </p>
@@ -149,12 +149,12 @@ export default function SampleWorkoutSection() {
                     padding: '11px 24px',
                     borderBottom: i < SAMPLE_PLAN_STEPS.length - 1 ? '1px solid #EDE4D4' : 'none',
                   }}>
-                    <CheckCircle2 style={{ width: 15, height: 15, flexShrink: 0, color: '#7A9070' }} />
+                    <CheckCircle2 style={{ width: 15, height: 15, flexShrink: 0, color: '#567348' }} />
                     <span style={{
                       flex: 1, fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#2C2018',
                     }}>{name}</span>
                     <span style={{
-                      fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#B09878', whiteSpace: 'nowrap',
+                      fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap',
                     }}>{detail}</span>
                   </div>
                 );

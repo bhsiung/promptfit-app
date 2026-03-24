@@ -118,7 +118,7 @@ export default function Home() {
         <nav style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
           <a href="/library" className="home-header-nav-text" style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 400, fontSize: 13,
-            letterSpacing: '0.05em', color: '#B09878', textDecoration: 'none',
+            letterSpacing: '0.05em', color: '#7D6340', textDecoration: 'none',
           }}>Library</a>
           <a
             href={GPT_URL}
@@ -144,7 +144,7 @@ export default function Home() {
         <div className="home-hero-text">
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10,
-            letterSpacing: '0.26em', color: '#B09878',
+            letterSpacing: '0.26em', color: '#7D6340',
             textTransform: 'uppercase', marginBottom: 24,
           }}>
             Your next workout, in seconds
@@ -155,7 +155,7 @@ export default function Home() {
             color: '#2C2018', marginBottom: 24,
           }}>
             Say what you need.<br />
-            <em style={{ fontStyle: 'italic', color: '#8B6F47' }}>Move in seconds.</em>
+            <em style={{ fontStyle: 'italic', color: '#7A5F3A' }}>Move in seconds.</em>
           </h1>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
@@ -183,7 +183,7 @@ export default function Home() {
               className="home-browse-btn"
               onClick={() => track('cta_library_click', { location: 'hero' })}
               style={{
-                background: 'transparent', color: '#8B6F47',
+                background: 'transparent', color: '#7A5F3A',
                 border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
                 fontFamily: "'Outfit', sans-serif", fontSize: 14,
                 textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
@@ -222,11 +222,11 @@ export default function Home() {
       {/* How It Works */}
       <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA' }}>
         <div style={{ textAlign: 'center', marginBottom: 72 }}>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#B09878', textTransform: 'uppercase', marginBottom: 18 }}>How it works</p>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>How it works</p>
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20 }}>
-            Four steps,<br /><em style={{ color: '#8B6F47' }}>zero friction.</em>
+            Four steps,<br /><em style={{ color: '#7A5F3A' }}>zero friction.</em>
           </h2>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#8B6F47', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#7A5F3A', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
             You describe. GPT plans. PromptFit plays. No app, no account, no setup.
           </p>
         </div>
@@ -249,17 +249,17 @@ export default function Home() {
       <div className="home-library-cta" style={{ padding: '96px 64px', background: '#F9F5EE', textAlign: 'center' }}>
         <p style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
-          color: '#C4A882', textTransform: 'uppercase', marginBottom: 18,
+          color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
         }}>100 exercises, all animated</p>
         <h2 style={{
           fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px,4vw,48px)',
           fontWeight: 400, color: '#2C2018', marginBottom: 16,
         }}>
-          Every move, <em style={{ color: '#7A9070' }}>visualised.</em>
+          Every move, <em style={{ color: '#567348' }}>visualised.</em>
         </h2>
         <p style={{
           fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
-          color: '#8B6F47', marginBottom: 40, lineHeight: 1.7, maxWidth: 480, margin: '0 auto 40px',
+          color: '#7A5F3A', marginBottom: 40, lineHeight: 1.7, maxWidth: 480, margin: '0 auto 40px',
         }}>
           Browse by muscle group. See the animation. Copy the exercise ID for your GPT prompts.
         </p>

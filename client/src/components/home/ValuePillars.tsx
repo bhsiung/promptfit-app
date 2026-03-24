@@ -76,16 +76,16 @@ export default function ValuePillars() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               margin: '0 auto 16px', flexShrink: 0,
             }}>
-              <Icon style={{ width: 20, height: 20, color: '#8B6F47' }} />
+              <Icon style={{ width: 20, height: 20, color: '#7A5F3A' }} />
             </div>
             <div>
-              <h3 style={{
+              <h2 style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: 20, fontWeight: 500,
                 color: '#2C2018', marginBottom: 6, lineHeight: 1.2,
-              }}>{headline}</h3>
+              }}>{headline}</h2>
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
-                color: '#8B6F47', lineHeight: 1.6, margin: 0,
+                color: '#7A5F3A', lineHeight: 1.6, margin: 0,
               }}>{detail}</p>
             </div>
           </div>

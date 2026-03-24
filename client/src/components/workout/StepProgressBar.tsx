@@ -19,17 +19,17 @@ export function StepProgressBar({ totalSteps, currentStep, className }: StepProg
     return (
       <div className={cn('w-full', className)}>
         <div className="flex items-center justify-between mb-1.5">
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878' }}>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>
             Step {currentStep + 1} of {totalSteps}
           </span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878' }}>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>
             {Math.round(progress)}%
           </span>
         </div>
         <div className="h-1 rounded-full overflow-hidden" style={{ background: '#DDD0BA' }}>
           <div
             className="h-full rounded-full transition-all duration-500 ease-out"
-            style={{ width: `${progress}%`, background: '#8B6F47' }}
+            style={{ width: `${progress}%`, background: '#7A5F3A' }}
           />
         </div>
       </div>
@@ -46,7 +46,7 @@ export function StepProgressBar({ totalSteps, currentStep, className }: StepProg
             width: i === currentStep ? 20 : 8,
             height: 8,
             background: i === currentStep
-              ? '#8B6F47'
+              ? '#7A5F3A'
               : i < currentStep
               ? 'rgba(139,111,71,0.35)'
               : '#DDD0BA',

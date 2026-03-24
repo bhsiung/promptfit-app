@@ -8,7 +8,7 @@ interface LogoMarkProps {
   color?: string;
 }
 
-export default function LogoMark({ size = 44, color = '#8B6F47' }: LogoMarkProps) {
+export default function LogoMark({ size = 44, color = '#7A5F3A' }: LogoMarkProps) {
   return (
     <svg
       viewBox="0 0 36 44"

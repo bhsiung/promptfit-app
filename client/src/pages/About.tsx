@@ -20,7 +20,7 @@ export default function About() {
       }}>
         <SiteLogo />
         <a href="/" style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+          fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
           textDecoration: 'none', fontWeight: 500,
         }}>← Back</a>
       </header>
@@ -33,7 +33,7 @@ export default function About() {
             color: '#2C2018', lineHeight: 1.1, marginBottom: 14,
           }}>About PromptFit</h1>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 16, color: '#8B6F47',
+            fontFamily: "'Outfit', sans-serif", fontSize: 16, color: '#7A5F3A',
             lineHeight: 1.7,
           }}>
             PromptFit is an AI-powered workout compiler that bridges ChatGPT and a live workout renderer. Describe your session in natural language — GPT compiles a structured plan and links you directly to it.
@@ -69,17 +69,17 @@ export default function About() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             {[
               {
-                icon: <Zap style={{ width: 18, height: 18, color: '#8B6F47' }} />,
+                icon: <Zap style={{ width: 18, height: 18, color: '#7A5F3A' }} />,
                 title: 'You describe the workout',
                 desc: 'Tell the PromptFit GPT what you want — target muscles, duration, available equipment, fitness level. GPT understands natural language and translates it into a structured plan.',
               },
               {
-                icon: <Link2 style={{ width: 18, height: 18, color: '#7A9070' }} />,
+                icon: <Link2 style={{ width: 18, height: 18, color: '#567348' }} />,
                 title: 'GPT calls the API',
                 desc: 'GPT uses the PromptFit Action to POST the plan to our API. The API validates every exercise ID against a whitelist of 96 supported exercises, then returns a stable plan ID.',
               },
               {
-                icon: <Dumbbell style={{ width: 18, height: 18, color: '#8B6F47' }} />,
+                icon: <Dumbbell style={{ width: 18, height: 18, color: '#7A5F3A' }} />,
                 title: 'You start your workout',
                 desc: 'GPT returns a direct play link. Tap it on any device — phone, tablet, desktop. The workout renderer guides you through every exercise with animations, timers, and rest countdowns.',
               },
@@ -92,7 +92,7 @@ export default function About() {
                 }}>{icon}</div>
                 <div>
                   <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: '#2C2018', marginBottom: 4 }}>{title}</h3>
-                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47', lineHeight: 1.65 }}>{desc}</p>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A', lineHeight: 1.65 }}>{desc}</p>
                 </div>
               </div>
             ))}
@@ -112,7 +112,7 @@ export default function About() {
             PromptFit supports 96 exercises across five categories: Lower Body, Push, Pull, Core, and Conditioning. Every exercise has a unique ID, a two-frame animation, and is categorised by primary muscle group.
           </p>
           <a href="/library" style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
             fontWeight: 500, textDecoration: 'none',
           }}>Browse the full exercise library →</a>
         </div>
@@ -123,7 +123,7 @@ export default function About() {
           padding: '28px 32px',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-            <Code2 style={{ width: 18, height: 18, color: '#B09878' }} />
+            <Code2 style={{ width: 18, height: 18, color: '#7D6340' }} />
             <h2 style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500, color: '#2C2018',
             }}>For Developers</h2>
@@ -138,7 +138,7 @@ export default function About() {
             and receive a stable, shareable play URL. Plans are content-addressed (SHA-256 Base62) and cached for 30 days with sliding expiration.
           </p>
           <a href="/compile" style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47',
+            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
             fontWeight: 500, textDecoration: 'none',
           }}>Open the JSON compiler →</a>
         </div>
