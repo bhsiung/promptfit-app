@@ -39,6 +39,8 @@ export interface EventProperties {
   utm_content?: string;
   utm_term?: string;
   device_type?: 'mobile' | 'desktop';
+  locale?: string;
+  timezone?: string;
   // Location context
   location?: string;
   // Workout
@@ -71,8 +73,10 @@ export function getUtmParams(): Record<string, string> {
 
 export function track(event: AnalyticsEvent, props?: EventProperties): void {
   const deviceType: 'mobile' | 'desktop' = window.innerWidth < 768 ? 'mobile' : 'desktop';
+  const locale = navigator.language || '';
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   const utmParams = getUtmParams();
-  const merged = { device_type: deviceType, ...utmParams, ...props };
+  const merged = { device_type: deviceType, locale, timezone, ...utmParams, ...props };
 
   try {
     if (window.umami?.track) {

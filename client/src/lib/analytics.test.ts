@@ -44,6 +44,19 @@ describe('analytics', () => {
       expect(props.device_type).toMatch(/^(mobile|desktop)$/);
     });
 
+    it('auto-attaches locale and timezone', () => {
+      const mockTrack = vi.fn();
+      (window as any).umami = { track: mockTrack };
+
+      track('landing_page_view');
+
+      const props = mockTrack.mock.calls[0][1];
+      expect(typeof props.locale).toBe('string');
+      expect(typeof props.timezone).toBe('string');
+      expect(props.locale.length).toBeGreaterThan(0);
+      expect(props.timezone.length).toBeGreaterThan(0);
+    });
+
     it('allows props to override device_type', () => {
       const mockTrack = vi.fn();
       (window as any).umami = { track: mockTrack };

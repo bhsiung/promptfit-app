@@ -6,7 +6,7 @@
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 
-const LAST_UPDATED = 'March 8, 2026';
+const LAST_UPDATED = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date('2026-03-08'));
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
