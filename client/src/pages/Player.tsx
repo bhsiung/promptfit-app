@@ -174,7 +174,7 @@ export default function Player() {
     ].filter(Boolean).join('\n');
 
     return (
-      <div id="main" data-testid="complete-screen" className="h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-hidden">
+      <div id="main" data-testid="complete-screen" className="min-h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-y-auto">
         {/* Hidden elapsed element so E2E tests can read final elapsed value */}
         <span data-testid="workout-elapsed" className="sr-only">{formatTime(state.workoutElapsed)} elapsed</span>
         <div className="w-full max-w-md px-5">

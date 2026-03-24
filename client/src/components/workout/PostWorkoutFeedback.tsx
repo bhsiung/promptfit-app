@@ -25,9 +25,9 @@ const RATINGS: { value: Rating; label: string; icon: string }[] = [
   { value: 'needs-work', label: 'Needs work', icon: '-' },
 ];
 
-function ratingToCategory(rating: Rating): FeedbackCategory {
+function ratingToCategory(rating: Rating): FeedbackCategory | null {
   switch (rating) {
-    case 'great': return 'feature';
+    case 'great': return null; // positive — no issue needed
     case 'ok': return 'ux';
     case 'needs-work': return 'bug';
   }
@@ -47,10 +47,18 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
     if (!rating) return;
 
     const category = ratingToCategory(rating);
-    // Build a meaningful message: rating + optional detail
+
+    // "Great" — just track analytics, no issue needed
+    if (!category) {
+      track('feedback_submitted', { feedback_category: 'positive', feedback_rating: rating });
+      setStatus('sent');
+      setTimeout(onDismiss, 1500);
+      return;
+    }
+
     const fullMessage = message.trim()
       ? `[${rating}] ${message.trim()}`
-      : `[${rating}] Post-workout feedback — rated "${rating}"`;
+      : `Rated workout as "${rating}"`;
 
     setStatus('sending');
 
@@ -69,7 +77,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
       if (res.ok) {
         setStatus('sent');
         track('feedback_submitted', { feedback_category: category, feedback_rating: rating });
-        // Auto-dismiss after brief delay
         setTimeout(onDismiss, 1500);
       } else {
         setStatus('error');
