@@ -3,17 +3,19 @@
  * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
  */
 
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
-import HowItWorksSection from '@/components/HowItWorksSection';
-import ValuePillars from '@/components/home/ValuePillars';
-import SampleWorkoutSection from '@/components/home/SampleWorkoutSection';
-import WhoItsForSection from '@/components/home/WhoItsForSection';
-import TrustSignals from '@/components/home/TrustSignals';
-import FAQSection from '@/components/home/FAQSection';
 import { track } from '@/lib/analytics';
 import { EXERCISES } from '@/lib/exercises';
+
+// Below-fold sections — lazy loaded to reduce initial JS parse time
+const HowItWorksSection = lazy(() => import('@/components/HowItWorksSection'));
+const ValuePillars = lazy(() => import('@/components/home/ValuePillars'));
+const SampleWorkoutSection = lazy(() => import('@/components/home/SampleWorkoutSection'));
+const WhoItsForSection = lazy(() => import('@/components/home/WhoItsForSection'));
+const TrustSignals = lazy(() => import('@/components/home/TrustSignals'));
+const FAQSection = lazy(() => import('@/components/home/FAQSection'));
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
@@ -206,11 +208,15 @@ export default function Home() {
 
         {/* Right — hero photo */}
         <div className="home-hero-img">
-          <img
-            src="/hero-opt19.jpg"
-            alt="Morning workout with matcha and dumbbells on linen"
-            style={{ objectPosition: 'center 33%' }}
-          />
+          <picture>
+            <source type="image/webp" srcSet="/hero-opt19.webp" />
+            <img
+              src="/hero-opt19.jpg"
+              alt="Morning workout with matcha and dumbbells on linen"
+              style={{ objectPosition: 'center 33%' }}
+              fetchPriority="high"
+            />
+          </picture>
           {/* Left fade to cream (desktop only) */}
           <div className="home-hero-fade-left" style={{
             position: 'absolute', left: 0, top: 0, bottom: 0, width: 100,
@@ -226,34 +232,36 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Value Pillars */}
-      <ValuePillars />
+      {/* Below-fold sections — lazy loaded for faster FCP/LCP */}
+      <Suspense fallback={null}>
+        <ValuePillars />
 
-      {/* How It Works */}
-      <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA' }}>
-        <div style={{ textAlign: 'center', marginBottom: 72 }}>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>How it works</p>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20 }}>
-            Four steps,<br /><em style={{ color: '#7A5F3A' }}>zero friction.</em>
-          </h2>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#7A5F3A', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
-            You describe. GPT plans. PromptFit plays. No app, no account, no setup.
-          </p>
+        {/* How It Works */}
+        <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA' }}>
+          <div style={{ textAlign: 'center', marginBottom: 72 }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>How it works</p>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20 }}>
+              Four steps,<br /><em style={{ color: '#7A5F3A' }}>zero friction.</em>
+            </h2>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#7A5F3A', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
+              You describe. GPT plans. PromptFit plays. No app, no account, no setup.
+            </p>
+          </div>
+          <HowItWorksSection />
         </div>
-        <HowItWorksSection />
-      </div>
 
-      {/* Sample Workout — on-site conversion path */}
-      <SampleWorkoutSection />
+        {/* Sample Workout — on-site conversion path */}
+        <SampleWorkoutSection />
 
-      {/* Who It's For */}
-      <WhoItsForSection />
+        {/* Who It's For */}
+        <WhoItsForSection />
 
-      {/* Trust Signals */}
-      <TrustSignals />
+        {/* Trust Signals */}
+        <TrustSignals />
 
-      {/* FAQ */}
-      <FAQSection />
+        {/* FAQ */}
+        <FAQSection />
+      </Suspense>
 
       {/* Library CTA */}
       <div className="home-library-cta" style={{ padding: '96px 64px', background: '#F9F5EE', textAlign: 'center' }}>
