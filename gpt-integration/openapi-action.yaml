@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: AI Workout Plan API
-  description: API for generating a workout plan ID and play URL.
-  version: 1.0.0
+  title: PromptFit API
+  description: API for generating workout plans and collecting user feedback.
+  version: 1.1.0
 servers:
   - url: https://promptfit.coach
     description: Production server
@@ -94,3 +94,75 @@ paths:
                     type: array
                     items:
                       type: object
+  /api/feedback:
+    post:
+      operationId: submitFeedback
+      summary: Submit user feedback as a GitHub issue
+      description: >
+        Use this when a user wants to report a bug, request a feature, or share
+        UX feedback about PromptFit. Creates a GitHub issue automatically.
+        Set source to "gpt" when the feedback originates from a GPT conversation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - category
+                - message
+                - source
+              properties:
+                category:
+                  type: string
+                  enum: [bug, feature, ux]
+                  description: Type of feedback
+                  example: feature
+                message:
+                  type: string
+                  minLength: 10
+                  description: The feedback message (minimum 10 characters)
+                  example: It would be great to have a rest timer sound notification
+                context:
+                  type: string
+                  description: Optional context about where/when the feedback was given
+                  example: During a 20-min upper body workout
+                source:
+                  type: string
+                  enum: [gpt, site]
+                  description: Where the feedback originated — use "gpt" for GPT conversations
+                  example: gpt
+      responses:
+        "201":
+          description: Feedback submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  issueUrl:
+                    type: string
+                    example: https://github.com/bhsiung/promptfit-app/issues/42
+        "422":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  details:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        field:
+                          type: string
+                        message:
+                          type: string
+        "429":
+          description: Rate limit exceeded
