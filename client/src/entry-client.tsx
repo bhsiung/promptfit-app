@@ -1,12 +1,10 @@
 import { trpc } from "@/lib/trpc";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink } from "@trpc/client";
 import { hydrateRoot } from "react-dom/client";
+import { Router } from "wouter";
 import superjson from "superjson";
 import App from "./App";
 import "./index.css";
-
-const queryClient = new QueryClient();
 
 const trpcClient = trpc.createClient({
   links: [
@@ -25,9 +23,7 @@ const trpcClient = trpc.createClient({
 
 hydrateRoot(
   document.getElementById("root")!,
-  <trpc.Provider client={trpcClient} queryClient={queryClient}>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
-  </trpc.Provider>
+  <Router>
+    <App trpcClient={trpcClient} />
+  </Router>
 );

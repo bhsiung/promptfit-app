@@ -155,18 +155,36 @@ app.get("*", async (c) => {
 
     (async () => {
       try {
-        // Write head with injected meta
-        await writer.write(
-          encoder.encode(beforeHead + metaHtml + "\n" + beforeOutlet)
-        );
-
-        // Pipe React stream
+        // Read the full React stream to extract preload hints
         const reader = reactStream.getReader();
+        const chunks: Uint8Array[] = [];
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
-          await writer.write(value);
+          chunks.push(value);
         }
+
+        // Decode the React HTML
+        const decoder = new TextDecoder();
+        let reactHtml = chunks.map(c => decoder.decode(c, { stream: true })).join('') + decoder.decode();
+
+        // React 19 emits <link rel="preload"> hints at the start of the stream.
+        // Strip them from the body and move to <head> to prevent hydration mismatch.
+        const preloadLinks: string[] = [];
+        reactHtml = reactHtml.replace(/<link\s+rel="preload"[^>]*\/>/g, (match) => {
+          preloadLinks.push(match);
+          return '';
+        });
+
+        const preloadHtml = preloadLinks.join('\n');
+
+        // Write head with injected meta + preload hints
+        await writer.write(
+          encoder.encode(beforeHead + metaHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
+        );
+
+        // Write React body (preload links removed)
+        await writer.write(encoder.encode(reactHtml));
 
         // Write closing HTML
         await writer.write(encoder.encode(afterOutlet));

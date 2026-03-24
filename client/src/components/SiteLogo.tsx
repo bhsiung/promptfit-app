@@ -14,22 +14,21 @@ interface SiteLogoProps {
 
 export default function SiteLogo({ size = 44, showWordmark = true, className }: SiteLogoProps) {
   return (
-    <Link href="/">
-      <a
-        className={cn(
-          'flex items-center gap-2 hover:opacity-80 transition-opacity select-none',
-          className,
-        )}
-        aria-label="PromptFit — go to home"
-      >
-        <img src="/logo.svg" alt="" width={size * 0.5} height={size * 0.44} style={{ display: 'block' }} />
-        {showWordmark && (
-          <span style={{ display: 'flex', alignItems: 'baseline', gap: 0 }}>
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 20, color: '#2C2018', lineHeight: 1 }}>Prompt</span>
-            <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 20, color: '#7A5F3A', lineHeight: 1 }}>Fit</span>
-          </span>
-        )}
-      </a>
+    <Link
+      href="/"
+      className={cn(
+        'flex items-center gap-2 hover:opacity-80 transition-opacity select-none',
+        className,
+      )}
+      aria-label="PromptFit — go to home"
+    >
+      <img src="/logo.svg" alt="" width={size * 0.5} height={size * 0.44} style={{ display: 'block' }} />
+      {showWordmark && (
+        <span style={{ display: 'flex', alignItems: 'baseline', gap: 0 }}>
+          <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 20, color: '#2C2018', lineHeight: 1 }}>Prompt</span>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 20, color: '#7A5F3A', lineHeight: 1 }}>Fit</span>
+        </span>
+      )}
     </Link>
   );
 }

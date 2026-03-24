@@ -9,6 +9,8 @@
  *   /about, /privacy, /terms → static pages
  */
 import { lazy, Suspense, useState, useEffect } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { trpc } from '@/lib/trpc';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/NotFound';
@@ -35,8 +37,10 @@ const LibraryHeroProto = lazy(() => import('./pages/LibraryHeroProto'));
 const SvgProto = lazy(() => import('./pages/SvgProto'));
 const PlayPageDistanceProto = lazy(() => import('./pages/PlayPageDistanceProto'));
 
-function Router() {
-  // Check if #data= hash, ?data= query, or ?id= query is present to decide which page to show at /compile
+// Shared instances — created once at module scope
+const queryClient = new QueryClient();
+
+function AppRouter() {
   const hasData = typeof window !== 'undefined' && (
     new URLSearchParams(window.location.hash.slice(1)).has('data') ||
     new URLSearchParams(window.location.search).has('data') ||
@@ -67,21 +71,30 @@ function Router() {
   );
 }
 
-function App() {
+/**
+ * App — shared root for both SSR and client hydration.
+ *
+ * Both entries must render the SAME provider tree to prevent React useId
+ * mismatches (Error #418). The trpcClient prop is provided by entries —
+ * SSR passes a noop client, client passes the real httpBatchLink client.
+ */
+export default function App({ trpcClient }: { trpcClient: ReturnType<typeof trpc.createClient> }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   return (
-    <ErrorBoundary>
-      <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <a href="#main" className="skip-link">Skip to main content</a>
-          {mounted && <Toaster />}
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
+    <trpc.Provider client={trpcClient} queryClient={queryClient}>
+      <QueryClientProvider client={queryClient}>
+        <ErrorBoundary>
+          <ThemeProvider defaultTheme="light">
+            <TooltipProvider>
+              <a href="#main" className="skip-link">Skip to main content</a>
+              {mounted && <Toaster />}
+              <AppRouter />
+            </TooltipProvider>
+          </ThemeProvider>
+        </ErrorBoundary>
+      </QueryClientProvider>
+    </trpc.Provider>
   );
 }
-
-export default App;
