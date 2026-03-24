@@ -134,6 +134,7 @@ app.get("*", async (c) => {
     // Remove the static <title> tag — SSR injects its own
     template = template.replace(/<title>[^<]*<\/title>/, "");
 
+
     // Split at markers
     const [beforeHead, afterHeadRaw] = template.split("<!--ssr-head-->");
     const [beforeOutlet, afterOutlet] = (afterHeadRaw || "").split(
