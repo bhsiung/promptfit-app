@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { validateWorkoutPlan } from "../client/src/lib/workoutSchema";
+import { validateFeedback, FEEDBACK_SOURCES, type FeedbackPayload } from "../client/src/lib/feedback";
 import { storePlan, fetchPlan } from "./planService";
 import { getMetaForRoute } from "../client/src/lib/meta";
 import { renderMetaTagsHtml } from "../client/src/lib/renderMetaTags";
@@ -9,8 +10,33 @@ import { render } from "../dist/server/entry-server.js";
 type Bindings = {
   REDIS_URL: string;
   REDIS_TOKEN: string;
+  GITHUB_PAT?: string;
   ASSETS: Fetcher;
 };
+
+// ── Simple in-memory rate limiter (max 10 req/IP/hour) ─────────────────────
+const RATE_LIMIT_MAX = 10;
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    // Clean up expired entries periodically (every 100 checks)
+    if (rateLimitMap.size > 100) {
+      for (const [key, val] of rateLimitMap) {
+        if (now > val.resetAt) rateLimitMap.delete(key);
+      }
+    }
+    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  entry.count++;
+  return entry.count > RATE_LIMIT_MAX;
+}
+
+const GITHUB_REPO = "bhsiung/promptfit-app";
 
 const app = new Hono<{ Bindings: Bindings }>();
 
@@ -80,6 +106,87 @@ app.get("/api/get-plan/:id", async (c) => {
   } catch (err) {
     console.error(`plan_fetch_error [${id}]:`, err);
     return c.json({ error: "Internal server error" }, 500);
+  }
+});
+
+// ── POST /api/feedback ────────────────────────────────────────────────────────
+app.post("/api/feedback", async (c) => {
+  const ip = c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "unknown";
+
+  if (isRateLimited(ip)) {
+    return c.json({ error: "Rate limit exceeded. Max 10 requests per hour." }, 429);
+  }
+
+  let body: unknown;
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: "Invalid JSON body" }, 400);
+  }
+
+  const validation = validateFeedback(body);
+  if (!validation.valid) {
+    return c.json({ error: "Validation failed", details: validation.errors }, 422);
+  }
+
+  const payload = body as FeedbackPayload;
+  const githubPat = c.env.GITHUB_PAT;
+
+  if (!githubPat) {
+    console.warn("[feedback] GITHUB_PAT secret is not configured — cannot create GitHub issue");
+    return c.json(
+      { error: "Feedback service is not configured. Please set the GITHUB_PAT secret." },
+      500
+    );
+  }
+
+  // Build GitHub issue
+  const titleMessage = payload.message.length > 60
+    ? payload.message.slice(0, 60) + "..."
+    : payload.message;
+  const title = `[Feedback/${payload.category}] ${titleMessage}`;
+
+  const sourceLabel = payload.source === "gpt" ? "from-gpt" : "from-site";
+  const bodyParts = [
+    `**Category:** ${payload.category}`,
+    `**Source:** ${payload.source}`,
+    "",
+    "## Message",
+    payload.message,
+  ];
+  if (payload.context) {
+    bodyParts.push("", "## Context", payload.context);
+  }
+  bodyParts.push("", `---`, `_Submitted via ${payload.source === "gpt" ? "GPT Action" : "site feedback form"}_`);
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/issues`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${githubPat}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "PromptFit-Worker",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: JSON.stringify({
+        title,
+        body: bodyParts.join("\n"),
+        labels: ["feedback", sourceLabel],
+      }),
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error(`[feedback] GitHub API error (${res.status}):`, errorText);
+      return c.json({ error: "Failed to create feedback issue" }, 502);
+    }
+
+    const issue = (await res.json()) as { html_url: string };
+    return c.json({ success: true, issueUrl: issue.html_url }, 201);
+  } catch (err) {
+    console.error("[feedback] GitHub API request failed:", err);
+    return c.json({ error: "Failed to create feedback issue" }, 502);
   }
 });
 

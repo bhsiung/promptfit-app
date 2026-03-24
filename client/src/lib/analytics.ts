@@ -29,7 +29,10 @@ export type AnalyticsEvent =
   | 'library_search'
   | 'library_filter'
   | 'exercise_detail_view'
-  | 'play_demo_click';
+  | 'play_demo_click'
+  // Feedback
+  | 'feedback_submitted'
+  | 'feedback_skipped';
 
 export interface EventProperties {
   // Common
@@ -55,6 +58,9 @@ export interface EventProperties {
   category?: string;
   // FAQ
   question_index?: number;
+  // Feedback
+  feedback_category?: string;
+  feedback_rating?: string;
 }
 
 /** Cache UTM params from initial page load */

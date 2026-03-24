@@ -20,6 +20,7 @@ import { useWakeLock } from '@/hooks/useWakeLock';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
 import { ExerciseInfoCard } from '@/components/workout/ExerciseInfoCard';
 import { CompletionScreen } from '@/components/workout/CompletionScreen';
+import { PostWorkoutFeedback } from '@/components/workout/PostWorkoutFeedback';
 import { VoicePicker, MuteButton } from '@/components/workout/VoicePicker';
 import { AlertCircle, CheckCircle2, Dumbbell, Flame, Loader2, Play } from 'lucide-react';
 import { getExercise } from '@/lib/exercises';
@@ -44,6 +45,7 @@ function formatTime(sec: number): string {
 export default function Player() {
   const [location] = useLocation();
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' });
+  const [showFeedback, setShowFeedback] = useState(true);
 
   useEffect(() => {
     const search = window.location.search;
@@ -163,8 +165,16 @@ export default function Player() {
   const estimatedCalories = plan ? estimateCalories(plan.steps, 70) : 0;
 
   if (state.status === 'completed') {
+    const workoutContext = [
+      `Workout: ${plan?.title ?? 'Untitled'}`,
+      `Exercises: ${plan?.steps.map(s => s.exercise_id).join(', ')}`,
+      `Duration: ${formatTime(state.workoutElapsed)}`,
+      `Steps: ${totalSteps}`,
+      estimatedCalories > 0 ? `Estimated calories: ~${Math.round(estimatedCalories)} kcal` : '',
+    ].filter(Boolean).join('\n');
+
     return (
-      <div id="main" data-testid="complete-screen" className="h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-hidden">
+      <div id="main" data-testid="complete-screen" className="min-h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-y-auto">
         {/* Hidden elapsed element so E2E tests can read final elapsed value */}
         <span data-testid="workout-elapsed" className="sr-only">{formatTime(state.workoutElapsed)} elapsed</span>
         <div className="w-full max-w-md px-5">
@@ -173,6 +183,14 @@ export default function Player() {
             caloriesBurned={estimatedCalories}
             onRestart={() => { reset(); setTimeout(() => start(), 100); }}
           />
+          {showFeedback && (
+            <div className="mt-4">
+              <PostWorkoutFeedback
+                workoutContext={workoutContext}
+                onDismiss={() => setShowFeedback(false)}
+              />
+            </div>
+          )}
         </div>
       </div>
     );
