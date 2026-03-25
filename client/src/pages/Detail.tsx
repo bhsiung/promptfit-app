@@ -5,7 +5,7 @@
  * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
  */
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useLayoutEffect, useState, useCallback } from 'react';
 import { useParams, useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISE_MAP } from '@/lib/exercises';
@@ -83,8 +83,9 @@ export default function Detail() {
   const [loading, setLoading] = useState(false);
   const [frameIndex, setFrameIndex] = useState(0);
 
-  // Scroll to top on mount
-  useEffect(() => { window.scrollTo(0, 0); }, [exerciseId]);
+  // Scroll to top on mount — useLayoutEffect fires before paint,
+  // preventing the flash of the previous scroll position on mobile
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [exerciseId]);
 
   // Track detail view
   useEffect(() => {

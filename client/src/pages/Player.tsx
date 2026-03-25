@@ -153,8 +153,17 @@ export default function Player() {
   const isActiveForWakeLock = state.status === 'playing' || state.status === 'rest' || state.status === 'countdown';
   useWakeLock(isActiveForWakeLock);
 
-  // Don't auto-start — show Start button instead
-  // (removed the auto-start useEffect)
+  // "Lighting up" burst when countdown → playing
+  const [showBurst, setShowBurst] = useState(false);
+  const prevStatus = useRef(state.status);
+  useEffect(() => {
+    if (prevStatus.current === 'countdown' && state.status === 'playing') {
+      setShowBurst(true);
+      const t = setTimeout(() => setShowBurst(false), 500);
+      return () => clearTimeout(t);
+    }
+    prevStatus.current = state.status;
+  }, [state.status]);
 
   if (loadState.status === 'loading') return <LoadingScreen />;
   if (loadState.status === 'no_data') return <NoDataScreen />;
@@ -340,7 +349,30 @@ export default function Player() {
   const canGoNext = isResting ? true : (state.currentStepIndex < totalSteps - 1 || currentSet < totalSets);
 
   return (
-    <div id="main" className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
+    <div id="main" className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden" style={{ position: 'relative' }}>
+      {/* Lighting-up burst overlay */}
+      {showBurst && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute', inset: 0, zIndex: 100, pointerEvents: 'none',
+            background: 'radial-gradient(circle at center, rgba(255,255,255,0.95), rgba(249,245,238,0))',
+            animation: 'burst-fade 500ms ease-out forwards',
+          }}
+        />
+      )}
+      <style>{`
+        @keyframes burst-fade {
+          0% { opacity: 1; transform: scale(0.8); }
+          50% { opacity: 0.7; transform: scale(1.1); }
+          100% { opacity: 0; transform: scale(1.2); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          @keyframes burst-fade {
+            0% { opacity: 0.6; } 100% { opacity: 0; }
+          }
+        }
+      `}</style>
       {/* Header */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
         <SiteLogo size={40} />
