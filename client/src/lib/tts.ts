@@ -7,6 +7,77 @@
  * Pure builder functions are kept for testability (unit tests).
  */
 
+// ─── Clip resolution constants ───────────────────────────────────────────────
+
+export const COMMON_DURATIONS = [10, 15, 20, 25, 30, 35, 40, 45, 60];
+export const COMMON_REPS = [5, 8, 10, 12, 15, 20];
+
+/** Round to the nearest value in a sorted array. Returns null if outside range. */
+function nearestIn(value: number, arr: number[]): number | null {
+  if (value < arr[0] * 0.7 || value > arr[arr.length - 1] * 1.3) return null;
+  let best = arr[0];
+  let bestDist = Math.abs(value - best);
+  for (const v of arr) {
+    const dist = Math.abs(value - v);
+    if (dist < bestDist) { best = v; bestDist = dist; }
+  }
+  return best;
+}
+
+/** Resolve the best pre-generated clip for an exercise start announcement. */
+export function resolveExerciseStartClip(exerciseId: string, durationSec: number, reps?: number): string {
+  // Prefer reps clip if reps are specified
+  if (reps !== undefined) {
+    const nearestRep = nearestIn(reps, COMMON_REPS);
+    if (nearestRep !== null) return `/audio/tts/${exerciseId}_${nearestRep}r.mp3`;
+    return `/audio/tts/${exerciseId}.mp3`;
+  }
+  const nearestDur = nearestIn(durationSec, COMMON_DURATIONS);
+  if (nearestDur !== null) return `/audio/tts/${exerciseId}_${nearestDur}s.mp3`;
+  return `/audio/tts/${exerciseId}.mp3`;
+}
+
+/** Resolve rest countdown clip path. */
+export function resolveRestCountdownClip(nextExerciseId: string): string {
+  return `/audio/tts/rest_next_${nextExerciseId}.mp3`;
+}
+
+/** Resolve pro tip clip path. */
+export function resolveProTipClip(exerciseId: string): string {
+  return `/audio/tts/${exerciseId}_tip.mp3`;
+}
+
+/**
+ * Check if there's enough rest time to play the "next move" countdown.
+ * Needs: clipDuration + 4s (for 3,2,1 countdown gaps) + 1s (for "Rest." announce).
+ * Also requires rest >= 10s minimum.
+ */
+export function shouldPlayRestCountdown(restDurationSec: number, clipDurationSec: number): boolean {
+  if (restDurationSec < 10) return false;
+  const needed = clipDurationSec + 4 + 1;
+  return restDurationSec >= needed;
+}
+
+// ─── Duration manifest ──────────────────────────────────────────────────────
+
+let _manifest: Record<string, number> | null = null;
+
+export async function loadManifest(): Promise<void> {
+  if (_manifest) return;
+  try {
+    const res = await fetch('/audio/tts/manifest.json');
+    if (res.ok) _manifest = await res.json();
+  } catch {
+    // Manifest not available — durations will use fallback estimates
+  }
+}
+
+export function getClipDuration(clipId: string): number {
+  if (_manifest && _manifest[clipId]) return _manifest[clipId];
+  // Fallback: estimate 2.5s for most clips
+  return 2.5;
+}
+
 // ─── Pure text builders (testable, no side effects) ─────────────────────────
 
 export function buildExerciseAnnouncement(
@@ -170,9 +241,9 @@ export function cancelSpeech(): void {
 // ─── Announce functions (use MP3 clips, fallback to browser TTS) ─────────────
 
 /**
- * Announce an exercise.
- * - With exerciseId: plays /audio/tts/{exerciseId}.mp3, then phrase_left/right if unilateral
- * - Without exerciseId: falls back to browser TTS
+ * Announce an exercise start with duration/reps info.
+ * Uses pre-generated compound clips (e.g., "Push-Up. 30 seconds.").
+ * Falls back to name-only clip, then browser TTS.
  */
 export function announceExercise(
   name: string,
@@ -183,7 +254,8 @@ export function announceExercise(
   side?: 'left' | 'right',
 ): void {
   if (exerciseId) {
-    const clipSrc = `/audio/tts/${exerciseId}.mp3`;
+    // Resolve the best compound clip (name + duration/reps)
+    const clipSrc = resolveExerciseStartClip(exerciseId, durationSec ?? 0, mode === 'reps' ? reps : undefined);
     if (side) {
       playClipThen(clipSrc, `/audio/tts/phrase_${side}.mp3`);
     } else {
@@ -210,6 +282,16 @@ export function announceRest(seconds: number, nextExerciseName?: string): void {
 
 export function announceGetReady(seconds: number, firstExerciseName?: string): void {
   playClip('/audio/tts/phrase_get_ready.mp3');
+}
+
+/** Announce "Next move [name], get ready." during rest period. */
+export function announceRestCountdown(nextExerciseId: string): void {
+  playClip(resolveRestCountdownClip(nextExerciseId));
+}
+
+/** Announce pro tip mid-exercise. */
+export function announceProTip(exerciseId: string): void {
+  playClip(resolveProTipClip(exerciseId));
 }
 
 export function isSpeechSupported(): boolean {

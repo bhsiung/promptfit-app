@@ -12,6 +12,12 @@ import {
   buildGetReadyText,
   buildCountdownText,
   buildCompletionText,
+  resolveExerciseStartClip,
+  resolveProTipClip,
+  resolveRestCountdownClip,
+  shouldPlayRestCountdown,
+  COMMON_DURATIONS,
+  COMMON_REPS,
 } from './tts';
 
 // ─── U1: buildGetReadyText ────────────────────────────────────────────────────
@@ -113,5 +119,76 @@ describe('buildCompletionText', () => {
   it('includes congratulations', () => {
     const text = buildCompletionText();
     expect(text.toLowerCase()).toContain('congratulations');
+  });
+});
+
+// ─── resolveExerciseStartClip ─────────────────────────────────────────────────
+
+describe('resolveExerciseStartClip', () => {
+  it('returns timer clip for exact common duration', () => {
+    expect(resolveExerciseStartClip('push_up', 30)).toBe('/audio/tts/push_up_30s.mp3');
+  });
+
+  it('rounds duration to nearest common value', () => {
+    expect(resolveExerciseStartClip('push_up', 32)).toBe('/audio/tts/push_up_30s.mp3');
+    expect(resolveExerciseStartClip('push_up', 37)).toBe('/audio/tts/push_up_35s.mp3');
+    expect(resolveExerciseStartClip('push_up', 43)).toBe('/audio/tts/push_up_45s.mp3');
+  });
+
+  it('returns reps clip when reps is provided', () => {
+    expect(resolveExerciseStartClip('push_up', 45, 12)).toBe('/audio/tts/push_up_12r.mp3');
+  });
+
+  it('rounds reps to nearest common value', () => {
+    expect(resolveExerciseStartClip('push_up', 45, 7)).toBe('/audio/tts/push_up_8r.mp3');
+    expect(resolveExerciseStartClip('push_up', 45, 11)).toBe('/audio/tts/push_up_10r.mp3');
+  });
+
+  it('falls back to name-only clip for uncommon duration', () => {
+    // Duration 3 is way below minimum (10), should fall back
+    expect(resolveExerciseStartClip('push_up', 3)).toBe('/audio/tts/push_up.mp3');
+  });
+
+  it('falls back to name-only clip for uncommon reps', () => {
+    expect(resolveExerciseStartClip('push_up', 30, 2)).toBe('/audio/tts/push_up.mp3');
+  });
+});
+
+// ─── resolveRestCountdownClip ─────────────────────────────────────────────────
+
+describe('resolveRestCountdownClip', () => {
+  it('returns rest countdown clip path', () => {
+    expect(resolveRestCountdownClip('dead_bug')).toBe('/audio/tts/rest_next_dead_bug.mp3');
+  });
+});
+
+// ─── resolveProTipClip ────────────────────────────────────────────────────────
+
+describe('resolveProTipClip', () => {
+  it('returns pro tip clip path', () => {
+    expect(resolveProTipClip('push_up')).toBe('/audio/tts/push_up_tip.mp3');
+  });
+});
+
+// ─── shouldPlayRestCountdown ──────────────────────────────────────────────────
+
+describe('shouldPlayRestCountdown', () => {
+  it('returns true when enough time for clip + countdown', () => {
+    // 20s rest, 2.5s clip, needs 2.5 + 4 (countdown) + 1 (rest announce) = 7.5s
+    expect(shouldPlayRestCountdown(20, 2.5)).toBe(true);
+  });
+
+  it('returns false when rest is too short', () => {
+    // 5s rest, 3s clip, needs 3 + 4 + 1 = 8s > 5s
+    expect(shouldPlayRestCountdown(5, 3)).toBe(false);
+  });
+
+  it('returns false when rest is under 10 seconds', () => {
+    expect(shouldPlayRestCountdown(8, 1.5)).toBe(false);
+  });
+
+  it('returns true for exactly enough time', () => {
+    // 10s rest, 1s clip, needs 1 + 4 + 1 = 6s ≤ 10s
+    expect(shouldPlayRestCountdown(10, 1)).toBe(true);
   });
 });

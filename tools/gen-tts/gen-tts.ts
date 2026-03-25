@@ -4,6 +4,7 @@
  *
  * Reads OPENAI_API_KEY from .dev.vars (project root).
  * Writes MP3s to client/public/audio/tts/
+ * Writes manifest.json with clip durations (seconds) for runtime scheduling.
  *
  * Usage:
  *   npx tsx tools/gen-tts/gen-tts.ts [options]
@@ -22,6 +23,7 @@ import fs from 'fs';
 import path from 'path';
 import https from 'https';
 import { fileURLToPath } from 'url';
+import { execSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,10 +33,15 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
 const OUT_DIR = path.join(ROOT, 'client/public/audio/tts');
 const SAMPLES_DIR = path.join(OUT_DIR, 'samples');
+const MANIFEST_PATH = path.join(OUT_DIR, 'manifest.json');
 const DEV_VARS = path.join(ROOT, '.dev.vars');
 const EXERCISES_FILE = path.join(ROOT, 'client/src/lib/exercises.ts');
 
 const ALL_VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse'];
+
+// Common workout durations and rep counts for pre-generation
+const COMMON_DURATIONS = [10, 15, 20, 25, 30, 35, 40, 45, 60];
+const COMMON_REPS = [5, 8, 10, 12, 15, 20];
 
 // Static phrases — generated once, independent of exercise list
 const STATIC_PHRASES: Array<{ id: string; text: string }> = [
@@ -67,17 +74,23 @@ function readDevVars(filePath: string): Record<string, string> {
   return vars;
 }
 
-// ─── Exercise name extractor ──────────────────────────────────────────────────
+// ─── Exercise extractor (with pro_tips) ──────────────────────────────────────
 
-function extractExercises(filePath: string): Array<{ id: string; name: string }> {
+interface ExerciseData {
+  id: string;
+  name: string;
+  tip: string | null;
+}
+
+function extractExercises(filePath: string): ExerciseData[] {
   const src = fs.readFileSync(filePath, 'utf8');
-  const results: Array<{ id: string; name: string }> = [];
+  const results: ExerciseData[] = [];
 
-  // Match:  exercise_id: 'push_up', name: 'Push-Up',
-  const re = /exercise_id:\s*'(\w+)',\s*name:\s*'([^']+)'/g;
+  // Match exercise blocks — extract id, name, and first pro_tip
+  const blockRe = /\{\s*exercise_id:\s*'(\w+)',\s*name:\s*'([^']+)'[\s\S]*?pro_tips:\s*\['([^']*)'/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(src)) !== null) {
-    results.push({ id: m[1], name: m[2] });
+  while ((m = blockRe.exec(src)) !== null) {
+    results.push({ id: m[1], name: m[2], tip: m[3] || null });
   }
   return results;
 }
@@ -112,6 +125,19 @@ function callTTS(apiKey: string, text: string, voice: string): Promise<Buffer> {
     req.write(body);
     req.end();
   });
+}
+
+// ─── MP3 duration estimation ─────────────────────────────────────────────────
+
+/**
+ * Estimate MP3 duration from file size.
+ * tts-1 outputs ~32kbps CBR MP3. duration ≈ fileSize / (32000/8)
+ * More accurate than parsing MP3 frames, good enough for scheduling.
+ */
+function estimateMp3Duration(filePath: string): number {
+  const stat = fs.statSync(filePath);
+  // tts-1 uses 32kbps (4000 bytes/sec)
+  return Math.round((stat.size / 4000) * 10) / 10;
 }
 
 // ─── CLI args ─────────────────────────────────────────────────────────────────
@@ -160,19 +186,57 @@ OPTIONS
 VOICES
   ${ALL_VOICES.join(', ')}
 
-EXAMPLES
-  # Generate all clips with default voice (nova)
-  npx tsx tools/gen-tts/gen-tts.ts
-
-  # Dry-run to see what would be generated
-  npx tsx tools/gen-tts/gen-tts.ts --dry-run
-
-  # Generate all clips with onyx voice
-  npx tsx tools/gen-tts/gen-tts.ts --voice onyx --force
-
-  # Generate voice comparison samples for prototype
-  npx tsx tools/gen-tts/gen-tts.ts --samples
+CLIP TYPES
+  {id}.mp3              Exercise name only ("Push-Up.")
+  {id}_{dur}s.mp3       Exercise + duration ("Push-Up. 30 seconds.")
+  {id}_{reps}r.mp3      Exercise + reps ("Push-Up. 12 reps.")
+  rest_next_{id}.mp3    Rest countdown ("Next move Push-Up, get ready.")
+  {id}_tip.mp3          Pro tip for mid-exercise announcement
+  phrase_*.mp3          Static phrases (countdown, rest, complete, etc.)
 `);
+}
+
+// ─── Build clip list ─────────────────────────────────────────────────────────
+
+function buildClipList(exercises: ExerciseData[]): Array<{ id: string; text: string }> {
+  const clips: Array<{ id: string; text: string }> = [...STATIC_PHRASES];
+
+  for (const ex of exercises) {
+    // Exercise name only (existing)
+    clips.push({ id: ex.id, text: `${ex.name}.` });
+
+    // Timer-mode clips: "{name}. {dur} seconds."
+    for (const dur of COMMON_DURATIONS) {
+      clips.push({
+        id: `${ex.id}_${dur}s`,
+        text: `${ex.name}. ${dur} seconds.`,
+      });
+    }
+
+    // Reps-mode clips: "{name}. {reps} reps."
+    for (const reps of COMMON_REPS) {
+      clips.push({
+        id: `${ex.id}_${reps}r`,
+        text: `${ex.name}. ${reps} reps.`,
+      });
+    }
+
+    // Rest countdown: "Next move {name}, get ready."
+    clips.push({
+      id: `rest_next_${ex.id}`,
+      text: `Next move ${ex.name}, get ready.`,
+    });
+
+    // Pro tip (if available)
+    if (ex.tip) {
+      clips.push({
+        id: `${ex.id}_tip`,
+        text: ex.tip,
+      });
+    }
+  }
+
+  return clips;
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
@@ -232,15 +296,20 @@ async function main() {
     return;
   }
 
-  // ── Normal mode: all exercises + static phrases ─────────────────────────────
+  // ── Normal mode: all clip types ────────────────────────────────────────────
   const exercises = extractExercises(EXERCISES_FILE);
-  const exerciseClips = exercises.map(ex => ({
-    id: ex.id,
-    text: `${ex.name}.`,
-  }));
+  console.log(`   Found ${exercises.length} exercises (${exercises.filter(e => e.tip).length} with pro tips)`);
 
-  const allClips = [...STATIC_PHRASES, ...exerciseClips];
+  const allClips = buildClipList(exercises);
   console.log(`\n🎙  Generating ${allClips.length} clips  (voice: ${opts.voice})\n`);
+
+  // Breakdown
+  const nameClips = exercises.length;
+  const timerClips = exercises.length * COMMON_DURATIONS.length;
+  const repsClips = exercises.length * COMMON_REPS.length;
+  const restClips = exercises.length;
+  const tipClips = exercises.filter(e => e.tip).length;
+  console.log(`   Breakdown: ${STATIC_PHRASES.length} static + ${nameClips} names + ${timerClips} timer + ${repsClips} reps + ${restClips} rest + ${tipClips} tips\n`);
 
   let generated = 0, skipped = 0, errors = 0;
   const costPerChar = 0.000015; // tts-1 pricing: $15/1M chars
@@ -280,7 +349,25 @@ async function main() {
   if (!opts.dryRun && generated > 0) {
     console.log(`   Estimated cost: ~$${estimatedCost}`);
   }
-  console.log(`   Output: ${OUT_DIR}\n`);
+  console.log(`   Output: ${OUT_DIR}`);
+
+  // ── Build duration manifest ────────────────────────────────────────────────
+  if (!opts.dryRun) {
+    console.log('\n📋  Building duration manifest...');
+    const manifest: Record<string, number> = {};
+    const mp3Files = fs.readdirSync(OUT_DIR).filter(f => f.endsWith('.mp3'));
+
+    for (const file of mp3Files) {
+      const id = file.replace('.mp3', '');
+      const filePath = path.join(OUT_DIR, file);
+      manifest[id] = estimateMp3Duration(filePath);
+    }
+
+    fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
+    console.log(`   ${Object.keys(manifest).length} clips indexed → manifest.json`);
+  }
+
+  console.log('');
 }
 
 main().catch(err => { console.error(err); process.exit(1); });

@@ -24,7 +24,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, cancelSpeech } from '@/lib/tts';
+import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, cancelSpeech, getClipDuration, shouldPlayRestCountdown, loadManifest } from '@/lib/tts';
 import type { WorkoutPlan, WorkoutStep } from '@/lib/workoutSchema';
 import { getExercise } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
@@ -306,6 +306,20 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
         const newTime = prev.timeRemaining - 1;
         const isLastThree = newTime <= 3 && newTime > 0;
 
+        // Pro tip announcement at ~50% of exercise duration (only for exercises > 20s)
+        const totalDuration = prev.totalTime;
+        const elapsed = totalDuration - newTime;
+        const midpoint = Math.floor(totalDuration / 2);
+        if (
+          totalDuration > 20 &&
+          elapsed === midpoint &&
+          !announcedRef.current.has('tip') &&
+          prev.currentStep
+        ) {
+          announcedRef.current.add('tip');
+          announceProTip(prev.currentStep.exercise_id);
+        }
+
         // Announce 3, 2, 1
         if (isLastThree && !announcedRef.current.has(String(newTime))) {
           announcedRef.current.add(String(newTime));
@@ -322,7 +336,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
   }, [clearCountdown]);
 
   // Start rest countdown between sets or exercises
-  const startRestCountdown = useCallback((restSec: number, onDone: () => void, nextExerciseName?: string) => {
+  const startRestCountdown = useCallback((restSec: number, onDone: () => void, nextExerciseName?: string, nextExerciseId?: string) => {
     clearCountdown();
     let remaining = restSec;
     setState(prev => ({
@@ -332,10 +346,32 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
       totalTime: restSec,
       nextStepName: nextExerciseName ?? null,
     }));
-    // Announce rest with next exercise name
+    // Announce "Rest."
     if (restSec > 0) announceRest(restSec, nextExerciseName);
+
+    // Calculate when to play "Next move [name], get ready." during rest
+    let restCountdownTriggered = false;
+    const clipId = nextExerciseId ? `rest_next_${nextExerciseId}` : null;
+    const clipDur = clipId ? getClipDuration(clipId) : 0;
+    const canPlayRestCountdown = clipId && shouldPlayRestCountdown(restSec, clipDur);
+    // Trigger when: remaining = clipDur + 4 (countdown) + some buffer
+    const restCountdownTriggerAt = canPlayRestCountdown ? Math.ceil(clipDur + 4) : -1;
+
     countdownRef.current = setInterval(() => {
       remaining -= 1;
+
+      // "Next move [name], get ready." announcement
+      if (!restCountdownTriggered && canPlayRestCountdown && remaining <= restCountdownTriggerAt && remaining > 3 && nextExerciseId) {
+        restCountdownTriggered = true;
+        announceRestCountdown(nextExerciseId);
+      }
+
+      // 3, 2, 1 countdown at end of rest
+      if (remaining <= 3 && remaining > 0 && !announcedRef.current.has(`rest_cd_${remaining}`)) {
+        announcedRef.current.add(`rest_cd_${remaining}`);
+        announceCountdown(remaining);
+      }
+
       if (remaining <= 0) {
         clearCountdown();
         onDone();
@@ -411,10 +447,11 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
         // More sets remaining — rest then replay same step
         const restSec = prev.currentStep?.set_rest_sec ?? 0;
         const currentStepName = prev.currentStep ? getStepDisplayName(prev.currentStep) : undefined;
+        const currentStepId = prev.currentStep?.exercise_id;
         setTimeout(() => {
           startRestCountdown(restSec, () => {
             loadStep(prev.currentStepIndex, true, nextSet);
-          }, currentStepName);
+          }, currentStepName, currentStepId);
         }, 0);
         // Set pendingNextSet so skipRest can navigate without the callback
         return { ...prev, pendingNextSet: nextSet, pendingNextIndex: undefined };
@@ -433,11 +470,12 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
       const interRestSec = prev.currentStep?.rest_after_sec ?? 0;
       const nextStep = steps[nextIndex];
       const nextStepName = getStepDisplayName(nextStep);
+      const nextStepId = nextStep.exercise_id;
       if (interRestSec > 0) {
         setTimeout(() => {
           startRestCountdown(interRestSec, () => {
             loadStep(nextIndex, true, 1);
-          }, nextStepName);
+          }, nextStepName, nextStepId);
         }, 0);
         // Set pendingNextIndex so skipRest can navigate without the callback
         return { ...prev, pendingNextIndex: nextIndex, pendingNextSet: undefined };
@@ -485,6 +523,8 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     clearAllTimers();
     clearElapsedTimer();
     announcedRef.current.clear();
+    // Load TTS duration manifest for rest countdown scheduling
+    loadManifest();
 
     const firstStep = steps[0];
     const firstStepName = getStepDisplayName(firstStep);
@@ -548,7 +588,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
       setTimeout(() => {
         startRestCountdown(restDuration, () => {
           loadStep(currentState.currentStepIndex, true, nextSet);
-        }, currentStepName);
+        }, currentStepName, step.exercise_id);
       }, 0);
       return;
     }
@@ -569,6 +609,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     const restDuration = step.rest_after_sec;
     const nextStep = steps[nextIndex];
     const nextStepName = getStepDisplayName(nextStep);
+    const nextStepId = nextStep.exercise_id;
     announcedRef.current.clear();
     // Jump elapsed to end of current step (timeline position = base + duration)
     const jumpElapsed = computeElapsedBase(steps, currentState.currentStepIndex, currentState.currentSet) + step.duration_sec;
@@ -577,7 +618,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     setTimeout(() => {
       startRestCountdown(restDuration, () => {
         loadStep(nextIndex, true, 1);
-      }, nextStepName);
+      }, nextStepName, nextStepId);
     }, 0);
   }, [clearAllTimers, startRestCountdown, loadStep]);
 
