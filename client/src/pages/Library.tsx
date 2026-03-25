@@ -40,6 +40,10 @@ const LIBRARY_CSS = `
     border-color: rgba(255,255,255,0.4);
   }
   .lib-filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  [role="button"]:focus-visible, .lib-filter-row button:focus-visible, .lib-search-box:focus-visible {
+    outline: 2px solid #8B6F47;
+    outline-offset: 2px;
+  }
   @media (max-width: 680px) {
     .lib-hero-bottom { padding: 0 20px 24px; gap: 12px; }
     .lib-search-box { max-width: 100%; }
@@ -96,15 +100,22 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={handleCardClick}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCardClick(); } }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      aria-label={exercise.name}
       style={{
         background: '#FDFAF5',
         border: `1px solid ${hovered ? '#C4A882' : '#E8DECE'}`,
         borderRadius: 16, overflow: 'hidden', cursor: 'pointer',
         transition: 'border-color .2s, box-shadow .2s',
         boxShadow: hovered ? '0 4px 20px rgba(44,32,24,0.1)' : '0 1px 4px rgba(44,32,24,0.04)',
+        outline: 'none',
       }}
     >
       {/* Image */}
@@ -138,10 +149,10 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
           onClick={handlePlay}
           style={{
             position: 'absolute', bottom: 7, right: 7,
-            width: 34, height: 34, borderRadius: '50%',
+            width: 44, height: 44, borderRadius: '50%',
             background: '#2C2018', border: 'none',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            opacity: hovered ? 1 : 0, transition: 'opacity .2s',
+            opacity: hovered ? 1 : 0, transition: 'opacity .2s, outline .15s',
             boxShadow: '0 2px 10px rgba(44,32,24,0.3)',
           }}
           aria-label={`Play ${exercise.name}`}
@@ -276,7 +287,7 @@ export default function Library() {
                     background: activeCategory === cat.key ? 'rgba(253,250,245,0.9)' : 'rgba(255,255,255,0.1)',
                     color: activeCategory === cat.key ? '#2C2018' : 'rgba(253,250,245,0.75)',
                     border: `1px solid ${activeCategory === cat.key ? 'transparent' : 'rgba(255,255,255,0.2)'}`,
-                    borderRadius: 8, padding: '6px 12px',
+                    borderRadius: 8, padding: '12px 16px', minHeight: 44,
                     fontFamily: "'Outfit', sans-serif", fontSize: 12,
                     cursor: 'pointer', transition: 'all .15s', fontWeight: 400,
                     whiteSpace: 'nowrap',
@@ -303,7 +314,7 @@ export default function Library() {
                 onClick={() => setSearchQuery('')}
                 style={{
                   marginTop: 12, background: 'none', border: '1px solid #DDD0BA',
-                  borderRadius: 8, padding: '7px 16px', cursor: 'pointer',
+                  borderRadius: 8, padding: '12px 16px', cursor: 'pointer', minHeight: 44,
                   fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
                 }}
               >

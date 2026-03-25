@@ -37,6 +37,16 @@ export function VoicePicker() {
     return () => document.removeEventListener('mousedown', handler);
   }, [open]);
 
+  // Close on Escape key
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [open]);
+
   const handleToggleMute = () => {
     const next = !muted;
     setMuted(next);
@@ -61,11 +71,18 @@ export function VoicePicker() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-10 z-50 w-72 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.14)] border border-[#F0F0F5] overflow-hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Voice settings"
+          className="absolute right-0 top-10 z-50 w-72 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.14)] border border-[#F0F0F5] overflow-hidden"
+        >
           {/* Mute toggle row */}
           <div className="px-4 py-3 border-b border-[#F0F0F5]">
             <button
               onClick={handleToggleMute}
+              aria-label={muted ? 'Unmute voice' : 'Mute voice'}
+              aria-pressed={!muted}
               className={cn(
                 'w-full flex items-center justify-between rounded-xl px-3 py-2.5',
                 'transition-colors',
@@ -86,12 +103,12 @@ export function VoicePicker() {
               </div>
               {/* Toggle pill */}
               <div className={cn(
-                'w-10 h-6 rounded-full transition-colors relative flex-shrink-0',
+                'w-12 h-8 rounded-full transition-colors relative flex-shrink-0',
                 muted ? 'bg-[#E5E5EA]' : 'bg-[#34C759]',
               )}>
                 <div className={cn(
-                  'absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform',
-                  muted ? 'translate-x-0.5' : 'translate-x-4',
+                  'absolute top-1 w-6 h-6 bg-white rounded-full shadow-sm transition-transform',
+                  muted ? 'translate-x-1' : 'translate-x-5',
                 )} />
               </div>
             </button>

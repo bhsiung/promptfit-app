@@ -144,7 +144,7 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: true,
   },
   {
-    exercise_id: 'single_leg_rdl', name: 'Single-Leg RDL', category: 'lower', met: 5.0,
+    exercise_id: 'single_leg_rdl', name: 'Single-Leg Romanian Deadlift', category: 'lower', met: 5.0,
     description: 'Balance on one leg, hinge forward with flat back, reach toward floor.',
     primary_muscles: ['Hamstrings', 'Glutes'], secondary_muscles: ['Core', 'Erectors'],
     equipment: ['Bodyweight', 'Dumbbell', 'Kettlebell'], pro_tips: ['Keep hips square; move as one unit from heel to head.'],
@@ -232,7 +232,7 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: true,
   },
   {
-    exercise_id: 'incline_db_press', name: 'Incline DB Press', category: 'push', met: 5.0,
+    exercise_id: 'incline_db_press', name: 'Incline Dumbbell Press', category: 'push', met: 5.0,
     description: 'Inclined bench press targeting upper chest.',
     primary_muscles: ['Upper Chest', 'Triceps'], secondary_muscles: ['Front Delts'],
     equipment: ['Dumbbell', 'Bench'], pro_tips: ['45° bench angle; don\'t flare elbows excessively.'],
@@ -346,7 +346,7 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: true,
   },
   {
-    exercise_id: 'single_arm_db_row', name: 'Single-Arm DB Row', category: 'pull', met: 4.5,
+    exercise_id: 'single_arm_db_row', name: 'Single-Arm Dumbbell Row', category: 'pull', met: 4.5,
     description: 'Unilateral row for balanced lat development.',
     primary_muscles: ['Lats', 'Rhomboids'], secondary_muscles: ['Biceps', 'Core'],
     equipment: ['Dumbbell'], pro_tips: ['Don\'t rotate torso; keep hips square.'],

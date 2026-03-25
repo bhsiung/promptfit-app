@@ -104,19 +104,32 @@ export function ExerciseInfoCard({
           display: 'flex', alignItems: 'center',
           minHeight: LQ_H, overflow: 'hidden',
         }}>
-          <h2
-            data-testid="exercise-name"
-            style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 400,
-              color: '#2C2018', lineHeight: 1.1, margin: 0,
-              display: '-webkit-box',
-              WebkitLineClamp: 3,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-            } as React.CSSProperties}
-          >
-            {displayName}
-          </h2>
+          <div>
+            <h2
+              data-testid="exercise-name"
+              style={{
+                fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 400,
+                color: '#2C2018', lineHeight: 1.1, margin: 0,
+                display: '-webkit-box',
+                WebkitLineClamp: 3,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              } as React.CSSProperties}
+            >
+              {displayName}
+            </h2>
+            {step.reps && (
+              <p
+                data-testid="reps-label"
+                style={{
+                  fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
+                  color: '#B09878', margin: '6px 0 0',
+                }}
+              >
+                {step.reps} reps
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Right: liquid fill widget */}

@@ -83,6 +83,9 @@ export default function Detail() {
   const [loading, setLoading] = useState(false);
   const [frameIndex, setFrameIndex] = useState(0);
 
+  // Scroll to top on mount
+  useEffect(() => { window.scrollTo(0, 0); }, [exerciseId]);
+
   // Track detail view
   useEffect(() => {
     if (exercise) track('exercise_detail_view', { exercise_id: exerciseId });
