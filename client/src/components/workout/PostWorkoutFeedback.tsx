@@ -6,7 +6,7 @@
  */
 
 import { useState } from 'react';
-import { Send, X } from 'lucide-react';
+import { Send, X, ThumbsUp, Meh, ThumbsDown } from 'lucide-react';
 import { track } from '@/lib/analytics';
 import type { FeedbackCategory } from '@/lib/feedback';
 
@@ -19,10 +19,10 @@ interface PostWorkoutFeedbackProps {
 
 type Rating = 'great' | 'ok' | 'needs-work';
 
-const RATINGS: { value: Rating; label: string; icon: string }[] = [
-  { value: 'great', label: 'Great', icon: '+' },
-  { value: 'ok', label: 'OK', icon: '~' },
-  { value: 'needs-work', label: 'Needs work', icon: '-' },
+const RATINGS: { value: Rating; label: string; Icon: typeof ThumbsUp }[] = [
+  { value: 'great', label: 'Great', Icon: ThumbsUp },
+  { value: 'ok', label: 'OK', Icon: Meh },
+  { value: 'needs-work', label: 'Needs work', Icon: ThumbsDown },
 ];
 
 function ratingToCategory(rating: Rating): FeedbackCategory | null {
@@ -198,17 +198,11 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
                 transition: 'all 150ms ease',
               }}
             >
-              <span
-                style={{
-                  fontFamily: "'Cormorant Garamond', serif",
-                  fontSize: 22,
-                  fontWeight: 600,
-                  color: isSelected ? '#8B6F47' : '#B09878',
-                  lineHeight: 1,
-                }}
-              >
-                {r.icon}
-              </span>
+              <r.Icon
+                size={20}
+                strokeWidth={1.5}
+                color={isSelected ? '#8B6F47' : '#B09878'}
+              />
               <span
                 style={{
                   fontFamily: "'Outfit', sans-serif",
