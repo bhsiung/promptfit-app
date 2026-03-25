@@ -6,7 +6,7 @@
 
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
-import { Loader2, Play } from 'lucide-react';
+
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
@@ -53,12 +53,6 @@ const LIBRARY_CSS = `
   }
 `;
 
-const DEMO_PLAN_TEMPLATE = (exerciseId: string) =>
-  JSON.stringify({
-    title: 'Demo',
-    steps: [{ type: 'work', exercise_id: exerciseId, duration_sec: 30, sets: 1, set_rest_sec: 0, rest_after_sec: 0 }],
-  });
-
 const FALLBACK_IMG = '/images/exercises/incline_push_up_bilateral_f1_300.webp';
 
 function handleLibImgError(e: React.SyntheticEvent<HTMLImageElement>) {
@@ -70,33 +64,11 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   const framePair = getActiveFramePair(exercise.exercise_id);
   const meta = getExerciseFrames(exercise.exercise_id);
   const [, navigate] = useLocation();
-  const [loading, setLoading] = useState(false);
   const [hovered, setHovered] = useState(false);
 
   const handleCardClick = useCallback(() => {
     navigate(`/exercise/${exercise.exercise_id}`);
   }, [exercise.exercise_id, navigate]);
-
-  const handlePlay = useCallback(async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (loading) return;
-    track('play_demo_click', { exercise_id: exercise.exercise_id });
-    setLoading(true);
-    try {
-      const body = JSON.parse(DEMO_PLAN_TEMPLATE(exercise.exercise_id));
-      const res = await fetch('/api/get-plan-id', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      if (res.ok) {
-        const { id } = await res.json();
-        navigate(`/play?id=${encodeURIComponent(id)}`);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [exercise.exercise_id, loading, navigate]);
 
   return (
     <div
@@ -144,23 +116,6 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
             <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#7D6340' }}>Preview</span>
           </div>
         )}
-        {/* Play button — visible on hover */}
-        <button
-          onClick={handlePlay}
-          style={{
-            position: 'absolute', bottom: 7, right: 7,
-            width: 44, height: 44, borderRadius: '50%',
-            background: '#2C2018', border: 'none',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            opacity: hovered ? 1 : 0, transition: 'opacity .2s, outline .15s',
-            boxShadow: '0 2px 10px rgba(44,32,24,0.3)',
-          }}
-          aria-label={`Play ${exercise.name}`}
-        >
-          {loading
-            ? <Loader2 style={{ width: 13, height: 13, color: '#F9F5EE' }} className="animate-spin" />
-            : <Play style={{ width: 13, height: 13, color: '#F9F5EE', fill: '#F9F5EE', marginLeft: 1 }} />}
-        </button>
       </div>
 
       {/* Info */}
