@@ -195,6 +195,19 @@ test.describe('WorkoutPlayer — Reps Mode (Workout A)', () => {
     // A2-T3: complete — elapsed = 20 (±1)
     await assertElapsedInRange(page, 19, 21, 'A2: complete');
   });
+
+  test('A3: Reps label visible during playback', async ({ page }) => {
+    await loadWorkout(page, workoutA);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+    await waitForExerciseName(page);
+
+    // Workout A has reps: 3 — reps-label should be visible
+    const repsLabel = page.getByTestId('reps-label');
+    await expect(repsLabel).toBeVisible({ timeout: 5000 });
+    const text = await repsLabel.textContent();
+    expect(text).toContain('3 reps');
+  });
 });
 
 test.describe('WorkoutPlayer — Timer Mode (Workout B)', () => {
@@ -213,6 +226,9 @@ test.describe('WorkoutPlayer — Timer Mode (Workout B)', () => {
 
     // Timer bar visible for timer mode
     await expect(page.getByTestId('step-timer-container')).toBeVisible();
+
+    // Timer-only mode: no reps label should be shown
+    await expect(page.getByTestId('reps-label')).not.toBeVisible();
 
     // Rest state after plank (3s + buffer) — rest-label appears
     await waitForRestScreen(page, 15000);
