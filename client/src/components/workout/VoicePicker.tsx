@@ -37,13 +37,30 @@ export function VoicePicker() {
     return () => document.removeEventListener('mousedown', handler);
   }, [open]);
 
-  // Close on Escape key
+  // Close on Escape + focus trap (Tab/Shift+Tab cycle within popover)
   useEffect(() => {
-    if (!open) return;
+    if (!open || !popoverRef.current) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') { setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const focusable = popoverRef.current!.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
     };
     document.addEventListener('keydown', handler);
+    // Auto-focus first element when opened
+    const focusable = popoverRef.current.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusable.length > 0) focusable[0].focus();
     return () => document.removeEventListener('keydown', handler);
   }, [open]);
 
