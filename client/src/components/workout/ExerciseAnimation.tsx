@@ -69,19 +69,16 @@ export function ExerciseAnimation({
         ...style,
       }}
     >
-      {/* Single active frame — only render current frame + crossfade via key swap */}
-      {(() => {
-        const activeIdx = isPlaying ? frameIndex : 0;
-        const frame = frames[activeIdx] ?? frames[0];
+      {/* Animated frames — cycle through all N frames */}
+      {frames.map((frame, i) => {
         const { src, srcSet } = getSrcSetForSize(frame, size);
         return (
           <img
-            key={`${exerciseId}-${activeIdx}`}
+            key={i}
             src={src}
             srcSet={srcSet}
-            alt={`${exerciseId} frame ${activeIdx + 1}`}
-            loading={activeIdx === 0 ? 'eager' : 'lazy'}
-            decoding="async"
+            alt={`${exerciseId} frame ${i + 1}`}
+            loading="eager"
             draggable={false}
             onError={handleImgError}
             style={{
@@ -93,6 +90,37 @@ export function ExerciseAnimation({
               maxHeight: '100%',
               objectFit: 'contain',
               padding: '2.5rem',
+              willChange: 'opacity',
+              transform: 'translateZ(0)',
+              transition: 'opacity 250ms ease-in-out',
+              opacity: frameIndex === i && isPlaying ? 1 : 0,
+            }}
+          />
+        );
+      })}
+      {/* Static frame when paused — always visible, no transition */}
+      {(() => {
+        const { src, srcSet } = getSrcSetForSize(frames[0], size);
+        return (
+          <img
+            src={src}
+            srcSet={srcSet}
+            alt={`${exerciseId} preview`}
+            loading="eager"
+            draggable={false}
+            onError={handleImgError}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              maxWidth: '100%',
+              maxHeight: '100%',
+              objectFit: 'contain',
+              padding: '2.5rem',
+              transition: 'opacity 200ms ease-in-out',
+              opacity: isPlaying ? 0 : 1,
+              pointerEvents: 'none',
             }}
           />
         );
