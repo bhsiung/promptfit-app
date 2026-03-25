@@ -6,6 +6,8 @@
  */
 
 import { useEffect, useLayoutEffect, useState, useCallback } from 'react';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 import { useParams, useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISE_MAP } from '@/lib/exercises';
@@ -83,9 +85,9 @@ export default function Detail() {
   const [loading, setLoading] = useState(false);
   const [frameIndex, setFrameIndex] = useState(0);
 
-  // Scroll to top on mount — useLayoutEffect fires before paint,
-  // preventing the flash of the previous scroll position on mobile
-  useLayoutEffect(() => { window.scrollTo(0, 0); }, [exerciseId]);
+  // Scroll to top on mount — fires before paint on client,
+  // falls back to useEffect during SSR to avoid warnings
+  useIsomorphicLayoutEffect(() => { window.scrollTo(0, 0); }, [exerciseId]);
 
   // Track detail view
   useEffect(() => {
