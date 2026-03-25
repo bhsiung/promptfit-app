@@ -117,3 +117,4 @@ client/public/images/exercises/*.webp
 # Playwright test reports (generated artifacts)
 playwright-report/
 test-results/
+.claude/worktrees/
