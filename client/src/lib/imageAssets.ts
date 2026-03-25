@@ -152,6 +152,13 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   burpee:                   bilateralPair('burpee'),
   lat_pulldown:             bilateralPair('lat_pulldown'),
   clean_and_press:          bilateralPair('clean_and_press'),
+  chin_up:                  bilateralPair('chin_up'),
+  inverted_row:             bilateralPair('inverted_row'),
+  scapular_pull_up:         bilateralPair('scapular_pull_up'),
+  face_pull:                bilateralPair('face_pull'),
+  push_up:                  bilateralPair('push_up'),
+  battle_rope_wave:         bilateralPair('battle_rope_wave'),
+  russian_twist:            bilateralPair('russian_twist'),
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
@@ -175,14 +182,13 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
   walking_lunge:           { left: unilateralSidePair('walking_lunge', 'left'),           right: unilateralSidePair('walking_lunge', 'right') },
   woodchopper:             { left: unilateralSidePair('woodchopper', 'left'),             right: unilateralSidePair('woodchopper', 'right') },
   kb_snatch:                { left: unilateralSidePair('kb_snatch', 'left'),    right: unilateralSidePair('kb_snatch', 'right') },
+  single_arm_db_row:        { left: unilateralSidePair('single_arm_db_row', 'left'),  right: unilateralSidePair('single_arm_db_row', 'right') },
+  concentration_curl:       { left: unilateralSidePair('concentration_curl', 'left'), right: unilateralSidePair('concentration_curl', 'right') },
   // ─── UNILATERAL_DEPLOY_ANCHOR ──────────────────────────────────────────────
-  // Placeholder unilateral — no real frames yet
-  single_arm_db_row:       { left: bilateralPair('incline_push_up') as unknown as ExerciseFramePair, right: bilateralPair('incline_push_up') as unknown as ExerciseFramePair },
-  concentration_curl:      { left: bilateralPair('incline_push_up') as unknown as ExerciseFramePair, right: bilateralPair('incline_push_up') as unknown as ExerciseFramePair },
 };
 
 // ─── Placeholder-tracking set for unilateral exercises without real frames ──
-const PLACEHOLDER_UNILATERAL = new Set(['single_arm_db_row', 'concentration_curl']);
+const PLACEHOLDER_UNILATERAL = new Set<string>([]);
 
 // ─── Fallback placeholder for bilateral exercises without real images ────────
 const BILATERAL_PLACEHOLDER: ExerciseFramePair = bilateralPair('incline_push_up');

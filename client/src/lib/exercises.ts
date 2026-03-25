@@ -501,7 +501,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Sit with torso leaned back, rotate shoulders side to side.',
     primary_muscles: ['Obliques'], secondary_muscles: ['Core'],
     equipment: ['Bodyweight', 'Dumbbell', 'Kettlebell'], pro_tips: ['Rotate ribs/shoulders, not just arms.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'bicycle_crunch', name: 'Bicycle Crunch', category: 'core', met: 4.0,
