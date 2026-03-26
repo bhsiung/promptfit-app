@@ -3,7 +3,7 @@
  * Design: Luminous Minimal — celebratory but clean Apple style
  */
 
-import { Trophy } from 'lucide-react';
+import { Trophy, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/analytics';
 
@@ -45,7 +45,7 @@ export function CompletionScreen({ totalSteps, caloriesBurned, onRestart, classN
       </p>
       {caloriesBurned !== undefined && caloriesBurned > 0 && (
         <div className="flex items-center gap-2 mb-4 px-5 py-2.5 rounded-full bg-[#FFF3E0] border border-[#FFCC00]/30">
-          <span className="text-xl">🔥</span>
+          <Flame className="w-5 h-5 text-[#FF6B00]" />
           <span className="text-sm font-semibold text-[#FF6B00]">
             ~{Math.round(caloriesBurned)} kcal burned
           </span>

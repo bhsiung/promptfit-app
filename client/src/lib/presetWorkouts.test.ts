@@ -23,7 +23,7 @@ describe('presetWorkouts', () => {
   it('every preset has required metadata fields', () => {
     for (const w of PRESET_WORKOUTS) {
       expect(w.tag).toBeTruthy();
-      expect(w.emoji).toBeTruthy();
+      // emoji is deprecated — no longer required
       expect(w.equipment).toBeTruthy();
       expect(w.duration).toBeTruthy();
       expect(w.difficulty).toBeTruthy();

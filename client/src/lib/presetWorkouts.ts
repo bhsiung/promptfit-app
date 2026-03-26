@@ -15,11 +15,22 @@ export type ProgramCategory = 'quick' | 'core' | 'lower' | 'upper' | 'cardio' | 
 
 export interface PresetWorkout extends WorkoutPlan {
   tag: string;        // short label for tab/pill, e.g. "Bodyweight"
-  emoji: string;      // visual identifier
+  /** @deprecated — no longer rendered, kept for backward compat */
+  emoji?: string;
   equipment: string;  // "None" | "Dumbbells" | "Kettlebell + Dumbbell"
   duration: string;   // e.g. "15 min"
   difficulty: string; // "Beginner" | "Intermediate"
   category: ProgramCategory;
+}
+
+/** Returns the program card hero image srcSet for a preset workout (middle exercise). */
+export function getProgramCardImage(workout: PresetWorkout): { src1x: string; src2x: string } {
+  const midIdx = Math.floor(workout.steps.length / 2);
+  const exerciseId = workout.steps[midIdx].exercise_id;
+  return {
+    src1x: `/images/programs/${exerciseId}_456.webp`,
+    src2x: `/images/programs/${exerciseId}_912.webp`,
+  };
 }
 
 export const PROGRAM_CATEGORIES: { key: ProgramCategory; label: string; description: string }[] = [

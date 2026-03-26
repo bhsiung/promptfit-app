@@ -6,7 +6,12 @@
 import { useState, useCallback } from 'react';
 import { useLocation } from 'wouter';
 import { CheckCircle2, Loader2, Play, Dumbbell, Clock, Gauge } from 'lucide-react';
-import { PRESET_WORKOUTS, type PresetWorkout } from '@/lib/presetWorkouts';
+import { PRESET_WORKOUTS, getProgramCardImage, type PresetWorkout } from '@/lib/presetWorkouts';
+
+// Show only the original 3 presets on homepage
+const HOME_PRESETS = PRESET_WORKOUTS.filter(w =>
+  ['15-Min Bodyweight Burn', '20-Min Core Blaster', '30-Min Kettlebell + Dumbbell Leg Builder'].includes(w.title!)
+);
 import { getExercise } from '@/lib/exercises';
 import { track } from '@/lib/analytics';
 
@@ -96,12 +101,12 @@ export default function SampleWorkoutSection() {
   const [loading, setLoading] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState(0);
 
-  const selected = PRESET_WORKOUTS[selectedIdx];
+  const selected = HOME_PRESETS[selectedIdx];
   const totalMin = computeTotalMin(selected.steps);
 
   const handleTabSwitch = useCallback((idx: number) => {
     setSelectedIdx(idx);
-    track('preset_tab_switch', { tag: PRESET_WORKOUTS[idx].tag });
+    track('preset_tab_switch', { tag: HOME_PRESETS[idx].tag });
   }, []);
 
   const handleTry = useCallback(async () => {
@@ -150,21 +155,31 @@ export default function SampleWorkoutSection() {
           </p>
         </div>
 
-        {/* Preset pills */}
+        {/* Preset pills + See all link */}
         <div className="preset-pills">
-          {PRESET_WORKOUTS.map((w, i) => (
+          {HOME_PRESETS.map((w, i) => (
             <button
               key={w.tag}
               className="preset-pill"
               data-active={i === selectedIdx}
               onClick={() => handleTabSwitch(i)}
             >
-              <span>{w.emoji}</span>
               <span>{w.tag}</span>
               <span style={{ opacity: 0.7 }}>·</span>
               <span>{w.duration}</span>
             </button>
           ))}
+          <a
+            href="/programs"
+            onClick={() => track('preset_see_all_click')}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 4,
+              padding: '8px 16px', borderRadius: 999,
+              fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 500,
+              color: '#8B6F47', textDecoration: 'none',
+              transition: 'color .2s',
+            }}
+          >See all programs →</a>
         </div>
 
         <div className="sample-grid">
@@ -211,6 +226,26 @@ export default function SampleWorkoutSection() {
             background: '#FDFAF5', border: '1px solid #DDD0BA',
             borderRadius: 20, overflow: 'hidden',
           }}>
+            {/* Hero image */}
+            {(() => {
+              const img = getProgramCardImage(selected);
+              return (
+                <div style={{ aspectRatio: '16/9', overflow: 'hidden', position: 'relative' }}>
+                  <img
+                    src={img.src1x}
+                    srcSet={`${img.src1x} 1x, ${img.src2x} 2x`}
+                    alt={selected.title ?? ''}
+                    width={456}
+                    height={257}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                  <div style={{
+                    position: 'absolute', inset: 0,
+                    background: 'linear-gradient(to bottom, transparent 40%, rgba(44,32,24,0.4) 100%)',
+                  }} />
+                </div>
+              );
+            })()}
             <div style={{ padding: '24px 24px 16px' }}>
               <h3 style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: 20,

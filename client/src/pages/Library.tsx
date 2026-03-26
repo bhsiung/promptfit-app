@@ -9,7 +9,7 @@ import { useLocation } from 'wouter';
 
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
 import Footer from '@/components/Footer';
-import SiteLogo from '@/components/SiteLogo';
+import SiteHeader from '@/components/SiteHeader';
 import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
 import { track } from '@/lib/analytics';
 
@@ -183,16 +183,7 @@ export default function Library() {
     <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
       <style>{LIBRARY_CSS}</style>
 
-      {/* Sticky header — logo only */}
-      <header className="lib-header" style={{
-        background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
-        borderBottom: '1px solid #DDD0BA',
-        position: 'sticky', top: 0, zIndex: 100,
-        padding: '14px 48px',
-        display: 'flex', alignItems: 'center',
-      }}>
-        <SiteLogo />
-      </header>
+      <SiteHeader />
 
       {/* Hero — full overlay */}
       <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', maxHeight: 440, overflow: 'hidden' }}>

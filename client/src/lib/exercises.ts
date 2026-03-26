@@ -1,6 +1,6 @@
 /**
  * Workout Renderer — Exercise Database
- * Full 105 exercise definitions with metadata for display and TTS.
+ * Full 99 exercise definitions with metadata for display and TTS.
  * MET values sourced from Compendium of Physical Activities (Ainsworth et al.)
  */
 
@@ -758,10 +758,10 @@ export function getExercise(id: string): ExerciseInfo | undefined {
   return EXERCISE_MAP.get(id);
 }
 
-export const CATEGORY_CONFIG: Record<ExerciseCategory, { label: string; color: string; emoji: string }> = {
-  lower: { label: 'Lower Body', color: '#34C759', emoji: '🟢' },
-  push: { label: 'Push', color: '#007AFF', emoji: '🔵' },
-  pull: { label: 'Pull', color: '#AF52DE', emoji: '🟣' },
-  core: { label: 'Core', color: '#FF9500', emoji: '🟡' },
-  conditioning: { label: 'Conditioning', color: '#FF3B30', emoji: '🟠' },
+export const CATEGORY_CONFIG: Record<ExerciseCategory, { label: string; color: string }> = {
+  lower: { label: 'Lower Body', color: '#34C759' },
+  push: { label: 'Push', color: '#007AFF' },
+  pull: { label: 'Pull', color: '#AF52DE' },
+  core: { label: 'Core', color: '#FF9500' },
+  conditioning: { label: 'Conditioning', color: '#FF3B30' },
 };
