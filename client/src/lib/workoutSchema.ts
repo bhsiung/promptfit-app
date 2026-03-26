@@ -42,6 +42,103 @@ export const ALLOWED_EXERCISE_IDS = [
 
 export type ExerciseId = typeof ALLOWED_EXERCISE_IDS[number];
 
+/** Common aliases GPT might use → canonical exercise IDs. */
+export const EXERCISE_ALIASES: Record<string, string> = {
+  // Kettlebell naming variations
+  kb_deadlift: 'sumo_deadlift',
+  kettlebell_swing: 'kb_swing',
+  kettlebell_clean: 'kb_clean',
+  kettlebell_snatch: 'kb_snatch',
+  kettlebell_front_squat: 'kb_front_squat',
+  kettlebell_deadlift: 'sumo_deadlift',
+  // Dumbbell naming variations (incl. common misspelling "dumbell")
+  dumbbell_row: 'db_row',
+  dumbell_row: 'db_row',
+  dumbbell_rdl: 'db_rdl',
+  dumbbell_bench_press: 'db_bench_press',
+  dumbbell_floor_press: 'db_floor_press',
+  dumbbell_shoulder_press: 'db_shoulder_press',
+  dumbbell_thruster: 'db_thruster',
+  // No-underscore variants
+  pushup: 'push_up',
+  pullup: 'pull_up',
+  chinup: 'chin_up',
+  burpees: 'burpee',
+  // Plural variants
+  push_ups: 'push_up',
+  pull_ups: 'pull_up',
+  chin_ups: 'chin_up',
+  high_knee: 'high_knees',
+  butt_kick: 'butt_kicks',
+  // Common alternative names
+  bench_press: 'db_bench_press',
+  shoulder_press: 'db_shoulder_press',
+  deadlift: 'sumo_deadlift',
+  rdl: 'db_rdl',
+  squat: 'bodyweight_squat',
+  lunge: 'reverse_lunge',
+  row: 'db_row',
+  curl: 'bicep_curl',
+  dip: 'tricep_dip',
+  press: 'db_bench_press',
+};
+
+/**
+ * Find the closest matching exercise ID using word-segment overlap,
+ * substring matching, and edit distance.
+ * Returns null if no match is close enough.
+ */
+export function findClosestExerciseId(input: string): string | null {
+  const normalized = input.toLowerCase().replace(/-/g, '_');
+  const inputWords = normalized.split('_');
+  let bestId: string | null = null;
+  let bestScore = -Infinity;
+
+  for (const id of ALLOWED_EXERCISE_IDS) {
+    const idWords = id.split('_');
+
+    // Word-segment overlap: count shared words (handles abbreviation gaps)
+    const shared = inputWords.filter(w =>
+      idWords.some(iw => iw.includes(w) || w.includes(iw))
+    ).length;
+    const wordScore = shared / Math.max(inputWords.length, idWords.length);
+
+    // Substring containment bonus
+    const substringBonus =
+      (id.includes(normalized) || normalized.includes(id)) ? 0.5 : 0;
+
+    // Edit distance penalty (normalized by max length)
+    const dist = levenshtein(normalized, id);
+    const maxLen = Math.max(normalized.length, id.length);
+    const distScore = 1 - dist / maxLen;
+
+    // Combined score: weight word overlap heavily
+    const score = wordScore * 0.6 + distScore * 0.3 + substringBonus * 0.1;
+
+    if (score > bestScore) { bestScore = score; bestId = id; }
+  }
+
+  // Threshold: require at least 40% combined similarity
+  return bestScore >= 0.4 ? bestId : null;
+}
+
+function levenshtein(a: string, b: string): number {
+  const m = a.length, n = b.length;
+  const dp: number[] = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    let prev = dp[0];
+    dp[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const tmp = dp[j];
+      dp[j] = a[i - 1] === b[j - 1]
+        ? prev
+        : 1 + Math.min(prev, dp[j], dp[j - 1]);
+      prev = tmp;
+    }
+  }
+  return dp[n];
+}
+
 export const STEP_TYPES = ['warmup', 'work', 'core', 'rest', 'transition', 'cue', 'check'] as const;
 export type StepType = typeof STEP_TYPES[number];
 
@@ -164,21 +261,40 @@ export function validateWorkoutPlan(data: unknown): ValidationResult {
       });
     }
 
-    // exercise_id — required
+    // exercise_id — required, with alias resolution + fuzzy suggestion
     if (!s.exercise_id) {
       errors.push({ path: `${prefix}.exercise_id`, message: 'exercise_id is required' });
-    } else if (!(ALLOWED_EXERCISE_IDS as readonly string[]).includes(s.exercise_id as string)) {
-      errors.push({
-        path: `${prefix}.exercise_id`,
-        message: `Unknown exercise_id: "${s.exercise_id}". Must be one of the ${ALLOWED_EXERCISE_IDS.length} allowed IDs.`,
-      });
+    } else {
+      const rawId = (s.exercise_id as string).toLowerCase().replace(/-/g, '_');
+      const aliased = EXERCISE_ALIASES[rawId];
+      if (aliased) {
+        // Resolve alias → canonical ID
+        s.exercise_id = aliased;
+      } else if (!(ALLOWED_EXERCISE_IDS as readonly string[]).includes(rawId)) {
+        // Unknown ID — try fuzzy match for suggestion
+        const suggestion = findClosestExerciseId(rawId);
+        const hint = suggestion ? ` Did you mean "${suggestion}"?` : '';
+        errors.push({
+          path: `${prefix}.exercise_id`,
+          message: `Unknown exercise_id: "${s.exercise_id}".${hint}`,
+        });
+      } else {
+        // Normalize casing
+        s.exercise_id = rawId;
+      }
+    }
+
+    // duration_sec — auto-calc from reps if missing
+    if ((s.duration_sec === undefined || s.duration_sec === null) &&
+        typeof s.reps === 'number' && s.reps > 0) {
+      s.duration_sec = Math.max(5, (s.reps as number) * 3);
     }
 
     // duration_sec — required for all steps
     if (s.duration_sec === undefined || s.duration_sec === null) {
       errors.push({
         path: `${prefix}.duration_sec`,
-        message: 'duration_sec is required for all steps',
+        message: 'duration_sec is required for all steps (or provide reps to auto-calculate)',
       });
     } else if (typeof s.duration_sec !== 'number' || s.duration_sec <= 0) {
       errors.push({

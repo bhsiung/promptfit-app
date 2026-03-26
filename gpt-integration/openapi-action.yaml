@@ -36,7 +36,6 @@ paths:
                     required:
                       - type
                       - exercise_id
-                      - duration_sec
                       - sets
                       - set_rest_sec
                       - rest_after_sec
@@ -50,7 +49,7 @@ paths:
                         example: push_up
                       duration_sec:
                         type: integer
-                        description: Duration in seconds. REQUIRED for all steps. For rep-based exercises, set to reps × 3.
+                        description: Duration in seconds. Required for timer-based steps. When omitted and reps is set, auto-calculated as reps × 3 (min 5s).
                         example: 30
                       reps:
                         type: integer

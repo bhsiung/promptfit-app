@@ -1,0 +1,266 @@
+import { describe, it, expect } from 'vitest';
+import {
+  validateWorkoutPlan,
+  EXERCISE_ALIASES,
+  findClosestExerciseId,
+  ALLOWED_EXERCISE_IDS,
+} from './workoutSchema';
+
+// Helper: minimal valid step
+const validStep = (overrides: Record<string, unknown> = {}) => ({
+  type: 'work',
+  exercise_id: 'push_up',
+  duration_sec: 30,
+  sets: 1,
+  set_rest_sec: 0,
+  rest_after_sec: 0,
+  ...overrides,
+});
+
+// ─── Feature 1: Exercise ID Aliasing ──────────────────────────────────────────
+
+describe('Exercise ID aliasing', () => {
+  it('resolves kb_deadlift → sumo_deadlift', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'kb_deadlift' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('sumo_deadlift');
+  });
+
+  it('resolves dumbbell_row → db_row', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'dumbbell_row' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('db_row');
+  });
+
+  it('resolves kettlebell_swing → kb_swing', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'kettlebell_swing' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('kb_swing');
+  });
+
+  it('resolves pushup (no underscore) → push_up', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'pushup' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('push_up');
+  });
+
+  it('resolves pullup → pull_up', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'pullup' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('pull_up');
+  });
+
+  it('does not alter canonical IDs', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'push_up' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('push_up');
+  });
+
+  it('alias map only contains values that are valid exercise IDs', () => {
+    for (const [alias, canonical] of Object.entries(EXERCISE_ALIASES)) {
+      expect(
+        (ALLOWED_EXERCISE_IDS as readonly string[]).includes(canonical),
+        `Alias "${alias}" maps to "${canonical}" which is not a valid exercise ID`,
+      ).toBe(true);
+    }
+  });
+
+  it('resolves aliases case-insensitively', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'KB_Deadlift' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('sumo_deadlift');
+  });
+});
+
+// ─── Feature 2: Fuzzy Match + Suggestion ──────────────────────────────────────
+
+describe('findClosestExerciseId', () => {
+  it('suggests sumo_deadlift for kb_deadlift when not aliased', () => {
+    // Direct call — tests the fuzzy matching logic itself
+    const match = findClosestExerciseId('kb_deadlifts');
+    expect(match).toBe('sumo_deadlift');
+  });
+
+  it('suggests push_up for push_ups', () => {
+    const match = findClosestExerciseId('push_ups');
+    expect(match).toBe('push_up');
+  });
+
+  it('suggests goblet_squat for goblet_squats', () => {
+    const match = findClosestExerciseId('goblet_squats');
+    expect(match).toBe('goblet_squat');
+  });
+
+  it('suggests lateral_raise for lateral_raises (plural)', () => {
+    const match = findClosestExerciseId('lateral_raises');
+    expect(match).toBe('lateral_raise');
+  });
+
+  it('returns null for completely unrelated input', () => {
+    const match = findClosestExerciseId('zzzz_nonsense_xyz');
+    expect(match).toBeNull();
+  });
+});
+
+describe('Fuzzy match in validation errors', () => {
+  it('includes suggestion in error message for unknown exercise_id', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'lateral_raises' })],
+    });
+    expect(result.valid).toBe(false);
+    const err = result.errors.find(e => e.path === 'steps[0].exercise_id');
+    expect(err).toBeDefined();
+    expect(err!.message).toContain('Did you mean');
+    expect(err!.message).toContain('lateral_raise');
+  });
+
+  it('does not include suggestion when no close match exists', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'zzzz_nonsense' })],
+    });
+    expect(result.valid).toBe(false);
+    const err = result.errors.find(e => e.path === 'steps[0].exercise_id');
+    expect(err).toBeDefined();
+    expect(err!.message).not.toContain('Did you mean');
+  });
+});
+
+// ─── Feature 3: Auto-calc duration_sec from reps ──────────────────────────────
+
+describe('Auto-calc duration_sec from reps', () => {
+  it('calculates duration_sec = reps × 3 when duration_sec is omitted', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: 10, duration_sec: undefined })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].duration_sec).toBe(30); // 10 × 3
+  });
+
+  it('calculates duration_sec = reps × 3 when duration_sec is null', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: 12, duration_sec: null })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].duration_sec).toBe(36); // 12 × 3
+  });
+
+  it('does NOT override explicit duration_sec when reps is also present', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: 10, duration_sec: 45 })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].duration_sec).toBe(45);
+  });
+
+  it('still requires duration_sec when reps is absent', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ duration_sec: undefined })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('duration_sec'))).toBe(true);
+  });
+
+  it('enforces minimum of 5s for auto-calculated duration', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: 1, duration_sec: undefined })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].duration_sec).toBe(5); // min 5s, not 1×3=3
+  });
+});
+
+// ─── Existing validation (regression coverage) ────────────────────────────────
+
+describe('validateWorkoutPlan — baseline', () => {
+  it('accepts a valid minimal plan', () => {
+    const result = validateWorkoutPlan({ steps: [validStep()] });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps).toHaveLength(1);
+  });
+
+  it('rejects non-object input', () => {
+    expect(validateWorkoutPlan(null).valid).toBe(false);
+    expect(validateWorkoutPlan('string').valid).toBe(false);
+    expect(validateWorkoutPlan([]).valid).toBe(false);
+  });
+
+  it('rejects missing steps', () => {
+    const result = validateWorkoutPlan({});
+    expect(result.valid).toBe(false);
+    expect(result.errors[0].path).toBe('steps');
+  });
+
+  it('rejects empty steps array', () => {
+    const result = validateWorkoutPlan({ steps: [] });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects missing required fields', () => {
+    const result = validateWorkoutPlan({
+      steps: [{ type: 'work', exercise_id: 'push_up' }],
+    });
+    expect(result.valid).toBe(false);
+    const fields = result.errors.map(e => e.path);
+    expect(fields).toContain('steps[0].sets');
+    expect(fields).toContain('steps[0].set_rest_sec');
+    expect(fields).toContain('steps[0].rest_after_sec');
+  });
+
+  it('rejects removed fields (mode, weight_kg, etc.)', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ mode: 'timer' })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors[0].message).toContain('no longer part of the schema');
+  });
+
+  it('rejects invalid exercise_id', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'fake_exercise' })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects invalid type', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ type: 'invalid' })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects negative duration_sec', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ duration_sec: -5 })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects non-integer reps', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: 3.5 })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('preserves optional label field', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ label: 'Heavy Push-Up' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].label).toBe('Heavy Push-Up');
+  });
+});
