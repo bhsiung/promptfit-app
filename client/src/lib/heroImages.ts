@@ -120,6 +120,10 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   squat_jump: '/exercise-squat-jump-hero.jpg',
   kb_clean: '/exercise-kb-clean-hero.jpg',
   db_thruster: '/exercise-db-thruster-hero.jpg',
+  super_slow_jog: '/exercise-super-slow-jog-hero.jpg',
+  jumping_jack: '/exercise-jumping-jack-hero.jpg',
+  half_burpee: '/exercise-half-burpee-hero.jpg',
+  band_lateral_walk: '/exercise-band-lateral-walk-hero.jpg',
 };
 
 /** Returns the hero image path for an exercise, falling back to HERO_FALLBACK. */

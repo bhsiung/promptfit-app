@@ -1,6 +1,6 @@
 /**
  * Workout Renderer — Exercise Database
- * Full 101 exercise definitions with metadata for display and TTS.
+ * Full 105 exercise definitions with metadata for display and TTS.
  * MET values sourced from Compendium of Physical Activities (Ainsworth et al.)
  */
 
@@ -30,7 +30,7 @@ export const CATEGORY_MET_FALLBACK: Record<ExerciseCategory, number> = {
 };
 
 export const EXERCISES: ExerciseInfo[] = [
-  // ─── LOWER BODY (25) ────────────────────────────────────────────────────────
+  // ─── LOWER BODY (26) ────────────────────────────────────────────────────────
   {
     exercise_id: 'bodyweight_squat', name: 'Bodyweight Squat', category: 'lower', met: 5.0,
     description: 'Feet shoulder-width, sit hips back and down, knees track over toes, stand tall.',
@@ -185,6 +185,13 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Hip hinge power movement; drive hips forward to swing kettlebell to shoulder height.',
     primary_muscles: ['Glutes', 'Hamstrings'], secondary_muscles: ['Core', 'Lats'],
     equipment: ['Kettlebell'], pro_tips: ['It\'s a hip hinge, not a squat; snap hips at top.'],
+    hasAnimation: false,
+  },
+  {
+    exercise_id: 'band_lateral_walk', name: 'Band Lateral Walk', category: 'lower', met: 4.0,
+    description: 'Place resistance band above knees or ankles, maintain half-squat, step sideways with control.',
+    primary_muscles: ['Glutes', 'Abductors'], secondary_muscles: ['Quads', 'Core'],
+    equipment: ['Resistance Band'], pro_tips: ['Stay low the whole time; don\'t let the trailing foot snap in.'],
     hasAnimation: false,
   },
 
@@ -583,7 +590,7 @@ export const EXERCISES: ExerciseInfo[] = [
     unilateral: true,
   },
 
-  // ─── CONDITIONING / FULL BODY (20) ──────────────────────────────────────────
+  // ─── CONDITIONING / FULL BODY (23) ──────────────────────────────────────────
   {
     exercise_id: 'burpee', name: 'Burpee', category: 'conditioning', met: 8.0,
     description: 'Squat down, jump to plank, optional push-up, jump feet in, stand/jump.',
@@ -719,6 +726,27 @@ export const EXERCISES: ExerciseInfo[] = [
     primary_muscles: ['Full Body'], secondary_muscles: ['Calves', 'Core'],
     equipment: ['Jump Rope'], pro_tips: ['Jump low; let wrists do the work, not shoulders.'],
     hasAnimation: true,
+  },
+  {
+    exercise_id: 'super_slow_jog', name: 'Super Slow Jog', category: 'conditioning', met: 4.0,
+    description: 'Jog in place slower than walking pace — high cadence, tiny steps, forefoot landing.',
+    primary_muscles: ['Full Body'], secondary_muscles: ['Calves', 'Core'],
+    equipment: ['Bodyweight'], pro_tips: ['Keep steps tiny and quick; you should be able to hold a conversation easily.'],
+    hasAnimation: false,
+  },
+  {
+    exercise_id: 'jumping_jack', name: 'Jumping Jack', category: 'conditioning', met: 7.0,
+    description: 'Jump feet wide while raising arms overhead, jump back to start.',
+    primary_muscles: ['Full Body'], secondary_muscles: ['Calves', 'Deltoids'],
+    equipment: ['Bodyweight'], pro_tips: ['Land softly; keep core engaged throughout.'],
+    hasAnimation: false,
+  },
+  {
+    exercise_id: 'half_burpee', name: 'Half Burpee', category: 'conditioning', met: 6.0,
+    description: 'Squat down, jump feet back to plank, jump feet in, stand — no push-up, no jump.',
+    primary_muscles: ['Full Body'], secondary_muscles: ['Quads', 'Core'],
+    equipment: ['Bodyweight'], pro_tips: ['Control the plank landing; don\'t let hips sag.'],
+    hasAnimation: false,
   },
 ];
 
