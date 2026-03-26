@@ -240,6 +240,9 @@ export default function Home() {
 
       {/* Below-fold sections — lazy loaded for faster FCP/LCP */}
       <Suspense fallback={null}>
+        {/* Sample Workout — first thing after hero for zero-friction start */}
+        <div style={{ scrollSnapAlign: 'start' }}><SampleWorkoutSection /></div>
+
         <div style={{ scrollSnapAlign: 'start' }}><ValuePillars /></div>
 
         {/* How It Works */}
@@ -255,9 +258,6 @@ export default function Home() {
           </div>
           <HowItWorksSection />
         </div>
-
-        {/* Sample Workout — on-site conversion path */}
-        <div style={{ scrollSnapAlign: 'start' }}><SampleWorkoutSection /></div>
 
         {/* Who It's For */}
         <div style={{ scrollSnapAlign: 'start' }}><WhoItsForSection /></div>
