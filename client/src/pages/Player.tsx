@@ -159,7 +159,7 @@ export default function Player() {
   useEffect(() => {
     if (prevStatus.current === 'countdown' && state.status === 'playing') {
       setShowBurst(true);
-      const t = setTimeout(() => setShowBurst(false), 500);
+      const t = setTimeout(() => setShowBurst(false), 700);
       return () => clearTimeout(t);
     }
     prevStatus.current = state.status;
@@ -356,20 +356,20 @@ export default function Player() {
           aria-hidden="true"
           style={{
             position: 'absolute', inset: 0, zIndex: 100, pointerEvents: 'none',
-            background: 'radial-gradient(circle at center, rgba(255,255,255,0.95), rgba(249,245,238,0))',
-            animation: 'burst-fade 500ms ease-out forwards',
+            background: 'rgba(255,255,255,0.92)',
+            animation: 'burst-fade 700ms ease-out forwards',
           }}
         />
       )}
       <style>{`
         @keyframes burst-fade {
-          0% { opacity: 1; transform: scale(0.8); }
-          50% { opacity: 0.7; transform: scale(1.1); }
-          100% { opacity: 0; transform: scale(1.2); }
+          0% { opacity: 1; }
+          30% { opacity: 0.85; }
+          100% { opacity: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
           @keyframes burst-fade {
-            0% { opacity: 0.6; } 100% { opacity: 0; }
+            0% { opacity: 0.5; } 100% { opacity: 0; }
           }
         }
       `}</style>
