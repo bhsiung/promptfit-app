@@ -19,6 +19,8 @@ export type AnalyticsEvent =
   | 'cta_open_chatgpt_click'
   | 'cta_library_click'
   | 'cta_sample_workout_click'
+  | 'cta_preset_workout_click'
+  | 'preset_tab_switch'
   | 'faq_expand'
   // Product (Player)
   | 'plan_loaded'
@@ -53,6 +55,9 @@ export interface EventProperties {
   step_index?: number;
   total_steps?: number;
   duration_min?: number;
+  // Preset workouts
+  title?: string;
+  tag?: string;
   // Library
   search_term?: string;
   category?: string;

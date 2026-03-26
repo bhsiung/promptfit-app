@@ -1,12 +1,12 @@
 /**
- * SampleWorkoutSection — Prompt example + playable workout preview
+ * SampleWorkoutSection — Multi-workout picker with 4 preset workouts
  * On-site conversion path: try a workout without ChatGPT
  */
 
 import { useState, useCallback } from 'react';
 import { useLocation } from 'wouter';
-import { CheckCircle2, Loader2, Play, MessageSquare } from 'lucide-react';
-import { SAMPLE_PLAN, SAMPLE_PLAN_STEPS } from '@/lib/samplePlan';
+import { CheckCircle2, Loader2, Play, Dumbbell, Clock, Gauge } from 'lucide-react';
+import { PRESET_WORKOUTS, type PresetWorkout } from '@/lib/presetWorkouts';
 import { getExercise } from '@/lib/exercises';
 import { track } from '@/lib/analytics';
 
@@ -24,25 +24,99 @@ const CSS = `
     margin: 0 auto;
     align-items: start;
   }
+  .preset-pills {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .preset-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #DDD0BA;
+    background: #F3EDE3;
+    color: #7D6340;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+  .preset-pill:hover {
+    background: #EDE4D4;
+  }
+  .preset-pill[data-active="true"] {
+    background: #2C2018;
+    color: #F9F5EE;
+    border-color: #2C2018;
+  }
+  .info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #F3EDE3;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    color: #7D6340;
+  }
   @media (max-width: 760px) {
     .sample-section { padding: 64px 24px; }
     .sample-grid { grid-template-columns: 1fr; gap: 32px; }
+    .preset-pills {
+      justify-content: flex-start;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .preset-pills::-webkit-scrollbar { display: none; }
   }
 `;
+
+function computeTotalMin(steps: PresetWorkout['steps']): number {
+  return Math.round(
+    steps.reduce(
+      (acc, s) =>
+        acc + s.duration_sec * s.sets + s.set_rest_sec * (s.sets - 1) + s.rest_after_sec,
+      0,
+    ) / 60,
+  );
+}
 
 export default function SampleWorkoutSection() {
   const [, navigate] = useLocation();
   const [loading, setLoading] = useState(false);
+  const [selectedIdx, setSelectedIdx] = useState(0);
+
+  const selected = PRESET_WORKOUTS[selectedIdx];
+  const totalMin = computeTotalMin(selected.steps);
+
+  const handleTabSwitch = useCallback((idx: number) => {
+    setSelectedIdx(idx);
+    track('preset_tab_switch', { tag: PRESET_WORKOUTS[idx].tag });
+  }, []);
 
   const handleTry = useCallback(async () => {
     if (loading) return;
-    track('cta_sample_workout_click');
+    track('cta_preset_workout_click', { title: selected.title ?? '' });
     setLoading(true);
     try {
       const res = await fetch('/api/get-plan-id', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(SAMPLE_PLAN),
+        body: JSON.stringify({
+          title: selected.title,
+          description: selected.description,
+          steps: selected.steps,
+        }),
       });
       if (res.ok) {
         const { id } = await res.json();
@@ -51,14 +125,7 @@ export default function SampleWorkoutSection() {
     } finally {
       setLoading(false);
     }
-  }, [loading, navigate]);
-
-  const totalMin = Math.round(
-    SAMPLE_PLAN_STEPS.reduce(
-      (acc, s) => acc + s.duration_sec * s.sets + s.set_rest_sec * (s.sets - 1) + s.rest_after_sec,
-      0,
-    ) / 60,
-  );
+  }, [loading, navigate, selected]);
 
   return (
     <>
@@ -73,7 +140,7 @@ export default function SampleWorkoutSection() {
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
           }}>
-            One prompt. <em style={{ color: '#7A5F3A' }}>Full workout.</em>
+            Pick a workout. <em style={{ color: '#7A5F3A' }}>Start moving.</em>
           </h2>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
@@ -83,33 +150,53 @@ export default function SampleWorkoutSection() {
           </p>
         </div>
 
+        {/* Preset pills */}
+        <div className="preset-pills">
+          {PRESET_WORKOUTS.map((w, i) => (
+            <button
+              key={w.tag}
+              className="preset-pill"
+              data-active={i === selectedIdx}
+              onClick={() => handleTabSwitch(i)}
+            >
+              <span>{w.emoji}</span>
+              <span>{w.tag}</span>
+              <span style={{ opacity: 0.7 }}>·</span>
+              <span>{w.duration}</span>
+            </button>
+          ))}
+        </div>
+
         <div className="sample-grid">
-          {/* Left — chat bubble prompt */}
+          {/* Left — workout info */}
           <div>
             <div style={{
               background: '#FDFAF5', border: '1px solid #DDD0BA',
               borderRadius: 20, padding: 28,
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-                <div style={{
-                  width: 32, height: 32, borderRadius: '50%',
-                  background: 'rgba(139,111,71,0.1)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <MessageSquare style={{ width: 15, height: 15, color: '#7A5F3A' }} />
-                </div>
-                <span style={{
-                  fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340',
-                  letterSpacing: '0.1em', textTransform: 'uppercase',
-                }}>Sample prompt</span>
-              </div>
-              <p style={{
+              <h3 style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: 22,
-                fontWeight: 400, fontStyle: 'italic', color: '#2C2018',
-                lineHeight: 1.5, margin: 0,
-              }}>
-                "25 minutes, kettlebell + dumbbell, lower body focus"
-              </p>
+                fontWeight: 400, color: '#2C2018', marginBottom: 8, marginTop: 0,
+              }}>{selected.title}</h3>
+              <p style={{
+                fontFamily: "'Outfit', sans-serif", fontSize: 14,
+                fontWeight: 300, color: '#7D6340', lineHeight: 1.6,
+                marginBottom: 18, marginTop: 0,
+              }}>{selected.description}</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <span className="info-chip">
+                  <Clock style={{ width: 12, height: 12 }} />
+                  {selected.duration}
+                </span>
+                <span className="info-chip">
+                  <Dumbbell style={{ width: 12, height: 12 }} />
+                  {selected.equipment}
+                </span>
+                <span className="info-chip">
+                  <Gauge style={{ width: 12, height: 12 }} />
+                  {selected.difficulty}
+                </span>
+              </div>
             </div>
             <p style={{
               fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 12,
@@ -128,26 +215,26 @@ export default function SampleWorkoutSection() {
               <h3 style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: 20,
                 fontWeight: 400, color: '#2C2018', marginBottom: 4,
-              }}>{SAMPLE_PLAN.title}</h3>
+              }}>{selected.title}</h3>
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 12,
                 color: '#7D6340', margin: 0,
               }}>
-                {SAMPLE_PLAN_STEPS.length} exercises · ~{totalMin} min
+                {selected.steps.length} exercises · ~{totalMin} min
               </p>
             </div>
             <div style={{ borderTop: '1px solid #EDE4D4' }}>
-              {SAMPLE_PLAN_STEPS.map((step, i) => {
+              {selected.steps.map((step, i) => {
                 const info = getExercise(step.exercise_id);
                 const name = info?.name ?? step.exercise_id.replace(/_/g, ' ');
                 const detail = step.sets > 1
                   ? `${step.sets} sets · ${step.duration_sec}s`
                   : `${step.duration_sec}s`;
                 return (
-                  <div key={i} style={{
+                  <div key={`${selected.tag}-${i}`} style={{
                     display: 'flex', alignItems: 'center', gap: 12,
                     padding: '11px 24px',
-                    borderBottom: i < SAMPLE_PLAN_STEPS.length - 1 ? '1px solid #EDE4D4' : 'none',
+                    borderBottom: i < selected.steps.length - 1 ? '1px solid #EDE4D4' : 'none',
                   }}>
                     <CheckCircle2 style={{ width: 15, height: 15, flexShrink: 0, color: '#567348' }} />
                     <span style={{
