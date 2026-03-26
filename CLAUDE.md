@@ -162,6 +162,50 @@ The QA agent has NO access to conversation history. If you don't pass the requir
 
 ---
 
+## Voice Modes
+
+The workout player has two voice modes, toggled in VoicePicker. Preference persisted in localStorage.
+
+### Default mode — minimal, non-intrusive
+
+| Phase | Timing | Audio |
+|-------|--------|-------|
+| Exercise start | 0s | Exercise name + duration/reps |
+| Exercise countdown | last 3s | "3", "2", "1" |
+| Rest start | 0s | "Rest" |
+| Rest mid | timed to fit | "Next up {name}, get ready" |
+| Rest countdown | last 3s | "3", "2", "1" |
+| Workout start | 0s | "Get ready" |
+| Workout end | 0s | "Workout complete!" |
+
+**No pro tips in default mode.**
+
+### Encouraging mode — coach-like, more talkative
+
+| Phase | Timing | Audio |
+|-------|--------|-------|
+| Exercise start | 0s | Exercise name + duration/reps |
+| Exercise | +3s | Pro tip |
+| Exercise | 50% mark | Encouragement ("Halfway!", "Keep it up!") |
+| Exercise | last 5s | Encouragement ("Almost done!", "Push through!") |
+| Exercise countdown | last 3s | "3", "2", "1" |
+| Rest start | 0s | "Nice work! Rest." |
+| Rest mid | timed to fit | "Next up {name}, get ready" |
+| Rest countdown | last 3s | "3", "2", "1" |
+| Workout start | 0s | "Get ready" |
+| Workout end | 0s | "Amazing job! Workout complete!" |
+
+### Encouraging phrases (generic, not per-exercise)
+
+Rotate randomly, avoid repeating the same phrase back-to-back.
+
+**Mid-exercise (50%):** "Halfway there!", "Keep it up!", "Looking good!", "You got this!", "Stay strong!", "Nice pace!"
+**Final push (last 5s):** "Almost done!", "Push through!", "Finish strong!", "Last few seconds!", "You're almost there!"
+**Rest start:** "Nice work!", "Great set!", "Well done!", "Solid effort!"
+**Workout complete:** "Amazing job! Workout complete!", "You crushed it! Workout complete!"
+
+---
+
 ## Architecture Notes
 
 - **Router:** wouter
