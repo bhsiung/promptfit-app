@@ -54,6 +54,33 @@ const STATIC_PHRASES: Array<{ id: string; text: string }> = [
   { id: 'phrase_left',        text: 'Left.' },
   { id: 'phrase_right',       text: 'Right.' },
   { id: 'phrase_complete',    text: 'Congratulations! Workout complete. Great job!' },
+
+  // ─── Encouraging mode phrases ────────────────────────────────────────────────
+
+  // Mid-exercise (50% mark)
+  { id: 'encourage_halfway_1', text: 'Halfway there!' },
+  { id: 'encourage_halfway_2', text: 'Keep it up!' },
+  { id: 'encourage_halfway_3', text: 'Looking good!' },
+  { id: 'encourage_halfway_4', text: 'You got this!' },
+  { id: 'encourage_halfway_5', text: 'Stay strong!' },
+  { id: 'encourage_halfway_6', text: 'Nice pace!' },
+
+  // Final push (last 5s)
+  { id: 'encourage_finish_1', text: 'Almost done!' },
+  { id: 'encourage_finish_2', text: 'Push through!' },
+  { id: 'encourage_finish_3', text: 'Finish strong!' },
+  { id: 'encourage_finish_4', text: 'Last few seconds!' },
+  { id: 'encourage_finish_5', text: "You're almost there!" },
+
+  // Rest start
+  { id: 'encourage_rest_1', text: 'Nice work!' },
+  { id: 'encourage_rest_2', text: 'Great set!' },
+  { id: 'encourage_rest_3', text: 'Well done!' },
+  { id: 'encourage_rest_4', text: 'Solid effort!' },
+
+  // Workout complete
+  { id: 'encourage_complete_1', text: 'Amazing job! Workout complete!' },
+  { id: 'encourage_complete_2', text: 'You crushed it! Workout complete!' },
 ];
 
 // ─── .dev.vars parser ─────────────────────────────────────────────────────────

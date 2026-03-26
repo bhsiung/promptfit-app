@@ -24,11 +24,13 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, cancelSpeech, getClipDuration, shouldPlayRestCountdown, loadManifest } from '@/lib/tts';
+import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, announceEncouragingComplete, announceEncouragingRest, announceEncouragingPhrase, cancelSpeech, getClipDuration, shouldPlayRestCountdown, loadManifest } from '@/lib/tts';
 import type { WorkoutPlan, WorkoutStep } from '@/lib/workoutSchema';
 import { getExercise } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
 import { prefetchWorkoutAssets } from '@/lib/prefetch';
+import type { VoiceMode } from '@/lib/voiceMode';
+import { getHalfwayClip, getFinishClip, getRestClip, getCompleteClip } from '@/lib/voiceMode';
 
 // ─── Internal step type (extends WorkoutStep with runtime-only side field) ───
 
@@ -193,7 +195,7 @@ export function estimateWorkoutTotal(steps: InternalStep[]): number {
 
 // ─── Hook ────────────────────────────────────────────────────────────────────
 
-export function useWorkoutPlayer(plan: WorkoutPlan | null) {
+export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode = 'default') {
   // Expand unilateral steps once when plan changes
   const expandedSteps = plan ? expandUnilateralSteps(plan) : [];
   const workoutTotal = estimateWorkoutTotal(expandedSteps);
@@ -239,6 +241,12 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     stepsRef.current = expandedSteps;
     if (expandedSteps.length > 0) prefetchWorkoutAssets(expandedSteps);
   }, [plan]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep voiceMode in ref for interval callbacks
+  const voiceModeRef = useRef<VoiceMode>(voiceMode);
+  useEffect(() => {
+    voiceModeRef.current = voiceMode;
+  }, [voiceMode]);
 
   // Keep stateRef in sync with state for synchronous reads
   useEffect(() => {
@@ -305,20 +313,45 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
 
         const newTime = prev.timeRemaining - 1;
         const isLastThree = newTime <= 3 && newTime > 0;
+        const mode = voiceModeRef.current;
 
-        // Pro tip announcement at ~50% of exercise duration (only for exercises > 20s)
         const totalDuration = prev.totalTime;
         const elapsed = totalDuration - newTime;
-        const midpoint = Math.floor(totalDuration / 2);
-        if (
-          totalDuration > 20 &&
-          elapsed === midpoint &&
-          !announcedRef.current.has('tip') &&
-          prev.currentStep
-        ) {
-          announcedRef.current.add('tip');
-          announceProTip(prev.currentStep.exercise_id);
+
+        if (mode === 'encouraging' && prev.currentStep) {
+          // Pro tip at +3s after exercise start
+          if (
+            elapsed === 3 &&
+            !announcedRef.current.has('tip') &&
+            totalDuration > 10
+          ) {
+            announcedRef.current.add('tip');
+            announceProTip(prev.currentStep.exercise_id);
+          }
+
+          // Random encouragement at 50% mark
+          const midpoint = Math.floor(totalDuration / 2);
+          if (
+            totalDuration > 10 &&
+            elapsed === midpoint &&
+            midpoint > 3 && // don't overlap with pro tip
+            !announcedRef.current.has('halfway')
+          ) {
+            announcedRef.current.add('halfway');
+            announceEncouragingPhrase(getHalfwayClip());
+          }
+
+          // Random encouragement at last 5s (but before countdown starts at 3s)
+          if (
+            newTime === 5 &&
+            totalDuration > 10 &&
+            !announcedRef.current.has('finish')
+          ) {
+            announcedRef.current.add('finish');
+            announceEncouragingPhrase(getFinishClip());
+          }
         }
+        // Default mode: NO pro tip, NO encouragement phrases
 
         // Announce 3, 2, 1
         if (isLastThree && !announcedRef.current.has(String(newTime))) {
@@ -346,8 +379,14 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
       totalTime: restSec,
       nextStepName: nextExerciseName ?? null,
     }));
-    // Announce "Rest."
-    if (restSec > 0) announceRest(restSec, nextExerciseName);
+    // Announce "Rest." — encouraging mode prepends a "nice work" phrase
+    if (restSec > 0) {
+      if (voiceModeRef.current === 'encouraging') {
+        announceEncouragingRest(getRestClip());
+      } else {
+        announceRest(restSec, nextExerciseName);
+      }
+    }
 
     // Calculate when to play "Next move [name], get ready." during rest
     let restCountdownTriggered = false;
@@ -462,7 +501,11 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
       if (nextIndex >= steps.length) {
         clearAllTimers();
         cancelSpeech();
-        announceCongrats();
+        if (voiceModeRef.current === 'encouraging') {
+          announceEncouragingComplete(getCompleteClip());
+        } else {
+          announceCongrats();
+        }
         return { ...prev, status: 'completed' };
       }
 
@@ -597,7 +640,11 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null) {
     const nextIndex = currentState.currentStepIndex + 1;
     if (nextIndex >= steps.length) {
       cancelSpeech();
-      announceCongrats();
+      if (voiceModeRef.current === 'encouraging') {
+        announceEncouragingComplete(getCompleteClip());
+      } else {
+        announceCongrats();
+      }
       // Jump elapsed to workout total
       const jumpElapsed = computeElapsedBase(steps, currentState.currentStepIndex, currentState.currentSet) + (currentState.currentStep?.duration_sec ?? 0);
       setState(prev => ({ ...prev, status: 'completed', workoutElapsed: jumpElapsed }));

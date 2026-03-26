@@ -28,6 +28,8 @@ import { estimateCalories, formatCalories } from '@/lib/calories';
 import { Link } from 'wouter';
 import { useIsMobile } from '@/hooks/useMobile';
 import SiteLogo from '@/components/SiteLogo';
+import type { VoiceMode } from '@/lib/voiceMode';
+import { getVoiceMode } from '@/lib/voiceMode';
 
 type LoadState =
   | { status: 'loading' }
@@ -46,6 +48,7 @@ export default function Player() {
   const [location] = useLocation();
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' });
   const [showFeedback, setShowFeedback] = useState(true);
+  const [voiceMode, setVoiceMode] = useState<VoiceMode>(() => getVoiceMode());
 
   useEffect(() => {
     const search = window.location.search;
@@ -118,7 +121,7 @@ export default function Player() {
     skipRest,
     reset,
     totalSteps,
-  } = useWorkoutPlayer(plan);
+  } = useWorkoutPlayer(plan, voiceMode);
 
   const isMobile = useIsMobile();
   const animSize = isMobile ? 300 : 512;
@@ -211,7 +214,7 @@ export default function Player() {
       <div id="main" className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
         <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
           <SiteLogo size={40} />
-          <VoicePicker />
+          <VoicePicker voiceMode={voiceMode} onVoiceModeChange={setVoiceMode} />
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-6 overflow-y-auto min-h-0">
@@ -382,7 +385,7 @@ export default function Player() {
       {/* Header */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
         <SiteLogo size={40} />
-        <VoicePicker />
+        <VoicePicker voiceMode={voiceMode} onVoiceModeChange={setVoiceMode} />
       </header>
 
       {/* Workout-level progress bar */}
