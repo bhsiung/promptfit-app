@@ -68,6 +68,37 @@ describe('Exercise ID aliasing', () => {
     expect(result.plan!.steps[0].exercise_id).toBe('push_up');
   });
 
+  it('resolves db_back_squat → goblet_squat', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'db_back_squat' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('goblet_squat');
+  });
+
+  it('resolves split_squat → bulgarian_split_squat', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'split_squat' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('bulgarian_split_squat');
+  });
+
+  it('resolves box_step_up → step_up', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'box_step_up' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('step_up');
+  });
+
+  it('accepts newly added IDs: dip, toes_to_bar, jumping_jack', () => {
+    for (const id of ['dip', 'toes_to_bar', 'jumping_jack', 'half_burpee', 'band_lateral_walk', 'super_slow_jog']) {
+      const result = validateWorkoutPlan({ steps: [validStep({ exercise_id: id })] });
+      expect(result.valid, `${id} should be valid`).toBe(true);
+    }
+  });
+
   it('alias map only contains values that are valid exercise IDs', () => {
     for (const [alias, canonical] of Object.entries(EXERCISE_ALIASES)) {
       expect(

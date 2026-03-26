@@ -15,29 +15,31 @@ export const ALLOWED_EXERCISE_IDS = [
   'step_up', 'glute_bridge', 'single_leg_glute_bridge',
   'hip_thrust', 'db_rdl', 'single_leg_rdl', 'sumo_deadlift',
   'calf_raise', 'single_leg_calf_raise', 'wall_sit', 'kb_swing',
-  // Push Upper (15)
+  'band_lateral_walk',
+  // Push Upper (16)
   'push_up', 'incline_push_up', 'decline_push_up', 'diamond_push_up',
   'db_floor_press', 'db_bench_press', 'incline_db_press', 'db_shoulder_press',
   'arnold_press', 'lateral_raise', 'front_raise', 'pike_push_up',
-  'tricep_dip', 'overhead_tricep_extension', 'close_grip_press',
-  // Pull Upper/Back (20)
+  'tricep_dip', 'dip', 'overhead_tricep_extension', 'close_grip_press',
+  // Pull Upper/Back (18)
   'pull_up', 'chin_up', 'neutral_grip_pull_up', 'assisted_pull_up',
   'inverted_row', 'db_row', 'single_arm_db_row', 'renegade_row',
   'face_pull', 'rear_delt_raise', 'hammer_curl', 'bicep_curl',
-  'concentration_curl', 'preacher_curl', 'upright_row', 'lat_pulldown',
-  'band_pull_apart', 'dead_hang', 'scapular_pull_up', 'high_row',
-  // Core (20)
+  'concentration_curl', 'upright_row', 'lat_pulldown',
+  'band_pull_apart', 'dead_hang', 'scapular_pull_up',
+  // Core (21)
   'plank', 'side_plank', 'hollow_hold', 'dead_bug', 'hanging_leg_raise',
-  'hanging_knee_raise', 'lying_leg_raise', 'reverse_crunch', 'russian_twist',
-  'bicycle_crunch', 'mountain_climber', 'v_up', 'toe_touch_crunch',
-  'flutter_kick', 'ab_rollout', 'cable_crunch', 'bird_dog', 'superman_hold',
-  'side_plank_reach', 'woodchopper',
-  // Conditioning / Full Body (20)
-  'burpee', 'squat_jump', 'lunge_jump', 'skater_jump', 'box_jump',
-  'high_knees', 'butt_kicks', 'battle_rope_wave', 'kb_clean', 'kb_snatch',
+  'toes_to_bar', 'hanging_knee_raise', 'lying_leg_raise', 'reverse_crunch',
+  'russian_twist', 'bicycle_crunch', 'mountain_climber', 'v_up',
+  'toe_touch_crunch', 'flutter_kick', 'ab_rollout', 'cable_crunch',
+  'bird_dog', 'superman_hold', 'side_plank_reach', 'woodchopper',
+  // Conditioning / Full Body (22)
+  'burpee', 'half_burpee', 'squat_jump', 'lunge_jump', 'skater_jump',
+  'box_jump', 'high_knees', 'butt_kicks', 'jumping_jack',
+  'battle_rope_wave', 'kb_clean', 'kb_snatch',
   'db_thruster', 'clean_and_press', 'farmer_carry', 'suitcase_carry',
-  'bear_crawl', 'crab_walk', 'sled_push', 'sled_pull', 'rowing_machine',
-  'jump_rope',
+  'bear_crawl', 'super_slow_jog', 'sled_push', 'sled_pull',
+  'rowing_machine', 'jump_rope',
 ] as const;
 
 export type ExerciseId = typeof ALLOWED_EXERCISE_IDS[number];
@@ -70,6 +72,14 @@ export const EXERCISE_ALIASES: Record<string, string> = {
   chin_ups: 'chin_up',
   high_knee: 'high_knees',
   butt_kick: 'butt_kicks',
+  // Appendix orphans (were in system prompt but not in schema)
+  db_back_squat: 'goblet_squat',
+  split_squat: 'bulgarian_split_squat',
+  box_step_up: 'step_up',
+  // Removed IDs (were in schema but no exercise definition)
+  preacher_curl: 'concentration_curl',
+  high_row: 'db_row',
+  crab_walk: 'bear_crawl',
   // Common alternative names
   bench_press: 'db_bench_press',
   shoulder_press: 'db_shoulder_press',
