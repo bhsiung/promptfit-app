@@ -127,6 +127,7 @@ function aboutMeta(origin: string): PageMeta {
     title: `About — ${SITE_NAME}`,
     description: 'Learn how PromptFit turns ChatGPT conversations into guided workouts with animated demos and voice cues.',
     canonical: `${origin}/about`,
+    ogImage: `${origin}/logo.png`,
     ogType: 'website',
   };
 }
@@ -136,6 +137,7 @@ function privacyMeta(origin: string): PageMeta {
     title: `Privacy Policy — ${SITE_NAME}`,
     description: 'PromptFit privacy policy — what data we collect, how we use it, and your rights.',
     canonical: `${origin}/privacy`,
+    ogImage: `${origin}/logo.png`,
     ogType: 'website',
   };
 }
@@ -145,6 +147,7 @@ function termsMeta(origin: string): PageMeta {
     title: `Terms of Service — ${SITE_NAME}`,
     description: 'PromptFit terms of service — usage rules and legal information.',
     canonical: `${origin}/terms`,
+    ogImage: `${origin}/logo.png`,
     ogType: 'website',
   };
 }

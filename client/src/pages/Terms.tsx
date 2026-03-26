@@ -11,10 +11,10 @@ const LAST_UPDATED = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).f
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 32 }}>
-      <h3 style={{
+      <h2 style={{
         fontFamily: "'Cormorant Garamond', serif", fontSize: 19, fontWeight: 500,
         color: '#2C2018', marginBottom: 10,
-      }}>{title}</h3>
+      }}>{title}</h2>
       <div style={{
         fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018',
         lineHeight: 1.75, display: 'flex', flexDirection: 'column', gap: 10,

@@ -169,12 +169,18 @@ export default function Detail() {
       <main>
         {/* ── Cinematic hero ──────────────────────────────────────── */}
         <div data-testid="exercise-hero-section" style={{ position: 'relative', width: '100%', aspectRatio: '16/9', maxHeight: 520, overflow: 'hidden' }}>
-          <img
-            data-testid="exercise-hero-img"
-            src={heroSrc}
-            alt={`${exercise.name} hero`}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }}
-          />
+          <picture>
+            <source type="image/webp" srcSet={heroSrc.replace('.jpg', '.webp')} />
+            <img
+              data-testid="exercise-hero-img"
+              src={heroSrc}
+              alt={`${exercise.name} hero`}
+              width={1024}
+              height={576}
+              fetchPriority="high"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }}
+            />
+          </picture>
           {/* Dark gradient overlay */}
           <div style={{
             position: 'absolute', inset: 0,

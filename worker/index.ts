@@ -193,6 +193,15 @@ app.post("/api/feedback", async (c) => {
 // Health check
 app.get("/api/health", (c) => c.json({ status: "ok" }));
 
+// ── Redirect legacy /exercises/ (plural+hyphens) → /exercise/ (canonical) ────
+app.get("/exercises/:slug", (c) => {
+  const slug = c.req.param("slug");
+  // Convert hyphens to underscores to match canonical exercise IDs
+  const canonicalId = slug.replace(/-/g, "_");
+  const url = new URL(c.req.url);
+  return c.redirect(`${url.origin}/exercise/${canonicalId}`, 301);
+});
+
 // ── SSR + SPA fallback ───────────────────────────────────────────────────────
 app.get("*", async (c) => {
   const url = new URL(c.req.url);

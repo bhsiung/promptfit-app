@@ -109,12 +109,15 @@ Read the image file so you can see it. Check:
 
 If any check fails, regenerate with a more specific prompt. Do not save a bad image.
 
-### Step 5 — Save & compress
+### Step 5 — Save & compress (JPG + WebP)
 ```bash
-# Compress to quality 85 (keeps ~120-160KB, matches other hero images)
+# Compress JPG fallback (quality 85, ~120-160KB)
 node -e "require('sharp')('/tmp/exercise-{id}-hero.jpg').jpeg({quality:85}).toFile('client/public/exercise-{id}-hero.jpg')"
+# Generate WebP variant (quality 82, ~38% smaller than JPG)
+node -e "require('sharp')('/tmp/exercise-{id}-hero.jpg').webp({quality:82}).toFile('client/public/exercise-{id}-hero.webp')"
 ```
 Replicate outputs can be 1MB+. This step ensures all hero images stay in the 100–170KB range.
+The Detail page uses `<picture>` with WebP source and JPG fallback, so **both files are required**.
 
 ### Step 6 — Register in heroImages.ts
 Add to `HERO_IMAGE_MAP` in `client/src/lib/heroImages.ts`:

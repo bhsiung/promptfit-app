@@ -101,6 +101,8 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
           src={framePair.frame1.md_1x}
           srcSet={`${framePair.frame1.md_1x} 1x, ${framePair.frame1.md_2x} 2x`}
           alt={exercise.name}
+          width={300}
+          height={300}
           style={{
             width: '100%', height: '100%', objectFit: 'contain', padding: 10,
             transform: hovered ? 'scale(1.06)' : 'scale(1)', transition: 'transform .3s',
