@@ -36,37 +36,41 @@ paths:
                     required:
                       - type
                       - exercise_id
-                      - mode
+                      - duration_sec
+                      - sets
+                      - set_rest_sec
+                      - rest_after_sec
                     properties:
                       type:
                         type: string
-                        description: Step type (warmup or work)
+                        description: "Step type: warmup, work, core, rest, transition, cue, or check"
                         example: work
                       exercise_id:
                         type: string
                         example: push_up
-                      mode:
-                        type: string
-                        description: Whether the exercise uses time or repetitions
-                        enum: [timer, reps]
                       duration_sec:
                         type: integer
-                        description: Duration in seconds for timer mode
+                        description: Duration in seconds. REQUIRED for all steps. For rep-based exercises, set to reps × 3.
                         example: 30
                       reps:
                         type: integer
+                        description: Optional target rep count. When set, UI shows "X reps" alongside the timer.
                         example: 12
                       sets:
                         type: integer
+                        description: Number of sets. Use 1 if no repeated sets.
                         example: 3
                       set_rest_sec:
                         type: integer
-                        description: Rest in seconds between sets
+                        description: Rest in seconds between sets of the same exercise. Use 0 when sets = 1.
                         example: 20
                       rest_after_sec:
                         type: integer
-                        description: Rest in seconds after this exercise (omit on last step)
+                        description: Rest in seconds after this exercise before the next one. Use 0 for no rest.
                         example: 30
+                      label:
+                        type: string
+                        description: Optional display name override, e.g. "DB Row (12 kg)"
       responses:
         "201":
           description: Workout plan created successfully
