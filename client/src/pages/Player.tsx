@@ -282,60 +282,10 @@ export default function Player() {
     );
   }
 
-  // ── Countdown overlay ────────────────────────────────────────────────────
-  if (state.status === 'countdown') {
-    const cdProgress = state.countdownRemaining / START_COUNTDOWN_SEC;
-    return (
-      <div className="h-dvh bg-[#1A1410] flex flex-col items-center justify-center overflow-hidden px-8">
-        <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.22em' }}>Get Ready</p>
-
-        {/* Big countdown ring */}
-        <div className="relative flex items-center justify-center mb-6">
-          <svg className="w-36 h-36 -rotate-90" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
-            <circle
-              cx="50" cy="50" r="44" fill="none"
-              stroke="#7A5F3A"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeDasharray={`${2 * Math.PI * 44}`}
-              strokeDashoffset={`${2 * Math.PI * 44 * (1 - cdProgress)}`}
-              style={{ transition: 'stroke-dashoffset 1s linear' }}
-            />
-          </svg>
-          <div className="absolute flex flex-col items-center">
-            <span className="text-5xl tabular-nums leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, color: '#F9F5EE' }}>
-              {state.countdownRemaining}
-            </span>
-            <span className="text-xs mt-1" style={{ color: 'rgba(249,245,238,0.35)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.15em' }}>seconds</span>
-          </div>
-        </div>
-
-        {/* First exercise preview */}
-        {state.nextStepName && (
-          <div className="text-center mb-8">
-            <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.2em' }}>First up</p>
-            <p className="text-lg" style={{ color: '#F9F5EE', fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 400 }}>{state.nextStepName}</p>
-          </div>
-        )}
-
-        {/* Skip countdown button */}
-        <button
-          data-testid="skip-countdown-btn"
-          onClick={() => { skipRest(); }}
-          className="mt-2 px-6 py-2.5 rounded-full active:scale-95 transition-all"
-          style={{
-            border: '1px solid rgba(255,255,255,0.15)',
-            color: 'rgba(249,245,238,0.5)',
-            background: 'transparent',
-            fontFamily: "'Outfit', sans-serif", fontSize: 13,
-          }}
-        >
-          Skip
-        </button>
-      </div>
-    );
-  }
+  // ── Countdown overlay — rendered as a layer, fades out on transition ────
+  const isCountdown = state.status === 'countdown';
+  const showCountdownOverlay = isCountdown || showBurst; // keep visible during burst fade
+  const cdProgress = isCountdown ? state.countdownRemaining / START_COUNTDOWN_SEC : 0;
 
   const { currentStep, timeRemaining, totalTime, isLastThreeSeconds, frameIndex, status, currentSet, totalSets, workoutElapsed, workoutTotal, side } = state;
   const isPlaying = status === 'playing';
@@ -373,6 +323,60 @@ export default function Player() {
           }
         }
       `}</style>
+      {/* Countdown overlay — fades out when transitioning to playing */}
+      {showCountdownOverlay && (
+        <div
+          className="flex flex-col items-center justify-center px-8"
+          style={{
+            position: 'absolute', inset: 0, zIndex: 90,
+            background: '#1A1410',
+            opacity: isCountdown ? 1 : 0,
+            transition: 'opacity 600ms ease-out',
+            pointerEvents: isCountdown ? 'auto' : 'none',
+          }}
+        >
+          <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.22em' }}>Get Ready</p>
+          <div className="relative flex items-center justify-center mb-6">
+            <svg className="w-36 h-36 -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
+              <circle
+                cx="50" cy="50" r="44" fill="none"
+                stroke="#7A5F3A" strokeWidth="6" strokeLinecap="round"
+                strokeDasharray={`${2 * Math.PI * 44}`}
+                strokeDashoffset={`${2 * Math.PI * 44 * (1 - cdProgress)}`}
+                style={{ transition: 'stroke-dashoffset 1s linear' }}
+              />
+            </svg>
+            <div className="absolute flex flex-col items-center">
+              <span className="text-5xl tabular-nums leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, color: '#F9F5EE' }}>
+                {isCountdown ? state.countdownRemaining : ''}
+              </span>
+              <span className="text-xs mt-1" style={{ color: 'rgba(249,245,238,0.35)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.15em' }}>seconds</span>
+            </div>
+          </div>
+          {isCountdown && state.nextStepName && (
+            <div className="text-center mb-8">
+              <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.2em' }}>First up</p>
+              <p className="text-lg" style={{ color: '#F9F5EE', fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 400 }}>{state.nextStepName}</p>
+            </div>
+          )}
+          {isCountdown && (
+            <button
+              data-testid="skip-countdown-btn"
+              onClick={() => { skipRest(); }}
+              className="mt-2 px-6 py-2.5 rounded-full active:scale-95 transition-all"
+              style={{
+                border: '1px solid rgba(255,255,255,0.15)',
+                color: 'rgba(249,245,238,0.5)',
+                background: 'transparent',
+                fontFamily: "'Outfit', sans-serif", fontSize: 13,
+              }}
+            >
+              Skip
+            </button>
+          )}
+        </div>
+      )}
       {/* Header */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
         <SiteLogo size={40} />
