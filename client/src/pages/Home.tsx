@@ -269,36 +269,86 @@ export default function Home() {
         <div style={{ scrollSnapAlign: 'start' }}><FAQSection /></div>
       </Suspense>
 
-      {/* Library CTA */}
-      <div className="home-library-cta" style={{ padding: '96px 64px', background: '#F9F5EE', textAlign: 'center', scrollSnapAlign: 'start' }}>
-        <p style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
-          color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-        }}>100 exercises, all animated</p>
-        <h2 style={{
-          fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px,4vw,48px)',
-          fontWeight: 400, color: '#2C2018', marginBottom: 16,
+      {/* Ready for more? — Programs + GPT dual CTA */}
+      <div className="home-ready-cta" style={{ padding: '96px 64px', background: '#F9F5EE', borderTop: '1px solid #DDD0BA', scrollSnapAlign: 'start' }}>
+        <div style={{ textAlign: 'center', marginBottom: 48 }}>
+          <p style={{
+            fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
+            color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
+          }}>Ready for more?</p>
+          <h2 style={{
+            fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px,4vw,48px)',
+            fontWeight: 400, color: '#2C2018', marginBottom: 16,
+          }}>
+            Start with a program.<br /><em style={{ color: '#7A5F3A' }}>Or build your own.</em>
+          </h2>
+        </div>
+        <div style={{
+          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: 24, maxWidth: 720, margin: '0 auto',
         }}>
-          Every move, <em style={{ color: '#567348' }}>visualised.</em>
-        </h2>
-        <p style={{
-          fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
-          color: '#7A5F3A', marginBottom: 40, lineHeight: 1.7, maxWidth: 480, margin: '0 auto 40px',
-        }}>
-          Browse by muscle group. See the animation. Copy the exercise ID for your GPT prompts.
-        </p>
-        <a
-          href="/library"
-          onClick={() => track('cta_library_click', { location: 'cta_section' })}
-          style={{
-            background: 'transparent', color: '#2C2018',
-            border: '1.5px solid #2C2018', borderRadius: 12, padding: '13px 36px',
-            fontFamily: "'Outfit', sans-serif", fontSize: 14, textDecoration: 'none',
-            display: 'inline-flex', alignItems: 'center', letterSpacing: '0.02em',
-          }}
-        >
-          View Exercise Library →
-        </a>
+          {/* Programs CTA */}
+          <div style={{
+            background: '#FDFAF5', border: '1px solid #E8DECE', borderRadius: 16,
+            padding: '32px 28px', textAlign: 'center',
+          }}>
+            <p style={{ fontSize: 28, marginBottom: 12 }}>📋</p>
+            <h3 style={{
+              fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
+              color: '#2C2018', marginBottom: 8,
+            }}>Structured Workouts</h3>
+            <p style={{
+              fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
+              color: '#7A5F3A', lineHeight: 1.7, marginBottom: 24,
+            }}>Ready-to-go programs by goal — quick bodyweight, core, cardio, and more.</p>
+            <a
+              href="/programs"
+              onClick={() => track('cta_programs_click', { location: 'bottom_cta' })}
+              style={{
+                display: 'inline-block', padding: '12px 28px', borderRadius: 10,
+                background: '#2C2018', color: '#FDFAF5',
+                fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
+                textDecoration: 'none', transition: 'all .15s',
+              }}
+            >Browse Programs →</a>
+          </div>
+          {/* GPT CTA */}
+          <div style={{
+            background: '#FDFAF5', border: '1px solid #E8DECE', borderRadius: 16,
+            padding: '32px 28px', textAlign: 'center',
+          }}>
+            <p style={{ fontSize: 28, marginBottom: 12 }}>✨</p>
+            <h3 style={{
+              fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
+              color: '#2C2018', marginBottom: 8,
+            }}>Custom Workouts</h3>
+            <p style={{
+              fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
+              color: '#7A5F3A', lineHeight: 1.7, marginBottom: 12,
+            }}>Tell ChatGPT what you need and get a workout built just for you.</p>
+            <div style={{
+              display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 20,
+              fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#8B6F47', fontStyle: 'italic',
+            }}>
+              <p style={{ margin: 0 }}>"10 min, dumbbells only"</p>
+              <p style={{ margin: 0 }}>"Train back, bad knee"</p>
+              <p style={{ margin: 0 }}>"Fat burn, no jumping"</p>
+            </div>
+            <a
+              href={GPT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('cta_open_chatgpt_click', { location: 'bottom_cta' })}
+              style={{
+                display: 'inline-block', padding: '12px 28px', borderRadius: 10,
+                background: 'transparent', color: '#2C2018',
+                border: '1.5px solid #2C2018',
+                fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
+                textDecoration: 'none', transition: 'all .15s',
+              }}
+            >Build in ChatGPT →</a>
+          </div>
+        </div>
       </div>
 
       <Footer />

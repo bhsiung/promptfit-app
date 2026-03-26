@@ -34,6 +34,7 @@ export function getMetaForRoute(pathname: string, origin: string): PageMeta | nu
 
   if (pathname === '/') return homeMeta(origin);
   if (pathname === '/library') return libraryMeta(origin);
+  if (pathname === '/programs') return programsMeta(origin);
   if (pathname === '/about') return aboutMeta(origin);
   if (pathname === '/privacy') return privacyMeta(origin);
   if (pathname === '/terms') return termsMeta(origin);
@@ -119,6 +120,16 @@ function exerciseMeta(exerciseId: string, origin: string): PageMeta | null {
     ogImage,
     ogType: 'article',
     jsonLd,
+  };
+}
+
+function programsMeta(origin: string): PageMeta {
+  return {
+    title: `Workout Programs — ${SITE_NAME}`,
+    description: 'Ready-to-go workout programs organized by goal — quick bodyweight, core, lower body, upper body, cardio, and mobility. No app, no account, just start.',
+    canonical: `${origin}/programs`,
+    ogImage: `${origin}/social-card.png`,
+    ogType: 'website',
   };
 }
 

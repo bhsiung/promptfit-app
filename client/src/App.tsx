@@ -23,6 +23,7 @@ import Home from './pages/Home';
 import Library from './pages/Library';
 import Detail from './pages/Detail';
 import About from './pages/About';
+import Programs from './pages/Programs';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 
@@ -55,6 +56,7 @@ function AppRouter() {
       <Route path="/play">{() => <Suspense fallback={null}><Player /></Suspense>}</Route>
       <Route path="/workout">{() => <Suspense fallback={null}><Player /></Suspense>}</Route>
       <Route path="/compile">{() => <Suspense fallback={null}>{hasData ? <Player /> : <Compiler />}</Suspense>}</Route>
+      <Route path="/programs" component={Programs} />
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
