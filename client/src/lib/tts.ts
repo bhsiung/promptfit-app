@@ -276,8 +276,23 @@ export function announceCongrats(): void {
   playClip('/audio/tts/phrase_complete.mp3');
 }
 
+/** Announce workout completion with an encouraging clip. */
+export function announceEncouragingComplete(clipId: string): void {
+  playClip(`/audio/tts/${clipId}.mp3`);
+}
+
 export function announceRest(seconds: number, nextExerciseName?: string): void {
   playClip('/audio/tts/phrase_rest.mp3');
+}
+
+/** Announce rest with an encouraging "nice work" clip followed by "Rest." */
+export function announceEncouragingRest(clipId: string): void {
+  playClipThen(`/audio/tts/${clipId}.mp3`, '/audio/tts/phrase_rest.mp3');
+}
+
+/** Play an encouraging phrase clip (halfway, finish, etc.). */
+export function announceEncouragingPhrase(clipId: string): void {
+  playClip(`/audio/tts/${clipId}.mp3`);
 }
 
 export function announceGetReady(seconds: number, firstExerciseName?: string): void {
