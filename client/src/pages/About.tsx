@@ -25,7 +25,7 @@ export default function About() {
         }}>← Back</a>
       </header>
 
-      <main style={{ flex: 1, maxWidth: 720, margin: '0 auto', width: '100%', padding: '48px 32px 64px' }}>
+      <main id="main" style={{ flex: 1, maxWidth: 720, margin: '0 auto', width: '100%', padding: '48px 32px 64px' }}>
         {/* Hero */}
         <div style={{ marginBottom: 40 }}>
           <h1 style={{

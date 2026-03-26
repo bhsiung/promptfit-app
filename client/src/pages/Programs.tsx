@@ -186,6 +186,7 @@ export default function Programs() {
 
       <SiteHeader />
 
+      <main id="main">
       {/* Hero */}
       <div className="programs-hero">
         <p style={{
@@ -289,6 +290,7 @@ export default function Programs() {
           ><ExternalLink style={{ width: 14, height: 14 }} />Build in ChatGPT</a>
         </div>
       </div>
+      </main>
 
       <Footer />
     </div>

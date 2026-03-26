@@ -236,9 +236,14 @@ app.get("*", async (c) => {
   const meta = getMetaForRoute(url.pathname, origin);
 
   if (!meta) {
-    // Non-SSR route — serve SPA shell
+    // Non-SSR route — serve SPA shell with noindex to prevent accidental indexing
     const indexUrl = new URL("/index.html", c.req.url);
-    return c.env.ASSETS.fetch(indexUrl.toString());
+    const res = await c.env.ASSETS.fetch(indexUrl.toString());
+    const html = await res.text();
+    return new Response(
+      html.replace('<!--ssr-head-->', '<meta name="robots" content="noindex, nofollow">'),
+      { status: res.status, headers: { ...Object.fromEntries(res.headers), 'Content-Type': 'text/html; charset=utf-8' } },
+    );
   }
 
   // ── SSR render ───────────────────────────────────────────────────────────

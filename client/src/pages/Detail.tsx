@@ -166,7 +166,7 @@ export default function Detail() {
         </div>
       </header>
 
-      <main>
+      <main id="main">
         {/* ── Cinematic hero ──────────────────────────────────────── */}
         <div data-testid="exercise-hero-section" style={{ position: 'relative', width: '100%', aspectRatio: '16/9', maxHeight: 520, overflow: 'hidden' }}>
           <picture>

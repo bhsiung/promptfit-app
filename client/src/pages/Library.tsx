@@ -257,7 +257,7 @@ export default function Library() {
       </div>
 
       {/* Grid */}
-      <main className="lib-main" style={{ padding: '32px 48px 64px' }}>
+      <main id="main" className="lib-main" style={{ padding: '32px 48px 64px' }}>
         <div>
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
