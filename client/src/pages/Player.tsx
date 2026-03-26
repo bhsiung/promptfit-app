@@ -437,7 +437,7 @@ export default function Player() {
               const muscles = exInfo?.primary_muscles ?? [];
               const tip = exInfo?.pro_tips?.[0];
               return (
-                <div style={{ position: 'relative', width: '100%', flex: '1 1 0', minHeight: 0, borderRadius: 24, border: '1px solid #DDD0BA', overflow: 'hidden' }}>
+                <div data-testid="animation-container" style={{ position: 'relative', width: '100%', flex: '1 1 0', minHeight: 0, borderRadius: 24, border: '1px solid #DDD0BA', overflow: 'hidden', ...(isMobile ? {} : { maxHeight: 512, margin: '0 auto', alignSelf: 'center' as const }) }}>
                   <ExerciseAnimation
                     exerciseId={currentStep.exercise_id}
                     frameIndex={frameIndex}
