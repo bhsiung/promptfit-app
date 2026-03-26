@@ -50,21 +50,21 @@ describe('getMetaForRoute', () => {
     expect(meta).not.toBeNull();
     expect(meta!.title).toContain('About');
     expect(meta!.canonical).toBe('https://promptfit.coach/about');
-    expect(meta!.ogImage).toBe('https://promptfit.coach/logo.png');
+    expect(meta!.ogImage).toBe('https://promptfit.coach/social-card.png');
   });
 
   it('returns meta for privacy page with og:image', () => {
     const meta = getMetaForRoute('/privacy', ORIGIN);
     expect(meta).not.toBeNull();
     expect(meta!.canonical).toBe('https://promptfit.coach/privacy');
-    expect(meta!.ogImage).toBe('https://promptfit.coach/logo.png');
+    expect(meta!.ogImage).toBe('https://promptfit.coach/social-card.png');
   });
 
   it('returns meta for terms page with og:image', () => {
     const meta = getMetaForRoute('/terms', ORIGIN);
     expect(meta).not.toBeNull();
     expect(meta!.canonical).toBe('https://promptfit.coach/terms');
-    expect(meta!.ogImage).toBe('https://promptfit.coach/logo.png');
+    expect(meta!.ogImage).toBe('https://promptfit.coach/social-card.png');
   });
 
   it('returns null for /play (non-SSR)', () => {

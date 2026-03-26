@@ -65,7 +65,7 @@ function homeMeta(origin: string): PageMeta {
     '@type': 'Organization',
     name: SITE_NAME,
     url: origin,
-    logo: `${origin}/logo.png`,
+    logo: `${origin}/social-card.png`,
     description: SITE_DESCRIPTION,
   };
 
@@ -73,7 +73,7 @@ function homeMeta(origin: string): PageMeta {
     title: `${SITE_NAME} — AI-Powered Workout Player`,
     description: SITE_DESCRIPTION,
     canonical: `${origin}/`,
-    ogImage: `${origin}/logo.png`,
+    ogImage: `${origin}/social-card.png`,
     ogType: 'website',
     jsonLd: [orgJsonLd, faqJsonLd],
   };
@@ -84,7 +84,7 @@ function libraryMeta(origin: string): PageMeta {
     title: `Exercise Library — ${SITE_NAME}`,
     description: `Browse ${EXERCISE_MAP.size} exercises with animated demos, muscle targets, and equipment info. Filter by push, pull, lower, core, or conditioning.`,
     canonical: `${origin}/library`,
-    ogImage: `${origin}/logo.png`,
+    ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
 }
@@ -127,7 +127,7 @@ function aboutMeta(origin: string): PageMeta {
     title: `About — ${SITE_NAME}`,
     description: 'Learn how PromptFit turns ChatGPT conversations into guided workouts with animated demos and voice cues.',
     canonical: `${origin}/about`,
-    ogImage: `${origin}/logo.png`,
+    ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
 }
@@ -137,7 +137,7 @@ function privacyMeta(origin: string): PageMeta {
     title: `Privacy Policy — ${SITE_NAME}`,
     description: 'PromptFit privacy policy — what data we collect, how we use it, and your rights.',
     canonical: `${origin}/privacy`,
-    ogImage: `${origin}/logo.png`,
+    ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
 }
@@ -147,7 +147,7 @@ function termsMeta(origin: string): PageMeta {
     title: `Terms of Service — ${SITE_NAME}`,
     description: 'PromptFit terms of service — usage rules and legal information.',
     canonical: `${origin}/terms`,
-    ogImage: `${origin}/logo.png`,
+    ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
 }
