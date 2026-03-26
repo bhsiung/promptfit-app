@@ -426,7 +426,7 @@ export default function Player() {
               <div
                 data-testid="rest-label"
                 className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
-                style={{ background: '#F3EDE3', border: '1px solid #DDD0BA' }}
+                style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
               >
                 <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>Rest.</span>
                 {state.nextStepName && (
