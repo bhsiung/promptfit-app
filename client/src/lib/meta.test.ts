@@ -68,6 +68,13 @@ describe('getMetaForRoute', () => {
     expect(meta!.ogImage).toBe('https://promptfit.coach/social-card.png');
   });
 
+  it('returns meta for programs page', () => {
+    const meta = getMetaForRoute('/programs', ORIGIN);
+    expect(meta).not.toBeNull();
+    expect(meta!.canonical).toBe('https://promptfit.coach/programs');
+    expect(meta!.ogImage).toBe('https://promptfit.coach/social-card.png');
+  });
+
   it('returns null for /play (non-SSR)', () => {
     expect(getMetaForRoute('/play', ORIGIN)).toBeNull();
   });

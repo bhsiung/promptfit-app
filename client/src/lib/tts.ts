@@ -244,71 +244,18 @@ function playClipThen(src: string, thenSrc: string): void {
   audio.play().catch(() => {});
 }
 
-// ─── Browser TTS fallback ────────────────────────────────────────────────────
-
-let _selectedVoice: SpeechSynthesisVoice | null = null;
-
-export function getAvailableVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === 'undefined' || !window.speechSynthesis) return [];
-  return window.speechSynthesis.getVoices();
-}
-
-export function getSortedEnglishVoices(): SpeechSynthesisVoice[] {
-  const voices = getAvailableVoices().filter(v => v.lang.startsWith('en') || v.lang === '');
-  const score = (v: SpeechSynthesisVoice): number => {
-    const name = v.name.toLowerCase();
-    if (name.includes('enhanced') || name.includes('premium') || name.includes('neural')) return 100;
-    if (name.includes('google')) return 80;
-    if (name.includes('siri') || name.includes('samantha') || name.includes('alex')) return 70;
-    if (name.includes('microsoft')) return 60;
-    if (v.localService) return 40;
-    return 20;
-  };
-  return voices.sort((a, b) => score(b) - score(a));
-}
-
-export function getBestDefaultVoice(): SpeechSynthesisVoice | null {
-  return getSortedEnglishVoices()[0] ?? null;
-}
-
-export function setSelectedVoice(voice: SpeechSynthesisVoice | null): void {
-  _selectedVoice = voice;
-}
-
-export function getSelectedVoice(): SpeechSynthesisVoice | null {
-  return _selectedVoice;
-}
-
-export function speak(text: string, rate = 1.0, pitch = 1.0): void {
-  if (typeof window === 'undefined' || !window.speechSynthesis) return;
-  if (isMuted()) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = rate;
-  utterance.pitch = pitch;
-  utterance.volume = 1;
-  const voice = _selectedVoice ?? getBestDefaultVoice();
-  if (voice) utterance.voice = voice;
-  window.speechSynthesis.speak(utterance);
-}
-
 export function cancelSpeech(): void {
-  if (typeof window !== 'undefined' && window.speechSynthesis) {
-    window.speechSynthesis.cancel();
-  }
   if (_currentAudio) {
     _currentAudio.pause();
     _currentAudio = null;
   }
 }
 
-// ─── Announce functions (use MP3 clips, fallback to browser TTS) ─────────────
+// ─── Announce functions (pre-generated MP3 clips) ────────────────────────────
 
 /**
  * Announce an exercise start with duration/reps info.
  * Uses pre-generated compound clips (e.g., "Push-Up. 30 seconds.").
- * Falls back to name-only clip, then browser TTS.
  */
 export function announceExercise(
   name: string,
@@ -318,16 +265,12 @@ export function announceExercise(
   exerciseId?: string,
   side?: 'left' | 'right',
 ): void {
-  if (exerciseId) {
-    // Resolve the best compound clip (name + duration/reps)
-    const clipSrc = resolveExerciseStartClip(exerciseId, durationSec ?? 0, mode === 'reps' ? reps : undefined);
-    if (side) {
-      playClipThen(`/audio/tts/phrase_the_${side}_side.mp3`, clipSrc);
-    } else {
-      playClip(clipSrc);
-    }
+  if (!exerciseId) return;
+  const clipSrc = resolveExerciseStartClip(exerciseId, durationSec ?? 0, mode === 'reps' ? reps : undefined);
+  if (side) {
+    playClipThen(`/audio/tts/phrase_the_${side}_side.mp3`, clipSrc);
   } else {
-    speak(buildExerciseAnnouncement(name, mode, reps, durationSec), 0.95, 1.0);
+    playClip(clipSrc);
   }
 }
 
@@ -375,5 +318,5 @@ export function announceProTip(exerciseId: string): void {
 }
 
 export function isSpeechSupported(): boolean {
-  return typeof window !== 'undefined' && ('Audio' in window || 'speechSynthesis' in window);
+  return typeof window !== 'undefined' && 'Audio' in window;
 }
