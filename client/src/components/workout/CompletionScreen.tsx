@@ -16,6 +16,7 @@ interface CompletionScreenProps {
 export function CompletionScreen({ totalSteps, caloriesBurned, onRestart, className }: CompletionScreenProps) {
   return (
     <div
+      role="alert"
       className={cn(
         'flex flex-col items-center justify-center text-center px-8 py-16',
         className,

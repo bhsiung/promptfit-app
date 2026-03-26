@@ -326,6 +326,7 @@ export default function Player() {
       {/* Countdown overlay — fades out when transitioning to playing */}
       {showCountdownOverlay && (
         <div
+          aria-live="assertive"
           className="flex flex-col items-center justify-center px-8"
           style={{
             position: 'absolute', inset: 0, zIndex: 90,
@@ -336,6 +337,7 @@ export default function Player() {
           }}
         >
           <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.22em' }}>Get Ready</p>
+          <span className="sr-only">{isCountdown ? `Starting in ${state.countdownRemaining} seconds` : ''}</span>
           <div className="relative flex items-center justify-center mb-6">
             <svg className="w-36 h-36 -rotate-90" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
@@ -401,6 +403,16 @@ export default function Player() {
         </div>
       </div>
 
+
+      {/* Visually hidden exercise transition announcements for screen readers */}
+      <div aria-live="polite" className="sr-only">
+        {currentStep && isPlaying && (
+          <span>{getExercise(currentStep.exercise_id)?.name ?? currentStep.exercise_id.replace(/_/g, ' ')}{side ? ` — ${side} side` : ''}, set {currentSet} of {totalSets}</span>
+        )}
+        {isResting && (
+          <span>Rest. {state.nextStepName ? `Next up: ${state.nextStepName}` : ''}</span>
+        )}
+      </div>
 
       {/* Main content: animation + info card, fills remaining viewport exactly */}
       <div className="flex-1 min-h-0 flex flex-col px-5 pt-3 pb-5">
