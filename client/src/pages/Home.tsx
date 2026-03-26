@@ -4,8 +4,9 @@
  */
 
 import { useEffect, lazy, Suspense } from 'react';
+import { LayoutGrid, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import Footer from '@/components/Footer';
-import SiteLogo from '@/components/SiteLogo';
+import SiteHeader from '@/components/SiteHeader';
 import { track } from '@/lib/analytics';
 import { EXERCISES } from '@/lib/exercises';
 
@@ -126,31 +127,7 @@ export default function Home() {
     }}>
       <style>{CSS}</style>
 
-      {/* Header */}
-      <header className="home-header">
-        <SiteLogo />
-        <nav style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
-          <a href="/library" className="home-header-nav-text" style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 400, fontSize: 13,
-            letterSpacing: '0.05em', color: '#7D6340', textDecoration: 'none',
-          }}>Library</a>
-          <a
-            href={GPT_URL}
-            target="_blank" rel="noopener noreferrer"
-            onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
-            style={{
-              background: '#2C2018', color: '#F9F5EE',
-              borderRadius: 8, padding: '8px 20px',
-              fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
-              letterSpacing: '0.07em', textDecoration: 'none',
-              display: 'inline-flex', alignItems: 'center',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            Open in ChatGPT ↗
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
       <div className="home-hero" style={{ scrollSnapAlign: 'start' }}>
@@ -189,24 +166,26 @@ export default function Home() {
               background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
               padding: '14px 32px', fontFamily: "'Outfit', sans-serif",
               fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
-              textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
               boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
             }}
           >
-            Start a Workout in ChatGPT →
+            <ExternalLink style={{ width: 14, height: 14 }} />
+            Start a Workout in ChatGPT
           </a>
           <a
-            href="/library"
+            href="/programs"
             className="home-browse-btn"
-            onClick={() => track('cta_library_click', { location: 'hero' })}
+            onClick={() => track('cta_programs_click', { location: 'hero' })}
             style={{
               background: 'transparent', color: '#7A5F3A',
               border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
               fontFamily: "'Outfit', sans-serif", fontSize: 14,
-              textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
             }}
           >
-            Browse {EXERCISES.length} Exercises
+            <LayoutGrid style={{ width: 14, height: 14 }} />
+            Browse Workout Programs
           </a>
         </div>
 
@@ -292,7 +271,7 @@ export default function Home() {
             background: '#FDFAF5', border: '1px solid #E8DECE', borderRadius: 16,
             padding: '32px 28px', textAlign: 'center',
           }}>
-            <p style={{ fontSize: 28, marginBottom: 12 }}>📋</p>
+            <LayoutGrid style={{ width: 28, height: 28, color: '#8B6F47', marginBottom: 12 }} />
             <h3 style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
               color: '#2C2018', marginBottom: 8,
@@ -305,19 +284,20 @@ export default function Home() {
               href="/programs"
               onClick={() => track('cta_programs_click', { location: 'bottom_cta' })}
               style={{
-                display: 'inline-block', padding: '12px 28px', borderRadius: 10,
+                display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '12px 28px', borderRadius: 10,
                 background: '#2C2018', color: '#FDFAF5',
                 fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
-            >Browse Programs →</a>
+            ><ArrowRight style={{ width: 14, height: 14 }} />Browse Programs</a>
           </div>
           {/* GPT CTA */}
           <div style={{
             background: '#FDFAF5', border: '1px solid #E8DECE', borderRadius: 16,
             padding: '32px 28px', textAlign: 'center',
           }}>
-            <p style={{ fontSize: 28, marginBottom: 12 }}>✨</p>
+            <Sparkles style={{ width: 28, height: 28, color: '#8B6F47', marginBottom: 12 }} />
             <h3 style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
               color: '#2C2018', marginBottom: 8,
@@ -340,13 +320,14 @@ export default function Home() {
               rel="noopener noreferrer"
               onClick={() => track('cta_open_chatgpt_click', { location: 'bottom_cta' })}
               style={{
-                display: 'inline-block', padding: '12px 28px', borderRadius: 10,
+                display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '12px 28px', borderRadius: 10,
                 background: 'transparent', color: '#2C2018',
                 border: '1.5px solid #2C2018',
                 fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
-            >Build in ChatGPT →</a>
+            ><ExternalLink style={{ width: 14, height: 14 }} />Build in ChatGPT</a>
           </div>
         </div>
       </div>

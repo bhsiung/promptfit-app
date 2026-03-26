@@ -4,13 +4,13 @@
  * Design: Morning Linen
  */
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { Play, Loader2, Clock, Dumbbell, Gauge } from 'lucide-react';
-import { PRESET_WORKOUTS, PROGRAM_CATEGORIES, type ProgramCategory, type PresetWorkout } from '@/lib/presetWorkouts';
+import { Play, Loader2, Clock, Dumbbell, Gauge, ExternalLink } from 'lucide-react';
+import { PRESET_WORKOUTS, PROGRAM_CATEGORIES, getProgramCardImage, type ProgramCategory, type PresetWorkout } from '@/lib/presetWorkouts';
 import { getExercise } from '@/lib/exercises';
 import Footer from '@/components/Footer';
-import SiteLogo from '@/components/SiteLogo';
+import SiteHeader from '@/components/SiteHeader';
 import { track } from '@/lib/analytics';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
@@ -57,6 +57,7 @@ const CSS = `
 function WorkoutCard({ workout }: { workout: PresetWorkout }) {
   const [, navigate] = useLocation();
   const [loading, setLoading] = useState(false);
+  const cardImage = getProgramCardImage(workout);
 
   const handleStart = useCallback(async () => {
     if (loading) return;
@@ -80,15 +81,29 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
   return (
     <div style={{
       background: '#FDFAF5', border: '1px solid #E8DECE', borderRadius: 16,
-      padding: '24px 24px 20px', display: 'flex', flexDirection: 'column', gap: 12,
+      overflow: 'hidden', display: 'flex', flexDirection: 'column',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 20 }}>{workout.emoji}</span>
-        <h3 style={{
-          fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 500,
-          color: '#2C2018', margin: 0, flex: 1,
-        }}>{workout.title}</h3>
+      {/* Hero image */}
+      <div style={{ aspectRatio: '16/9', overflow: 'hidden', position: 'relative' }}>
+        <img
+          src={cardImage.src1x}
+          srcSet={`${cardImage.src1x} 1x, ${cardImage.src2x} 2x`}
+          alt={workout.title}
+          width={456}
+          height={257}
+          loading="lazy"
+          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+        />
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(to bottom, transparent 40%, rgba(44,32,24,0.5) 100%)',
+        }} />
       </div>
+      <div style={{ padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+      <h3 style={{
+        fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 500,
+        color: '#2C2018', margin: 0,
+      }}>{workout.title}</h3>
       <p style={{
         fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7D6340',
         lineHeight: 1.6, margin: 0,
@@ -110,32 +125,56 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
       </div>
       <div style={{
         fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878',
-        lineHeight: 1.5,
+        lineHeight: 1.5, minHeight: 34,
+        display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
+        overflow: 'hidden',
       }}>
         {workout.steps.map(s => getExercise(s.exercise_id)?.name ?? s.exercise_id).join(' · ')}
       </div>
-      <button
-        onClick={handleStart}
-        disabled={loading}
-        style={{
-          marginTop: 4, background: '#2C2018', color: '#FDFAF5', border: 'none',
-          borderRadius: 10, padding: '10px 20px', cursor: loading ? 'default' : 'pointer',
-          fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 500,
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-          opacity: loading ? 0.7 : 1, transition: 'opacity .2s',
-        }}
-      >
-        {loading
-          ? <Loader2 style={{ width: 14, height: 14 }} className="animate-spin" />
-          : <Play style={{ width: 14, height: 14, fill: '#FDFAF5' }} />}
-        {loading ? 'Loading…' : 'Start Workout'}
-      </button>
+      <div style={{ marginTop: 'auto', paddingTop: 4 }}>
+        <button
+          onClick={handleStart}
+          disabled={loading}
+          style={{
+            width: '100%', background: '#2C2018', color: '#FDFAF5', border: 'none',
+            borderRadius: 10, padding: '10px 20px', cursor: loading ? 'default' : 'pointer',
+            fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 500,
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+            opacity: loading ? 0.7 : 1, transition: 'opacity .2s',
+          }}
+        >
+          {loading
+            ? <Loader2 style={{ width: 14, height: 14 }} className="animate-spin" />
+            : <Play style={{ width: 14, height: 14, fill: '#FDFAF5' }} />}
+          {loading ? 'Loading…' : 'Start Workout'}
+        </button>
+      </div>
+      </div>
     </div>
   );
 }
 
+const VALID_CATEGORIES = new Set<string>(['all', 'quick', 'core', 'lower', 'upper', 'cardio', 'mobility']);
+
+function getCategoryFromHash(): ProgramCategory | 'all' {
+  if (typeof window === 'undefined') return 'all';
+  const hash = window.location.hash.slice(1);
+  return VALID_CATEGORIES.has(hash) ? (hash as ProgramCategory | 'all') : 'all';
+}
+
 export default function Programs() {
-  const [activeCategory, setActiveCategory] = useState<ProgramCategory | 'all'>('all');
+  const [activeCategory, setActiveCategory] = useState<ProgramCategory | 'all'>(getCategoryFromHash);
+
+  useEffect(() => {
+    const onHashChange = () => setActiveCategory(getCategoryFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleCategoryChange = useCallback((cat: ProgramCategory | 'all') => {
+    setActiveCategory(cat);
+    window.history.replaceState(null, '', cat === 'all' ? '/programs' : `/programs#${cat}`);
+  }, []);
 
   const filtered = activeCategory === 'all'
     ? PRESET_WORKOUTS
@@ -145,14 +184,7 @@ export default function Programs() {
     <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
       <style>{CSS}</style>
 
-      <header className="programs-header" style={{
-        background: 'rgba(249,245,238,0.94)', backdropFilter: 'blur(14px)',
-        borderBottom: '1px solid #DDD0BA',
-        position: 'sticky', top: 0, zIndex: 100,
-        display: 'flex', alignItems: 'center',
-      }}>
-        <SiteLogo />
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
       <div className="programs-hero">
@@ -175,7 +207,7 @@ export default function Programs() {
       <div className="programs-body">
         <div className="programs-cat-nav">
           <button
-            onClick={() => setActiveCategory('all')}
+            onClick={() => handleCategoryChange('all')}
             style={{
               background: activeCategory === 'all' ? '#2C2018' : '#F3EDE3',
               color: activeCategory === 'all' ? '#FDFAF5' : '#7D6340',
@@ -188,7 +220,7 @@ export default function Programs() {
           {PROGRAM_CATEGORIES.map(cat => (
             <button
               key={cat.key}
-              onClick={() => { track('programs_filter', { category: cat.key }); setActiveCategory(cat.key); }}
+              onClick={() => { track('programs_filter', { category: cat.key }); handleCategoryChange(cat.key); }}
               style={{
                 background: activeCategory === cat.key ? '#2C2018' : '#F3EDE3',
                 color: activeCategory === cat.key ? '#FDFAF5' : '#7D6340',
@@ -248,12 +280,13 @@ export default function Programs() {
             rel="noopener noreferrer"
             onClick={() => track('programs_gpt_cta_click')}
             style={{
-              display: 'inline-block', padding: '14px 32px', borderRadius: 12,
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              padding: '14px 32px', borderRadius: 12,
               background: '#2C2018', color: '#FDFAF5',
               fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
               textDecoration: 'none', transition: 'all .15s',
             }}
-          >Build in ChatGPT →</a>
+          ><ExternalLink style={{ width: 14, height: 14 }} />Build in ChatGPT</a>
         </div>
       </div>
 
