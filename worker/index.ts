@@ -57,6 +57,7 @@ app.post("/api/get-plan-id", async (c) => {
     // Schema validation
     const result = validateWorkoutPlan(body);
     if (!result.valid) {
+      console.error(`[${requestId}] validation_failed:`, JSON.stringify({ errors: result.errors, body }));
       return c.json({ error: "Validation failed", details: result.errors }, 422);
     }
 
