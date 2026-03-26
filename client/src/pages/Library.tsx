@@ -194,11 +194,17 @@ export default function Library() {
 
       {/* Hero — full overlay */}
       <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', maxHeight: 440, overflow: 'hidden' }}>
-        <img
-          src="/library-hero-tall.jpg"
-          alt="Exercise Library"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }}
-        />
+        <picture>
+          <source type="image/webp" srcSet="/library-hero-tall.webp" />
+          <img
+            src="/library-hero-tall.jpg"
+            alt="Exercise Library"
+            width={1376}
+            height={768}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }}
+            fetchPriority="high"
+          />
+        </picture>
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to bottom, rgba(44,32,24,0.15) 0%, rgba(44,32,24,0.78) 100%)',

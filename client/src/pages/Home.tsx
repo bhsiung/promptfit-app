@@ -217,6 +217,8 @@ export default function Home() {
             <img
               src="/hero-opt19.jpg"
               alt="Morning workout with matcha and dumbbells on linen"
+              width={2048}
+              height={2048}
               style={{ objectPosition: 'center 33%' }}
               fetchPriority="high"
             />
