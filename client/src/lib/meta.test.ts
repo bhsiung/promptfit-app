@@ -16,9 +16,10 @@ describe('getMetaForRoute', () => {
     // Home has Organization + FAQPage JSON-LD
     expect(Array.isArray(meta!.jsonLd)).toBe(true);
     const jsonLdArr = meta!.jsonLd as object[];
-    expect(jsonLdArr).toHaveLength(2);
+    expect(jsonLdArr).toHaveLength(3);
     expect(jsonLdArr[0]).toHaveProperty('@type', 'Organization');
     expect(jsonLdArr[1]).toHaveProperty('@type', 'FAQPage');
+    expect(jsonLdArr[2]).toHaveProperty('@type', 'WebApplication');
   });
 
   it('returns meta for library page', () => {

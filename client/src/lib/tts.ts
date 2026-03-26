@@ -58,6 +58,71 @@ export function shouldPlayRestCountdown(restDurationSec: number, clipDurationSec
   return restDurationSec >= needed;
 }
 
+// ─── Encouraging cue scheduler (pure, testable) ─────────────────────────────
+
+/** Estimated announcement durations (seconds) */
+const ANNOUNCE_DURATION_BILATERAL = 2.5; // single clip: "Push-Up. 30 seconds."
+const ANNOUNCE_DURATION_UNILATERAL = 5;  // two clips: "The left side." + "Bulgarian Split Squat. 15 seconds."
+const MIN_CUE_GAP = 3; // minimum seconds between any two audio cues
+
+export interface EncouragingCueSchedule {
+  proTipAt: number | null;   // elapsed second to fire pro tip
+  halfwayAt: number | null;  // elapsed second to fire halfway encouragement
+  finishAt: number | null;   // timeRemaining value to fire finish encouragement
+  skipProTip: boolean;
+  skipHalfway: boolean;
+  skipFinish: boolean;
+}
+
+/**
+ * Determine which encouraging cues to play and when, given exercise duration
+ * and whether it's unilateral (longer announcement).
+ *
+ * Guarantees no cue overlaps with the announcement or with other cues.
+ */
+export function scheduleEncouragingCues(
+  totalDurationSec: number,
+  isUnilateral: boolean,
+): EncouragingCueSchedule {
+  const announceDur = isUnilateral ? ANNOUNCE_DURATION_UNILATERAL : ANNOUNCE_DURATION_BILATERAL;
+
+  // Skip everything for short exercises
+  if (totalDurationSec <= 10) {
+    return { proTipAt: null, halfwayAt: null, finishAt: null, skipProTip: true, skipHalfway: true, skipFinish: true };
+  }
+
+  const midpoint = Math.floor(totalDurationSec / 2);
+
+  // Pro tip: fires at announceDur + 1s (rounded up to next integer)
+  const proTipElapsed = Math.ceil(announceDur) + 1;
+
+  // Finish: at timeRemaining = 5 → elapsed = totalDuration - 5
+  const finishElapsed = totalDurationSec - 5;
+
+  // Available window for cues: from proTipElapsed to finishElapsed
+  // Need: proTip → MIN_CUE_GAP → halfway → MIN_CUE_GAP → finish → 2s → countdown(3,2,1)
+
+  // Pro tip: skip if not enough time after announcement
+  const skipProTip = proTipElapsed + MIN_CUE_GAP > midpoint;
+
+  // Halfway: skip if it would overlap with pro tip or finish
+  const skipHalfway =
+    midpoint <= proTipElapsed + (skipProTip ? 0 : MIN_CUE_GAP) ||
+    midpoint >= finishElapsed - MIN_CUE_GAP + 1;
+
+  // Finish: skip if total duration too short for finish + countdown gap
+  const skipFinish = totalDurationSec < 12;
+
+  return {
+    proTipAt: skipProTip ? null : proTipElapsed,
+    halfwayAt: skipHalfway ? null : midpoint,
+    finishAt: skipFinish ? null : 5,
+    skipProTip,
+    skipHalfway,
+    skipFinish,
+  };
+}
+
 // ─── Duration manifest ──────────────────────────────────────────────────────
 
 let _manifest: Record<string, number> | null = null;
@@ -257,7 +322,7 @@ export function announceExercise(
     // Resolve the best compound clip (name + duration/reps)
     const clipSrc = resolveExerciseStartClip(exerciseId, durationSec ?? 0, mode === 'reps' ? reps : undefined);
     if (side) {
-      playClipThen(clipSrc, `/audio/tts/phrase_${side}.mp3`);
+      playClipThen(`/audio/tts/phrase_the_${side}_side.mp3`, clipSrc);
     } else {
       playClip(clipSrc);
     }

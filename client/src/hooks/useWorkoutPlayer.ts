@@ -24,7 +24,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, announceEncouragingComplete, announceEncouragingRest, announceEncouragingPhrase, cancelSpeech, getClipDuration, shouldPlayRestCountdown, loadManifest } from '@/lib/tts';
+import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, announceEncouragingComplete, announceEncouragingRest, announceEncouragingPhrase, cancelSpeech, getClipDuration, shouldPlayRestCountdown, loadManifest, scheduleEncouragingCues } from '@/lib/tts';
 import type { WorkoutPlan, WorkoutStep } from '@/lib/workoutSchema';
 import { getExercise } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
@@ -84,7 +84,7 @@ export function expandUnilateralSteps(plan: WorkoutPlan): InternalStep[] {
         reps: halfRepsLeft,
         rest_after_sec: step.set_rest_sec, // switching rest L→R
         _side: 'left',
-        _displayName: `${baseName} - Left`,
+        _displayName: `${baseName}, the left side`,
       });
       result.push({
         ...step,
@@ -94,7 +94,7 @@ export function expandUnilateralSteps(plan: WorkoutPlan): InternalStep[] {
         reps: halfRepsRight,
         rest_after_sec: step.rest_after_sec, // between-pair rest (and after-exercise for last pair)
         _side: 'right',
-        _displayName: `${baseName} - Right`,
+        _displayName: `${baseName}, the right side`,
       });
     }
   }
@@ -319,32 +319,33 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
         const elapsed = totalDuration - newTime;
 
         if (mode === 'encouraging' && prev.currentStep) {
-          // Pro tip at +3s after exercise start
+          // Schedule cues based on actual announcement duration (unilateral = longer)
+          const cues = scheduleEncouragingCues(totalDuration, !!prev.side);
+
+          // Pro tip — after announcement finishes
           if (
-            elapsed === 3 &&
-            !announcedRef.current.has('tip') &&
-            totalDuration > 10
+            !cues.skipProTip &&
+            elapsed === cues.proTipAt &&
+            !announcedRef.current.has('tip')
           ) {
             announcedRef.current.add('tip');
             announceProTip(prev.currentStep.exercise_id);
           }
 
-          // Random encouragement at 50% mark
-          const midpoint = Math.floor(totalDuration / 2);
+          // Halfway encouragement
           if (
-            totalDuration > 10 &&
-            elapsed === midpoint &&
-            midpoint > 3 && // don't overlap with pro tip
+            !cues.skipHalfway &&
+            elapsed === cues.halfwayAt &&
             !announcedRef.current.has('halfway')
           ) {
             announcedRef.current.add('halfway');
             announceEncouragingPhrase(getHalfwayClip());
           }
 
-          // Random encouragement at last 5s (but before countdown starts at 3s)
+          // Finish encouragement (last 5s, before countdown)
           if (
-            newTime === 5 &&
-            totalDuration > 10 &&
+            !cues.skipFinish &&
+            newTime === cues.finishAt &&
             !announcedRef.current.has('finish')
           ) {
             announcedRef.current.add('finish');

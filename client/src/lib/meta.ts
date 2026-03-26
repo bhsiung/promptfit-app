@@ -4,7 +4,7 @@
  * Pure functions, no React. Importable by both entry-server and worker.
  */
 
-import { EXERCISE_MAP } from './exercises';
+import { EXERCISE_MAP, EXERCISES } from './exercises';
 import { getExerciseHeroImage } from './heroImages';
 import { FAQS } from './faqData';
 
@@ -70,23 +70,47 @@ function homeMeta(origin: string): PageMeta {
     description: SITE_DESCRIPTION,
   };
 
+  const webAppJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PromptFit',
+    url: origin,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
+
   return {
     title: `${SITE_NAME} — AI-Powered Workout Player`,
     description: SITE_DESCRIPTION,
     canonical: `${origin}/`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
-    jsonLd: [orgJsonLd, faqJsonLd],
+    jsonLd: [orgJsonLd, faqJsonLd, webAppJsonLd],
   };
 }
 
 function libraryMeta(origin: string): PageMeta {
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Exercise Library',
+    numberOfItems: EXERCISES.length,
+    itemListElement: EXERCISES.map((e, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: e.name,
+      url: `${origin}/exercise/${e.exercise_id}`,
+    })),
+  };
+
   return {
     title: `Exercise Library — ${SITE_NAME}`,
     description: `Browse ${EXERCISE_MAP.size} exercises with animated demos, muscle targets, and equipment info. Filter by push, pull, lower, core, or conditioning.`,
     canonical: `${origin}/library`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
+    jsonLd: itemListJsonLd,
   };
 }
 
@@ -97,25 +121,28 @@ function exerciseMeta(exerciseId: string, origin: string): PageMeta | null {
   const heroImage = getExerciseHeroImage(exerciseId);
   const ogImage = heroImage.startsWith('/') ? `${origin}${heroImage}` : heroImage;
 
+  const steps = [
+    { '@type': 'HowToStep', position: 1, text: exercise.description },
+    ...exercise.pro_tips.map((tip, i) => ({
+      '@type': 'HowToStep', position: i + 2, text: tip,
+    })),
+  ];
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: exercise.name,
     description: exercise.description,
     image: ogImage,
-    step: exercise.pro_tips.map((tip, i) => ({
-      '@type': 'HowToStep',
-      position: i + 1,
-      text: tip,
-    })),
+    step: steps,
     tool: exercise.equipment.map(eq => ({ '@type': 'HowToTool', name: eq })),
   };
 
+  const richDesc = `Learn the ${exercise.name} — targets ${exercise.primary_muscles.join(', ')}. ${exercise.description} Equipment: ${exercise.equipment.join(', ')}.`;
+
   return {
     title: `${exercise.name} — ${SITE_NAME} Exercise Guide`,
-    description: exercise.description.length > 160
-      ? exercise.description.slice(0, 157) + '...'
-      : exercise.description,
+    description: richDesc.length > 160 ? richDesc.slice(0, 157) + '...' : richDesc,
     canonical: `${origin}/exercise/${exerciseId}`,
     ogImage,
     ogType: 'article',

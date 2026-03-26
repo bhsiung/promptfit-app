@@ -16,6 +16,7 @@ import {
   resolveProTipClip,
   resolveRestCountdownClip,
   shouldPlayRestCountdown,
+  scheduleEncouragingCues,
   COMMON_DURATIONS,
   COMMON_REPS,
 } from './tts';
@@ -167,6 +168,65 @@ describe('resolveRestCountdownClip', () => {
 describe('resolveProTipClip', () => {
   it('returns pro tip clip path', () => {
     expect(resolveProTipClip('push_up')).toBe('/audio/tts/push_up_tip.mp3');
+  });
+});
+
+// ─── scheduleEncouragingCues ──────────────────────────────────────────────────
+
+describe('scheduleEncouragingCues', () => {
+  it('schedules pro tip, halfway, and finish for a long bilateral exercise', () => {
+    // 30s bilateral → announce ~2.5s, plenty of room
+    const cues = scheduleEncouragingCues(30, false);
+    expect(cues.proTipAt).toBeGreaterThanOrEqual(4); // after announcement
+    expect(cues.halfwayAt).toBe(15);
+    expect(cues.finishAt).toBe(5); // timeRemaining=5
+    expect(cues.skipProTip).toBe(false);
+    expect(cues.skipHalfway).toBe(false);
+    expect(cues.skipFinish).toBe(false);
+  });
+
+  it('skips all cues for very short exercises (≤10s)', () => {
+    const cues = scheduleEncouragingCues(10, false);
+    expect(cues.skipProTip).toBe(true);
+    expect(cues.skipHalfway).toBe(true);
+    expect(cues.skipFinish).toBe(true);
+  });
+
+  it('skips pro tip for 15s unilateral (announcement takes ~5s)', () => {
+    // 15s unilateral: announce ~5s, pro tip would fire during announcement
+    const cues = scheduleEncouragingCues(15, true);
+    expect(cues.skipProTip).toBe(true);
+  });
+
+  it('skips halfway if it overlaps with pro tip window', () => {
+    // 12s bilateral: announce ~2.5s, proTip ~4s, halfway=6s — too close to proTip
+    const cues = scheduleEncouragingCues(12, false);
+    // Either proTip or halfway should be skipped to prevent overlap
+    if (!cues.skipProTip && !cues.skipHalfway) {
+      expect(cues.halfwayAt! - cues.proTipAt!).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('allows pro tip for long unilateral exercises', () => {
+    // 30s unilateral: announce ~5s, still 25s of exercise time left
+    const cues = scheduleEncouragingCues(30, true);
+    expect(cues.skipProTip).toBe(false);
+    expect(cues.proTipAt!).toBeGreaterThanOrEqual(6); // after 5s announcement
+  });
+
+  it('skips finish encouragement when it would overlap with countdown', () => {
+    // finish fires at timeRemaining=5, countdown at 3,2,1
+    // For a 15s bilateral: announce ~2.5s, finish at remaining=5 (elapsed=10)
+    // Should still have room
+    const cues = scheduleEncouragingCues(15, false);
+    // finish should be ok here since there's 2s gap before countdown
+    expect(cues.skipFinish).toBe(false);
+  });
+
+  it('uses longer announcement estimate for unilateral', () => {
+    const bilateral = scheduleEncouragingCues(30, false);
+    const unilateral = scheduleEncouragingCues(30, true);
+    expect(unilateral.proTipAt!).toBeGreaterThan(bilateral.proTipAt!);
   });
 });
 

@@ -53,6 +53,8 @@ const STATIC_PHRASES: Array<{ id: string; text: string }> = [
   { id: 'phrase_next_up',     text: 'Next up:' },
   { id: 'phrase_left',        text: 'Left.' },
   { id: 'phrase_right',       text: 'Right.' },
+  { id: 'phrase_the_left_side',  text: 'The left side.' },
+  { id: 'phrase_the_right_side', text: 'The right side.' },
   { id: 'phrase_complete',    text: 'Congratulations! Workout complete. Great job!' },
 
   // ─── Encouraging mode phrases ────────────────────────────────────────────────

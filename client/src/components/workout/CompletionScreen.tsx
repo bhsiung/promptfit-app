@@ -62,9 +62,9 @@ export function CompletionScreen({ totalSteps, caloriesBurned, onRestart, classN
           onClick={onRestart}
           className={cn(
             'w-full px-8 py-3 rounded-full flex items-center justify-center gap-2',
-            'bg-[#007AFF] text-white font-semibold text-base',
-            'shadow-[0_4px_16px_rgba(0,122,255,0.3)]',
-            'transition-all duration-150 hover:bg-[#0066DD] hover:scale-105 active:scale-95',
+            'bg-[#2C2018] text-white font-semibold text-base',
+            'shadow-[0_4px_16px_rgba(44,32,24,0.25)]',
+            'transition-all duration-150 hover:bg-[#3D2F22] hover:scale-105 active:scale-95',
           )}
         >
           <RotateCcw className="w-3.5 h-3.5" />

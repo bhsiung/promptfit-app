@@ -61,11 +61,7 @@ const CSS = `
       padding: 12px 20px;
     }
     .site-header-nav {
-      gap: 16px;
-    }
-    .site-header-cta {
-      padding: 7px 14px;
-      font-size: 11px;
+      display: none;
     }
   }
 `;

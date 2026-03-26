@@ -302,9 +302,16 @@ app.get("*", async (c) => {
 
         const preloadHtml = preloadLinks.join('\n');
 
+        // Inject hero image preload for exercise detail pages (LCP optimisation)
+        let heroPreloadHtml = '';
+        if (meta.ogImage && url.pathname.startsWith('/exercise/')) {
+          const heroPath = meta.ogImage.replace(origin, '');
+          heroPreloadHtml = `<link rel="preload" as="image" href="${heroPath}">`;
+        }
+
         // Write head with injected meta + preload hints
         await writer.write(
-          encoder.encode(beforeHead + metaHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
+          encoder.encode(beforeHead + metaHtml + "\n" + heroPreloadHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
         );
 
         // Write React body (preload links removed)

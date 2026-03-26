@@ -3,7 +3,10 @@
  * Design: Morning Linen
  */
 
+import { useLocation } from 'wouter';
+
 export default function Footer() {
+  const [location] = useLocation();
   const year = new Date().getFullYear();
 
   return (
@@ -24,6 +27,7 @@ export default function Footer() {
             <a
               key={href}
               href={href}
+              aria-current={location === href ? 'page' : undefined}
               style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 12,
                 color: '#7D6340', textDecoration: 'none',

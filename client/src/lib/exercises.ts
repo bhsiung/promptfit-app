@@ -748,6 +748,7 @@ export const EXERCISES: ExerciseInfo[] = [
     equipment: ['Bodyweight'], pro_tips: ['Control the plank landing; don\'t let hips sag.'],
     hasAnimation: false,
   },
+
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseInfo>(
