@@ -1,0 +1,14 @@
+{
+  "name": "promptfit-plugins",
+  "owner": {
+    "name": "Bear Hsiung"
+  },
+  "plugins": [
+    {
+      "name": "promptfit",
+      "source": "./",
+      "description": "Generate personalized workouts and get a playable link — powered by PromptFit",
+      "version": "1.0.0"
+    }
+  ]
+}

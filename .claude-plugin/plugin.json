@@ -1,0 +1,9 @@
+{
+  "name": "promptfit",
+  "version": "1.0.0",
+  "description": "Generate personalized workouts and get a playable link — powered by PromptFit",
+  "homepage": "https://promptfit.coach",
+  "author": {
+    "name": "Bear Hsiung"
+  }
+}
