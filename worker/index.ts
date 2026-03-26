@@ -45,8 +45,9 @@ app.use("/api/*", cors());
 // ── POST /api/get-plan-id ────────────────────────────────────────────────────
 app.post("/api/get-plan-id", async (c) => {
   const requestId = crypto.randomUUID();
+  let body: unknown;
   try {
-    const body = await c.req.json();
+    body = await c.req.json();
 
     // Payload size check (64KB)
     const payload = JSON.stringify(body);
@@ -84,7 +85,7 @@ app.post("/api/get-plan-id", async (c) => {
       "Access-Control-Expose-Headers": "X-Plan-Id",
     });
   } catch (err) {
-    console.error(`[${requestId}] plan_create_error:`, err);
+    console.error(`[${requestId}] plan_create_error:`, err, JSON.stringify({ body: body ?? "json_parse_failed" }));
     return c.json({ error: "Internal server error" }, 500);
   }
 });
