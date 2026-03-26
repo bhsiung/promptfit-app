@@ -3,6 +3,7 @@
  * Design: Morning Linen — frosted glass, logo + nav
  */
 
+import { LayoutGrid, BookOpen, ExternalLink } from 'lucide-react';
 import SiteLogo from './SiteLogo';
 import { track } from '@/lib/analytics';
 
@@ -33,6 +34,9 @@ const CSS = `
     letter-spacing: 0.05em;
     color: #7D6340;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
   .site-header-link:hover {
     color: #2C2018;
@@ -49,6 +53,7 @@ const CSS = `
     text-decoration: none;
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     white-space: nowrap;
   }
   @media (max-width: 680px) {
@@ -72,15 +77,15 @@ export default function SiteHeader() {
       <header className="site-header">
         <SiteLogo />
         <nav className="site-header-nav">
-          <a href="/programs" className="site-header-link">Programs</a>
-          <a href="/library" className="site-header-link">Library</a>
+          <a href="/programs" className="site-header-link"><LayoutGrid style={{ width: 14, height: 14 }} />Programs</a>
+          <a href="/library" className="site-header-link"><BookOpen style={{ width: 14, height: 14 }} />Library</a>
           <a
             href={GPT_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
             className="site-header-cta"
-          >Open in ChatGPT ↗</a>
+          ><ExternalLink style={{ width: 12, height: 12 }} />Open in ChatGPT</a>
         </nav>
       </header>
     </>

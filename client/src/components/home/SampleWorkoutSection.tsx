@@ -5,7 +5,7 @@
 
 import { useState, useCallback } from 'react';
 import { useLocation } from 'wouter';
-import { CheckCircle2, Loader2, Play, Dumbbell, Clock, Gauge } from 'lucide-react';
+import { CheckCircle2, Loader2, Play, Dumbbell, Clock, Gauge, ArrowRight } from 'lucide-react';
 import { PRESET_WORKOUTS, getProgramCardImage, type PresetWorkout } from '@/lib/presetWorkouts';
 
 // Show only the original 3 presets on homepage
@@ -179,7 +179,7 @@ export default function SampleWorkoutSection() {
               color: '#8B6F47', textDecoration: 'none',
               transition: 'color .2s',
             }}
-          >See all programs →</a>
+          ><ArrowRight style={{ width: 14, height: 14 }} />See all programs</a>
         </div>
 
         <div className="sample-grid">

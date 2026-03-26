@@ -6,7 +6,7 @@
 
 import { useState, useCallback, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { Play, Loader2, Clock, Dumbbell, Gauge } from 'lucide-react';
+import { Play, Loader2, Clock, Dumbbell, Gauge, ExternalLink } from 'lucide-react';
 import { PRESET_WORKOUTS, PROGRAM_CATEGORIES, getProgramCardImage, type ProgramCategory, type PresetWorkout } from '@/lib/presetWorkouts';
 import { getExercise } from '@/lib/exercises';
 import Footer from '@/components/Footer';
@@ -280,12 +280,13 @@ export default function Programs() {
             rel="noopener noreferrer"
             onClick={() => track('programs_gpt_cta_click')}
             style={{
-              display: 'inline-block', padding: '14px 32px', borderRadius: 12,
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              padding: '14px 32px', borderRadius: 12,
               background: '#2C2018', color: '#FDFAF5',
               fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
               textDecoration: 'none', transition: 'all .15s',
             }}
-          >Build in ChatGPT →</a>
+          ><ExternalLink style={{ width: 14, height: 14 }} />Build in ChatGPT</a>
         </div>
       </div>
 

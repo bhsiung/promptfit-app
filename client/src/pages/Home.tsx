@@ -4,7 +4,7 @@
  */
 
 import { useEffect, lazy, Suspense } from 'react';
-import { LayoutGrid, Sparkles } from 'lucide-react';
+import { LayoutGrid, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
 import { track } from '@/lib/analytics';
@@ -166,11 +166,12 @@ export default function Home() {
               background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
               padding: '14px 32px', fontFamily: "'Outfit', sans-serif",
               fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
-              textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
               boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
             }}
           >
-            Start a Workout in ChatGPT →
+            <ExternalLink style={{ width: 14, height: 14 }} />
+            Start a Workout in ChatGPT
           </a>
           <a
             href="/programs"
@@ -180,9 +181,10 @@ export default function Home() {
               background: 'transparent', color: '#7A5F3A',
               border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
               fontFamily: "'Outfit', sans-serif", fontSize: 14,
-              textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
             }}
           >
+            <LayoutGrid style={{ width: 14, height: 14 }} />
             Browse Workout Programs
           </a>
         </div>
@@ -282,12 +284,13 @@ export default function Home() {
               href="/programs"
               onClick={() => track('cta_programs_click', { location: 'bottom_cta' })}
               style={{
-                display: 'inline-block', padding: '12px 28px', borderRadius: 10,
+                display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '12px 28px', borderRadius: 10,
                 background: '#2C2018', color: '#FDFAF5',
                 fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
-            >Browse Programs →</a>
+            ><ArrowRight style={{ width: 14, height: 14 }} />Browse Programs</a>
           </div>
           {/* GPT CTA */}
           <div style={{
@@ -317,13 +320,14 @@ export default function Home() {
               rel="noopener noreferrer"
               onClick={() => track('cta_open_chatgpt_click', { location: 'bottom_cta' })}
               style={{
-                display: 'inline-block', padding: '12px 28px', borderRadius: 10,
+                display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '12px 28px', borderRadius: 10,
                 background: 'transparent', color: '#2C2018',
                 border: '1.5px solid #2C2018',
                 fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
-            >Build in ChatGPT →</a>
+            ><ExternalLink style={{ width: 14, height: 14 }} />Build in ChatGPT</a>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@
  * Design: Luminous Minimal — celebratory but clean Apple style
  */
 
-import { Trophy, Flame } from 'lucide-react';
+import { Trophy, Flame, RotateCcw, LayoutGrid, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/analytics';
 
@@ -61,24 +61,26 @@ export function CompletionScreen({ totalSteps, caloriesBurned, onRestart, classN
         <button
           onClick={onRestart}
           className={cn(
-            'w-full px-8 py-3 rounded-full',
+            'w-full px-8 py-3 rounded-full flex items-center justify-center gap-2',
             'bg-[#007AFF] text-white font-semibold text-base',
             'shadow-[0_4px_16px_rgba(0,122,255,0.3)]',
             'transition-all duration-150 hover:bg-[#0066DD] hover:scale-105 active:scale-95',
           )}
         >
+          <RotateCcw className="w-3.5 h-3.5" />
           Restart Workout
         </button>
         <a
           href="/programs"
           onClick={() => track('completion_browse_programs_click')}
           className={cn(
-            'w-full px-8 py-3 rounded-full text-center',
+            'w-full px-8 py-3 rounded-full flex items-center justify-center gap-2',
             'bg-[#F3EDE3] text-[#2C2018] font-semibold text-base',
             'border border-[#DDD0BA]',
             'transition-all duration-150 hover:bg-[#EDE4D4] hover:scale-105 active:scale-95',
           )}
         >
+          <LayoutGrid className="w-3.5 h-3.5" />
           Browse More Workouts
         </a>
       </div>
@@ -102,12 +104,13 @@ export function CompletionScreen({ totalSteps, caloriesBurned, onRestart, classN
           rel="noopener noreferrer"
           onClick={() => track('completion_gpt_upsell_click')}
           className={cn(
-            'inline-block px-6 py-2.5 rounded-full',
+            'inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full',
             'bg-[#2C2018] text-[#FDFAF5] font-medium text-sm',
             'transition-all duration-150 hover:bg-[#3D2E22] hover:scale-105 active:scale-95',
           )}
         >
-          Build in ChatGPT →
+          <ExternalLink className="w-3.5 h-3.5" />
+          Build in ChatGPT
         </a>
       </div>
     </div>
