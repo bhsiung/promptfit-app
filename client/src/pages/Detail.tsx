@@ -6,9 +6,9 @@
  */
 
 import { useEffect, useLayoutEffect, useState, useCallback } from 'react';
+import { useParams, useLocation } from 'wouter';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
-import { useParams, useLocation } from 'wouter';
 import { Loader2, Play } from 'lucide-react';
 import { EXERCISE_MAP } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
