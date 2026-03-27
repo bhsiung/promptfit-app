@@ -129,7 +129,21 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
         display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
         overflow: 'hidden',
       }}>
-        {workout.steps.map(s => getExercise(s.exercise_id)?.name ?? s.exercise_id).join(' · ')}
+        {workout.steps.map((s, i) => {
+          const ex = getExercise(s.exercise_id);
+          const name = ex?.name ?? s.exercise_id;
+          return (
+            <span key={s.exercise_id + i}>
+              {i > 0 && ' · '}
+              <a
+                href={`/exercise/${s.exercise_id}`}
+                style={{ color: '#8B6F47', textDecoration: 'none' }}
+                onMouseEnter={e => (e.currentTarget.style.textDecoration = 'underline')}
+                onMouseLeave={e => (e.currentTarget.style.textDecoration = 'none')}
+              >{name}</a>
+            </span>
+          );
+        })}
       </div>
       <div style={{ marginTop: 'auto', paddingTop: 4 }}>
         <button

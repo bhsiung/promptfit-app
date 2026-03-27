@@ -122,15 +122,13 @@ export default function Home() {
   return (
     <main id="main" style={{
       background: '#F9F5EE', minHeight: '100vh',
-      scrollSnapType: 'y proximity', overflowY: 'auto', height: '100vh',
-      scrollPaddingTop: 65,
     }}>
       <style>{CSS}</style>
 
       <SiteHeader />
 
       {/* Hero */}
-      <div className="home-hero" style={{ scrollSnapAlign: 'start' }}>
+      <div className="home-hero">
         {/* Left — text */}
         <div className="home-hero-text">
           <p style={{
@@ -220,12 +218,12 @@ export default function Home() {
       {/* Below-fold sections — lazy loaded for faster FCP/LCP */}
       <Suspense fallback={null}>
         {/* Sample Workout — first thing after hero for zero-friction start */}
-        <div style={{ scrollSnapAlign: 'start' }}><SampleWorkoutSection /></div>
+        <div><SampleWorkoutSection /></div>
 
-        <div style={{ scrollSnapAlign: 'start' }}><ValuePillars /></div>
+        <div><ValuePillars /></div>
 
         {/* How It Works */}
-        <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA', scrollSnapAlign: 'start' }}>
+        <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA', }}>
           <div style={{ textAlign: 'center', marginBottom: 72 }}>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>How it works</p>
             <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20 }}>
@@ -239,17 +237,17 @@ export default function Home() {
         </div>
 
         {/* Who It's For */}
-        <div style={{ scrollSnapAlign: 'start' }}><WhoItsForSection /></div>
+        <div><WhoItsForSection /></div>
 
         {/* Trust Signals */}
-        <div style={{ scrollSnapAlign: 'start' }}><TrustSignals /></div>
+        <div><TrustSignals /></div>
 
         {/* FAQ */}
-        <div style={{ scrollSnapAlign: 'start' }}><FAQSection /></div>
+        <div><FAQSection /></div>
       </Suspense>
 
       {/* Ready for more? — Programs + GPT dual CTA */}
-      <div className="home-ready-cta" style={{ padding: '96px 64px', background: '#F9F5EE', borderTop: '1px solid #DDD0BA', scrollSnapAlign: 'start' }}>
+      <div className="home-ready-cta" style={{ padding: '96px 64px', background: '#F9F5EE', borderTop: '1px solid #DDD0BA', }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
