@@ -157,8 +157,10 @@ const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
   scapular_pull_up:         bilateralPair('scapular_pull_up'),
   face_pull:                bilateralPair('face_pull'),
   push_up:                  bilateralPair('push_up'),
-  battle_rope_wave:         bilateralPair('battle_rope_wave'),
-  russian_twist:            bilateralPair('russian_twist'),
+  band_lateral_walk:        bilateralPair('band_lateral_walk'),
+  super_slow_jog:           bilateralPair('super_slow_jog'),
+  jumping_jack:             bilateralPair('jumping_jack'),
+  half_burpee:              bilateralPair('half_burpee'),
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
@@ -324,6 +326,34 @@ const EXTRA_FRAMES: Record<string, {
       localSet('clean_and_press', 'bilateral', 3),
       localSet('clean_and_press', 'bilateral', 4),
       localSet('clean_and_press', 'bilateral', 5),
+    ],
+  },
+  band_lateral_walk: {
+    neutral: [
+      localSet('band_lateral_walk', 'bilateral', 3),
+      localSet('band_lateral_walk', 'bilateral', 4),
+      localSet('band_lateral_walk', 'bilateral', 5),
+      localSet('band_lateral_walk', 'bilateral', 6),
+      localSet('band_lateral_walk', 'bilateral', 7),
+      localSet('band_lateral_walk', 'bilateral', 8),
+    ],
+  },
+  jumping_jack: {
+    neutral: [
+      localSet('jumping_jack', 'bilateral', 3),
+      localSet('jumping_jack', 'bilateral', 4),
+    ],
+  },
+  half_burpee: {
+    neutral: [
+      localSet('half_burpee', 'bilateral', 3),
+      localSet('half_burpee', 'bilateral', 4),
+    ],
+  },
+  mountain_climber: {
+    neutral: [
+      localSet('mountain_climber', 'bilateral', 3),
+      localSet('mountain_climber', 'bilateral', 4),
     ],
   },
   // ─── EXTRA_FRAMES_DEPLOY_ANCHOR ──────────────────────────────────────────────

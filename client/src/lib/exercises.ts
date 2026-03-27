@@ -192,7 +192,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Place resistance band above knees or ankles, maintain half-squat, step sideways with control.',
     primary_muscles: ['Glutes', 'Abductors'], secondary_muscles: ['Quads', 'Core'],
     equipment: ['Resistance Band'], pro_tips: ['Stay low the whole time; don\'t let the trailing foot snap in.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
 
   // ─── PUSH UPPER (15) ────────────────────────────────────────────────────────
@@ -522,7 +522,7 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'High plank, alternate driving knees forward at steady pace.',
     primary_muscles: ['Core'], secondary_muscles: ['Hip Flexors', 'Front Delts'],
     equipment: ['Bodyweight'], pro_tips: ['Keep shoulders over wrists; hips low and stable.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'v_up', name: 'V-Up', category: 'core', met: 4.5,
@@ -732,21 +732,21 @@ export const EXERCISES: ExerciseInfo[] = [
     description: 'Jog in place slower than walking pace — high cadence, tiny steps, forefoot landing.',
     primary_muscles: ['Full Body'], secondary_muscles: ['Calves', 'Core'],
     equipment: ['Bodyweight'], pro_tips: ['Keep steps tiny and quick; you should be able to hold a conversation easily.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'jumping_jack', name: 'Jumping Jack', category: 'conditioning', met: 7.0,
     description: 'Jump feet wide while raising arms overhead, jump back to start.',
     primary_muscles: ['Full Body'], secondary_muscles: ['Calves', 'Deltoids'],
     equipment: ['Bodyweight'], pro_tips: ['Land softly; keep core engaged throughout.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
   {
     exercise_id: 'half_burpee', name: 'Half Burpee', category: 'conditioning', met: 6.0,
     description: 'Squat down, jump feet back to plank, jump feet in, stand — no push-up, no jump.',
     primary_muscles: ['Full Body'], secondary_muscles: ['Quads', 'Core'],
     equipment: ['Bodyweight'], pro_tips: ['Control the plank landing; don\'t let hips sag.'],
-    hasAnimation: false,
+    hasAnimation: true,
   },
 
 ];
