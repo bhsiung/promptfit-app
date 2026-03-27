@@ -195,7 +195,7 @@ export function estimateWorkoutTotal(steps: InternalStep[]): number {
 
 // ─── Hook ────────────────────────────────────────────────────────────────────
 
-export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode = 'default') {
+export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode = 'encouraging') {
   // Expand unilateral steps once when plan changes
   const expandedSteps = plan ? expandUnilateralSteps(plan) : [];
   const workoutTotal = estimateWorkoutTotal(expandedSteps);

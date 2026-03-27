@@ -1,11 +1,11 @@
 /**
  * Workout Renderer — Text-to-Speech Utilities
  *
- * Primary: pre-generated OpenAI TTS MP3 clips in /audio/tts/
- * Fallback: Web Speech API (SpeechSynthesis) when no exerciseId is provided
- *
+ * Pre-generated OpenAI TTS MP3 clips in /audio/tts/
  * Pure builder functions are kept for testability (unit tests).
  */
+
+import { getVoiceMode } from './voiceMode';
 
 // ─── Clip resolution constants ───────────────────────────────────────────────
 
@@ -182,25 +182,6 @@ export function buildGetReadyText(seconds: number, firstExerciseName?: string): 
   return base;
 }
 
-// ─── Mute state (persisted in localStorage) ─────────────────────────────────
-
-const MUTE_KEY = 'workout_muted';
-
-export function isMuted(): boolean {
-  if (typeof window === 'undefined') return false;
-  return localStorage.getItem(MUTE_KEY) === 'true';
-}
-
-export function setMuted(muted: boolean): void {
-  if (typeof window === 'undefined') return;
-  if (muted) {
-    localStorage.setItem(MUTE_KEY, 'true');
-    cancelSpeech();
-  } else {
-    localStorage.removeItem(MUTE_KEY);
-  }
-}
-
 // ─── Audio clip playback (primary path) ──────────────────────────────────────
 
 let _currentAudio: HTMLAudioElement | null = null;
@@ -211,7 +192,7 @@ let _currentAudio: HTMLAudioElement | null = null;
  */
 function playClip(src: string): void {
   if (typeof window === 'undefined') return;
-  if (isMuted()) return;
+  if (getVoiceMode() === 'mute') return;
   if (_currentAudio) {
     _currentAudio.pause();
     _currentAudio = null;
@@ -227,7 +208,7 @@ function playClip(src: string): void {
  */
 function playClipThen(src: string, thenSrc: string): void {
   if (typeof window === 'undefined') return;
-  if (isMuted()) return;
+  if (getVoiceMode() === 'mute') return;
   if (_currentAudio) {
     _currentAudio.pause();
     _currentAudio = null;
@@ -235,7 +216,7 @@ function playClipThen(src: string, thenSrc: string): void {
   const audio = new Audio(src);
   _currentAudio = audio;
   audio.addEventListener('ended', () => {
-    if (!isMuted()) {
+    if (!getVoiceMode() === 'mute') {
       const next = new Audio(thenSrc);
       _currentAudio = next;
       next.play().catch(() => {});

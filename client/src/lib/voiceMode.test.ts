@@ -19,31 +19,47 @@ describe('voiceMode', () => {
   });
 
   describe('getVoiceMode / setVoiceMode', () => {
-    it('defaults to "default" when nothing stored', () => {
+    it('defaults to "encouraging" when nothing stored', () => {
+      expect(getVoiceMode()).toBe('encouraging');
+    });
+
+    it('returns "default" after setting it', () => {
+      setVoiceMode('default');
       expect(getVoiceMode()).toBe('default');
     });
 
-    it('returns "encouraging" after setting it', () => {
+    it('returns "mute" after setting it', () => {
+      setVoiceMode('mute');
+      expect(getVoiceMode()).toBe('mute');
+    });
+
+    it('returns "encouraging" after setting back', () => {
+      setVoiceMode('default');
       setVoiceMode('encouraging');
       expect(getVoiceMode()).toBe('encouraging');
     });
 
-    it('returns "default" after setting back to default', () => {
-      setVoiceMode('encouraging');
+    it('persists all three modes to localStorage', () => {
+      setVoiceMode('mute');
+      expect(localStorage.getItem('workout_voice_mode')).toBe('mute');
       setVoiceMode('default');
-      expect(getVoiceMode()).toBe('default');
-    });
-
-    it('removes localStorage key when set to default', () => {
+      expect(localStorage.getItem('workout_voice_mode')).toBe('default');
       setVoiceMode('encouraging');
       expect(localStorage.getItem('workout_voice_mode')).toBe('encouraging');
-      setVoiceMode('default');
-      expect(localStorage.getItem('workout_voice_mode')).toBeNull();
     });
 
-    it('falls back to default for unknown stored values', () => {
+    it('falls back to encouraging for unknown stored values', () => {
       localStorage.setItem('workout_voice_mode', 'unknown_mode');
-      expect(getVoiceMode()).toBe('default');
+      expect(getVoiceMode()).toBe('encouraging');
+    });
+
+    it('isMuted returns true only for mute mode', () => {
+      setVoiceMode('mute');
+      expect(getVoiceMode() === 'mute').toBe(true);
+      setVoiceMode('default');
+      expect(getVoiceMode() === 'mute').toBe(false);
+      setVoiceMode('encouraging');
+      expect(getVoiceMode() === 'mute').toBe(false);
     });
   });
 

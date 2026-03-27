@@ -1,33 +1,31 @@
 /**
  * Voice Mode — manages voice coaching style preference
  *
- * Two modes:
- *   - 'default': minimal, non-intrusive announcements
+ * Three modes:
+ *   - 'mute': no audio at all
+ *   - 'default': minimal, non-intrusive announcements (exercise names + countdown)
  *   - 'encouraging': coach-like, more talkative with mid-exercise encouragement
  *
  * Persisted in localStorage under 'workout_voice_mode'.
+ * Default: 'encouraging' — new users get the coach experience first.
  */
 
-export type VoiceMode = 'default' | 'encouraging';
+export type VoiceMode = 'mute' | 'default' | 'encouraging';
 
 const VOICE_MODE_KEY = 'workout_voice_mode';
 
-/** Read the persisted voice mode. Falls back to 'default'. */
+/** Read the persisted voice mode. Falls back to 'encouraging'. */
 export function getVoiceMode(): VoiceMode {
-  if (typeof window === 'undefined') return 'default';
+  if (typeof window === 'undefined') return 'encouraging';
   const stored = localStorage.getItem(VOICE_MODE_KEY);
-  if (stored === 'encouraging') return 'encouraging';
-  return 'default';
+  if (stored === 'mute' || stored === 'default' || stored === 'encouraging') return stored;
+  return 'encouraging';
 }
 
 /** Persist the voice mode to localStorage. */
 export function setVoiceMode(mode: VoiceMode): void {
   if (typeof window === 'undefined') return;
-  if (mode === 'default') {
-    localStorage.removeItem(VOICE_MODE_KEY);
-  } else {
-    localStorage.setItem(VOICE_MODE_KEY, mode);
-  }
+  localStorage.setItem(VOICE_MODE_KEY, mode);
 }
 
 // ─── Encouraging phrase pools ─────────────────────────────────────────────────
