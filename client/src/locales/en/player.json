@@ -1,0 +1,62 @@
+{
+  "loading": "Loading workout...",
+  "noData": {
+    "title": "No Workout Loaded",
+    "description": "Start from ChatGPT or browse the exercise library to begin."
+  },
+  "countdown": {
+    "getReady": "Get Ready",
+    "startingIn": "Starting in {{seconds}} seconds",
+    "firstUp": "First up",
+    "seconds": "seconds"
+  },
+  "workout": {
+    "exercises": "{{count}} exercise",
+    "exercises_plural": "{{count}} exercises",
+    "duration": "~{{min}} min",
+    "kcal": "~{{kcal}} kcal",
+    "startWorkout": "Start Workout",
+    "elapsed": "{{time}} elapsed",
+    "remaining": "~{{time}} left"
+  },
+  "rest": {
+    "label": "Rest.",
+    "nextUp": "Next up: {{exercise}}"
+  },
+  "completion": {
+    "title": "Workout Complete!",
+    "crushed": "You crushed {{count}} exercise.",
+    "crushed_plural": "You crushed {{count}} exercises.",
+    "kcalBurned": "~{{kcal}} kcal burned",
+    "basisNote": "(70 kg basis)",
+    "encouragement": "Great job — keep up the momentum!",
+    "coachPrompt": "Tell your coach how it went:",
+    "coachPasteHint": "Paste in ChatGPT so your coach can adjust next time",
+    "restart": "Restart Workout",
+    "browseMore": "Browse More Workouts"
+  },
+  "error": {
+    "planNotFound": "Plan Not Found",
+    "invalidPlan": "Invalid Workout Plan",
+    "errorsFound": "{{count}} error found",
+    "errorsFound_plural": "{{count}} errors found"
+  },
+  "feedback": {
+    "title": "How was your workout?",
+    "subtitle": "Help us make your next workout even better.",
+    "great": "Great",
+    "ok": "OK",
+    "needsWork": "Needs work",
+    "placeholder": "How did it feel? Anything too hard or too easy?",
+    "send": "Send Feedback",
+    "sending": "Sending...",
+    "thanks": "Thank you!",
+    "thanksMessage": "This helps us make your workouts better.",
+    "error": "Something went wrong. Please try again."
+  },
+  "exerciseInfo": {
+    "set": "Set {{current}} / {{total}}",
+    "reps": "{{count}} reps",
+    "preview": "Preview"
+  }
+}

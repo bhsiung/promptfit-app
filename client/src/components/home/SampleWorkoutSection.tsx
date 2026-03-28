@@ -7,6 +7,8 @@ import { useState, useCallback } from 'react';
 import { useLocation } from 'wouter';
 import { CheckCircle2, Loader2, Play, Dumbbell, Clock, Gauge, ArrowRight } from 'lucide-react';
 import { PRESET_WORKOUTS, getProgramCardImage, type PresetWorkout } from '@/lib/presetWorkouts';
+import { useTranslation } from 'react-i18next';
+import { useLocalePath } from '@/lib/LangContext';
 
 // Show only the original 3 presets on homepage
 const HOME_PRESETS = PRESET_WORKOUTS.filter(w =>
@@ -97,12 +99,18 @@ function computeTotalMin(steps: PresetWorkout['steps']): number {
 }
 
 export default function SampleWorkoutSection() {
+  const { t } = useTranslation('home');
+  const { t: tExercises } = useTranslation('exercises');
+  const { t: tPrograms } = useTranslation('programs');
+  const lp = useLocalePath();
   const [, navigate] = useLocation();
   const [loading, setLoading] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState(0);
 
   const selected = HOME_PRESETS[selectedIdx];
   const totalMin = computeTotalMin(selected.steps);
+  const presetTitle = selected.title ? tPrograms(`presets.${selected.title}.title`, { defaultValue: selected.title }) : '';
+  const presetDesc = selected.title ? tPrograms(`presets.${selected.title}.description`, { defaultValue: selected.description ?? '' }) : (selected.description ?? '');
 
   const handleTabSwitch = useCallback((idx: number) => {
     setSelectedIdx(idx);
@@ -140,18 +148,18 @@ export default function SampleWorkoutSection() {
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-          }}>Try it now</p>
+          }}>{t('sample.label')}</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
           }}>
-            See what your coach <em style={{ color: '#7A5F3A' }}>builds for you.</em>
+            {t('sample.heading')}
           </h2>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
             color: '#7A5F3A', lineHeight: 1.7, maxWidth: 460, margin: '0 auto',
           }}>
-            Animated demos, voice cues, auto timers. Try a sample — no account needed.
+            {t('sample.description')}
           </p>
         </div>
 
@@ -170,7 +178,7 @@ export default function SampleWorkoutSection() {
             </button>
           ))}
           <a
-            href="/programs"
+            href={lp('/programs')}
             onClick={() => track('preset_see_all_click')}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 4,
@@ -179,7 +187,7 @@ export default function SampleWorkoutSection() {
               color: '#8B6F47', textDecoration: 'none',
               transition: 'color .2s',
             }}
-          ><ArrowRight style={{ width: 14, height: 14 }} />See all programs</a>
+          ><ArrowRight style={{ width: 14, height: 14 }} />{t('sample.seeAll')}</a>
         </div>
 
         <div className="sample-grid">
@@ -192,12 +200,12 @@ export default function SampleWorkoutSection() {
               <h3 style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: 22,
                 fontWeight: 400, color: '#2C2018', marginBottom: 8, marginTop: 0,
-              }}>{selected.title}</h3>
+              }}>{presetTitle}</h3>
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 14,
                 fontWeight: 300, color: '#7D6340', lineHeight: 1.6,
                 marginBottom: 18, marginTop: 0,
-              }}>{selected.description}</p>
+              }}>{presetDesc}</p>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <span className="info-chip">
                   <Clock style={{ width: 12, height: 12 }} />
@@ -217,7 +225,7 @@ export default function SampleWorkoutSection() {
               fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 12,
               color: '#7D6340', marginTop: 14, lineHeight: 1.6,
             }}>
-              PromptFit only receives your workout description — never your conversations or personal data.
+              {t('sample.disclaimer')}
             </p>
           </div>
 
@@ -234,7 +242,7 @@ export default function SampleWorkoutSection() {
                   <img
                     src={img.src1x}
                     srcSet={`${img.src1x} 1x, ${img.src2x} 2x`}
-                    alt={selected.title ?? ''}
+                    alt={presetTitle}
                     width={456}
                     height={257}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
@@ -250,7 +258,7 @@ export default function SampleWorkoutSection() {
               <h3 style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: 20,
                 fontWeight: 400, color: '#2C2018', marginBottom: 4,
-              }}>{selected.title}</h3>
+              }}>{presetTitle}</h3>
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontSize: 12,
                 color: '#7D6340', margin: 0,
@@ -261,7 +269,7 @@ export default function SampleWorkoutSection() {
             <div style={{ borderTop: '1px solid #EDE4D4' }}>
               {selected.steps.map((step, i) => {
                 const info = getExercise(step.exercise_id);
-                const name = info?.name ?? step.exercise_id.replace(/_/g, ' ');
+                const name = tExercises(`${step.exercise_id}.name`, { defaultValue: info?.name ?? step.exercise_id.replace(/_/g, ' ') });
                 const detail = step.sets > 1
                   ? `${step.sets} sets · ${step.duration_sec}s`
                   : `${step.duration_sec}s`;
@@ -299,7 +307,7 @@ export default function SampleWorkoutSection() {
                 {loading
                   ? <Loader2 style={{ width: 16, height: 16 }} className="animate-spin" />
                   : <Play style={{ width: 16, height: 16, fill: '#F9F5EE' }} />}
-                {loading ? 'Loading...' : 'Try This Workout →'}
+                {loading ? t('sample.loading') : t('sample.cta')}
               </button>
             </div>
           </div>

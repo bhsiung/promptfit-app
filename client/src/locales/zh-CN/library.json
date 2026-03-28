@@ -1,0 +1,8 @@
+{
+  "title": "动作库",
+  "count": "{{count}} 个动作",
+  "searchPlaceholder": "搜索动作、肌群...",
+  "all": "全部",
+  "noResults": "找不到「{{query}}」相关的动作",
+  "preview": "预览"
+}

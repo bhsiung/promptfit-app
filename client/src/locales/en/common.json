@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "programs": "Programs",
+    "library": "Library",
+    "talkToCoach": "Talk to Your Coach",
+    "openInChatGPT": "Open in ChatGPT"
+  },
+  "footer": {
+    "copyright": "\u00a9 {{year}} PromptFit. All rights reserved.",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "categories": {
+    "lower": "Lower Body",
+    "push": "Push",
+    "pull": "Pull",
+    "core": "Core",
+    "conditioning": "Conditioning"
+  },
+  "equipment": {
+    "bodyweight": "Bodyweight",
+    "dumbbell": "Dumbbell",
+    "kettlebell": "Kettlebell",
+    "bench": "Bench",
+    "pullupBar": "Pullup Bar",
+    "band": "Band",
+    "resistanceBand": "Resistance Band",
+    "parallelBars": "Parallel Bars",
+    "box": "Box",
+    "cable": "Cable",
+    "machine": "Machine",
+    "barbell": "Barbell",
+    "trx": "TRX",
+    "sled": "Sled",
+    "battleRope": "Battle Rope",
+    "rowingMachine": "Rowing Machine",
+    "jumpRope": "Jump Rope"
+  },
+  "muscles": {
+    "quads": "Quads",
+    "glutes": "Glutes",
+    "hamstrings": "Hamstrings",
+    "calves": "Calves",
+    "core": "Core",
+    "chest": "Chest",
+    "shoulders": "Shoulders",
+    "triceps": "Triceps",
+    "back": "Back",
+    "biceps": "Biceps",
+    "forearms": "Forearms",
+    "lats": "Lats",
+    "traps": "Traps",
+    "adductors": "Adductors",
+    "hipFlexors": "Hip Flexors",
+    "obliques": "Obliques",
+    "abs": "Abs",
+    "rhomboids": "Rhomboids",
+    "rearDelts": "Rear Delts",
+    "upperBack": "Upper Back",
+    "lowerBack": "Lower Back",
+    "fullBody": "Full Body",
+    "ankles": "Ankles",
+    "wrists": "Wrists",
+    "gripStrength": "Grip Strength",
+    "scapularStabilizers": "Scapular Stabilizers",
+    "frontDelts": "Front Delts",
+    "sideDelts": "Side Delts",
+    "upperTraps": "Upper Traps",
+    "midTraps": "Mid Traps",
+    "lowerTraps": "Lower Traps",
+    "serratus": "Serratus",
+    "erectors": "Erectors",
+    "brachialis": "Brachialis",
+    "abductors": "Abductors",
+    "upperChest": "Upper Chest",
+    "lowerAbs": "Lower Abs",
+    "upperAbs": "Upper Abs",
+    "deltoids": "Deltoids"
+  },
+  "actions": {
+    "start": "Start",
+    "skip": "Skip",
+    "back": "\u2190 Back",
+    "tryAgain": "Try Again",
+    "browseExercises": "Browse Exercises",
+    "browsePrograms": "Browse Programs",
+    "goHome": "Go Home",
+    "clearSearch": "Clear search",
+    "restart": "Restart Workout",
+    "generateNew": "Generate New Workout"
+  },
+  "voice": {
+    "mute": "Mute",
+    "normal": "Normal",
+    "coach": "Coach"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "code": "404",
+    "message": "Sorry, the page you are looking for doesn't exist.\nIt may have been moved or deleted."
+  },
+  "errors": {
+    "planNotFound": "Plan not found or expired. Please regenerate your workout.",
+    "serverError": "Server error ({{status}}). Please try again.",
+    "networkError": "Network error. Please check your connection and retry."
+  },
+  "langSwitcher": {
+    "en": "EN",
+    "zh-TW": "\u4e2d",
+    "zh-CN": "\u7b80",
+    "ja": "\u65e5"
+  }
+}

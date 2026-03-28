@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "count": "{{count}} 種類のプログラム",
+    "title": "ワークアウトプログラム",
+    "description": "コーチがデザインしたプログラム。数秒で始められます。アカウント不要、アプリ不要。"
+  },
+  "all": "すべて",
+  "categories": {
+    "quick": { "name": "クイック＆自重", "description": "場所を選ばない短時間の自重ワークアウト。器具不要。" },
+    "core": { "name": "体幹強化", "description": "安定性、筋力、コントロールを鍛える体幹セッション。" },
+    "lower": { "name": "下半身", "description": "脚、お尻、股関節 — 自重からケトルベルまで。" },
+    "upper": { "name": "上半身", "description": "プッシュ、プル、プレスで強い上半身を作る。" },
+    "cardio": { "name": "有酸素", "description": "心拍数を上げて持久力を鍛え、カロリーを消費。" },
+    "mobility": { "name": "朝のストレッチ", "description": "体を目覚めさせ、柔軟性を高める穏やかな動き。" }
+  },
+  "custom": {
+    "label": "違うものがほしい？",
+    "heading": "AIコーチでオリジナルを作ろう",
+    "description": "コーチに時間、筋肉、器具、今日の調子を伝えて、あなただけのワークアウトを。",
+    "example1": "10分でダンベル2つ",
+    "example2": "背中を鍛えたい。膝が悪い",
+    "example3": "仕事前にクイック脂肪燃焼、ジャンプなし"
+  },
+  "workoutCard": {
+    "difficulty": "{{level}}",
+    "equipment": "{{equipment}}",
+    "duration": "{{duration}}"
+  },
+  "presets": {
+    "15-Min Bodyweight Burn": { "title": "15分自重バーン", "description": "器具不要。あなたと15分だけ。" },
+    "10-Min Express Full Body": { "title": "10分エクスプレス全身", "description": "最大の努力、最小の時間。忙しい日にぴったり。" },
+    "15-Min Low-Impact Burn": { "title": "15分ローインパクトバーン", "description": "マンション対応 — ジャンプなし、騒音なし、でも効果的。" },
+    "20-Min Core Blaster": { "title": "20分コアブラスター", "description": "全コア、全力。自重のみ。" },
+    "12-Min Core Foundations": { "title": "12分コア基礎", "description": "ゼロからコアの安定性を構築。初心者におすすめ。" },
+    "30-Min Kettlebell + Dumbbell Leg Builder": { "title": "30分ケトルベル+ダンベル脚トレ", "description": "ケトルベルとダンベルを使った下半身ストレングスセッション。" },
+    "15-Min Bodyweight Legs & Glutes": { "title": "15分自重レッグ＆ヒップ", "description": "器具なしの下半身 — スクワット、ランジ、ブリッジ。" },
+    "25-Min Dumbbell Upper Body": { "title": "25分ダンベル上半身", "description": "プッシュ、プル、プレス。ダンベルを手に。" },
+    "15-Min Bodyweight Push & Pull": { "title": "15分自重プッシュ＆プル", "description": "ウェイト不要 — 腕立て伏せ、ディップス、ホールド。" },
+    "15-Min HIIT Cardio Blast": { "title": "15分HIITカーディオブラスト", "description": "高強度の短バースト。素早く心拍数アップ。" },
+    "20-Min Steady-State Cardio": { "title": "20分ステディステートカーディオ", "description": "動き続けて、呼吸を止めない。初心者向けコンディショニング。" },
+    "10-Min Morning Wake-Up": { "title": "10分モーニングウェイクアップ", "description": "一日を始める穏やかな動き。低強度、大きな効果。" },
+    "12-Min Stretch & Strengthen": { "title": "12分ストレッチ＆強化", "description": "モビリティと安定性の出会い。リカバリーデーにぴったり。" }
+  }
+}

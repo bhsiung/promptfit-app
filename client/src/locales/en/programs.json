@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "count": "{{count}} Ready-to-Go Workouts",
+    "title": "Workout Programs",
+    "description": "Coach-designed programs you can start in seconds. No account, no app, just go."
+  },
+  "all": "All",
+  "categories": {
+    "quick": { "name": "Quick & No Equipment", "description": "Short bodyweight workouts you can do anywhere — no gear, no excuses." },
+    "core": { "name": "Stronger Core", "description": "Targeted core sessions to build stability, strength, and control." },
+    "lower": { "name": "Lower Body Tone", "description": "Legs, glutes, and hips — from bodyweight to kettlebell." },
+    "upper": { "name": "Upper Body Shape", "description": "Push, pull, and press your way to a stronger upper body." },
+    "cardio": { "name": "Cardio Burn", "description": "Heart-pumping conditioning sessions to build endurance and burn calories." },
+    "mobility": { "name": "Morning Stretch & Move", "description": "Gentle movement to wake up your body and improve flexibility." }
+  },
+  "custom": {
+    "label": "Want something different?",
+    "heading": "Build your own with your AI coach",
+    "description": "Tell your coach what you need — time, muscles, equipment, how you feel today — and get a workout designed just for you.",
+    "example1": "I have 10 minutes and a pair of dumbbells",
+    "example2": "Help me train back — I have a bad knee",
+    "example3": "Quick fat burn before work, no jumping"
+  },
+  "workoutCard": {
+    "difficulty": "{{level}}",
+    "equipment": "{{equipment}}",
+    "duration": "{{duration}}"
+  },
+  "presets": {
+    "15-Min Bodyweight Burn": { "title": "15-Min Bodyweight Burn", "description": "No equipment needed. Just you and 15 minutes." },
+    "10-Min Express Full Body": { "title": "10-Min Express Full Body", "description": "Maximum effort, minimum time. Perfect for busy days." },
+    "15-Min Low-Impact Burn": { "title": "15-Min Low-Impact Burn", "description": "Apartment-friendly — no jumping, no noise, still effective." },
+    "20-Min Core Blaster": { "title": "20-Min Core Blaster", "description": "All core, all fire. Bodyweight only." },
+    "12-Min Core Foundations": { "title": "12-Min Core Foundations", "description": "Build core stability from the ground up. Great for beginners." },
+    "30-Min Kettlebell + Dumbbell Leg Builder": { "title": "30-Min Kettlebell + Dumbbell Leg Builder", "description": "Lower-body strength session using kettlebells and dumbbells." },
+    "15-Min Bodyweight Legs & Glutes": { "title": "15-Min Bodyweight Legs & Glutes", "description": "No equipment lower body — squats, lunges, and bridges." },
+    "25-Min Dumbbell Upper Body": { "title": "25-Min Dumbbell Upper Body", "description": "Push, pull, and press. Grab your dumbbells." },
+    "15-Min Bodyweight Push & Pull": { "title": "15-Min Bodyweight Push & Pull", "description": "No weights needed — push-ups, dips, and holds." },
+    "15-Min HIIT Cardio Blast": { "title": "15-Min HIIT Cardio Blast", "description": "High intensity, short bursts. Get your heart rate up fast." },
+    "20-Min Steady-State Cardio": { "title": "20-Min Steady-State Cardio", "description": "Keep moving, keep breathing. Beginner-friendly conditioning." },
+    "10-Min Morning Wake-Up": { "title": "10-Min Morning Wake-Up", "description": "Gentle movement to start your day. Low intensity, big impact." },
+    "12-Min Stretch & Strengthen": { "title": "12-Min Stretch & Strengthen", "description": "Mobility meets stability. Perfect for recovery days." }
+  }
+}

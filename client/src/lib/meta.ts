@@ -2,11 +2,13 @@
  * meta.ts — Route-level SEO metadata for SSR
  *
  * Pure functions, no React. Importable by both entry-server and worker.
+ * Supports i18n via createI18nInstance for translated meta tags.
  */
 
 import { EXERCISE_MAP, EXERCISES } from './exercises';
 import { getExerciseHeroImage } from './heroImages';
 import { FAQS } from './faqData';
+import { createI18nInstance, type SupportedLanguage } from './i18n';
 
 export interface PageMeta {
   title: string;
@@ -20,8 +22,17 @@ export interface PageMeta {
 const SITE_NAME = 'PromptFit';
 const SITE_DESCRIPTION = 'Your free AI personal trainer — tell your coach your goals, equipment, and schedule. Get structured workouts with animated demos, voice cues, and real progression. No app, no account.';
 
+/**
+ * Get a translation function for a given language and namespace.
+ * Creates a lightweight i18n instance — no React dependency.
+ */
+function getT(lang: SupportedLanguage, ns: string) {
+  const i18n = createI18nInstance(lang);
+  return (key: string, options?: Record<string, unknown>) => i18n.t(`${ns}:${key}`, options as any) as string;
+}
+
 /** Returns null for non-SSR routes (Player, Proto, Compile). */
-export function getMetaForRoute(pathname: string, origin: string): PageMeta | null {
+export function getMetaForRoute(pathname: string, origin: string, lang: SupportedLanguage = 'en'): PageMeta | null {
   // Non-SSR routes
   if (
     pathname.startsWith('/play') ||
@@ -32,17 +43,17 @@ export function getMetaForRoute(pathname: string, origin: string): PageMeta | nu
     return null;
   }
 
-  if (pathname === '/') return homeMeta(origin);
-  if (pathname === '/library') return libraryMeta(origin);
-  if (pathname === '/programs') return programsMeta(origin);
-  if (pathname === '/about') return aboutMeta(origin);
-  if (pathname === '/privacy') return privacyMeta(origin);
-  if (pathname === '/terms') return termsMeta(origin);
+  if (pathname === '/') return homeMeta(origin, lang);
+  if (pathname === '/library') return libraryMeta(origin, lang);
+  if (pathname === '/programs') return programsMeta(origin, lang);
+  if (pathname === '/about') return aboutMeta(origin, lang);
+  if (pathname === '/privacy') return privacyMeta(origin, lang);
+  if (pathname === '/terms') return termsMeta(origin, lang);
 
   // Exercise detail: /exercise/:id
   const exerciseMatch = pathname.match(/^\/exercise\/([^/]+)$/);
   if (exerciseMatch) {
-    return exerciseMeta(exerciseMatch[1], origin);
+    return exerciseMeta(exerciseMatch[1], origin, lang);
   }
 
   return null;
@@ -50,7 +61,7 @@ export function getMetaForRoute(pathname: string, origin: string): PageMeta | nu
 
 // ─── Route meta builders ──────────────────────────────────────────────────────
 
-function homeMeta(origin: string): PageMeta {
+function homeMeta(origin: string, lang: SupportedLanguage): PageMeta {
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -80,9 +91,15 @@ function homeMeta(origin: string): PageMeta {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 
+  const t = getT(lang, 'home');
+  const title = lang === 'en'
+    ? `${SITE_NAME} — AI-Powered Workout Player`
+    : `${SITE_NAME} — ${t('hero.tagline')}`;
+  const description = t('hero.description');
+
   return {
-    title: `${SITE_NAME} — Your Free AI Personal Trainer`,
-    description: SITE_DESCRIPTION,
+    title,
+    description,
     canonical: `${origin}/`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
@@ -90,7 +107,7 @@ function homeMeta(origin: string): PageMeta {
   };
 }
 
-function libraryMeta(origin: string): PageMeta {
+function libraryMeta(origin: string, lang: SupportedLanguage): PageMeta {
   const itemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -104,8 +121,10 @@ function libraryMeta(origin: string): PageMeta {
     })),
   };
 
+  const tLib = getT(lang, 'library');
+
   return {
-    title: `Exercise Library — ${SITE_NAME}`,
+    title: `${tLib('hero.title', { defaultValue: 'Exercise Library' })} — ${SITE_NAME}`,
     description: `Browse ${EXERCISE_MAP.size} exercises with animated demos, muscle targets, and equipment info. Filter by push, pull, lower, core, or conditioning.`,
     canonical: `${origin}/library`,
     ogImage: `${origin}/social-card.png`,
@@ -114,15 +133,19 @@ function libraryMeta(origin: string): PageMeta {
   };
 }
 
-function exerciseMeta(exerciseId: string, origin: string): PageMeta | null {
+function exerciseMeta(exerciseId: string, origin: string, lang: SupportedLanguage): PageMeta | null {
   const exercise = EXERCISE_MAP.get(exerciseId);
   if (!exercise) return null;
 
   const heroImage = getExerciseHeroImage(exerciseId);
   const ogImage = heroImage.startsWith('/') ? `${origin}${heroImage}` : heroImage;
 
+  const tEx = getT(lang, 'exercises');
+  const name = tEx(`${exerciseId}.name`, { defaultValue: exercise.name });
+  const description = tEx(`${exerciseId}.description`, { defaultValue: exercise.description });
+
   const steps = [
-    { '@type': 'HowToStep', position: 1, text: exercise.description },
+    { '@type': 'HowToStep', position: 1, text: description },
     ...exercise.pro_tips.map((tip, i) => ({
       '@type': 'HowToStep', position: i + 2, text: tip,
     })),
@@ -131,17 +154,17 @@ function exerciseMeta(exerciseId: string, origin: string): PageMeta | null {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: exercise.name,
-    description: exercise.description,
+    name,
+    description,
     image: ogImage,
     step: steps,
     tool: exercise.equipment.map(eq => ({ '@type': 'HowToTool', name: eq })),
   };
 
-  const richDesc = `Learn the ${exercise.name} — targets ${exercise.primary_muscles.join(', ')}. ${exercise.description} Equipment: ${exercise.equipment.join(', ')}.`;
+  const richDesc = `Learn the ${name} — targets ${exercise.primary_muscles.join(', ')}. ${description} Equipment: ${exercise.equipment.join(', ')}.`;
 
   return {
-    title: `${exercise.name} — ${SITE_NAME} Exercise Guide`,
+    title: `${name} — ${SITE_NAME} Exercise Guide`,
     description: richDesc.length > 160 ? richDesc.slice(0, 157) + '...' : richDesc,
     canonical: `${origin}/exercise/${exerciseId}`,
     ogImage,
@@ -150,40 +173,44 @@ function exerciseMeta(exerciseId: string, origin: string): PageMeta | null {
   };
 }
 
-function programsMeta(origin: string): PageMeta {
+function programsMeta(origin: string, lang: SupportedLanguage): PageMeta {
+  const tProg = getT(lang, 'programs');
   return {
-    title: `Workout Programs — ${SITE_NAME}`,
-    description: 'Ready-to-go workout programs by goal — bodyweight, core, lower body, upper body, cardio, and more. Coached by AI with animated demos and voice cues. Free, no account needed.',
+    title: `${tProg('hero.title', { defaultValue: 'Workout Programs' })} — ${SITE_NAME}`,
+    description: tProg('hero.description', { defaultValue: 'Ready-to-go workout programs organized by goal — quick bodyweight, core, lower body, upper body, cardio, and mobility. No app, no account, just start.' }),
     canonical: `${origin}/programs`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
 }
 
-function aboutMeta(origin: string): PageMeta {
+function aboutMeta(origin: string, lang: SupportedLanguage): PageMeta {
+  const tAbout = getT(lang, 'about');
   return {
-    title: `About — ${SITE_NAME}`,
-    description: 'PromptFit is your free AI personal trainer — get coached workouts with animated demos, voice cues, and real progression. No app, no account.',
+    title: `${tAbout('heading', { defaultValue: 'About' })} — ${SITE_NAME}`,
+    description: tAbout('content', { defaultValue: 'Learn how PromptFit turns ChatGPT conversations into guided workouts with animated demos and voice cues.' }),
     canonical: `${origin}/about`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
 }
 
-function privacyMeta(origin: string): PageMeta {
+function privacyMeta(origin: string, lang: SupportedLanguage): PageMeta {
+  const tPrivacy = getT(lang, 'privacy');
   return {
-    title: `Privacy Policy — ${SITE_NAME}`,
-    description: 'PromptFit privacy policy — what data we collect, how we use it, and your rights.',
+    title: `${tPrivacy('heading', { defaultValue: 'Privacy Policy' })} — ${SITE_NAME}`,
+    description: tPrivacy('overviewP1', { defaultValue: 'PromptFit privacy policy — what data we collect, how we use it, and your rights.' }),
     canonical: `${origin}/privacy`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
 }
 
-function termsMeta(origin: string): PageMeta {
+function termsMeta(origin: string, lang: SupportedLanguage): PageMeta {
+  const tTerms = getT(lang, 'terms');
   return {
-    title: `Terms of Service — ${SITE_NAME}`,
-    description: 'PromptFit terms of service — usage rules and legal information.',
+    title: `${tTerms('heading', { defaultValue: 'Terms of Service' })} — ${SITE_NAME}`,
+    description: tTerms('acceptanceDesc', { defaultValue: 'PromptFit terms of service — usage rules and legal information.' }),
     canonical: `${origin}/terms`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',

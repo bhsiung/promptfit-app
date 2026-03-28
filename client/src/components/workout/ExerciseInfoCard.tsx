@@ -6,6 +6,7 @@
 
 import { cn } from '@/lib/utils';
 import { getExercise } from '@/lib/exercises';
+import { useTranslation } from 'react-i18next';
 import type { WorkoutStep } from '@/lib/workoutSchema';
 import type { ExerciseSide, InternalStep } from '@/hooks/useWorkoutPlayer';
 import { LiquidFill } from './LiquidFill';
@@ -49,12 +50,16 @@ export function ExerciseInfoCard({
   onPrev,
   onNext,
 }: ExerciseInfoCardProps) {
+  const { t } = useTranslation('player');
+  const { t: tCommon } = useTranslation('common');
+  const { t: tExercises } = useTranslation('exercises');
   const exercise = getExercise(step.exercise_id);
   const internalStep = step as InternalStep;
-  const displayName = internalStep._displayName ?? step.label ?? exercise?.name ?? step.exercise_id.replace(/_/g, ' ');
+  const translatedName = tExercises(`${step.exercise_id}.name`, { defaultValue: '' });
+  const displayName = internalStep._displayName ?? step.label ?? (translatedName || exercise?.name) ?? step.exercise_id.replace(/_/g, ' ');
 
   const hasMultipleSets = totalSets !== undefined && totalSets > 1;
-  const setLabel = hasMultipleSets && currentSet ? `Set ${currentSet} / ${totalSets}` : null;
+  const setLabel = hasMultipleSets && currentSet ? t('exerciseInfo.set', { current: currentSet, total: totalSets }) : null;
 
   const hasTimer = timeRemaining !== undefined && totalTime !== undefined && totalTime > 0;
   const progress = hasTimer ? Math.max(0, Math.min(1, 1 - timeRemaining! / totalTime!)) : 0;
@@ -79,7 +84,7 @@ export function ExerciseInfoCard({
           fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 500,
           letterSpacing: '0.14em', textTransform: 'uppercase', color: '#7D6340',
         }}>
-          {exercise?.category ?? 'exercise'}
+          {exercise?.category ? tCommon(`categories.${exercise.category}`, { defaultValue: exercise.category }) : 'exercise'}
         </span>
         {setLabel && (
           <span
@@ -126,7 +131,7 @@ export function ExerciseInfoCard({
                   color: '#B09878', margin: '6px 0 0',
                 }}
               >
-                {step.reps} reps
+                {t('exerciseInfo.reps', { count: step.reps })}
               </p>
             )}
           </div>

@@ -6,11 +6,13 @@
 
 import { useState, useCallback, useEffect } from 'react';
 import { useLocation } from 'wouter';
+import { useTranslation } from 'react-i18next';
 import { Play, Loader2, Clock, Dumbbell, Gauge, ExternalLink } from 'lucide-react';
 import { PRESET_WORKOUTS, PROGRAM_CATEGORIES, getProgramCardImage, type ProgramCategory, type PresetWorkout } from '@/lib/presetWorkouts';
 import { getExercise } from '@/lib/exercises';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
+import { useLocalePath } from '@/lib/LangContext';
 import { track } from '@/lib/analytics';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
@@ -55,9 +57,12 @@ const CSS = `
 `;
 
 function WorkoutCard({ workout }: { workout: PresetWorkout }) {
+  const { t: tProg } = useTranslation('programs');
   const [, navigate] = useLocation();
   const [loading, setLoading] = useState(false);
   const cardImage = getProgramCardImage(workout);
+  const displayTitle = workout.title ? tProg(`presets.${workout.title}.title`, { defaultValue: workout.title }) : '';
+  const displayDesc = workout.title ? tProg(`presets.${workout.title}.description`, { defaultValue: workout.description ?? '' }) : (workout.description ?? '');
 
   const handleStart = useCallback(async () => {
     if (loading) return;
@@ -88,7 +93,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
         <img
           src={cardImage.src1x}
           srcSet={`${cardImage.src1x} 1x, ${cardImage.src2x} 2x`}
-          alt={workout.title}
+          alt={displayTitle}
           width={456}
           height={257}
           loading="lazy"
@@ -103,11 +108,11 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
       <h3 style={{
         fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 500,
         color: '#2C2018', margin: 0,
-      }}>{workout.title}</h3>
+      }}>{displayTitle}</h3>
       <p style={{
         fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7D6340',
         lineHeight: 1.6, margin: 0,
-      }}>{workout.description}</p>
+      }}>{displayDesc}</p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         {[
           { icon: Clock, text: workout.duration },
@@ -177,6 +182,9 @@ function getCategoryFromHash(): ProgramCategory | 'all' {
 }
 
 export default function Programs() {
+  const { t } = useTranslation('programs');
+  const { t: tc } = useTranslation('common');
+  const lp = useLocalePath();
   const [activeCategory, setActiveCategory] = useState<ProgramCategory | 'all'>(getCategoryFromHash);
 
   useEffect(() => {
@@ -206,12 +214,12 @@ export default function Programs() {
         <p style={{
           fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
           color: '#7D6340', textTransform: 'uppercase', marginBottom: 16,
-        }}>{PRESET_WORKOUTS.length} Ready-to-Go Workouts</p>
+        }}>{t('hero.count', { count: PRESET_WORKOUTS.length })}</p>
         <h1 style={{
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: 'clamp(32px, 5vw, 50px)', fontWeight: 400,
           color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
-        }}>Workout Programs</h1>
+        }}>{t('hero.title')}</h1>
         <p style={{
           fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
           color: '#7A5F3A', lineHeight: 1.8, maxWidth: 480, margin: '0 auto',
@@ -231,7 +239,7 @@ export default function Programs() {
               fontFamily: "'Outfit', sans-serif", fontSize: 13,
               cursor: 'pointer', transition: 'all .15s',
             }}
-          >All</button>
+          >{t('all')}</button>
           {PROGRAM_CATEGORIES.map(cat => (
             <button
               key={cat.key}

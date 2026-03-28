@@ -3,25 +3,8 @@
  * Design: Morning Linen — Warm cream cards on surface-alt strip
  */
 
-import { Brain, TrendingUp, DollarSign } from 'lucide-react';
-
-const PILLARS = [
-  {
-    icon: Brain,
-    headline: 'Knows your body',
-    detail: 'Your coach learns your goals, equipment, limitations, and training history.',
-  },
-  {
-    icon: TrendingUp,
-    headline: 'Adapts every session',
-    detail: 'Sore from yesterday? Short on time? Tell your coach — your next workout adjusts.',
-  },
-  {
-    icon: DollarSign,
-    headline: 'Free, forever',
-    detail: 'No subscription, no app install, no account. Just open and go.',
-  },
-];
+import { Zap, MonitorSmartphone, UserX } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const CSS = `
   .value-pillars {
@@ -64,6 +47,14 @@ const CSS = `
 `;
 
 export default function ValuePillars() {
+  const { t } = useTranslation('home');
+
+  const PILLARS = [
+    { icon: Zap, headline: t('valuePillars.knowsBody'), detail: t('valuePillars.knowsBodyDesc') },
+    { icon: MonitorSmartphone, headline: t('valuePillars.adapts'), detail: t('valuePillars.adaptsDesc') },
+    { icon: UserX, headline: t('valuePillars.free'), detail: t('valuePillars.freeDesc') },
+  ];
+
   return (
     <>
       <style>{CSS}</style>

@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "count": "{{count}} 套现成训练",
+    "title": "训练计划",
+    "description": "教练设计的计划，几秒就能开始。不用账号、不用 App，直接练。"
+  },
+  "all": "全部",
+  "categories": {
+    "quick": { "name": "快速徒手", "description": "短时间徒手训练，随时随地都能练。" },
+    "core": { "name": "核心加强", "description": "针对核心的课表，练稳定、力量和控制。" },
+    "lower": { "name": "下肢雕塑", "description": "腿、臀、髋 — 从徒手到壶铃都有。" },
+    "upper": { "name": "上肢塑型", "description": "推、拉、肩推，打造更强壮的上半身。" },
+    "cardio": { "name": "有氧燃脂", "description": "心跳加速的体能课，练耐力顺便燃脂。" },
+    "mobility": { "name": "晨间伸展", "description": "温和的活动度训练，唤醒身体增加柔软度。" }
+  },
+  "custom": {
+    "label": "想要不一样的？",
+    "heading": "让 AI 教练帮你量身打造",
+    "description": "告诉教练你的时间、目标肌群、器材、今天的状态，拿到专属训练。",
+    "example1": "我有 10 分钟和一对哑铃",
+    "example2": "帮我练背，但我膝盖不太好",
+    "example3": "上班前快速燃脂，不要跳的"
+  },
+  "workoutCard": {
+    "difficulty": "{{level}}",
+    "equipment": "{{equipment}}",
+    "duration": "{{duration}}"
+  },
+  "presets": {
+    "15-Min Bodyweight Burn": { "title": "15 分钟徒手燃脂", "description": "不需要器材，只要你和 15 分钟。" },
+    "10-Min Express Full Body": { "title": "10 分钟快速全身", "description": "最大努力，最短时间。忙碌日子的最佳选择。" },
+    "15-Min Low-Impact Burn": { "title": "15 分钟低冲击燃脂", "description": "公寓友好 — 不跳、不吵、但一样有效。" },
+    "20-Min Core Blaster": { "title": "20 分钟核心爆破", "description": "全核心全火力，只需要徒手。" },
+    "12-Min Core Foundations": { "title": "12 分钟核心基础", "description": "从零开始建立核心稳定性，适合初学者。" },
+    "30-Min Kettlebell + Dumbbell Leg Builder": { "title": "30 分钟壶铃 + 哑铃腿部训练", "description": "使用壶铃和哑铃的下肢力量课程。" },
+    "15-Min Bodyweight Legs & Glutes": { "title": "15 分钟徒手腿臀训练", "description": "不需器材的下肢训练 — 深蹲、弓步和桥式。" },
+    "25-Min Dumbbell Upper Body": { "title": "25 分钟哑铃上肢", "description": "推、拉、肩推。拿起你的哑铃。" },
+    "15-Min Bodyweight Push & Pull": { "title": "15 分钟徒手推拉", "description": "不需要哑铃 — 俯卧撑、臂屈伸和支撑。" },
+    "15-Min HIIT Cardio Blast": { "title": "15 分钟 HIIT 有氧爆发", "description": "高强度短爆发，快速提升心率。" },
+    "20-Min Steady-State Cardio": { "title": "20 分钟稳定有氧", "description": "持续移动、持续呼吸。初学者友好的体能训练。" },
+    "10-Min Morning Wake-Up": { "title": "10 分钟晨间唤醒", "description": "温和的晨间活动，低强度高回报。" },
+    "12-Min Stretch & Strengthen": { "title": "12 分钟拉伸 + 强化", "description": "活动度遇上稳定性，恢复日的完美选择。" }
+  }
+}

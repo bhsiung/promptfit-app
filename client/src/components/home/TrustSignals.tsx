@@ -3,12 +3,7 @@
  */
 
 import { EXERCISES } from '@/lib/exercises';
-
-const STATS = [
-  { number: String(EXERCISES.length), label: 'Curated exercises' },
-  { number: '100%', label: 'Animated with frame-by-frame demos' },
-  { number: '0', label: 'Personal data stored' },
-];
+import { useTranslation } from 'react-i18next';
 
 const CSS = `
   .trust-section {
@@ -38,6 +33,14 @@ const CSS = `
 `;
 
 export default function TrustSignals() {
+  const { t } = useTranslation('home');
+
+  const STATS = [
+    { number: String(EXERCISES.length), label: t('trustSignals.exercises', { count: EXERCISES.length }) },
+    { number: '100%', label: t('trustSignals.freeForever') },
+    { number: '0', label: t('trustSignals.noAccount') },
+  ];
+
   return (
     <>
       <style>{CSS}</style>

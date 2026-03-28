@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "programs": "プログラム",
+    "library": "エクササイズ",
+    "talkToCoach": "コーチに相談",
+    "openInChatGPT": "ChatGPTで開く"
+  },
+  "footer": {
+    "copyright": "\u00a9 {{year}} PromptFit. All rights reserved.",
+    "about": "概要",
+    "privacy": "プライバシー",
+    "terms": "利用規約"
+  },
+  "categories": {
+    "lower": "下半身",
+    "push": "プッシュ",
+    "pull": "プル",
+    "core": "体幹",
+    "conditioning": "コンディショニング"
+  },
+  "equipment": {
+    "bodyweight": "自重",
+    "dumbbell": "ダンベル",
+    "kettlebell": "ケトルベル",
+    "bench": "ベンチ",
+    "pullupBar": "懸垂バー",
+    "band": "バンド",
+    "resistanceBand": "レジスタンスバンド",
+    "parallelBars": "パラレルバー",
+    "box": "ボックス",
+    "cable": "ケーブル",
+    "machine": "マシン",
+    "barbell": "バーベル",
+    "trx": "TRX",
+    "sled": "スレッド",
+    "battleRope": "バトルロープ",
+    "rowingMachine": "ローイングマシン",
+    "jumpRope": "なわとび"
+  },
+  "muscles": {
+    "quads": "大腿四頭筋",
+    "glutes": "臀筋",
+    "hamstrings": "ハムストリング",
+    "calves": "ふくらはぎ",
+    "core": "体幹",
+    "chest": "胸筋",
+    "shoulders": "肩",
+    "triceps": "三頭筋",
+    "back": "背中",
+    "biceps": "二頭筋",
+    "forearms": "前腕",
+    "lats": "広背筋",
+    "traps": "僧帽筋",
+    "adductors": "内転筋",
+    "hipFlexors": "腸腰筋",
+    "obliques": "腹斜筋",
+    "abs": "腹筋",
+    "rhomboids": "菱形筋",
+    "rearDelts": "リアデルト",
+    "upperBack": "上背部",
+    "lowerBack": "下背部",
+    "fullBody": "全身",
+    "ankles": "足首",
+    "wrists": "手首",
+    "gripStrength": "握力",
+    "scapularStabilizers": "肩甲骨安定筋",
+    "frontDelts": "フロントデルト",
+    "sideDelts": "サイドデルト",
+    "upperTraps": "上部僧帽筋",
+    "midTraps": "中部僧帽筋",
+    "lowerTraps": "下部僧帽筋",
+    "serratus": "前鋸筋",
+    "erectors": "脊柱起立筋",
+    "brachialis": "上腕筋",
+    "abductors": "外転筋",
+    "upperChest": "上部胸筋",
+    "lowerAbs": "下腹",
+    "upperAbs": "上腹",
+    "deltoids": "三角筋"
+  },
+  "actions": {
+    "start": "スタート",
+    "skip": "スキップ",
+    "back": "← 戻る",
+    "tryAgain": "もう一度",
+    "browseExercises": "エクササイズ一覧",
+    "browsePrograms": "プログラム一覧",
+    "goHome": "ホームへ",
+    "clearSearch": "検索クリア",
+    "restart": "もう一度やる",
+    "generateNew": "ワークアウトを再作成"
+  },
+  "voice": {
+    "mute": "ミュート",
+    "normal": "ノーマル",
+    "coach": "コーチ"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "code": "404",
+    "message": "お探しのページは存在しないか、移動された可能性があります。"
+  },
+  "errors": {
+    "planNotFound": "ワークアウトが見つからないか、期限切れです。再作成してください。",
+    "serverError": "サーバーエラーが発生しました ({{status}})。もう一度お試しください。",
+    "networkError": "ネットワークエラーです。接続を確認してもう一度お試しください。"
+  },
+  "langSwitcher": {
+    "en": "EN",
+    "zh-TW": "中",
+    "zh-CN": "简",
+    "ja": "日"
+  }
+}

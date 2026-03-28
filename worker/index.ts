@@ -6,6 +6,12 @@ import { storePlan, fetchPlan } from "./planService";
 import { getMetaForRoute } from "../client/src/lib/meta";
 import { renderMetaTagsHtml } from "../client/src/lib/renderMetaTags";
 import { render } from "../dist/server/entry-server.js";
+import {
+  extractLangFromPath,
+  detectLangFromHeader,
+  SUPPORTED_LANGUAGES,
+  type SupportedLanguage,
+} from "../client/src/lib/i18n";
 
 type Bindings = {
   REDIS_URL: string;
@@ -208,8 +214,24 @@ app.get("/exercises/:slug", (c) => {
 app.get("*", async (c) => {
   const url = new URL(c.req.url);
 
-  // Static assets — add Cache-Control headers
-  if (url.pathname.startsWith("/assets/") || url.pathname.includes(".")) {
+  // ── Language detection from URL prefix ──────────────────────────────────
+  const { lang, strippedPath } = extractLangFromPath(url.pathname);
+
+  // Redirect bare lang prefix without trailing slash: /zh-TW → /zh-TW/
+  if (lang !== 'en' && url.pathname === `/${lang}`) {
+    return c.redirect(`${url.origin}/${lang}/`, 301);
+  }
+
+  // ── Accept-Language redirect for root path ──────────────────────────────
+  if (url.pathname === '/') {
+    const detectedLang = detectLangFromHeader(c.req.header('accept-language') || null);
+    if (detectedLang !== 'en') {
+      return c.redirect(`${url.origin}/${detectedLang}/`, 302);
+    }
+  }
+
+  // Static assets — add Cache-Control headers (use original pathname, not stripped)
+  if (url.pathname.startsWith("/assets/") || (url.pathname.includes(".") && !url.pathname.startsWith(`/${lang}/`))) {
     const response = await c.env.ASSETS.fetch(c.req.raw);
     const headers = new Headers(response.headers);
 
@@ -232,8 +254,11 @@ app.get("*", async (c) => {
   // Resolve origin for meta tags
   const origin = url.origin;
 
+  // Use stripped path (without lang prefix) for route matching
+  const routePath = strippedPath;
+
   // Check if this route should be SSR-rendered
-  const meta = getMetaForRoute(url.pathname, origin);
+  const meta = getMetaForRoute(routePath, origin, lang as any);
 
   if (!meta) {
     // Non-SSR route — serve SPA shell with noindex to prevent accidental indexing
@@ -241,7 +266,9 @@ app.get("*", async (c) => {
     const res = await c.env.ASSETS.fetch(indexUrl.toString());
     const html = await res.text();
     return new Response(
-      html.replace('<!--ssr-head-->', '<meta name="robots" content="noindex, nofollow">'),
+      html
+        .replace('lang="en"', `lang="${lang}"`)
+        .replace('<!--ssr-head-->', '<meta name="robots" content="noindex, nofollow">'),
       { status: res.status, headers: { ...Object.fromEntries(res.headers), 'Content-Type': 'text/html; charset=utf-8' } },
     );
   }
@@ -257,6 +284,8 @@ app.get("*", async (c) => {
     // Remove the static <title> tag — SSR injects its own
     template = template.replace(/<title>[^<]*<\/title>/, "");
 
+    // Set the lang attribute on <html>
+    template = template.replace('lang="en"', `lang="${lang}"`);
 
     // Split at markers
     const [beforeHead, afterHeadRaw] = template.split("<!--ssr-head-->");
@@ -264,12 +293,20 @@ app.get("*", async (c) => {
       "<!--ssr-outlet-->"
     );
 
-    // Generate meta tags HTML
+    // Generate meta tags HTML + hreflang links
     const metaHtml = renderMetaTagsHtml(meta);
 
-    // Render React to a readable stream
+    // Build hreflang link tags for SEO
+    const hreflangTags = SUPPORTED_LANGUAGES.map(l => {
+      const href = l === 'en' ? `${origin}${routePath}` : `${origin}/${l}${routePath}`;
+      return `<link rel="alternate" hreflang="${l}" href="${href}">`;
+    }).join('\n');
+    const xDefaultTag = `<link rel="alternate" hreflang="x-default" href="${origin}${routePath}">`;
+
+    // Render React to a readable stream (pass stripped path + lang)
     const { stream: reactStream } = await render(
-      url.pathname + url.search
+      routePath + url.search,
+      lang
     );
 
     // Compose the final streaming response
@@ -304,14 +341,14 @@ app.get("*", async (c) => {
 
         // Inject hero image preload for exercise detail pages (LCP optimisation)
         let heroPreloadHtml = '';
-        if (meta.ogImage && url.pathname.startsWith('/exercise/')) {
+        if (meta.ogImage && routePath.startsWith('/exercise/')) {
           const heroPath = meta.ogImage.replace(origin, '');
           heroPreloadHtml = `<link rel="preload" as="image" href="${heroPath}">`;
         }
 
-        // Write head with injected meta + preload hints
+        // Write head with injected meta + hreflang + preload hints
         await writer.write(
-          encoder.encode(beforeHead + metaHtml + "\n" + heroPreloadHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
+          encoder.encode(beforeHead + metaHtml + "\n" + hreflangTags + "\n" + xDefaultTag + "\n" + heroPreloadHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
         );
 
         // Write React body (preload links removed)

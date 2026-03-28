@@ -1,26 +1,9 @@
 /**
- * WhoItsForSection — "Sound familiar?" user story cards
- * Replaced abstract best-for/not-for lists with relatable scenarios
+ * WhoItsForSection — Audience framing: "Best for" / "Not ideal for"
  */
 
-const STORIES = [
-  {
-    quote: "I've been doing the same 3 workouts for months.",
-    answer: 'Your coach builds fresh sessions based on your goals and recent training — so you actually progress, not just repeat.',
-  },
-  {
-    quote: "I work out at home with just dumbbells and a mat.",
-    answer: 'Tell your coach your equipment once. Every workout uses exactly what you have.',
-  },
-  {
-    quote: "I know I should train legs more, but I never know what to do.",
-    answer: 'Say your weak spots. Your coach balances push, pull, lower, and core across the week — not just today.',
-  },
-  {
-    quote: "I can't afford a trainer, but I need more than a random YouTube video.",
-    answer: 'This is a real coaching conversation — your AI coach learns your body, your limits, and your goals over time. For free.',
-  },
-];
+import { Check, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const CSS = `
   .whofor-section {
@@ -48,7 +31,42 @@ const CSS = `
   }
 `;
 
+function ItemList({ items, icon: Icon, color }: {
+  items: string[];
+  icon: typeof Check;
+  color: string;
+}) {
+  return (
+    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      {items.map((item, i) => (
+        <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+          <Icon style={{ width: 16, height: 16, color, flexShrink: 0, marginTop: 3 }} />
+          <span style={{
+            fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 15,
+            color: '#2C2018', lineHeight: 1.6,
+          }}>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function WhoItsForSection() {
+  const { t } = useTranslation('home');
+
+  const BEST_FOR = [
+    t('whoItsFor.bestFor1'),
+    t('whoItsFor.bestFor2'),
+    t('whoItsFor.bestFor3'),
+    t('whoItsFor.bestFor4'),
+  ];
+
+  const NOT_FOR = [
+    t('whoItsFor.notFor1'),
+    t('whoItsFor.notFor2'),
+    t('whoItsFor.notFor3'),
+  ];
+
   return (
     <>
       <style>{CSS}</style>
@@ -57,32 +75,31 @@ export default function WhoItsForSection() {
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-          }}>Sound familiar?</p>
+          }}>{t('whoItsFor.label')}</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1,
           }}>
-            You already work out.<br /><em style={{ color: '#7A5F3A' }}>Now do it better.</em>
+            {t('whoItsFor.heading')}
           </h2>
         </div>
         <div className="whofor-grid">
-          {STORIES.map(({ quote, answer }) => (
-            <div key={quote} className="whofor-card">
-              <p style={{
-                fontFamily: "'Cormorant Garamond', serif", fontSize: 20, fontWeight: 500,
-                fontStyle: 'italic', color: '#2C2018', lineHeight: 1.4,
-                marginBottom: 14,
-              }}>
-                &ldquo;{quote}&rdquo;
-              </p>
-              <p style={{
-                fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
-                color: '#6B5035', lineHeight: 1.7, margin: 0,
-              }}>
-                {answer}
-              </p>
-            </div>
-          ))}
+          <div className="whofor-card">
+            <h3 style={{
+              fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: '#567348', marginBottom: 20,
+            }}>{t('whoItsFor.bestForLabel')}</h3>
+            <ItemList items={BEST_FOR} icon={Check} color="#567348" />
+          </div>
+          <div className="whofor-card">
+            <h3 style={{
+              fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: '#7D6340', marginBottom: 20,
+            }}>{t('whoItsFor.notForLabel')}</h3>
+            <ItemList items={NOT_FOR} icon={X} color="#7D6340" />
+          </div>
         </div>
       </div>
     </>
