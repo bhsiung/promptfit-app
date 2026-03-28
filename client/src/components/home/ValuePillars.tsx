@@ -3,23 +3,23 @@
  * Design: Morning Linen — Warm cream cards on surface-alt strip
  */
 
-import { Zap, MonitorSmartphone, UserX } from 'lucide-react';
+import { Brain, TrendingUp, DollarSign } from 'lucide-react';
 
 const PILLARS = [
   {
-    icon: Zap,
-    headline: 'Ready in 30 seconds',
-    detail: 'Describe it. GPT builds it. You move.',
+    icon: Brain,
+    headline: 'Knows your body',
+    detail: 'Your coach learns your goals, equipment, limitations, and training history.',
   },
   {
-    icon: MonitorSmartphone,
-    headline: 'Works on any device',
-    detail: 'Runs in your browser — phone, tablet, desktop.',
+    icon: TrendingUp,
+    headline: 'Adapts every session',
+    detail: 'Sore from yesterday? Short on time? Tell your coach — your next workout adjusts.',
   },
   {
-    icon: UserX,
-    headline: 'No account required',
-    detail: 'No signup, no login, no data stored.',
+    icon: DollarSign,
+    headline: 'Free, forever',
+    detail: 'No subscription, no app install, no account. Just open and go.',
   },
 ];
 

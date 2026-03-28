@@ -74,7 +74,7 @@ When implementation is needed, **spawn sub-agents** using the Agent tool:
 | Need | Agent | Instructions |
 |------|-------|-------------|
 | Code changes | **Dev agent** | Spawn with `isolation: "worktree"`. Give full specs including exact CSS values, component structure, responsive breakpoints. Agent works on a feature branch. |
-| Verify implementation | **QA agent** | Use `/bear-helper:qa` skill. Pass the UX requirements as context so QA can verify visual and functional correctness. |
+| Verify implementation | **QA agent** | Use `/alex` skill. Pass the UX requirements as context so QA can verify visual and functional correctness. |
 | Create follow-up issues | **Issue agent** | Spawn to create GitHub issues via `gh issue create` for deferred scope or discovered problems. |
 
 **Sub-agent rules:**

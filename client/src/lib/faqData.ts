@@ -2,16 +2,20 @@ import { EXERCISES } from './exercises';
 
 export const FAQS = [
   {
-    q: 'Do I need a ChatGPT Plus subscription?',
-    a: 'No. PromptFit works with the free tier of ChatGPT. You just need a ChatGPT account to generate workouts. You can also try a sample workout directly on this page without any account.',
+    q: 'How is this different from other workout apps?',
+    a: 'Most apps give you the same routine for everyone. PromptFit is a coaching conversation — you tell your AI coach your goals, equipment, schedule, and how you feel today. It builds a workout around you, and gets smarter the more you use it.',
+  },
+  {
+    q: 'Do I need a ChatGPT account?',
+    a: 'A free ChatGPT account lets you talk to your AI coach and get personalized workouts. You can also try sample workouts on this page without any account.',
+  },
+  {
+    q: 'Does the coach actually remember my history?',
+    a: 'Yes — within the same conversation thread, your coach tracks your workouts, preferences, and feedback. Keep training in the same thread for the best experience. If you start a new chat, your coach will ask for a quick recap.',
   },
   {
     q: 'What data does PromptFit receive?',
-    a: 'Only your workout description — things like muscles, duration, and equipment. We never see your ChatGPT conversation, email, or any personal information. Workout plans are stored temporarily (30 days) and are not linked to any user.',
-  },
-  {
-    q: 'Can I use it without ChatGPT?',
-    a: `Yes. Browse the exercise library to explore all ${EXERCISES.length} exercises, or try the sample workout on this page. ChatGPT is just the fastest way to generate a custom workout.`,
+    a: 'Only your workout description — things like muscles, duration, and equipment. We never see your conversations, email, or personal information. Workout plans are stored temporarily (30 days) and are not linked to any user.',
   },
   {
     q: 'Does it work on mobile?',
@@ -19,10 +23,10 @@ export const FAQS = [
   },
   {
     q: 'Is it free?',
-    a: 'Yes, completely free. No subscription, no hidden costs, no premium tier.',
+    a: 'Yes, completely free. No subscription, no hidden costs, no premium tier. Your AI coach and all workouts are free forever.',
   },
   {
-    q: 'How are workouts generated?',
-    a: `ChatGPT builds a structured workout plan based on your description and sends it to PromptFit's API. PromptFit validates the exercises against a curated library of ${EXERCISES.length} movements, then renders the workout with animated demos, countdown timers, and voice cues.`,
+    q: 'How many exercises are available?',
+    a: `${EXERCISES.length} curated exercises across lower body, push, pull, core, and conditioning — each with animated demos and coaching tips.`,
   },
 ];

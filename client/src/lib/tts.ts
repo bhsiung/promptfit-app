@@ -216,7 +216,7 @@ function playClipThen(src: string, thenSrc: string): void {
   const audio = new Audio(src);
   _currentAudio = audio;
   audio.addEventListener('ended', () => {
-    if (!getVoiceMode() === 'mute') {
+    if (getVoiceMode() !== 'mute') {
       const next = new Audio(thenSrc);
       _currentAudio = next;
       next.play().catch(() => {});

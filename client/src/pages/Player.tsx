@@ -193,6 +193,8 @@ export default function Player() {
           <CompletionScreen
             totalSteps={totalSteps}
             caloriesBurned={estimatedCalories}
+            workoutTitle={plan?.title}
+            durationMin={Math.round(state.workoutElapsed / 60)}
             onRestart={() => { reset(); setTimeout(() => start(), 100); }}
           />
           {showFeedback && (

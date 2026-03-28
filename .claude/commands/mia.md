@@ -62,7 +62,7 @@ When implementation is needed, **spawn sub-agents** using the Agent tool:
 | Need | Agent | Instructions |
 |------|-------|-------------|
 | Code changes (landing page, SEO tags, new pages) | **Dev agent** | Spawn with `isolation: "worktree"`. Give full specs. Agent creates a PR for review. |
-| Verify implementation | **QA agent** | Use `/bear-helper:qa` skill. Pass the campaign requirements as context. |
+| Verify implementation | **QA agent** | Use `/alex` skill. Pass the campaign requirements as context. |
 | Create tracking issues | **PM agent** | Spawn to create GitHub issues via `gh issue create` for campaign tasks that need async follow-up. |
 
 **Sub-agent rules:**

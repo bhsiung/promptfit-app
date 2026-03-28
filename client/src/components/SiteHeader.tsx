@@ -27,6 +27,9 @@ const CSS = `
     gap: 28px;
     align-items: center;
   }
+  .site-header-nav-mobile {
+    display: none;
+  }
   .site-header-link {
     font-family: 'Outfit', sans-serif;
     font-weight: 400;
@@ -56,12 +59,36 @@ const CSS = `
     gap: 6px;
     white-space: nowrap;
   }
+  .site-header-icon-link {
+    display: none;
+  }
   @media (max-width: 680px) {
     .site-header {
       padding: 12px 20px;
     }
     .site-header-nav {
       display: none;
+    }
+    .site-header-nav-mobile {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .site-header-icon-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      color: #7D6340;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .site-header-icon-link:hover,
+    .site-header-icon-link:active {
+      background: rgba(139,111,71,0.1);
+      color: #2C2018;
     }
   }
 `;
@@ -72,6 +99,7 @@ export default function SiteHeader() {
       <style>{CSS}</style>
       <header className="site-header">
         <SiteLogo />
+        {/* Desktop nav */}
         <nav className="site-header-nav">
           <a href="/programs" className="site-header-link"><LayoutGrid style={{ width: 14, height: 14 }} />Programs</a>
           <a href="/library" className="site-header-link"><BookOpen style={{ width: 14, height: 14 }} />Library</a>
@@ -81,7 +109,26 @@ export default function SiteHeader() {
             rel="noopener noreferrer"
             onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
             className="site-header-cta"
-          ><ExternalLink style={{ width: 12, height: 12 }} />Open in ChatGPT</a>
+          ><ExternalLink style={{ width: 12, height: 12 }} />Talk to Your Coach</a>
+        </nav>
+        {/* Mobile nav — icon-only to avoid logo overflow */}
+        <nav className="site-header-nav-mobile" aria-label="Main navigation">
+          <a href="/programs" className="site-header-icon-link" aria-label="Programs">
+            <LayoutGrid style={{ width: 20, height: 20 }} />
+          </a>
+          <a href="/library" className="site-header-icon-link" aria-label="Exercise Library">
+            <BookOpen style={{ width: 20, height: 20 }} />
+          </a>
+          <a
+            href={GPT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track('cta_open_chatgpt_click', { location: 'header_mobile' })}
+            className="site-header-icon-link"
+            aria-label="Talk to your AI coach"
+          >
+            <ExternalLink style={{ width: 20, height: 20 }} />
+          </a>
         </nav>
       </header>
     </>

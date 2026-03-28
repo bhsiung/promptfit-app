@@ -3,18 +3,53 @@
  * Design: Luminous Minimal — celebratory but clean Apple style
  */
 
-import { Trophy, Flame, RotateCcw, LayoutGrid } from 'lucide-react';
+import { useState } from 'react';
+import { Trophy, Flame, RotateCcw, LayoutGrid, Copy, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/analytics';
 
 interface CompletionScreenProps {
   totalSteps: number;
   caloriesBurned?: number;
+  workoutTitle?: string;
+  durationMin?: number;
   onRestart: () => void;
   className?: string;
 }
 
-export function CompletionScreen({ totalSteps, caloriesBurned, onRestart, className }: CompletionScreenProps) {
+function buildCoachSnippet(title: string | undefined, durationMin: number | undefined, totalSteps: number, caloriesBurned: number | undefined): string {
+  const name = title ?? 'My workout';
+  const dur = durationMin && durationMin > 0 ? `${durationMin} min` : 'quick session';
+  const cal = caloriesBurned && caloriesBurned > 0 ? `, ~${Math.round(caloriesBurned)} kcal` : '';
+  return `Just finished "${name}" — ${dur}, ${totalSteps} exercise${totalSteps !== 1 ? 's' : ''}${cal}. Completed 100%.`;
+}
+
+export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, durationMin, onRestart, className }: CompletionScreenProps) {
+  const [copied, setCopied] = useState(false);
+  const snippet = buildCoachSnippet(workoutTitle, durationMin, totalSteps, caloriesBurned);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setCopied(true);
+      track('completion_copy_snippet');
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = snippet;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setCopied(true);
+      track('completion_copy_snippet');
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   return (
     <div
       role="alert"
@@ -47,6 +82,31 @@ export function CompletionScreen({ totalSteps, caloriesBurned, onRestart, classN
       <p className="text-[#6E6E73] text-sm mb-8">
         Great job — keep up the momentum!
       </p>
+
+      {/* Coach snippet */}
+      <div className="w-full max-w-xs mb-8">
+        <p className="text-xs text-[#8B6F47] mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+          Tell your coach how it went:
+        </p>
+        <div
+          className="relative rounded-xl border border-[#DDD0BA] bg-[#FDFAF5] px-4 py-3 text-left cursor-pointer transition-colors hover:bg-[#F3EDE3]"
+          onClick={handleCopy}
+        >
+          <p className="text-sm text-[#2C2018] pr-8 leading-relaxed" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            {snippet}
+          </p>
+          <div className="absolute top-3 right-3">
+            {copied ? (
+              <Check className="w-4 h-4 text-[#7A9070]" />
+            ) : (
+              <Copy className="w-4 h-4 text-[#B09878]" />
+            )}
+          </div>
+        </div>
+        <p className="text-[10px] text-[#B09878] mt-1.5" style={{ fontFamily: "'Outfit', sans-serif" }}>
+          Paste in ChatGPT so your coach can adjust next time
+        </p>
+      </div>
 
       {/* Action buttons */}
       <div className="flex flex-col gap-3 w-full max-w-xs mb-10">

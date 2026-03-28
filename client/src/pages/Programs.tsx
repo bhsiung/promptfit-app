@@ -215,7 +215,7 @@ export default function Programs() {
         <p style={{
           fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
           color: '#7A5F3A', lineHeight: 1.8, maxWidth: 480, margin: '0 auto',
-        }}>Pick a goal, start a workout. No account, no app, no excuses.</p>
+        }}>Coach-designed programs you can start in seconds. No account, no app, just go.</p>
       </div>
 
       {/* Category filter */}
@@ -274,12 +274,12 @@ export default function Programs() {
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(28px, 4vw, 42px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
-          }}>Build your own with ChatGPT</h2>
+          }}>Build your own with your AI coach</h2>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 15,
             color: '#7A5F3A', lineHeight: 1.8, marginBottom: 24,
           }}>
-            Tell ChatGPT what you need — time, muscles, equipment, intensity — and get a workout designed just for you.
+            Tell your coach what you need — time, muscles, equipment, how you feel today — and get a workout designed just for you.
           </p>
           <div style={{
             display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 28,
@@ -301,7 +301,7 @@ export default function Programs() {
               fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
               textDecoration: 'none', transition: 'all .15s',
             }}
-          ><ExternalLink style={{ width: 14, height: 14 }} />Build in ChatGPT</a>
+          ><ExternalLink style={{ width: 14, height: 14 }} />Talk to Your Coach</a>
         </div>
       </div>
       </main>

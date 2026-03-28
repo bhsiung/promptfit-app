@@ -3,8 +3,8 @@
  * Formula: calories = MET × weightKg × durationHours
  */
 
-import { describe, it, expect } from 'vitest';
-import { estimateCalories } from './calories';
+import { describe, it, expect, vi } from 'vitest';
+import { estimateCalories, formatCalories } from './calories';
 import type { WorkoutStep } from '@/types/workout';
 
 // Minimal WorkoutStep factory
@@ -81,5 +81,48 @@ describe('estimateCalories', () => {
   it('U-Cal6: empty steps array returns 0', () => {
     const result = estimateCalories([], 70);
     expect(result).toBe(0);
+  });
+
+  // U-Cal7: step without sets field defaults to 1 (covers nullish coalesce ?? 1)
+  it('U-Cal7: step with undefined sets defaults to 1', () => {
+    const steps = [makeStep({ exercise_id: 'push_up', duration_sec: 60 })];
+    // Remove sets to make it undefined
+    delete (steps[0] as any).sets;
+    const result = estimateCalories(steps, 70);
+    // push_up MET=4.5, 70kg, 60s×1 = 4.5 × 70 × (60/3600) = 5.25
+    expect(result).toBeCloseTo(5.25, 1);
+  });
+
+  // U-Cal8: exercise with met=0 falls back to category MET (covers line 32)
+  it('U-Cal7: exercise with met=0 uses category MET fallback', async () => {
+    // Dynamically mock the EXERCISE_MAP to have an exercise with met=0 but a valid category
+    const exercisesModule = await import('./exercises');
+    const original = exercisesModule.EXERCISE_MAP.get('push_up');
+    // Temporarily set met to 0 to trigger category fallback branch
+    exercisesModule.EXERCISE_MAP.set('push_up', { ...original!, met: 0 });
+
+    const steps = [makeStep({ exercise_id: 'push_up', duration_sec: 60, sets: 1 })];
+    const result = estimateCalories(steps, 70);
+
+    // push_up category is 'push', fallback MET = 4.5
+    // 4.5 × 70 × (60/3600) = 5.25
+    expect(result).toBeCloseTo(5.25, 1);
+
+    // Restore
+    exercisesModule.EXERCISE_MAP.set('push_up', original!);
+  });
+});
+
+describe('formatCalories', () => {
+  it('formats calories with ~ prefix and kcal suffix', () => {
+    expect(formatCalories(45.3)).toBe('~45 kcal');
+  });
+
+  it('rounds to nearest integer', () => {
+    expect(formatCalories(120.7)).toBe('~121 kcal');
+  });
+
+  it('handles zero', () => {
+    expect(formatCalories(0)).toBe('~0 kcal');
   });
 });

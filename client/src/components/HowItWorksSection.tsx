@@ -260,23 +260,23 @@ function Connector() {
 
 const STEPS = [
   {
-    n: '01', label: 'Ask ChatGPT',
-    caption: 'Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That\'s expected — we only receive your workout description, nothing personal.',
-    visual: <ScreenshotFrame src="/hiw-step1-prompt" alt="Typing a workout request into ChatGPT" />,
+    n: '01', label: 'Tell your coach what you need',
+    caption: '"30 min full body, dumbbells only, bad knee" — your coach knows your history and builds around it.',
+    visual: <ScreenshotFrame src="/hiw-step1-prompt" alt="Telling your AI coach what workout you need" />,
   },
   {
-    n: '02', label: 'GPT builds the plan',
-    caption: 'ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.',
-    visual: <ScreenshotFrame src="/hiw-step2-reply" alt="ChatGPT responding with workout plan and start link" highlight={{ top: 301, left: 5, width: 162, height: 22, label: 'Tap to open' }} />,
+    n: '02', label: 'Get a structured plan',
+    caption: 'Exercises, sets, rest, progression — built for your level and goals. One tap to launch.',
+    visual: <ScreenshotFrame src="/hiw-step2-reply" alt="AI coach responding with a personalized workout plan" highlight={{ top: 301, left: 5, width: 162, height: 22, label: 'Tap to open' }} />,
   },
   {
-    n: '03', label: 'Review the workout',
-    caption: 'See every exercise, set, and duration at a glance. Then hit Start Workout when you\'re ready.',
+    n: '03', label: 'Follow along',
+    caption: 'Animated demos, voice cues, automatic timers. Just follow the screen and move.',
     visual: <ScaledPhone><PlanOverviewScreen /></ScaledPhone>,
   },
   {
-    n: '04', label: 'Move',
-    caption: 'Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.',
+    n: '04', label: 'Report back, get better',
+    caption: 'Tell your coach how it felt. Your next session adjusts — harder, easier, different focus.',
     visual: <ScaledPhone><PlayerScreen /></ScaledPhone>,
   },
 ];
