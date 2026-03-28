@@ -4,6 +4,7 @@
  */
 
 import { Link } from 'wouter';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 interface SiteLogoProps {
@@ -13,6 +14,7 @@ interface SiteLogoProps {
 }
 
 export default function SiteLogo({ size = 44, showWordmark = true, className }: SiteLogoProps) {
+  const { t } = useTranslation('common');
   return (
     <Link
       href="/"
@@ -20,7 +22,7 @@ export default function SiteLogo({ size = 44, showWordmark = true, className }: 
         'flex items-center gap-2 hover:opacity-80 transition-opacity select-none',
         className,
       )}
-      aria-label="PromptFit — go to home"
+      aria-label={t('goHome')}
     >
       <img src="/logo.svg" alt="" width={size * 0.5} height={size * 0.44} style={{ display: 'block' }} />
       {showWordmark && (
