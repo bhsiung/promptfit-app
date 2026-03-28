@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "programs": "训练计划",
+    "library": "动作库",
+    "talkToCoach": "找教练聊聊",
+    "openInChatGPT": "在 ChatGPT 打开"
+  },
+  "footer": {
+    "copyright": "\u00a9 {{year}} PromptFit. All rights reserved.",
+    "about": "关于",
+    "privacy": "隐私",
+    "terms": "使用条款"
+  },
+  "categories": {
+    "lower": "下肢",
+    "push": "推系列",
+    "pull": "拉系列",
+    "core": "核心",
+    "conditioning": "体能"
+  },
+  "equipment": {
+    "bodyweight": "徒手",
+    "dumbbell": "哑铃",
+    "kettlebell": "壶铃",
+    "bench": "卧推凳",
+    "pullupBar": "单杠",
+    "band": "弹力带",
+    "resistanceBand": "阻力带",
+    "parallelBars": "双杠",
+    "box": "跳箱",
+    "cable": "绳索",
+    "machine": "器械",
+    "barbell": "杠铃",
+    "trx": "TRX",
+    "sled": "雪橇",
+    "battleRope": "战绳",
+    "rowingMachine": "划船机",
+    "jumpRope": "跳绳"
+  },
+  "muscles": {
+    "quads": "股四头肌",
+    "glutes": "臀肌",
+    "hamstrings": "腘绳肌",
+    "calves": "小腿",
+    "core": "核心",
+    "chest": "胸肌",
+    "shoulders": "肩膀",
+    "triceps": "三头肌",
+    "back": "背部",
+    "biceps": "二头肌",
+    "forearms": "前臂",
+    "lats": "背阔肌",
+    "traps": "斜方肌",
+    "adductors": "内收肌",
+    "hipFlexors": "髋屈肌",
+    "obliques": "腹斜肌",
+    "abs": "腹肌",
+    "rhomboids": "菱形肌",
+    "rearDelts": "后三角肌",
+    "upperBack": "上背",
+    "lowerBack": "下背",
+    "fullBody": "全身",
+    "ankles": "脚踝",
+    "wrists": "手腕",
+    "gripStrength": "握力",
+    "scapularStabilizers": "肩胛稳定肌",
+    "frontDelts": "前三角肌",
+    "sideDelts": "侧三角肌",
+    "upperTraps": "上斜方肌",
+    "midTraps": "中斜方肌",
+    "lowerTraps": "下斜方肌",
+    "serratus": "前锯肌",
+    "erectors": "竖脊肌",
+    "brachialis": "肱肌",
+    "abductors": "外展肌",
+    "upperChest": "上胸",
+    "lowerAbs": "下腹",
+    "upperAbs": "上腹",
+    "deltoids": "三角肌"
+  },
+  "actions": {
+    "start": "开始",
+    "skip": "跳过",
+    "back": "← 返回",
+    "tryAgain": "再试一次",
+    "browseExercises": "浏览动作",
+    "browsePrograms": "浏览计划",
+    "goHome": "回首页",
+    "clearSearch": "清除搜索",
+    "restart": "重新开始",
+    "generateNew": "重新生成训练"
+  },
+  "voice": {
+    "mute": "静音",
+    "normal": "普通",
+    "coach": "教练"
+  },
+  "notFound": {
+    "title": "页面没找到",
+    "code": "404",
+    "message": "这个页面不存在，可能已经搬家或被删掉了。"
+  },
+  "errors": {
+    "planNotFound": "训练计划找不到了或已过期，请重新生成。",
+    "serverError": "服务器出了点状况 ({{status}})，请再试一次。",
+    "networkError": "网络好像断了，检查一下连接再试试？"
+  },
+  "langSwitcher": {
+    "en": "EN",
+    "zh-TW": "中",
+    "zh-CN": "简",
+    "ja": "日"
+  }
+}

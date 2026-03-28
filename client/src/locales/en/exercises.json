@@ -1,0 +1,497 @@
+{
+  "bodyweight_squat": {
+    "name": "Bodyweight Squat",
+    "description": "Feet shoulder-width, sit hips back and down, knees track over toes, stand tall.",
+    "pro_tips": ["Brace ribs down, keep tripod foot, avoid knees collapsing inward."]
+  },
+  "goblet_squat": {
+    "name": "Goblet Squat",
+    "description": "Hold weight at chest, squat deep with upright torso, drive up through midfoot.",
+    "pro_tips": ["Keep weight close to sternum; pause 1\u20132s at bottom for control."]
+  },
+  "kb_front_squat": {
+    "name": "Kettlebell Front Squat",
+    "description": "Front rack kettlebell(s), elbows forward, squat down, stand without losing rack position.",
+    "pro_tips": ["Keep forearms vertical; breathe and brace before each rep."]
+  },
+  "sumo_squat": {
+    "name": "Sumo Squat",
+    "description": "Wide stance, toes out, sit between hips, drive knees out as you stand.",
+    "pro_tips": ["Keep knees tracking with toes; avoid collapsing arches."]
+  },
+  "bulgarian_split_squat": {
+    "name": "Bulgarian Split Squat",
+    "description": "Rear foot on bench, lower under control, stand by driving through front foot.",
+    "pro_tips": ["Think \"down and slightly forward\"; keep hips square."]
+  },
+  "reverse_lunge": {
+    "name": "Reverse Lunge",
+    "description": "Step back, lower until both knees bend, push through front foot to return.",
+    "pro_tips": ["Keep front shin relatively vertical if knees feel cranky."]
+  },
+  "forward_lunge": {
+    "name": "Forward Lunge",
+    "description": "Step forward, absorb with hip and knee, push back to start.",
+    "pro_tips": ["Land softly; keep knee aligned with second toe."]
+  },
+  "walking_lunge": {
+    "name": "Walking Lunge",
+    "description": "Alternate stepping lunges forward continuously with controlled depth.",
+    "pro_tips": ["Stay tall through torso; avoid wobbling knee-in."]
+  },
+  "lateral_lunge": {
+    "name": "Lateral Lunge",
+    "description": "Step out to side, sit hips back on working leg, push back to center.",
+    "pro_tips": ["Think \"hinge back\" not \"knee forward\" for stability."]
+  },
+  "curtsy_lunge": {
+    "name": "Curtsy Lunge",
+    "description": "Step one leg behind and across, lower, push through front foot to return.",
+    "pro_tips": ["Keep hips level; don't let front knee collapse inward."]
+  },
+  "step_up": {
+    "name": "Step-Up",
+    "description": "Step onto box/bench, drive through lead foot to stand, control descent.",
+    "pro_tips": ["Avoid pushing off trailing leg; keep knee tracking over toes."]
+  },
+  "glute_bridge": {
+    "name": "Glute Bridge",
+    "description": "Lie on back, feet planted, drive hips up by squeezing glutes, lower under control.",
+    "pro_tips": ["Posterior pelvic tilt at top; squeeze glutes hard."]
+  },
+  "single_leg_glute_bridge": {
+    "name": "Single-Leg Glute Bridge",
+    "description": "Same as glute bridge but one leg extended; more glute isolation.",
+    "pro_tips": ["Keep hips level; don't let the non-working hip drop."]
+  },
+  "hip_thrust": {
+    "name": "Hip Thrust",
+    "description": "Shoulders on bench, drive hips up by squeezing glutes, full hip extension at top.",
+    "pro_tips": ["Chin tucked, ribs down; avoid hyperextending lower back."]
+  },
+  "db_rdl": {
+    "name": "Romanian Deadlift",
+    "description": "Hinge at hips, lower dumbbells along legs, feel hamstring stretch, drive hips forward.",
+    "pro_tips": ["Soft knee bend; keep bar close to legs throughout."]
+  },
+  "single_leg_rdl": {
+    "name": "Single-Leg Romanian Deadlift",
+    "description": "Balance on one leg, hinge forward with flat back, reach toward floor.",
+    "pro_tips": ["Keep hips square; move as one unit from heel to head."]
+  },
+  "sumo_deadlift": {
+    "name": "Sumo Deadlift",
+    "description": "Wide stance, toes out, grip inside legs, drive knees out and hips through.",
+    "pro_tips": ["Push the floor apart; keep chest up and hips low at start."]
+  },
+  "calf_raise": {
+    "name": "Calf Raise",
+    "description": "Rise onto toes, hold briefly, lower under control.",
+    "pro_tips": ["Full range of motion; slow eccentric for more growth."]
+  },
+  "single_leg_calf_raise": {
+    "name": "Single-Leg Calf Raise",
+    "description": "Same as calf raise on one leg for increased difficulty.",
+    "pro_tips": ["Hold wall for balance if needed; full stretch at bottom."]
+  },
+  "wall_sit": {
+    "name": "Wall Sit",
+    "description": "Back against wall, thighs parallel to floor, hold position.",
+    "pro_tips": ["Keep knees at 90\u00b0; don't let them cave inward."]
+  },
+  "kb_swing": {
+    "name": "Kettlebell Swing",
+    "description": "Hip hinge power movement; drive hips forward to swing kettlebell to shoulder height.",
+    "pro_tips": ["It's a hip hinge, not a squat; snap hips at top."]
+  },
+  "band_lateral_walk": {
+    "name": "Band Lateral Walk",
+    "description": "Place resistance band above knees or ankles, maintain half-squat, step sideways with control.",
+    "pro_tips": ["Stay low the whole time; don't let the trailing foot snap in."]
+  },
+  "push_up": {
+    "name": "Push-Up",
+    "description": "Hands shoulder-width, lower chest to floor, press back up with full body tension.",
+    "pro_tips": ["Elbows at 45\u00b0; keep body in straight line throughout."]
+  },
+  "incline_push_up": {
+    "name": "Incline Push-Up",
+    "description": "Hands on elevated surface, easier variation for beginners.",
+    "pro_tips": ["Keep body straight; don't let hips sag."]
+  },
+  "decline_push_up": {
+    "name": "Decline Push-Up",
+    "description": "Feet elevated, targets upper chest more.",
+    "pro_tips": ["Control the descent; keep core tight."]
+  },
+  "diamond_push_up": {
+    "name": "Diamond Push-Up",
+    "description": "Hands close together forming diamond, heavy tricep emphasis.",
+    "pro_tips": ["Elbows track back, not out; keep wrists neutral."]
+  },
+  "db_floor_press": {
+    "name": "Dumbbell Floor Press",
+    "description": "Lying on floor, press dumbbells from elbow-on-floor position.",
+    "pro_tips": ["Elbows touch floor at bottom; eliminates shoulder stress."]
+  },
+  "db_bench_press": {
+    "name": "Dumbbell Bench Press",
+    "description": "Lying on bench, press dumbbells from chest to full extension.",
+    "pro_tips": ["Retract scapulae; control the eccentric."]
+  },
+  "incline_db_press": {
+    "name": "Incline Dumbbell Press",
+    "description": "Inclined bench press targeting upper chest.",
+    "pro_tips": ["45\u00b0 bench angle; don't flare elbows excessively."]
+  },
+  "db_shoulder_press": {
+    "name": "Dumbbell Shoulder Press",
+    "description": "Seated or standing, press dumbbells overhead from shoulder level.",
+    "pro_tips": ["Brace core; avoid excessive arch in lower back."]
+  },
+  "arnold_press": {
+    "name": "Arnold Press",
+    "description": "Rotating press from palms-in to palms-out as you press overhead.",
+    "pro_tips": ["Smooth rotation; don't rush the movement."]
+  },
+  "lateral_raise": {
+    "name": "Lateral Raise",
+    "description": "Raise dumbbells to shoulder height with slight forward lean.",
+    "pro_tips": ["Lead with elbows; slight internal rotation at top."]
+  },
+  "front_raise": {
+    "name": "Front Raise",
+    "description": "Raise dumbbells forward to shoulder height.",
+    "pro_tips": ["Keep slight bend in elbows; don't swing."]
+  },
+  "pike_push_up": {
+    "name": "Pike Push-Up",
+    "description": "Hips high in inverted V, lower head toward floor, press back up.",
+    "pro_tips": ["Hips stay high throughout; head goes between hands."]
+  },
+  "tricep_dip": {
+    "name": "Tricep Dip",
+    "description": "Hands on bench behind, lower body by bending elbows, press back up.",
+    "pro_tips": ["Keep elbows close; don't dip too deep if shoulders are sensitive."]
+  },
+  "dip": {
+    "name": "Dip",
+    "description": "Grip parallel bars, lower body until elbows reach 90\u00b0, press back up to start.",
+    "pro_tips": ["Lean forward slightly for more chest; stay upright for more tricep focus."]
+  },
+  "overhead_tricep_extension": {
+    "name": "Overhead Tricep Extension",
+    "description": "Hold dumbbell overhead with both hands, lower behind head, extend back up.",
+    "pro_tips": ["Keep elbows close to head; full stretch at bottom."]
+  },
+  "close_grip_press": {
+    "name": "Close Grip Press",
+    "description": "Narrow grip press emphasizing triceps over chest.",
+    "pro_tips": ["Elbows tucked; wrists straight throughout."]
+  },
+  "pull_up": {
+    "name": "Pull-Up",
+    "description": "Overhand grip, pull chin above bar, lower with control.",
+    "pro_tips": ["Full dead hang at bottom; initiate with scapular depression."]
+  },
+  "chin_up": {
+    "name": "Chin-Up",
+    "description": "Underhand grip pull-up, more bicep involvement.",
+    "pro_tips": ["Supinate grip fully; think \"elbows to hips\"."]
+  },
+  "neutral_grip_pull_up": {
+    "name": "Neutral Grip Pull-Up",
+    "description": "Palms facing each other, easier on shoulders.",
+    "pro_tips": ["Great for shoulder health; keep core tight."]
+  },
+  "assisted_pull_up": {
+    "name": "Assisted Pull-Up",
+    "description": "Use band or machine assistance to complete pull-up range of motion.",
+    "pro_tips": ["Use just enough assistance; progress by reducing help."]
+  },
+  "inverted_row": {
+    "name": "Inverted Row",
+    "description": "Body under bar, pull chest to bar keeping body straight.",
+    "pro_tips": ["Squeeze shoulder blades at top; keep body rigid."]
+  },
+  "db_row": {
+    "name": "Dumbbell Row",
+    "description": "Bent over, one hand on bench, row dumbbell to hip.",
+    "pro_tips": ["Elbow drives back, not up; full stretch at bottom."]
+  },
+  "single_arm_db_row": {
+    "name": "Single-Arm Dumbbell Row",
+    "description": "Unilateral row for balanced lat development.",
+    "pro_tips": ["Don't rotate torso; keep hips square."]
+  },
+  "renegade_row": {
+    "name": "Renegade Row",
+    "description": "In push-up position on dumbbells, row one arm at a time.",
+    "pro_tips": ["Minimize hip rotation; wide foot stance helps."]
+  },
+  "face_pull": {
+    "name": "Face Pull",
+    "description": "Pull cable/band to face level, elbows high, external rotation.",
+    "pro_tips": ["Elbows above wrists; think \"show your biceps\"."]
+  },
+  "rear_delt_raise": {
+    "name": "Rear Delt Raise",
+    "description": "Bent over, raise dumbbells to sides targeting rear delts.",
+    "pro_tips": ["Slight internal rotation; lead with elbows."]
+  },
+  "hammer_curl": {
+    "name": "Hammer Curl",
+    "description": "Neutral grip curl targeting brachialis and brachioradialis.",
+    "pro_tips": ["Thumbs up throughout; don't swing."]
+  },
+  "bicep_curl": {
+    "name": "Bicep Curl",
+    "description": "Supinated curl from full extension to full flexion.",
+    "pro_tips": ["Supinate at top; don't let elbows drift forward."]
+  },
+  "concentration_curl": {
+    "name": "Concentration Curl",
+    "description": "Seated, elbow on inner thigh, curl for peak contraction.",
+    "pro_tips": ["Full range; squeeze hard at top."]
+  },
+  "upright_row": {
+    "name": "Upright Row",
+    "description": "Pull bar/dumbbells up along body to chin level, elbows high.",
+    "pro_tips": ["Wide grip reduces shoulder impingement risk."]
+  },
+  "lat_pulldown": {
+    "name": "Lat Pulldown",
+    "description": "Pull bar to upper chest, elbows drive down and back.",
+    "pro_tips": ["Slight lean back; initiate with lats not arms."]
+  },
+  "band_pull_apart": {
+    "name": "Band Pull Apart",
+    "description": "Hold band at shoulder height, pull apart to full extension.",
+    "pro_tips": ["Keep arms straight; squeeze shoulder blades at end."]
+  },
+  "dead_hang": {
+    "name": "Dead Hang",
+    "description": "Hang from bar with full body relaxed, building grip and shoulder health.",
+    "pro_tips": ["Breathe and relax; let spine decompress."]
+  },
+  "scapular_pull_up": {
+    "name": "Scapular Pull-Up",
+    "description": "From dead hang, depress scapulae to lift body slightly without bending elbows.",
+    "pro_tips": ["Small movement; think \"put shoulder blades in back pockets\"."]
+  },
+  "plank": {
+    "name": "Plank",
+    "description": "Hold straight body position on forearms and toes.",
+    "pro_tips": ["Squeeze glutes and quads; breathe steadily."]
+  },
+  "side_plank": {
+    "name": "Side Plank",
+    "description": "Lateral plank on one forearm, hips elevated.",
+    "pro_tips": ["Stack feet or stagger for balance; keep hips high."]
+  },
+  "hollow_hold": {
+    "name": "Hollow Hold",
+    "description": "Lower back pressed to floor, legs extended, arms overhead, hold tight.",
+    "pro_tips": ["If low back lifts, regress immediately."]
+  },
+  "dead_bug": {
+    "name": "Dead Bug",
+    "description": "On back, extend opposite arm/leg without losing low-back contact.",
+    "pro_tips": ["Exhale as limb extends; keep ribs down."]
+  },
+  "hanging_leg_raise": {
+    "name": "Hanging Leg Raise",
+    "description": "Hang, raise straight legs, control down without swinging.",
+    "pro_tips": ["Slight curl at top increases ab emphasis."]
+  },
+  "toes_to_bar": {
+    "name": "Toes to Bar",
+    "description": "Hang from a pull-up bar, keep legs straight, raise toes up to touch the bar, lower with control.",
+    "pro_tips": ["Engage lats to keep shoulders active; avoid kipping until core is strong enough."]
+  },
+  "hanging_knee_raise": {
+    "name": "Hanging Knee Raise",
+    "description": "Hang, lift knees toward chest, control down.",
+    "pro_tips": ["Exhale at top; keep shoulders active."]
+  },
+  "lying_leg_raise": {
+    "name": "Lying Leg Raise",
+    "description": "On back, legs straight, lift and lower without arching low back.",
+    "pro_tips": ["Stop lowering before low back lifts."]
+  },
+  "reverse_crunch": {
+    "name": "Reverse Crunch",
+    "description": "Curl pelvis up bringing knees toward chest, lower slowly.",
+    "pro_tips": ["Think \"roll pelvis\" not \"swing legs\"."]
+  },
+  "russian_twist": {
+    "name": "Russian Twist",
+    "description": "Sit with torso leaned back, rotate shoulders side to side.",
+    "pro_tips": ["Rotate ribs/shoulders, not just arms."]
+  },
+  "bicycle_crunch": {
+    "name": "Bicycle Crunch",
+    "description": "Alternate elbow-to-opposite-knee with controlled rotation.",
+    "pro_tips": ["Keep low back close to floor; don't yank neck."]
+  },
+  "mountain_climber": {
+    "name": "Mountain Climber",
+    "description": "High plank, alternate driving knees forward at steady pace.",
+    "pro_tips": ["Keep shoulders over wrists; hips low and stable."]
+  },
+  "v_up": {
+    "name": "V-Up",
+    "description": "Simultaneously raise legs and torso to meet at top.",
+    "pro_tips": ["Exhale at top; keep movement smooth."]
+  },
+  "toe_touch_crunch": {
+    "name": "Toe-Touch Crunch",
+    "description": "Legs up, reach hands toward toes by curling upper back.",
+    "pro_tips": ["Small controlled curl; avoid swinging arms."]
+  },
+  "flutter_kick": {
+    "name": "Flutter Kick",
+    "description": "On back, alternate small kicks with legs extended while bracing abs.",
+    "pro_tips": ["Hands under hips if low back complains."]
+  },
+  "ab_rollout": {
+    "name": "Ab Rollout",
+    "description": "Roll forward keeping ribs down, return by bracing abs and lats.",
+    "pro_tips": ["Don't let low back sag; keep posterior pelvic tilt."]
+  },
+  "cable_crunch": {
+    "name": "Cable Crunch",
+    "description": "Kneel, crunch ribs toward pelvis against cable tension.",
+    "pro_tips": ["Focus on spine flexion, not hip hinge."]
+  },
+  "bird_dog": {
+    "name": "Bird Dog",
+    "description": "On all fours, extend opposite arm and leg, hold, alternate.",
+    "pro_tips": ["Keep hips square; imagine balancing a glass on your back."]
+  },
+  "superman_hold": {
+    "name": "Superman Hold",
+    "description": "Prone, lift arms and legs slightly, hold with glutes and back engaged.",
+    "pro_tips": ["Small lift is enough; avoid cranking neck."]
+  },
+  "side_plank_reach": {
+    "name": "Side Plank Reach",
+    "description": "From side plank, reach top arm under body then open back up.",
+    "pro_tips": ["Move from thoracic spine; keep hips elevated."]
+  },
+  "woodchopper": {
+    "name": "Woodchopper",
+    "description": "Rotate torso diagonally across body under tension.",
+    "pro_tips": ["Rotate ribs, keep hips mostly stable."]
+  },
+  "burpee": {
+    "name": "Burpee",
+    "description": "Squat down, jump to plank, optional push-up, jump feet in, stand/jump.",
+    "pro_tips": ["Keep pace sustainable; quality over chaos."]
+  },
+  "squat_jump": {
+    "name": "Squat Jump",
+    "description": "Squat then jump vertically, land softly and repeat.",
+    "pro_tips": ["Land quietly; knees track over toes."]
+  },
+  "lunge_jump": {
+    "name": "Jump Lunge",
+    "description": "Split stance, jump and switch legs in air, land softly.",
+    "pro_tips": ["Keep torso tall; don't slam the landing."]
+  },
+  "skater_jump": {
+    "name": "Skater Jump",
+    "description": "Lateral bound from one foot to the other, stick landing.",
+    "pro_tips": ["Knee stays aligned; don't collapse inward."]
+  },
+  "box_jump": {
+    "name": "Box Jump",
+    "description": "Jump onto box, land softly, step down safely.",
+    "pro_tips": ["Step down, don't jump down for repeat volume."]
+  },
+  "high_knees": {
+    "name": "High Knees",
+    "description": "Run in place driving knees up, keep posture tall.",
+    "pro_tips": ["Stay light on feet; keep shoulders relaxed."]
+  },
+  "butt_kicks": {
+    "name": "Butt Kicks",
+    "description": "Run in place kicking heels toward glutes.",
+    "pro_tips": ["Keep knees pointing down; don't arch back."]
+  },
+  "battle_rope_wave": {
+    "name": "Battle Rope Waves",
+    "description": "Create alternating rope waves with athletic stance.",
+    "pro_tips": ["Breathe rhythmically; keep ribs down."]
+  },
+  "kb_clean": {
+    "name": "Kettlebell Clean",
+    "description": "Hinge and drive hips to bring kettlebell to rack position.",
+    "pro_tips": ["Keep bell close; rotate around hand, not over it."]
+  },
+  "kb_snatch": {
+    "name": "Kettlebell Snatch",
+    "description": "From swing/clean path, punch kettlebell overhead into lockout.",
+    "pro_tips": ["Lock ribs down overhead; avoid over-arching."]
+  },
+  "db_thruster": {
+    "name": "Dumbbell Thruster",
+    "description": "Front rack dumbbells, squat then drive to overhead press in one motion.",
+    "pro_tips": ["Use legs to start the press; keep elbows up in rack."]
+  },
+  "clean_and_press": {
+    "name": "Clean and Press",
+    "description": "Clean weight to rack then press overhead.",
+    "pro_tips": ["Brace before press; keep wrist stacked."]
+  },
+  "farmer_carry": {
+    "name": "Farmer Carry",
+    "description": "Walk holding weights at sides with tall posture.",
+    "pro_tips": ["Ribs down, chin neutral; don't let shoulders creep up."]
+  },
+  "suitcase_carry": {
+    "name": "Suitcase Carry",
+    "description": "Carry weight on one side, resist leaning.",
+    "pro_tips": ["Stay tall; imagine balancing a book on your head."]
+  },
+  "bear_crawl": {
+    "name": "Bear Crawl",
+    "description": "Hands and feet on floor, knees hover, crawl with tight core.",
+    "pro_tips": ["Small steps; keep hips low and stable."]
+  },
+  "sled_push": {
+    "name": "Sled Push",
+    "description": "Drive sled forward with strong knee and hip extension.",
+    "pro_tips": ["Short powerful steps; keep spine neutral."]
+  },
+  "sled_pull": {
+    "name": "Sled Pull",
+    "description": "Pull sled backward or via strap with steady steps.",
+    "pro_tips": ["Keep hips down and steps consistent; avoid rounding."]
+  },
+  "rowing_machine": {
+    "name": "Rowing Machine",
+    "description": "Drive with legs, hinge, pull handle to ribs, reverse smoothly.",
+    "pro_tips": ["Legs first, then hips, then arms; reverse on return."]
+  },
+  "jump_rope": {
+    "name": "Jump Rope",
+    "description": "Small quick jumps, wrists turn rope, keep posture tall.",
+    "pro_tips": ["Jump low; let wrists do the work, not shoulders."]
+  },
+  "super_slow_jog": {
+    "name": "Super Slow Jog",
+    "description": "Jog in place slower than walking pace \u2014 high cadence, tiny steps, forefoot landing.",
+    "pro_tips": ["Keep steps tiny and quick; you should be able to hold a conversation easily."]
+  },
+  "jumping_jack": {
+    "name": "Jumping Jack",
+    "description": "Jump feet wide while raising arms overhead, jump back to start.",
+    "pro_tips": ["Land softly; keep core engaged throughout."]
+  },
+  "half_burpee": {
+    "name": "Half Burpee",
+    "description": "Squat down, jump feet back to plank, jump feet in, stand \u2014 no push-up, no jump.",
+    "pro_tips": ["Control the plank landing; don't let hips sag."]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "programs": "訓練計畫",
+    "library": "動作庫",
+    "talkToCoach": "找教練聊聊",
+    "openInChatGPT": "在 ChatGPT 開啟"
+  },
+  "footer": {
+    "copyright": "\u00a9 {{year}} PromptFit. All rights reserved.",
+    "about": "關於",
+    "privacy": "隱私權",
+    "terms": "使用條款"
+  },
+  "categories": {
+    "lower": "下肢",
+    "push": "推系列",
+    "pull": "拉系列",
+    "core": "核心",
+    "conditioning": "體能"
+  },
+  "equipment": {
+    "bodyweight": "徒手",
+    "dumbbell": "啞鈴",
+    "kettlebell": "壺鈴",
+    "bench": "臥推椅",
+    "pullupBar": "單槓",
+    "band": "彈力帶",
+    "resistanceBand": "阻力帶",
+    "parallelBars": "雙槓",
+    "box": "跳箱",
+    "cable": "滑輪",
+    "machine": "機械",
+    "barbell": "槓鈴",
+    "trx": "TRX",
+    "sled": "雪橇",
+    "battleRope": "戰繩",
+    "rowingMachine": "划船機",
+    "jumpRope": "跳繩"
+  },
+  "muscles": {
+    "quads": "股四頭肌",
+    "glutes": "臀肌",
+    "hamstrings": "腿後肌",
+    "calves": "小腿",
+    "core": "核心",
+    "chest": "胸肌",
+    "shoulders": "肩膀",
+    "triceps": "三頭肌",
+    "back": "背部",
+    "biceps": "二頭肌",
+    "forearms": "前臂",
+    "lats": "闊背肌",
+    "traps": "斜方肌",
+    "adductors": "內收肌",
+    "hipFlexors": "髖屈肌",
+    "obliques": "腹斜肌",
+    "abs": "腹肌",
+    "rhomboids": "菱形肌",
+    "rearDelts": "後三角肌",
+    "upperBack": "上背",
+    "lowerBack": "下背",
+    "fullBody": "全身",
+    "ankles": "腳踝",
+    "wrists": "手腕",
+    "gripStrength": "握力",
+    "scapularStabilizers": "肩胛穩定肌",
+    "frontDelts": "前三角肌",
+    "sideDelts": "側三角肌",
+    "upperTraps": "上斜方肌",
+    "midTraps": "中斜方肌",
+    "lowerTraps": "下斜方肌",
+    "serratus": "前鋸肌",
+    "erectors": "豎脊肌",
+    "brachialis": "肱肌",
+    "abductors": "外展肌",
+    "upperChest": "上胸",
+    "lowerAbs": "下腹",
+    "upperAbs": "上腹",
+    "deltoids": "三角肌"
+  },
+  "actions": {
+    "start": "開始",
+    "skip": "跳過",
+    "back": "← 返回",
+    "tryAgain": "再試一次",
+    "browseExercises": "瀏覽動作",
+    "browsePrograms": "瀏覽計畫",
+    "goHome": "回首頁",
+    "clearSearch": "清除搜尋",
+    "restart": "重新開始",
+    "generateNew": "重新產生訓練"
+  },
+  "voice": {
+    "mute": "靜音",
+    "normal": "一般",
+    "coach": "教練"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "code": "404",
+    "message": "這個頁面不存在，可能已經搬家或被刪除了。"
+  },
+  "errors": {
+    "planNotFound": "訓練計畫不見了或已過期，請重新產生。",
+    "serverError": "伺服器出了點狀況 ({{status}})，請再試一次。",
+    "networkError": "網路好像斷了，檢查一下連線再試試？"
+  },
+  "langSwitcher": {
+    "en": "EN",
+    "zh-TW": "中",
+    "zh-CN": "简",
+    "ja": "日"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "エクササイズライブラリ",
+  "count": "{{count}} エクササイズ",
+  "searchPlaceholder": "エクササイズ、筋肉を検索...",
+  "all": "すべて",
+  "noResults": "「{{query}}」に該当するエクササイズが見つかりません",
+  "preview": "プレビュー"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Exercise Library",
+  "count": "{{count}} Exercises",
+  "searchPlaceholder": "Search exercises, muscles\u2026",
+  "all": "All",
+  "noResults": "No exercises found for \"{{query}}\"",
+  "preview": "Preview"
+}

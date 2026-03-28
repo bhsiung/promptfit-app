@@ -4,24 +4,7 @@
  */
 
 import { Zap, MonitorSmartphone, UserX } from 'lucide-react';
-
-const PILLARS = [
-  {
-    icon: Zap,
-    headline: 'Ready in 30 seconds',
-    detail: 'Describe it. GPT builds it. You move.',
-  },
-  {
-    icon: MonitorSmartphone,
-    headline: 'Works on any device',
-    detail: 'Runs in your browser — phone, tablet, desktop.',
-  },
-  {
-    icon: UserX,
-    headline: 'No account required',
-    detail: 'No signup, no login, no data stored.',
-  },
-];
+import { useTranslation } from 'react-i18next';
 
 const CSS = `
   .value-pillars {
@@ -64,6 +47,14 @@ const CSS = `
 `;
 
 export default function ValuePillars() {
+  const { t } = useTranslation('home');
+
+  const PILLARS = [
+    { icon: Zap, headline: t('valuePillars.knowsBody'), detail: t('valuePillars.knowsBodyDesc') },
+    { icon: MonitorSmartphone, headline: t('valuePillars.adapts'), detail: t('valuePillars.adaptsDesc') },
+    { icon: UserX, headline: t('valuePillars.free'), detail: t('valuePillars.freeDesc') },
+  ];
+
   return (
     <>
       <style>{CSS}</style>

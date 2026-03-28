@@ -1,0 +1,497 @@
+{
+  "bodyweight_squat": {
+    "name": "徒手深蹲",
+    "description": "双脚与肩同宽，臀部往后往下坐，膝盖跟着脚尖方向，站直收好。",
+    "pro_tips": ["核心收紧，脚掌三点撑地，膝盖不要内扣。"]
+  },
+  "goblet_squat": {
+    "name": "高脚杯深蹲",
+    "description": "重量抱在胸前，身体挺直往下蹲，从脚掌中间发力站起来。",
+    "pro_tips": ["重量贴近胸骨，在最低点停 1-2 秒练控制。"]
+  },
+  "kb_front_squat": {
+    "name": "壶铃前蹲",
+    "description": "壶铃架在前方，手肘朝前，蹲下再站起来，不要掉架位。",
+    "pro_tips": ["前臂保持垂直，每次蹲之前先吸气收紧核心。"]
+  },
+  "sumo_squat": {
+    "name": "相扑深蹲",
+    "description": "宽站距，脚尖朝外，臀部坐到两腿中间，膝盖往外推站起来。",
+    "pro_tips": ["膝盖跟着脚尖走，注意足弓不要塌掉。"]
+  },
+  "bulgarian_split_squat": {
+    "name": "保加利亚分腿蹲",
+    "description": "后脚放在凳子上，控制下蹲，从前脚发力站起来。",
+    "pro_tips": ["想象「往下微微往前」，髋部保持正面。"]
+  },
+  "reverse_lunge": {
+    "name": "后跨弓步",
+    "description": "往后踏一步，双膝弯曲往下蹲，前脚发力回到原位。",
+    "pro_tips": ["前脚小腿尽量保持垂直，膝盖不舒服的话特别注意。"]
+  },
+  "forward_lunge": {
+    "name": "前跨弓步",
+    "description": "往前踏一步，用髋和膝盖吸收力量，推回起始位置。",
+    "pro_tips": ["轻轻落地，膝盖对准第二脚趾。"]
+  },
+  "walking_lunge": {
+    "name": "行走弓步",
+    "description": "交替往前跨步弓步，控制好深度持续前进。",
+    "pro_tips": ["上半身挺直，膝盖不要往内晃。"]
+  },
+  "lateral_lunge": {
+    "name": "侧弓步",
+    "description": "往侧边跨步，臀部往后坐在工作腿上，推回中间。",
+    "pro_tips": ["想象「臀部往后推」而不是「膝盖往前」。"]
+  },
+  "curtsy_lunge": {
+    "name": "交叉弓步",
+    "description": "一脚往后方对侧跨步，往下蹲，前脚发力回原位。",
+    "pro_tips": ["髋部保持水平，前膝不要内扣。"]
+  },
+  "step_up": {
+    "name": "登阶",
+    "description": "踏上箱子或凳子，前脚发力站稳，控制下来。",
+    "pro_tips": ["不要用后脚蹬地借力，膝盖跟着脚尖走。"]
+  },
+  "glute_bridge": {
+    "name": "臀桥",
+    "description": "躺在地上，脚踩地，夹臀把髋部推上去，慢慢放下来。",
+    "pro_tips": ["在最高点骨盆后倾，臀部用力夹紧。"]
+  },
+  "single_leg_glute_bridge": {
+    "name": "单腿臀桥",
+    "description": "跟臀桥一样但一脚伸直，更多臀部孤立训练。",
+    "pro_tips": ["髋部保持水平，不工作侧的髋不要掉下去。"]
+  },
+  "hip_thrust": {
+    "name": "臀推",
+    "description": "肩膀靠在凳子上，夹臀把髋部推到最高，完全伸展。",
+    "pro_tips": ["下巴微收，肋骨收好，不要过度挺腰。"]
+  },
+  "db_rdl": {
+    "name": "罗马尼亚硬拉",
+    "description": "髋部铰链往前弯，哑铃沿着腿下降，感受后腿拉伸，髋部推回。",
+    "pro_tips": ["膝盖微弯，器材全程贴着腿走。"]
+  },
+  "single_leg_rdl": {
+    "name": "单腿罗马尼亚硬拉",
+    "description": "单脚站稳，身体往前倾保持平背，手往地板方向伸。",
+    "pro_tips": ["髋部保持正面，从脚跟到头像一个整体移动。"]
+  },
+  "sumo_deadlift": {
+    "name": "相扑硬拉",
+    "description": "宽站距脚尖朝外，双手握在腿内侧，膝盖外推髋部推过去。",
+    "pro_tips": ["想象把地板推开，起始位置胸口挺起来髋部压低。"]
+  },
+  "calf_raise": {
+    "name": "提踵",
+    "description": "踮起脚尖，短暂停留，控制放下来。",
+    "pro_tips": ["完整活动范围，离心慢一点效果更好。"]
+  },
+  "single_leg_calf_raise": {
+    "name": "单腿提踵",
+    "description": "跟提踵一样但单脚做，难度更高。",
+    "pro_tips": ["需要的话可以扶墙保持平衡，最低点要完全伸展。"]
+  },
+  "wall_sit": {
+    "name": "靠墙深蹲",
+    "description": "背靠墙，大腿与地面平行，维持这个姿势。",
+    "pro_tips": ["膝盖保持 90 度，不要往内扣。"]
+  },
+  "kb_swing": {
+    "name": "壶铃摆荡",
+    "description": "髋部铰链的爆发力动作，髋部往前推把壶铃荡到肩膀高度。",
+    "pro_tips": ["这是髋铰链不是深蹲，在最高点快速夹臀。"]
+  },
+  "band_lateral_walk": {
+    "name": "弹力带侧走",
+    "description": "弹力带套在膝盖上方或脚踝，维持半蹲，侧向跨步。",
+    "pro_tips": ["全程保持低姿势，后脚不要啪的一声收回来。"]
+  },
+  "push_up": {
+    "name": "俯卧撑",
+    "description": "双手与肩同宽，胸口碰地板，全身绷紧推回去。",
+    "pro_tips": ["手肘 45 度，全程保持身体一直线。"]
+  },
+  "incline_push_up": {
+    "name": "上斜俯卧撑",
+    "description": "双手撑在高处，比较简单的入门版本。",
+    "pro_tips": ["身体保持一直线，髋部不要塌下去。"]
+  },
+  "decline_push_up": {
+    "name": "下斜俯卧撑",
+    "description": "脚垫高，更多上胸的刺激。",
+    "pro_tips": ["控制下降速度，核心收紧。"]
+  },
+  "diamond_push_up": {
+    "name": "钻石俯卧撑",
+    "description": "双手靠拢成菱形，重点练三头肌。",
+    "pro_tips": ["手肘往后收不要往外开，手腕保持中立。"]
+  },
+  "db_floor_press": {
+    "name": "哑铃地板卧推",
+    "description": "躺在地上，从手肘碰地的位置推起哑铃。",
+    "pro_tips": ["手肘碰地就是最低点，减少肩膀压力。"]
+  },
+  "db_bench_press": {
+    "name": "哑铃卧推",
+    "description": "躺在凳子上，哑铃从胸口推到手臂伸直。",
+    "pro_tips": ["肩胛骨后收夹紧，控制放下的速度。"]
+  },
+  "incline_db_press": {
+    "name": "上斜哑铃卧推",
+    "description": "凳子调上斜角度，重点练上胸。",
+    "pro_tips": ["凳子约 45 度，手肘不要过度外展。"]
+  },
+  "db_shoulder_press": {
+    "name": "哑铃肩推",
+    "description": "坐姿或站姿，哑铃从肩膀高度推到头顶。",
+    "pro_tips": ["核心收紧，不要过度挺腰。"]
+  },
+  "arnold_press": {
+    "name": "阿诺德推举",
+    "description": "掌心朝内开始，边推边旋转到掌心朝外。",
+    "pro_tips": ["旋转要流畅，不要急着做。"]
+  },
+  "lateral_raise": {
+    "name": "侧平举",
+    "description": "身体微微前倾，哑铃举到肩膀高度。",
+    "pro_tips": ["用手肘带动，在最高点微微内旋。"]
+  },
+  "front_raise": {
+    "name": "前平举",
+    "description": "哑铃往前举到肩膀高度。",
+    "pro_tips": ["手肘微弯，不要用甩的。"]
+  },
+  "pike_push_up": {
+    "name": "派克俯卧撑",
+    "description": "屁股翘高成倒 V 字，头往地板方向压，推回去。",
+    "pro_tips": ["全程保持屁股高高的，头在两手之间。"]
+  },
+  "tricep_dip": {
+    "name": "三头肌撑体",
+    "description": "手撑在身后的凳子上，弯曲手肘让身体下沉，推回去。",
+    "pro_tips": ["手肘靠近身体，肩膀敏感的话不要蹲太深。"]
+  },
+  "dip": {
+    "name": "双杠撑体",
+    "description": "握住双杠，身体下沉到手肘 90 度，推回起点。",
+    "pro_tips": ["身体前倾多练胸，挺直多练三头。"]
+  },
+  "overhead_tricep_extension": {
+    "name": "过头三头肌伸展",
+    "description": "双手持哑铃举过头，往后脑放下，再伸直回去。",
+    "pro_tips": ["手肘靠近头部，最低点要完全伸展。"]
+  },
+  "close_grip_press": {
+    "name": "窄握卧推",
+    "description": "窄握距卧推，重点在三头肌而不是胸。",
+    "pro_tips": ["手肘内收，手腕全程保持直线。"]
+  },
+  "pull_up": {
+    "name": "引体向上",
+    "description": "正手握杠，下巴拉过杠杆，控制下降。",
+    "pro_tips": ["最低点完全悬挂放松，先启动肩胛骨。"]
+  },
+  "chin_up": {
+    "name": "反手引体向上",
+    "description": "反手握杠的引体向上，更多二头肌参与。",
+    "pro_tips": ["完全反握，想象「手肘往髋部拉」。"]
+  },
+  "neutral_grip_pull_up": {
+    "name": "对握引体向上",
+    "description": "掌心相对的引体向上，对肩膀比较友好。",
+    "pro_tips": ["对肩膀健康很好，核心保持收紧。"]
+  },
+  "assisted_pull_up": {
+    "name": "辅助引体向上",
+    "description": "用弹力带或器械辅助完成引体向上的全范围。",
+    "pro_tips": ["用刚好够的辅助就好，慢慢减少帮助来进步。"]
+  },
+  "inverted_row": {
+    "name": "反向划船",
+    "description": "身体在杠杆下方，把胸口拉向杠杆，身体保持一直线。",
+    "pro_tips": ["在最高点夹紧肩胛骨，身体保持刚性。"]
+  },
+  "db_row": {
+    "name": "哑铃划船",
+    "description": "身体前弯，一手撑凳子，另一手把哑铃划到髋部。",
+    "pro_tips": ["手肘往后带不是往上，最低点完全伸展。"]
+  },
+  "single_arm_db_row": {
+    "name": "单手哑铃划船",
+    "description": "单侧划船，平衡左右背阔肌发展。",
+    "pro_tips": ["不要转动身体，髋部保持正面。"]
+  },
+  "renegade_row": {
+    "name": "叛逆式划船",
+    "description": "俯卧撑姿势双手握哑铃，一次划一边。",
+    "pro_tips": ["尽量不要转髋，脚站宽一点会比较稳。"]
+  },
+  "face_pull": {
+    "name": "面拉",
+    "description": "拉绳索/弹力带到脸的高度，手肘抬高，外旋。",
+    "pro_tips": ["手肘高于手腕，想象「秀出你的二头肌」。"]
+  },
+  "rear_delt_raise": {
+    "name": "后三角飞鸟",
+    "description": "身体前弯，哑铃往两侧举起练后三角。",
+    "pro_tips": ["微微内旋，用手肘带动。"]
+  },
+  "hammer_curl": {
+    "name": "锤式弯举",
+    "description": "中立握弯举，重点练肱肌和肱桡肌。",
+    "pro_tips": ["全程大拇指朝上，不要用甩的。"]
+  },
+  "bicep_curl": {
+    "name": "二头弯举",
+    "description": "旋后握的弯举，从完全伸展到完全屈曲。",
+    "pro_tips": ["在顶部旋后，手肘不要往前飘。"]
+  },
+  "concentration_curl": {
+    "name": "集中弯举",
+    "description": "坐着，手肘靠在大腿内侧，做集中收缩的弯举。",
+    "pro_tips": ["完整活动范围，在顶部用力挤压。"]
+  },
+  "upright_row": {
+    "name": "直立划船",
+    "description": "把杠铃/哑铃沿着身体往上拉到下巴高度，手肘抬高。",
+    "pro_tips": ["握距宽一点可以减少肩夹挤风险。"]
+  },
+  "lat_pulldown": {
+    "name": "高位下拉",
+    "description": "把杆拉到上胸，手肘往下往后。",
+    "pro_tips": ["微微后仰，用背阔肌发力而不是手臂。"]
+  },
+  "band_pull_apart": {
+    "name": "弹力带拉开",
+    "description": "双手持弹力带在肩膀高度，往两边拉开到完全伸展。",
+    "pro_tips": ["手臂保持伸直，最后夹紧肩胛骨。"]
+  },
+  "dead_hang": {
+    "name": "悬挂",
+    "description": "挂在杠上全身放松，练握力和肩膀健康。",
+    "pro_tips": ["呼吸放松，让脊椎自然伸展。"]
+  },
+  "scapular_pull_up": {
+    "name": "肩胛引体",
+    "description": "从悬挂位置下压肩胛骨微微把身体拉起，手肘不弯。",
+    "pro_tips": ["动作很小，想象「把肩胛骨塞进后口袋」。"]
+  },
+  "plank": {
+    "name": "平板支撑",
+    "description": "前臂和脚尖撑地，身体保持一直线。",
+    "pro_tips": ["夹臀绷腿，稳定呼吸。"]
+  },
+  "side_plank": {
+    "name": "侧平板支撑",
+    "description": "侧身用一只前臂撑地，髋部抬高。",
+    "pro_tips": ["双脚叠起来或前后错开保持平衡，髋部不要掉。"]
+  },
+  "hollow_hold": {
+    "name": "空心支撑",
+    "description": "下背贴地，双腿伸直，双手举过头，全身绷紧。",
+    "pro_tips": ["如果下背离开地面就退阶。"]
+  },
+  "dead_bug": {
+    "name": "死虫式",
+    "description": "躺着，对侧手脚同时伸展，下背不要离开地面。",
+    "pro_tips": ["手脚伸展时吐气，肋骨压下来。"]
+  },
+  "hanging_leg_raise": {
+    "name": "悬挂举腿",
+    "description": "悬挂在杠上，直腿往上举，控制放下不要晃。",
+    "pro_tips": ["在最高点微微卷起来可以更多腹肌。"]
+  },
+  "toes_to_bar": {
+    "name": "脚碰杠",
+    "description": "挂在单杠上，直腿把脚尖举到碰杠，控制放下。",
+    "pro_tips": ["启动背阔肌让肩膀稳定，核心够强之前不要甩。"]
+  },
+  "hanging_knee_raise": {
+    "name": "悬挂屈膝",
+    "description": "悬挂在杠上，膝盖往胸口提，控制放下。",
+    "pro_tips": ["在最高点吐气，肩膀保持稳定。"]
+  },
+  "lying_leg_raise": {
+    "name": "仰卧举腿",
+    "description": "躺着双腿伸直，上下举放，下背不要拱起来。",
+    "pro_tips": ["在下背快要离开地面之前就停止放下。"]
+  },
+  "reverse_crunch": {
+    "name": "反向卷腹",
+    "description": "骨盆往上卷，膝盖带向胸口，慢慢放下。",
+    "pro_tips": ["想象「卷动骨盆」不是「甩腿」。"]
+  },
+  "russian_twist": {
+    "name": "俄式转体",
+    "description": "上半身后仰坐着，肩膀左右旋转。",
+    "pro_tips": ["转的是肋骨和肩膀，不是只有手。"]
+  },
+  "bicycle_crunch": {
+    "name": "自行车卷腹",
+    "description": "交替手肘碰对侧膝盖，控制旋转。",
+    "pro_tips": ["下背贴地，不要拉脖子。"]
+  },
+  "mountain_climber": {
+    "name": "登山者",
+    "description": "高位平板支撑，交替把膝盖往前带，保持稳定节奏。",
+    "pro_tips": ["肩膀在手腕正上方，屁股不要翘太高。"]
+  },
+  "v_up": {
+    "name": "V字仰卧起坐",
+    "description": "同时举起双腿和上半身在最高点碰到。",
+    "pro_tips": ["在顶部吐气，动作保持流畅。"]
+  },
+  "toe_touch_crunch": {
+    "name": "触脚尖卷腹",
+    "description": "双腿朝上，手往脚尖方向卷起上背。",
+    "pro_tips": ["小幅度控制好的卷腹，不要甩手臂。"]
+  },
+  "flutter_kick": {
+    "name": "颤振踢腿",
+    "description": "躺着双腿伸直交替小幅度踢腿，腹部持续出力。",
+    "pro_tips": ["下背不舒服的话可以把手放在屁股下面。"]
+  },
+  "ab_rollout": {
+    "name": "腹肌滚轮",
+    "description": "肋骨收好往前滚，靠腹部和背阔肌收回来。",
+    "pro_tips": ["下背不要塌，保持骨盆后倾。"]
+  },
+  "cable_crunch": {
+    "name": "绳索卷腹",
+    "description": "跪姿对抗绳索张力，把肋骨往骨盆方向卷。",
+    "pro_tips": ["重点是脊椎弯曲，不是髋部铰链。"]
+  },
+  "bird_dog": {
+    "name": "鸟狗式",
+    "description": "四足跪姿，对侧手脚同时伸展，撑住，交替。",
+    "pro_tips": ["髋部保持正面，想象背上放一杯水。"]
+  },
+  "superman_hold": {
+    "name": "超人式",
+    "description": "趴着，手脚微微抬起，用臀部和背部出力撑住。",
+    "pro_tips": ["抬起一点就够了，脖子不要往后仰。"]
+  },
+  "side_plank_reach": {
+    "name": "侧平板穿绕",
+    "description": "侧平板姿势，上方手臂穿过身体下方再打开。",
+    "pro_tips": ["从胸椎旋转，髋部保持抬高。"]
+  },
+  "woodchopper": {
+    "name": "伐木者",
+    "description": "对角线方向旋转上半身，带着阻力。",
+    "pro_tips": ["旋转肋骨，髋部尽量不动。"]
+  },
+  "burpee": {
+    "name": "波比跳",
+    "description": "蹲下，跳到平板支撑，可加俯卧撑，跳回来，站起来跳。",
+    "pro_tips": ["维持稳定节奏，动作质量比速度重要。"]
+  },
+  "squat_jump": {
+    "name": "深蹲跳",
+    "description": "深蹲后垂直跳起，轻轻落地再继续。",
+    "pro_tips": ["落地要轻，膝盖跟着脚尖走。"]
+  },
+  "lunge_jump": {
+    "name": "跳跃弓步",
+    "description": "弓步姿势跳起来空中换脚，轻轻落地。",
+    "pro_tips": ["上半身挺直，落地不要砸。"]
+  },
+  "skater_jump": {
+    "name": "滑冰者跳",
+    "description": "侧向从一只脚跳到另一只脚，稳稳落地。",
+    "pro_tips": ["膝盖保持对齐，不要往内塌。"]
+  },
+  "box_jump": {
+    "name": "跳箱",
+    "description": "跳上箱子，轻轻落地，安全地走下来。",
+    "pro_tips": ["走下来不要跳下来，做多次比较安全。"]
+  },
+  "high_knees": {
+    "name": "高抬腿",
+    "description": "原地跑步把膝盖抬高，姿势挺直。",
+    "pro_tips": ["脚步轻盈，肩膀放松。"]
+  },
+  "butt_kicks": {
+    "name": "踢臀跑",
+    "description": "原地跑步把脚跟踢向臀部。",
+    "pro_tips": ["膝盖朝下，不要挺腰。"]
+  },
+  "battle_rope_wave": {
+    "name": "战绳",
+    "description": "运动姿势，交替制造绳子波浪。",
+    "pro_tips": ["有节奏地呼吸，肋骨收好。"]
+  },
+  "kb_clean": {
+    "name": "壶铃翻转",
+    "description": "髋部铰链发力把壶铃带到架位。",
+    "pro_tips": ["壶铃贴近身体，绕着手旋转而不是翻过去。"]
+  },
+  "kb_snatch": {
+    "name": "壶铃抓举",
+    "description": "从摆荡/翻转路径，把壶铃打到头顶锁住。",
+    "pro_tips": ["头顶时肋骨收好，不要过度挺腰。"]
+  },
+  "db_thruster": {
+    "name": "哑铃推举",
+    "description": "哑铃架在前方，蹲下再一口气推到头顶。",
+    "pro_tips": ["用腿的力量带动上推，架位手肘抬高。"]
+  },
+  "clean_and_press": {
+    "name": "翻转推举",
+    "description": "把重量翻到架位再推到头顶。",
+    "pro_tips": ["推之前先收紧核心，手腕保持堆叠。"]
+  },
+  "farmer_carry": {
+    "name": "农夫行走",
+    "description": "双手提着重量站直走路。",
+    "pro_tips": ["肋骨收好下巴微收，肩膀不要耸起来。"]
+  },
+  "suitcase_carry": {
+    "name": "行李箱行走",
+    "description": "单手提重量走路，抵抗倾斜。",
+    "pro_tips": ["保持挺直，想象头上顶着一本书。"]
+  },
+  "bear_crawl": {
+    "name": "熊爬",
+    "description": "双手双脚着地，膝盖悬空，核心收紧爬行。",
+    "pro_tips": ["小步伐，屁股保持低且稳定。"]
+  },
+  "sled_push": {
+    "name": "雪橇推",
+    "description": "用力伸膝伸髋把雪橇往前推。",
+    "pro_tips": ["短而有力的步伐，脊椎保持中立。"]
+  },
+  "sled_pull": {
+    "name": "雪橇拉",
+    "description": "往后走或用绳子稳定拉动雪橇。",
+    "pro_tips": ["髋部压低步伐一致，不要圆背。"]
+  },
+  "rowing_machine": {
+    "name": "划船机",
+    "description": "腿推、髋铰链、手拉到肋骨，反向流畅回去。",
+    "pro_tips": ["先腿再髋再手，回程相反。"]
+  },
+  "jump_rope": {
+    "name": "跳绳",
+    "description": "小幅度快速跳跃，手腕转动绳子，姿势挺直。",
+    "pro_tips": ["跳低一点，用手腕不是肩膀。"]
+  },
+  "super_slow_jog": {
+    "name": "超慢跑",
+    "description": "原地慢跑比走路还慢，高步频小步幅前脚掌着地。",
+    "pro_tips": ["步伐又小又快，要能轻松聊天的强度。"]
+  },
+  "jumping_jack": {
+    "name": "开合跳",
+    "description": "跳开双脚同时双手举高，跳回原位。",
+    "pro_tips": ["轻轻落地，全程核心收紧。"]
+  },
+  "half_burpee": {
+    "name": "半波比",
+    "description": "蹲下跳到平板支撑，跳回来站起来，不做俯卧撑也不跳。",
+    "pro_tips": ["控制好平板支撑落地，髋部不要塌。"]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "hero": {
+    "tagline": "Your AI personal trainer",
+    "heading": "A personal trainer\nthat fits your life.",
+    "description": "Tell your AI coach your goal, schedule, and equipment — get a structured workout you can start immediately. It remembers your history, adapts to how you feel, and helps you actually progress. Free. No app. No account.",
+    "ctaTalk": "Talk to Your Coach",
+    "ctaPrograms": "Browse Workout Programs"
+  },
+  "howItWorks": {
+    "label": "How it works",
+    "heading": "Describe it. Follow along.\nGet better over time.",
+    "subheading": "Your coach plans. PromptFit plays. After each session, your next one gets smarter.",
+    "step1Title": "Tell your coach what you need",
+    "step1Desc": "\"30 min full body, dumbbells only, bad knee\" — your coach knows your history and builds around it.",
+    "step2Title": "Get a structured plan",
+    "step2Desc": "Exercises, sets, rest, progression — built for your level and goals. One tap to launch.",
+    "step3Title": "Follow along",
+    "step3Desc": "Animated demos, voice cues, automatic timers. Just follow the screen and move.",
+    "step4Title": "Report back, get better",
+    "step4Desc": "Tell your coach how it felt. Your next session adjusts — harder, easier, different focus.",
+    "visual1Label": "Ask ChatGPT",
+    "visual1Caption": "Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That's expected — we only receive your workout description, nothing personal.",
+    "visual2Label": "GPT builds the plan",
+    "visual2Caption": "ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.",
+    "visual3Label": "Review the workout",
+    "visual3Caption": "See every exercise, set, and duration at a glance. Then hit Start Workout when you're ready.",
+    "visual4Label": "Move",
+    "visual4Caption": "Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.",
+    "stepLabel": "Step {{n}}"
+  },
+  "valuePillars": {
+    "knowsBody": "Knows your body",
+    "knowsBodyDesc": "Your coach learns your goals, equipment, limitations, and training history.",
+    "adapts": "Adapts every session",
+    "adaptsDesc": "Sore from yesterday? Short on time? Tell your coach — your next workout adjusts.",
+    "free": "Free, forever",
+    "freeDesc": "No subscription, no app install, no account. Just open and go."
+  },
+  "whoItsFor": {
+    "label": "Sound familiar?",
+    "heading": "You already work out.\nNow do it better.",
+    "story1": "I've been doing the same 3 workouts for months.",
+    "answer1": "Your coach builds fresh sessions based on your goals and recent training — so you actually progress, not just repeat.",
+    "story2": "I work out at home with just dumbbells and a mat.",
+    "answer2": "Tell your coach your equipment once. Every workout uses exactly what you have.",
+    "story3": "I know I should train legs more, but I never know what to do.",
+    "answer3": "Say your weak spots. Your coach balances push, pull, lower, and core across the week — not just today.",
+    "story4": "I can't afford a trainer, but I need more than a random YouTube video.",
+    "answer4": "This is a real coaching conversation — your AI coach learns your body, your limits, and your goals over time. For free.",
+    "bestForLabel": "Best for",
+    "notForLabel": "Not ideal for",
+    "bestFor1": "People who know what they want but need structure",
+    "bestFor2": "Home or hotel gym users who want variety without subscriptions",
+    "bestFor3": "ChatGPT users looking for action-connected tools",
+    "bestFor4": "Anyone who wants to start working out in 60 seconds",
+    "notFor1": "Long-term periodized programming",
+    "notFor2": "Real-time form correction",
+    "notFor3": "Users without a ChatGPT account (though sample workouts work without one)"
+  },
+  "sample": {
+    "label": "Try it now",
+    "heading": "See what your coach builds for you.",
+    "description": "Animated demos, voice cues, auto timers. Try a sample — no account needed.",
+    "seeAll": "See all programs",
+    "disclaimer": "PromptFit only receives your workout description — never your conversations or personal data.",
+    "loading": "Loading...",
+    "cta": "Try This Workout \u2192"
+  },
+  "cta": {
+    "label": "Ready to start?",
+    "heading": "Pick a program.\nOr talk to your coach.",
+    "structured": "Structured Workouts",
+    "structuredDesc": "Ready-to-go programs by goal — quick bodyweight, core, cardio, and more.",
+    "custom": "Custom Workouts",
+    "customDesc": "Tell your AI coach what you need — it remembers your goals and adapts over time.",
+    "example1": "30 min full body, dumbbells only",
+    "example2": "My knee hurts, skip jumping today",
+    "example3": "I did legs yesterday, what's next?"
+  },
+  "faq": {
+    "label": "FAQ",
+    "heading": "Got questions?",
+    "items": [
+      {
+        "q": "Do I need a ChatGPT Plus subscription?",
+        "a": "No. PromptFit works with the free tier of ChatGPT. You just need a ChatGPT account to generate workouts. You can also try a sample workout directly on this page without any account."
+      },
+      {
+        "q": "What data does PromptFit receive?",
+        "a": "Only your workout description — things like muscles, duration, and equipment. We never see your ChatGPT conversation, email, or any personal information. Workout plans are stored temporarily (30 days) and are not linked to any user."
+      },
+      {
+        "q": "Can I use it without ChatGPT?",
+        "a": "Yes. Browse the exercise library to explore all exercises, or try the sample workout on this page. ChatGPT is just the fastest way to generate a custom workout."
+      },
+      {
+        "q": "Does it work on mobile?",
+        "a": "Yes. PromptFit runs entirely in your browser — phone, tablet, or desktop. No app install needed."
+      },
+      {
+        "q": "Is it free?",
+        "a": "Yes, completely free. No subscription, no hidden costs, no premium tier."
+      },
+      {
+        "q": "How are workouts generated?",
+        "a": "ChatGPT builds a structured workout plan based on your description and sends it to PromptFit's API. PromptFit validates the exercises against a curated library of movements, then renders the workout with animated demos, countdown timers, and voice cues."
+      }
+    ]
+  },
+  "trustSignals": {
+    "exercises": "{{count}} exercises",
+    "freeForever": "Free forever",
+    "noAccount": "No account needed",
+    "worksEverywhere": "Works on any device"
+  }
+}

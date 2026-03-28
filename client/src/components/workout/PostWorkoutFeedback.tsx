@@ -7,6 +7,7 @@
 
 import { useState } from 'react';
 import { Send, X, ThumbsUp, Meh, ThumbsDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { track } from '@/lib/analytics';
 import type { FeedbackCategory } from '@/lib/feedback';
 
@@ -19,12 +20,6 @@ interface PostWorkoutFeedbackProps {
 
 type Rating = 'great' | 'ok' | 'needs-work';
 
-const RATINGS: { value: Rating; label: string; Icon: typeof ThumbsUp }[] = [
-  { value: 'great', label: 'Great', Icon: ThumbsUp },
-  { value: 'ok', label: 'OK', Icon: Meh },
-  { value: 'needs-work', label: 'Needs work', Icon: ThumbsDown },
-];
-
 function ratingToCategory(rating: Rating): FeedbackCategory | null {
   switch (rating) {
     case 'great': return null; // positive — no issue needed
@@ -34,9 +29,16 @@ function ratingToCategory(rating: Rating): FeedbackCategory | null {
 }
 
 export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFeedbackProps) {
+  const { t } = useTranslation('player');
   const [rating, setRating] = useState<Rating | null>(null);
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  const RATINGS: { value: Rating; label: string; Icon: typeof ThumbsUp }[] = [
+    { value: 'great', label: t('feedback.great'), Icon: ThumbsUp },
+    { value: 'ok', label: t('feedback.ok'), Icon: Meh },
+    { value: 'needs-work', label: t('feedback.needsWork'), Icon: ThumbsDown },
+  ];
 
   function handleSkip() {
     track('feedback_skipped');
@@ -106,7 +108,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
             color: '#2C2018',
           }}
         >
-          Thank you!
+          {t('feedback.thanks')}
         </p>
         <p
           style={{
@@ -116,7 +118,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
             marginTop: 4,
           }}
         >
-          Your feedback helps us improve.
+          {t('feedback.thanksMessage')}
         </p>
       </div>
     );
@@ -162,7 +164,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
           marginBottom: 4,
         }}
       >
-        How was your workout?
+        {t('feedback.title')}
       </p>
       <p
         style={{
@@ -172,7 +174,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
           marginBottom: 16,
         }}
       >
-        Quick feedback helps us improve.
+        {t('feedback.subtitle')}
       </p>
 
       {/* Rating buttons */}
@@ -224,7 +226,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
           data-testid="feedback-message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="What could be better?"
+          placeholder={t('feedback.placeholder')}
           rows={2}
           style={{
             width: '100%',
@@ -269,7 +271,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
           }}
         >
           <Send size={14} />
-          {status === 'sending' ? 'Sending...' : 'Send Feedback'}
+          {status === 'sending' ? t('feedback.sending') : t('feedback.send')}
         </button>
       )}
 
@@ -285,7 +287,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
             textAlign: 'center',
           }}
         >
-          Something went wrong. Please try again.
+          {t('feedback.error')}
         </p>
       )}
     </div>

@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { track } from '@/lib/analytics';
-import { FAQS } from '@/lib/faqData';
+import { useTranslation } from 'react-i18next';
 
 const CSS = `
   .faq-section {
@@ -48,6 +48,8 @@ const CSS = `
 `;
 
 export default function FAQSection() {
+  const { t } = useTranslation('home');
+  const faqs = t('faq.items', { returnObjects: true }) as { q: string; a: string }[];
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggle = (i: number) => {
@@ -65,16 +67,16 @@ export default function FAQSection() {
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-          }}>FAQ</p>
+          }}>{t('faq.label')}</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1,
           }}>
-            Common <em style={{ color: '#7A5F3A' }}>questions.</em>
+            {t('faq.heading')}
           </h2>
         </div>
         <div className="faq-list">
-          {FAQS.map((faq, i) => (
+          {faqs.map((faq, i) => (
             <div key={i} className="faq-item">
               <button className="faq-trigger" onClick={() => toggle(i)}>
                 <span className="faq-q" style={{

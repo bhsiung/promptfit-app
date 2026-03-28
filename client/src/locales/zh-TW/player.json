@@ -1,0 +1,62 @@
+{
+  "loading": "載入訓練中...",
+  "noData": {
+    "title": "沒有載入訓練",
+    "description": "從 ChatGPT 開始，或瀏覽動作庫來開始。"
+  },
+  "countdown": {
+    "getReady": "準備好",
+    "startingIn": "{{seconds}} 秒後開始",
+    "firstUp": "第一個動作",
+    "seconds": "秒"
+  },
+  "workout": {
+    "exercises": "{{count}} 個動作",
+    "exercises_plural": "{{count}} 個動作",
+    "duration": "約 {{min}} 分鐘",
+    "kcal": "約 {{kcal}} 大卡",
+    "startWorkout": "開始訓練",
+    "elapsed": "已經過 {{time}}",
+    "remaining": "剩餘約 {{time}}"
+  },
+  "rest": {
+    "label": "休息一下。",
+    "nextUp": "下一個：{{exercise}}"
+  },
+  "completion": {
+    "title": "訓練完成！",
+    "crushed": "你完成了 {{count}} 個動作。",
+    "crushed_plural": "你完成了 {{count}} 個動作。",
+    "kcalBurned": "消耗約 {{kcal}} 大卡",
+    "basisNote": "（以 70 公斤為基準）",
+    "encouragement": "做得好，繼續保持！",
+    "coachPrompt": "告訴教練這次練得怎樣：",
+    "coachPasteHint": "貼到 ChatGPT 讓教練幫你調整下次訓練",
+    "restart": "重新開始",
+    "browseMore": "瀏覽更多訓練"
+  },
+  "error": {
+    "planNotFound": "找不到訓練計畫",
+    "invalidPlan": "訓練計畫格式有誤",
+    "errorsFound": "發現 {{count}} 個錯誤",
+    "errorsFound_plural": "發現 {{count}} 個錯誤"
+  },
+  "feedback": {
+    "title": "這次訓練怎麼樣？",
+    "subtitle": "幫助我們讓你的下次訓練更好。",
+    "great": "很棒",
+    "ok": "還行",
+    "needsWork": "需要改進",
+    "placeholder": "感覺怎麼樣？有什麼太難或太簡單的嗎？",
+    "send": "送出回饋",
+    "sending": "送出中...",
+    "thanks": "謝謝你！",
+    "thanksMessage": "這會幫助我們改善你的訓練。",
+    "error": "出了點問題，請再試一次。"
+  },
+  "exerciseInfo": {
+    "set": "第 {{current}} 組 / 共 {{total}} 組",
+    "reps": "{{count}} 下",
+    "preview": "預覽"
+  }
+}

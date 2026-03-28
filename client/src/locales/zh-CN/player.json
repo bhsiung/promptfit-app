@@ -1,0 +1,62 @@
+{
+  "loading": "加载训练中...",
+  "noData": {
+    "title": "没有加载训练",
+    "description": "从 ChatGPT 开始，或浏览动作库来开始。"
+  },
+  "countdown": {
+    "getReady": "准备好",
+    "startingIn": "{{seconds}} 秒后开始",
+    "firstUp": "第一个动作",
+    "seconds": "秒"
+  },
+  "workout": {
+    "exercises": "{{count}} 个动作",
+    "exercises_plural": "{{count}} 个动作",
+    "duration": "约 {{min}} 分钟",
+    "kcal": "约 {{kcal}} 大卡",
+    "startWorkout": "开始训练",
+    "elapsed": "已过 {{time}}",
+    "remaining": "剩余约 {{time}}"
+  },
+  "rest": {
+    "label": "休息一下。",
+    "nextUp": "下一个：{{exercise}}"
+  },
+  "completion": {
+    "title": "训练完成！",
+    "crushed": "你完成了 {{count}} 个动作。",
+    "crushed_plural": "你完成了 {{count}} 个动作。",
+    "kcalBurned": "消耗约 {{kcal}} 大卡",
+    "basisNote": "（以 70 公斤为基准）",
+    "encouragement": "做得好，继续保持！",
+    "coachPrompt": "告诉教练这次练得怎样：",
+    "coachPasteHint": "粘贴到 ChatGPT 让教练帮你调整下次训练",
+    "restart": "重新开始",
+    "browseMore": "浏览更多训练"
+  },
+  "error": {
+    "planNotFound": "找不到训练计划",
+    "invalidPlan": "训练计划格式有误",
+    "errorsFound": "发现 {{count}} 个错误",
+    "errorsFound_plural": "发现 {{count}} 个错误"
+  },
+  "feedback": {
+    "title": "这次训练怎么样？",
+    "subtitle": "帮助我们让你的下次训练更好。",
+    "great": "很棒",
+    "ok": "还行",
+    "needsWork": "需要改进",
+    "placeholder": "感觉怎么样？有什么太难或太简单的吗？",
+    "send": "发送反馈",
+    "sending": "发送中...",
+    "thanks": "谢谢！",
+    "thanksMessage": "这会帮助我们改善你的训练。",
+    "error": "出了点问题，请再试一次。"
+  },
+  "exerciseInfo": {
+    "set": "第 {{current}} 组 / 共 {{total}} 组",
+    "reps": "{{count}} 次",
+    "preview": "预览"
+  }
+}

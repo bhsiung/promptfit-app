@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { CheckCircle2, Dumbbell, Flame, Play } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import SiteLogo from '@/components/SiteLogo';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
 import { ExerciseInfoCard } from '@/components/workout/ExerciseInfoCard';
@@ -230,14 +231,14 @@ function PlayerScreen() {
 
 // ─── Step row ─────────────────────────────────────────────────────────────────
 
-function StepRow({ n, label, caption, flip, visual }: {
-  n: string; label: string; caption: string; flip: boolean; visual: React.ReactNode;
+function StepRow({ n, label, caption, stepLabel, flip, visual }: {
+  n: string; label: string; caption: string; stepLabel: string; flip: boolean; visual: React.ReactNode;
 }) {
   return (
     <div className={`hiw-step-row${flip ? ' hiw-step-row--flip' : ''}`}>
       <div className={`hiw-step-text ${flip ? 'hiw-step-text--right' : 'hiw-step-text--left'}`}>
         <div aria-hidden="true" className="hiw-ghost-num" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 80, fontWeight: 300, color: 'rgba(210,196,174,0.35)', lineHeight: 1, marginBottom: -20, userSelect: 'none' }}>{n}</div>
-        <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.2em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 14, fontWeight: 500 }}>Step {n}</div>
+        <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.2em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 14, fontWeight: 500 }}>{stepLabel}</div>
         <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(26px, 3vw, 40px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.2, marginBottom: 16 }}>{label}</h2>
         <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#6B5035', lineHeight: 1.85, maxWidth: 360 }}>{caption}</p>
       </div>
@@ -258,32 +259,34 @@ function Connector() {
 
 // ─── Steps ────────────────────────────────────────────────────────────────────
 
-const STEPS = [
-  {
-    n: '01', label: 'Ask ChatGPT',
-    caption: 'Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That\'s expected — we only receive your workout description, nothing personal.',
-    visual: <ScreenshotFrame src="/hiw-step1-prompt" alt="Typing a workout request into ChatGPT" />,
-  },
-  {
-    n: '02', label: 'GPT builds the plan',
-    caption: 'ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.',
-    visual: <ScreenshotFrame src="/hiw-step2-reply" alt="ChatGPT responding with workout plan and start link" highlight={{ top: 301, left: 5, width: 162, height: 22, label: 'Tap to open' }} />,
-  },
-  {
-    n: '03', label: 'Review the workout',
-    caption: 'See every exercise, set, and duration at a glance. Then hit Start Workout when you\'re ready.',
-    visual: <ScaledPhone><PlanOverviewScreen /></ScaledPhone>,
-  },
-  {
-    n: '04', label: 'Move',
-    caption: 'Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.',
-    visual: <ScaledPhone><PlayerScreen /></ScaledPhone>,
-  },
-];
-
 // ─── Export ───────────────────────────────────────────────────────────────────
 
 export default function HowItWorksSection() {
+  const { t } = useTranslation('home');
+
+  const STEPS = [
+    {
+      n: '01', label: t('howItWorks.visual1Label'),
+      caption: t('howItWorks.visual1Caption'),
+      visual: <ScreenshotFrame src="/hiw-step1-prompt" alt="Typing a workout request into ChatGPT" />,
+    },
+    {
+      n: '02', label: t('howItWorks.visual2Label'),
+      caption: t('howItWorks.visual2Caption'),
+      visual: <ScreenshotFrame src="/hiw-step2-reply" alt="ChatGPT responding with workout plan and start link" highlight={{ top: 301, left: 5, width: 162, height: 22, label: 'Tap to open' }} />,
+    },
+    {
+      n: '03', label: t('howItWorks.visual3Label'),
+      caption: t('howItWorks.visual3Caption'),
+      visual: <ScaledPhone><PlanOverviewScreen /></ScaledPhone>,
+    },
+    {
+      n: '04', label: t('howItWorks.visual4Label'),
+      caption: t('howItWorks.visual4Caption'),
+      visual: <ScaledPhone><PlayerScreen /></ScaledPhone>,
+    },
+  ];
+
   return (
     <>
       <style>{CSS}</style>
@@ -292,7 +295,7 @@ export default function HowItWorksSection() {
           {STEPS.map((s, i) => (
             <React.Fragment key={s.n}>
               {i > 0 && <Connector />}
-              <StepRow {...s} flip={i % 2 === 1} />
+              <StepRow {...s} stepLabel={t('howItWorks.stepLabel', { n: s.n })} flip={i % 2 === 1} />
             </React.Fragment>
           ))}
         </div>

@@ -3,19 +3,7 @@
  */
 
 import { Check, X } from 'lucide-react';
-
-const BEST_FOR = [
-  'People who know what they want but need structure',
-  'Home or hotel gym users who want variety without subscriptions',
-  'ChatGPT users looking for action-connected tools',
-  'Anyone who wants to start working out in 60 seconds',
-];
-
-const NOT_FOR = [
-  'Long-term periodized programming',
-  'Real-time form correction',
-  'Users without a ChatGPT account (though sample workouts work without one)',
-];
+import { useTranslation } from 'react-i18next';
 
 const CSS = `
   .whofor-section {
@@ -64,6 +52,21 @@ function ItemList({ items, icon: Icon, color }: {
 }
 
 export default function WhoItsForSection() {
+  const { t } = useTranslation('home');
+
+  const BEST_FOR = [
+    t('whoItsFor.bestFor1'),
+    t('whoItsFor.bestFor2'),
+    t('whoItsFor.bestFor3'),
+    t('whoItsFor.bestFor4'),
+  ];
+
+  const NOT_FOR = [
+    t('whoItsFor.notFor1'),
+    t('whoItsFor.notFor2'),
+    t('whoItsFor.notFor3'),
+  ];
+
   return (
     <>
       <style>{CSS}</style>
@@ -72,12 +75,12 @@ export default function WhoItsForSection() {
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-          }}>Who it's for</p>
+          }}>{t('whoItsFor.label')}</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1,
           }}>
-            Built for <em style={{ color: '#7A5F3A' }}>doers.</em>
+            {t('whoItsFor.heading')}
           </h2>
         </div>
         <div className="whofor-grid">
@@ -86,7 +89,7 @@ export default function WhoItsForSection() {
               fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
               letterSpacing: '0.12em', textTransform: 'uppercase',
               color: '#567348', marginBottom: 20,
-            }}>Best for</h3>
+            }}>{t('whoItsFor.bestForLabel')}</h3>
             <ItemList items={BEST_FOR} icon={Check} color="#567348" />
           </div>
           <div className="whofor-card">
@@ -94,7 +97,7 @@ export default function WhoItsForSection() {
               fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
               letterSpacing: '0.12em', textTransform: 'uppercase',
               color: '#7D6340', marginBottom: 20,
-            }}>Not ideal for</h3>
+            }}>{t('whoItsFor.notForLabel')}</h3>
             <ItemList items={NOT_FOR} icon={X} color="#7D6340" />
           </div>
         </div>
