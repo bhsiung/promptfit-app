@@ -5,7 +5,9 @@
 
 import { useState } from 'react';
 import { Trophy, Flame, RotateCcw, LayoutGrid, Copy, Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
+import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
 
 interface CompletionScreenProps {
@@ -25,6 +27,8 @@ function buildCoachSnippet(title: string | undefined, durationMin: number | unde
 }
 
 export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, durationMin, onRestart, className }: CompletionScreenProps) {
+  const { t } = useTranslation('player');
+  const lp = useLocalePath();
   const [copied, setCopied] = useState(false);
   const snippet = buildCoachSnippet(workoutTitle, durationMin, totalSteps, caloriesBurned);
 
@@ -65,22 +69,22 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
 
       {/* Headline */}
       <h1 className="text-3xl font-bold text-[#1D1D1F] mb-2 tracking-tight">
-        Workout Complete!
+        {t('completion.title')}
       </h1>
       <p className="text-[#6E6E73] text-base mb-1">
-        You crushed {totalSteps} exercise{totalSteps !== 1 ? 's' : ''}.
+        {t(totalSteps !== 1 ? 'completion.crushed_plural' : 'completion.crushed', { count: totalSteps })}
       </p>
       {caloriesBurned !== undefined && caloriesBurned > 0 && (
         <div className="flex items-center gap-2 mb-4 px-5 py-2.5 rounded-full bg-[#FFF3E0] border border-[#FFCC00]/30">
           <Flame className="w-5 h-5 text-[#FF6B00]" />
           <span className="text-sm font-semibold text-[#FF6B00]">
-            ~{Math.round(caloriesBurned)} kcal burned
+            {t('completion.kcalBurned', { kcal: Math.round(caloriesBurned) })}
           </span>
-          <span className="text-xs text-[#6E6E73]">(70 kg basis)</span>
+          <span className="text-xs text-[#6E6E73]">{t('completion.basisNote')}</span>
         </div>
       )}
       <p className="text-[#6E6E73] text-sm mb-8">
-        Great job — keep up the momentum!
+        {t('completion.encouragement')}
       </p>
 
       {/* Coach snippet */}
@@ -120,10 +124,10 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
           )}
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          Restart Workout
+          {t('completion.restart')}
         </button>
         <a
-          href="/programs"
+          href={lp("/programs")}
           onClick={() => track('completion_browse_programs_click')}
           className={cn(
             'w-full px-8 py-3 rounded-full flex items-center justify-center gap-2',
@@ -133,7 +137,7 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
           )}
         >
           <LayoutGrid className="w-3.5 h-3.5" />
-          Browse More Workouts
+          {t('completion.browseMore')}
         </a>
       </div>
 

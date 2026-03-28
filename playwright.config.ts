@@ -22,5 +22,15 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  // No webServer — we expect dev server already running
+  // In CI or pre-push hook, auto-start wrangler dev
+  ...(process.env.CI || process.env.E2E_AUTO_SERVER
+    ? {
+        webServer: {
+          command: 'npx wrangler dev --port 8787',
+          port: 8787,
+          reuseExistingServer: true,
+          timeout: 30000,
+        },
+      }
+    : {}),
 });

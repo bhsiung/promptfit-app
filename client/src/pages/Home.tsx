@@ -5,8 +5,10 @@
 
 import { useEffect, lazy, Suspense } from 'react';
 import { LayoutGrid, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
+import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
 import { EXERCISES } from '@/lib/exercises';
 
@@ -117,6 +119,9 @@ const CSS = `
 `;
 
 export default function Home() {
+  const { t } = useTranslation('home');
+  const tc = useTranslation('common').t;
+  const lp = useLocalePath();
   useEffect(() => { track('landing_page_view'); }, []);
 
   return (
@@ -136,21 +141,20 @@ export default function Home() {
             letterSpacing: '0.26em', color: '#7D6340',
             textTransform: 'uppercase', marginBottom: 24,
           }}>
-            Your AI personal trainer
+            {t('hero.tagline')}
           </p>
           <h1 style={{
             fontFamily: "'Cormorant Garamond', serif", fontWeight: 400,
             fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.1,
             color: '#2C2018', marginBottom: 24,
           }}>
-            A personal trainer<br />
-            <em style={{ fontStyle: 'italic', color: '#7A5F3A' }}>that fits your life.</em>
+{t('hero.heading').split('\n').map((line, i) => i === 0 ? <span key={i}>{line}<br /></span> : <em key={i} style={{ fontStyle: 'italic', color: '#7A5F3A' }}>{line}</em>)}
           </h1>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
             color: '#6B5035', lineHeight: 1.8, maxWidth: 420, marginBottom: 44,
           }}>
-            Tell your AI coach your goal, schedule, and equipment — get a structured workout you can start immediately. It remembers your history, adapts to how you feel, and helps you actually progress. Free. No app. No account.
+            {t('hero.description')}
           </p>
         </div>
 
@@ -169,10 +173,10 @@ export default function Home() {
             }}
           >
             <ExternalLink style={{ width: 14, height: 14 }} />
-            Talk to Your Coach
+            {t('hero.ctaTalk')}
           </a>
           <a
-            href="/programs"
+            href={lp("/programs")}
             className="home-browse-btn"
             onClick={() => track('cta_programs_click', { location: 'hero' })}
             style={{
@@ -183,7 +187,7 @@ export default function Home() {
             }}
           >
             <LayoutGrid style={{ width: 14, height: 14 }} />
-            Browse Workout Programs
+            {t('hero.ctaPrograms')}
           </a>
         </div>
 
@@ -225,12 +229,12 @@ export default function Home() {
         {/* How It Works */}
         <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA', }}>
           <div style={{ textAlign: 'center', marginBottom: 72 }}>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>How it works</p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20 }}>
-              Describe it. Follow along.<br /><em style={{ color: '#7A5F3A' }}>Get better over time.</em>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>{t('howItWorks.label')}</p>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20, whiteSpace: 'pre-line' }}>
+              {t('howItWorks.heading')}
             </h2>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#7A5F3A', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
-              Your coach plans. PromptFit plays. After each session, your next one gets smarter.
+              {t('howItWorks.subheading')}
             </p>
           </div>
           <HowItWorksSection />
@@ -252,12 +256,12 @@ export default function Home() {
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-          }}>Ready to start?</p>
+          }}>{t('cta.label')}</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px,4vw,48px)',
             fontWeight: 400, color: '#2C2018', marginBottom: 16,
           }}>
-            Pick a program.<br /><em style={{ color: '#7A5F3A' }}>Or talk to your coach.</em>
+{t('cta.heading').split('\n').map((line, i) => i === 0 ? <span key={i}>{line}<br /></span> : <em key={i} style={{ color: '#7A5F3A' }}>{line}</em>)}
           </h2>
         </div>
         <div style={{
@@ -273,13 +277,13 @@ export default function Home() {
             <h3 style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
               color: '#2C2018', marginBottom: 8,
-            }}>Structured Workouts</h3>
+            }}>{t('cta.structured')}</h3>
             <p style={{
               fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
               color: '#7A5F3A', lineHeight: 1.7, marginBottom: 24,
-            }}>Ready-to-go programs by goal — quick bodyweight, core, cardio, and more.</p>
+            }}>{t('cta.structuredDesc')}</p>
             <a
-              href="/programs"
+              href={lp("/programs")}
               onClick={() => track('cta_programs_click', { location: 'bottom_cta' })}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -288,7 +292,7 @@ export default function Home() {
                 fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
-            ><ArrowRight style={{ width: 14, height: 14 }} />Browse Programs</a>
+            ><ArrowRight style={{ width: 14, height: 14 }} />{tc('actions.browsePrograms')}</a>
           </div>
           {/* GPT CTA */}
           <div style={{
@@ -299,18 +303,18 @@ export default function Home() {
             <h3 style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
               color: '#2C2018', marginBottom: 8,
-            }}>Custom Workouts</h3>
+            }}>{t('cta.custom')}</h3>
             <p style={{
               fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
               color: '#7A5F3A', lineHeight: 1.7, marginBottom: 12,
-            }}>Tell your AI coach what you need — it remembers your goals and adapts over time.</p>
+            }}>{t('cta.customDesc')}</p>
             <div style={{
               display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 20,
               fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#8B6F47', fontStyle: 'italic',
             }}>
-              <p style={{ margin: 0 }}>"30 min full body, dumbbells only"</p>
-              <p style={{ margin: 0 }}>"My knee hurts, skip jumping today"</p>
-              <p style={{ margin: 0 }}>"I did legs yesterday, what's next?"</p>
+              <p style={{ margin: 0 }}>"{t('cta.example1')}"</p>
+              <p style={{ margin: 0 }}>"{t('cta.example2')}"</p>
+              <p style={{ margin: 0 }}>"{t('cta.example3')}"</p>
             </div>
             <a
               href={GPT_URL}
@@ -325,7 +329,7 @@ export default function Home() {
                 fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
-            ><ExternalLink style={{ width: 14, height: 14 }} />Talk to Your Coach</a>
+            ><ExternalLink style={{ width: 14, height: 14 }} />{tc('nav.openInChatGPT')}</a>
           </div>
         </div>
       </div>

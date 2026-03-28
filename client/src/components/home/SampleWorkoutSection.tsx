@@ -8,7 +8,7 @@ import { useLocation } from 'wouter';
 import { CheckCircle2, Loader2, Play, Dumbbell, Clock, Gauge, ArrowRight } from 'lucide-react';
 import { PRESET_WORKOUTS, getProgramCardImage, type PresetWorkout } from '@/lib/presetWorkouts';
 import { useTranslation } from 'react-i18next';
-import { useLocalePath } from '@/lib/LangContext';
+import { useLocalePath } from '@/contexts/LangContext';
 
 // Show only the original 3 presets on homepage
 const HOME_PRESETS = PRESET_WORKOUTS.filter(w =>

@@ -4,7 +4,10 @@
  */
 
 import { LayoutGrid, BookOpen, ExternalLink } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import SiteLogo from './SiteLogo';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
@@ -94,6 +97,9 @@ const CSS = `
 `;
 
 export default function SiteHeader() {
+  const { t } = useTranslation('common');
+  const lp = useLocalePath();
+
   return (
     <>
       <style>{CSS}</style>
@@ -101,22 +107,23 @@ export default function SiteHeader() {
         <SiteLogo />
         {/* Desktop nav */}
         <nav className="site-header-nav">
-          <a href="/programs" className="site-header-link"><LayoutGrid style={{ width: 14, height: 14 }} />Programs</a>
-          <a href="/library" className="site-header-link"><BookOpen style={{ width: 14, height: 14 }} />Library</a>
+          <a href={lp('/programs')} className="site-header-link"><LayoutGrid style={{ width: 14, height: 14 }} />{t('nav.programs')}</a>
+          <a href={lp('/library')} className="site-header-link"><BookOpen style={{ width: 14, height: 14 }} />{t('nav.library')}</a>
+          <LanguageSwitcher />
           <a
             href={GPT_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
             className="site-header-cta"
-          ><ExternalLink style={{ width: 12, height: 12 }} />Talk to Your Coach</a>
+          ><ExternalLink style={{ width: 12, height: 12 }} />{t('nav.openInChatGPT')}</a>
         </nav>
         {/* Mobile nav — icon-only to avoid logo overflow */}
         <nav className="site-header-nav-mobile" aria-label="Main navigation">
-          <a href="/programs" className="site-header-icon-link" aria-label="Programs">
+          <a href={lp('/programs')} className="site-header-icon-link" aria-label={t('nav.programs')}>
             <LayoutGrid style={{ width: 20, height: 20 }} />
           </a>
-          <a href="/library" className="site-header-icon-link" aria-label="Exercise Library">
+          <a href={lp('/library')} className="site-header-icon-link" aria-label={t('nav.library')}>
             <BookOpen style={{ width: 20, height: 20 }} />
           </a>
           <a
@@ -125,7 +132,7 @@ export default function SiteHeader() {
             rel="noopener noreferrer"
             onClick={() => track('cta_open_chatgpt_click', { location: 'header_mobile' })}
             className="site-header-icon-link"
-            aria-label="Talk to your AI coach"
+            aria-label={t('nav.openInChatGPT')}
           >
             <ExternalLink style={{ width: 20, height: 20 }} />
           </a>

@@ -4,7 +4,7 @@
  */
 
 import { useTranslation } from 'react-i18next';
-import { useLocalePath } from '@/lib/LangContext';
+import { useLocalePath } from '@/contexts/LangContext';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 

@@ -4,10 +4,20 @@
  */
 
 import { useLocation } from 'wouter';
+import { useTranslation } from 'react-i18next';
+import { useLocalePath } from '@/contexts/LangContext';
 
 export default function Footer() {
   const [location] = useLocation();
+  const { t } = useTranslation('common');
+  const lp = useLocalePath();
   const year = new Date().getFullYear();
+
+  const links: [string, string][] = [
+    [t('footer.about'), lp('/about')],
+    [t('footer.privacy'), lp('/privacy')],
+    [t('footer.terms'), lp('/terms')],
+  ];
 
   return (
     <footer style={{ borderTop: '1px solid #DDD0BA', background: '#F3EDE3' }}>
@@ -20,10 +30,10 @@ export default function Footer() {
           fontFamily: "'Outfit', sans-serif", fontSize: 12,
           color: '#7D6340', fontWeight: 300,
         }}>
-          © {year} PromptFit. All rights reserved.
+          {t('footer.copyright', { year })}
         </p>
         <nav style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-          {[['About', '/about'], ['Privacy', '/privacy'], ['Terms', '/terms']].map(([label, href]) => (
+          {links.map(([label, href]) => (
             <a
               key={href}
               href={href}

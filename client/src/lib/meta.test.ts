@@ -95,6 +95,14 @@ describe('getMetaForRoute', () => {
   it('returns null for unknown routes', () => {
     expect(getMetaForRoute('/unknown-page', ORIGIN)).toBeNull();
   });
+
+  it('returns translated title for non-en lang', () => {
+    const meta = getMetaForRoute('/', ORIGIN, 'zh-TW');
+    expect(meta).not.toBeNull();
+    expect(meta!.title).toContain('PromptFit');
+    // Should NOT contain the English tagline
+    expect(meta!.title).not.toContain('AI-Powered Workout Player');
+  });
 });
 
 // ─── renderMetaTagsHtml ───────────────────────────────────────────────────────

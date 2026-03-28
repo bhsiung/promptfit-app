@@ -6,16 +6,17 @@
  */
 
 import { VolumeX, Volume2, Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { cancelSpeech } from '@/lib/tts';
 import type { VoiceMode } from '@/lib/voiceMode';
 import { getVoiceMode, setVoiceMode } from '@/lib/voiceMode';
 import { useState } from 'react';
 
-const MODES: { value: VoiceMode; icon: typeof VolumeX; label: string }[] = [
-  { value: 'mute', icon: VolumeX, label: 'Mute' },
-  { value: 'default', icon: Volume2, label: 'Normal' },
-  { value: 'encouraging', icon: Sparkles, label: 'Coach' },
+const MODE_ICONS: { value: VoiceMode; icon: typeof VolumeX; labelKey: string }[] = [
+  { value: 'mute', icon: VolumeX, labelKey: 'voice.mute' },
+  { value: 'default', icon: Volume2, labelKey: 'voice.normal' },
+  { value: 'encouraging', icon: Sparkles, labelKey: 'voice.coach' },
 ];
 
 interface VoicePickerProps {
@@ -26,6 +27,8 @@ interface VoicePickerProps {
 export function VoicePicker({ voiceMode, onVoiceModeChange }: VoicePickerProps) {
   const [localMode, setLocalMode] = useState<VoiceMode>(() => getVoiceMode());
   const activeMode = voiceMode ?? localMode;
+  const { t } = useTranslation('common');
+  const MODES = MODE_ICONS.map(m => ({ ...m, label: t(m.labelKey) }));
   const activeIndex = MODES.findIndex(m => m.value === activeMode);
 
   const handleChange = (mode: VoiceMode) => {

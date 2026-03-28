@@ -12,7 +12,7 @@ import { PRESET_WORKOUTS, PROGRAM_CATEGORIES, getProgramCardImage, type ProgramC
 import { getExercise } from '@/lib/exercises';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
-import { useLocalePath } from '@/lib/LangContext';
+import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';

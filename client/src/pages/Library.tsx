@@ -6,10 +6,12 @@
 
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
+import { useTranslation } from 'react-i18next';
 
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
+import { useLocalePath } from '@/contexts/LangContext';
 import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
 import { track } from '@/lib/analytics';
 
@@ -64,6 +66,8 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   const framePair = getActiveFramePair(exercise.exercise_id);
   const meta = getExerciseFrames(exercise.exercise_id);
   const [, navigate] = useLocation();
+  const { t: te } = useTranslation('exercises');
+  const lp = useLocalePath();
   const [hovered, setHovered] = useState(false);
 
   const handleCardClick = useCallback(() => {
@@ -80,7 +84,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
-      aria-label={exercise.name}
+      aria-label={te(`${exercise.exercise_id}.name`, exercise.name)}
       style={{
         background: '#FDFAF5',
         border: `1px solid ${hovered ? '#C4A882' : '#E8DECE'}`,
@@ -100,7 +104,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
           data-testid="exercise-card-img"
           src={framePair.frame1.md_1x}
           srcSet={`${framePair.frame1.md_1x} 1x, ${framePair.frame1.md_2x} 2x`}
-          alt={exercise.name}
+          alt={te(`${exercise.exercise_id}.name`, exercise.name)}
           width={300}
           height={300}
           style={{
@@ -127,7 +131,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
           color: '#2C2018', marginBottom: 5, lineHeight: 1.3,
           display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
         }}>
-          {exercise.name}
+          {te(`${exercise.exercise_id}.name`, exercise.name)}
         </h3>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
           {exercise.primary_muscles.slice(0, 2).map(m => (
@@ -144,6 +148,10 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
 }
 
 export default function Library() {
+  const { t } = useTranslation('library');
+  const { t: te } = useTranslation('exercises');
+  const { t: tc } = useTranslation('common');
+  const lp = useLocalePath();
   const [activeCategory, setActiveCategory] = useState<ExerciseCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -171,7 +179,7 @@ export default function Library() {
   }, [searchQuery]);
 
   const categories: Array<{ key: ExerciseCategory | 'all'; label: string; count: number }> = [
-    { key: 'all', label: 'All', count: EXERCISES.length },
+    { key: 'all', label: t('all'), count: EXERCISES.length },
     ...(['lower', 'push', 'pull', 'core', 'conditioning'] as ExerciseCategory[]).map(cat => ({
       key: cat,
       label: CATEGORY_CONFIG[cat].label,
@@ -205,7 +213,7 @@ export default function Library() {
         <div className="lib-hero-bottom">
           <div>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: 'rgba(253,250,245,0.6)', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: 6 }}>
-              {EXERCISES.length} Exercises
+              {t('count', { count: EXERCISES.length })}
             </p>
             <h1 className="lib-hero-title" style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: 46,
@@ -225,7 +233,7 @@ export default function Library() {
                 className="lib-search-box"
                 type="text"
                 aria-label="Search exercises"
-                placeholder="Search exercises, muscles…"
+                placeholder={t('searchPlaceholder')}
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
               />
@@ -262,7 +270,7 @@ export default function Library() {
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
               <p style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340', fontSize: 14 }}>
-                No exercises found for "{searchQuery}"
+                {t('noResults', { query: searchQuery })}
               </p>
               <button
                 onClick={() => setSearchQuery('')}

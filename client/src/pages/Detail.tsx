@@ -7,6 +7,7 @@
 
 import { useEffect, useLayoutEffect, useState, useCallback } from 'react';
 import { useParams, useLocation } from 'wouter';
+import { useTranslation } from 'react-i18next';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 import { Loader2, Play } from 'lucide-react';
@@ -15,6 +16,7 @@ import { getActiveFrames } from '@/lib/imageAssets';
 import { getExerciseHeroImage } from '@/lib/heroImages';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
+import { useLocalePath } from '@/contexts/LangContext';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
 import { track } from '@/lib/analytics';
 
@@ -80,6 +82,9 @@ const CSS = `
 export default function Detail() {
   const params = useParams<{ exercise_id: string }>();
   const [, navigate] = useLocation();
+  const { t: te } = useTranslation('exercises');
+  const { t: tc } = useTranslation('common');
+  const lp = useLocalePath();
   const exerciseId = params.exercise_id ?? '';
   const exercise = EXERCISE_MAP.get(exerciseId);
   const [loading, setLoading] = useState(false);
@@ -128,11 +133,11 @@ export default function Detail() {
           <SiteLogo />
         </header>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: '#2C2018' }}>Exercise not found</p>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: '#2C2018' }}>{tc('notFound.title')}</p>
           <button onClick={() => navigate('/library')} style={{
             background: 'none', border: 'none', cursor: 'pointer',
             fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
-          }}>← Back to library</button>
+          }}>{tc('actions.back')}</button>
         </div>
         <Footer />
       </div>
@@ -160,9 +165,9 @@ export default function Detail() {
           <button onClick={() => navigate('/library')} style={{
             background: 'none', border: 'none', cursor: 'pointer',
             fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7D6340',
-          }}>Library</button>
+          }}>{tc('nav.library')}</button>
           <span style={{ color: '#DDD0BA', fontFamily: "'Outfit', sans-serif", fontSize: 14, margin: '0 4px' }}>›</span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018' }}>{exercise.name}</span>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018' }}>{te(`${exerciseId}.name`, exercise.name)}</span>
         </div>
       </header>
 
@@ -174,7 +179,7 @@ export default function Detail() {
             <img
               data-testid="exercise-hero-img"
               src={heroSrc}
-              alt={`${exercise.name} hero`}
+              alt={`${te(`${exerciseId}.name`, exercise.name)} hero`}
               width={1024}
               height={576}
               fetchPriority="high"
@@ -211,7 +216,7 @@ export default function Detail() {
                   fontWeight: 400, color: '#FDFAF5', lineHeight: 1.05, margin: 0,
                   textShadow: '0 2px 14px rgba(0,0,0,0.3)',
                 }}
-              >{exercise.name}</h1>
+              >{te(`${exerciseId}.name`, exercise.name)}</h1>
             </div>
             <button
               data-testid="exercise-hero-cta"
@@ -320,17 +325,17 @@ export default function Detail() {
             <p style={{
               fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
               color: '#2C2018', lineHeight: 1.85, margin: 0,
-            }}>{exercise.description}</p>
+            }}>{te(`${exerciseId}.description`, exercise.description)}</p>
 
             {/* Pro tips */}
-            {exercise.pro_tips.length > 0 && (
+            {(te(`${exerciseId}.pro_tips`, { returnObjects: true, defaultValue: exercise.pro_tips }) as string[]).length > 0 && (
               <div>
                 <p style={{
                   fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.15em',
                   color: '#7D6340', textTransform: 'uppercase', marginBottom: 12,
                 }}>Pro Tips</p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {exercise.pro_tips.map((tip, i) => (
+                  {(te(`${exerciseId}.pro_tips`, { returnObjects: true, defaultValue: exercise.pro_tips }) as string[]).map((tip, i) => (
                     <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                       <span style={{
                         width: 20, height: 20, borderRadius: '50%', flexShrink: 0,
