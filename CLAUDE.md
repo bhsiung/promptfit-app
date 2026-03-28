@@ -139,6 +139,46 @@ Generated WebP variants live in `client/public/images/exercises/` — **gitignor
 
 ---
 
+## Exercise Change Checklist
+
+When adding, removing, or renaming exercises, **every item below must be addressed.** Use this as a gate before considering the change complete.
+
+### Adding a new exercise
+
+| # | What | Where | Command / Skill |
+|---|------|-------|-----------------|
+| 1 | Add exercise entry | `client/src/lib/exercises.ts` | manual edit |
+| 2 | Add to allowed ID list | `client/src/lib/workoutSchema.ts` → `ALLOWED_EXERCISE_IDS` | manual edit |
+| 3 | Generate animation frames (PNGs) | `assets/exercises/` | Replicate `google/nano-banana-2` |
+| 4 | Resize animations → WebP | `client/public/images/exercises/` | `node tools/resize-frames.mjs {id}` |
+| 5 | Register animation assets | `client/src/lib/imageAssets.ts` | `bilateralPair()` / `unilateralSidePair()` |
+| 6 | Generate hero image (JPG + WebP) | `client/public/exercise-{id}-hero.*` | `/gen-hero {id}` |
+| 7 | Register hero image | `client/src/lib/heroImages.ts` → `HERO_IMAGE_MAP` | manual edit |
+| 8 | Generate TTS voice clip | `client/public/audio/tts/{id}.mp3` | `/gen-tts` (auto-detects new) |
+| 9 | Update GPT exercise reference | `gpt-integration/exercise-reference.md` | manual edit — add numbered row |
+| 10 | Update hardcoded exercise counts | `About.tsx`, `exercises.ts` comment, `workoutSchema.ts` comment | grep for old count |
+| 11 | Build & verify | — | `pnpm build && wrangler dev` |
+
+### Removing an exercise
+
+| # | What | Where |
+|---|------|-------|
+| 1 | Remove from `exercises.ts` | `client/src/lib/exercises.ts` |
+| 2 | Remove from `imageAssets.ts` | `client/src/lib/imageAssets.ts` |
+| 3 | Remove from `heroImages.ts` | `client/src/lib/heroImages.ts` |
+| 4 | Remove from GPT exercise reference | `gpt-integration/exercise-reference.md` — renumber |
+| 5 | Remove from any preset workouts | `client/src/lib/presetWorkouts.ts` |
+| 6 | Delete source PNGs | `assets/exercises/animation_{id}_*` |
+| 7 | Delete hero images | `client/public/exercise-{id}-hero.*` |
+| 8 | Delete TTS clip | `client/public/audio/tts/{id}.mp3` |
+| 9 | Update `workoutSchema.ts` if ID is in the allowed list | `client/src/lib/workoutSchema.ts` |
+
+### Renaming an exercise ID
+
+All of the above applies — treat as remove old + add new. Ensure no preset workouts or GPT prompts reference the old ID.
+
+---
+
 ## QA Verification
 
 After completing any non-trivial task (code changes, new features, bug fixes), **spawn the QA agent** to independently verify the work. Do not self-report "done" without QA verification.
