@@ -148,8 +148,4 @@ Register all in `HERO_IMAGE_MAP` in a single edit after all images are saved. Th
 
 ## When adding a brand new exercise (not just regen)
 
-Also update:
-1. `client/src/lib/exercises.ts` — add the exercise entry
-2. `client/src/lib/heroImages.ts` — register the hero image path
-3. `gpt-integration/system-prompt.md` — add to the appropriate category list
-4. Animation frames are separate — place source PNGs in `assets/exercises/` and run `node tools/resize-frames.mjs`, then add entries in `imageAssets.ts` using `bilateralPair()` / `unilateralSidePair()` helpers
+Follow the full **Exercise Change Checklist** in `CLAUDE.md`. Hero image generation is just one step of the process.

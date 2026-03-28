@@ -162,7 +162,7 @@ export interface WorkoutStep {
   /** Step category. Use "work" for main exercises, "warmup"/"core" for blocks. */
   type: StepType;
 
-  /** Exercise identifier. Must be one of the 96 allowed IDs. */
+  /** Exercise identifier. Must be one of the 99 allowed IDs. */
   exercise_id: ExerciseId;
 
   /**
