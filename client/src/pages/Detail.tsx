@@ -353,7 +353,7 @@ export default function Detail() {
               <p style={{
                 fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 13,
                 color: '#7D6340', marginBottom: 10, lineHeight: 1.6,
-              }}>Copy this ID when prompting GPT:</p>
+              }}>Exercise ID for your AI coach:</p>
               <div style={{
                 background: '#2C2018', borderRadius: 10, padding: '13px 18px',
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',

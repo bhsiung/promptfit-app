@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { PRESET_WORKOUTS, PROGRAM_CATEGORIES } from './presetWorkouts';
+import { PRESET_WORKOUTS, PROGRAM_CATEGORIES, getProgramCardImage } from './presetWorkouts';
 import { validateWorkoutPlan } from './workoutSchema';
 
 describe('presetWorkouts', () => {
@@ -58,5 +58,33 @@ describe('presetWorkouts', () => {
     for (const w of PRESET_WORKOUTS) {
       expect(validKeys).toContain(w.category);
     }
+  });
+
+  describe('getProgramCardImage', () => {
+    it('returns src1x and src2x paths based on middle step exercise_id', () => {
+      const workout = PRESET_WORKOUTS[0]; // 6 steps → midIdx = 3
+      const result = getProgramCardImage(workout);
+      const midIdx = Math.floor(workout.steps.length / 2);
+      const expectedId = workout.steps[midIdx].exercise_id;
+      expect(result.src1x).toBe(`/images/programs/${expectedId}_456.webp`);
+      expect(result.src2x).toBe(`/images/programs/${expectedId}_912.webp`);
+    });
+
+    it('works for workouts with odd number of steps', () => {
+      // Find a workout with odd steps count
+      const oddWorkout = PRESET_WORKOUTS.find(w => w.steps.length % 2 === 1);
+      if (!oddWorkout) return; // skip if none exist
+      const result = getProgramCardImage(oddWorkout);
+      expect(result.src1x).toMatch(/^\/images\/programs\/\w+_456\.webp$/);
+      expect(result.src2x).toMatch(/^\/images\/programs\/\w+_912\.webp$/);
+    });
+
+    it('returns valid webp paths for every preset', () => {
+      for (const w of PRESET_WORKOUTS) {
+        const result = getProgramCardImage(w);
+        expect(result.src1x).toMatch(/\.webp$/);
+        expect(result.src2x).toMatch(/\.webp$/);
+      }
+    });
   });
 });

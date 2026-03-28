@@ -18,7 +18,7 @@ export interface PageMeta {
 }
 
 const SITE_NAME = 'PromptFit';
-const SITE_DESCRIPTION = 'Turn any ChatGPT conversation into a guided workout — animated demos, countdown timers, and voice cues. No app install, 100% free.';
+const SITE_DESCRIPTION = 'Your free AI personal trainer — tell your coach your goals, equipment, and schedule. Get structured workouts with animated demos, voice cues, and real progression. No app, no account.';
 
 /** Returns null for non-SSR routes (Player, Proto, Compile). */
 export function getMetaForRoute(pathname: string, origin: string): PageMeta | null {
@@ -81,7 +81,7 @@ function homeMeta(origin: string): PageMeta {
   };
 
   return {
-    title: `${SITE_NAME} — AI-Powered Workout Player`,
+    title: `${SITE_NAME} — Your Free AI Personal Trainer`,
     description: SITE_DESCRIPTION,
     canonical: `${origin}/`,
     ogImage: `${origin}/social-card.png`,
@@ -153,7 +153,7 @@ function exerciseMeta(exerciseId: string, origin: string): PageMeta | null {
 function programsMeta(origin: string): PageMeta {
   return {
     title: `Workout Programs — ${SITE_NAME}`,
-    description: 'Ready-to-go workout programs organized by goal — quick bodyweight, core, lower body, upper body, cardio, and mobility. No app, no account, just start.',
+    description: 'Ready-to-go workout programs by goal — bodyweight, core, lower body, upper body, cardio, and more. Coached by AI with animated demos and voice cues. Free, no account needed.',
     canonical: `${origin}/programs`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
@@ -163,7 +163,7 @@ function programsMeta(origin: string): PageMeta {
 function aboutMeta(origin: string): PageMeta {
   return {
     title: `About — ${SITE_NAME}`,
-    description: 'Learn how PromptFit turns ChatGPT conversations into guided workouts with animated demos and voice cues.',
+    description: 'PromptFit is your free AI personal trainer — get coached workouts with animated demos, voice cues, and real progression. No app, no account.',
     canonical: `${origin}/about`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',

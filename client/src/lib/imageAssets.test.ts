@@ -12,6 +12,8 @@ import {
   getActiveFrames,
   getActiveFramePair,
   getExerciseFrames,
+  hasRealImage,
+  isUnilateralExercise,
 } from './imageAssets';
 
 // ─── 4-slot ExerciseFrameSet contract ─────────────────────────────────────────
@@ -129,6 +131,20 @@ describe('getActiveFrames', () => {
     expect(frames).toHaveLength(2);
   });
 
+  it('falls back to neutral extras when side-specific extras are missing', () => {
+    // dead_bug has neutral extras but no left/right extras
+    // Passing side='left' should fall back to neutral extras
+    const frames = getActiveFrames('dead_bug', 'left');
+    expect(frames).toHaveLength(4); // 2 base + 2 neutral extras
+  });
+
+  it('falls back from neutral to left extras when no side and no neutral', () => {
+    // walking_lunge has left/right extras but no neutral
+    // Calling without side should fall back neutral → left → right
+    const frames = getActiveFrames('walking_lunge');
+    expect(frames.length).toBeGreaterThan(2);
+  });
+
   it('returns 4 frames for reverse_lunge with NO side specified (Detail page scenario)', () => {
     const frames = getActiveFrames('reverse_lunge');
     expect(frames).toHaveLength(4);
@@ -231,5 +247,37 @@ describe('No CDN URLs remain', () => {
   it('placeholder frames are also local paths', () => {
     const frames = getActiveFrames('nonexistent_exercise');
     expect(frames[0].md_1x).not.toContain('cloudfront');
+  });
+});
+
+// ─── hasRealImage ──────────────────────────────────────────────────────────────
+
+describe('hasRealImage', () => {
+  it('returns true for a known bilateral exercise', () => {
+    expect(hasRealImage('push_up')).toBe(true);
+  });
+
+  it('returns true for a known unilateral exercise', () => {
+    expect(hasRealImage('reverse_lunge')).toBe(true);
+  });
+
+  it('returns false for an unknown exercise', () => {
+    expect(hasRealImage('nonexistent_exercise')).toBe(false);
+  });
+});
+
+// ─── isUnilateralExercise ──────────────────────────────────────────────────────
+
+describe('isUnilateralExercise', () => {
+  it('returns true for a unilateral exercise', () => {
+    expect(isUnilateralExercise('reverse_lunge')).toBe(true);
+  });
+
+  it('returns false for a bilateral exercise', () => {
+    expect(isUnilateralExercise('push_up')).toBe(false);
+  });
+
+  it('returns false for an unknown exercise', () => {
+    expect(isUnilateralExercise('nonexistent_exercise')).toBe(false);
   });
 });

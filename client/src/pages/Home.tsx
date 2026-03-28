@@ -136,21 +136,21 @@ export default function Home() {
             letterSpacing: '0.26em', color: '#7D6340',
             textTransform: 'uppercase', marginBottom: 24,
           }}>
-            Your next workout, in seconds
+            Your AI personal trainer
           </p>
           <h1 style={{
             fontFamily: "'Cormorant Garamond', serif", fontWeight: 400,
             fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.1,
             color: '#2C2018', marginBottom: 24,
           }}>
-            Say what you need.<br />
-            <em style={{ fontStyle: 'italic', color: '#7A5F3A' }}>Move in seconds.</em>
+            A personal trainer<br />
+            <em style={{ fontStyle: 'italic', color: '#7A5F3A' }}>that fits your life.</em>
           </h1>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
             color: '#6B5035', lineHeight: 1.8, maxWidth: 420, marginBottom: 44,
           }}>
-            Describe any workout to ChatGPT — muscles, time, equipment, intensity. PromptFit builds it live with animated demos, timers, and voice cues. No app. No account. Just go.
+            Tell your AI coach your goal, schedule, and equipment — get a structured workout you can start immediately. It remembers your history, adapts to how you feel, and helps you actually progress. Free. No app. No account.
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export default function Home() {
             }}
           >
             <ExternalLink style={{ width: 14, height: 14 }} />
-            Start a Workout in ChatGPT
+            Talk to Your Coach
           </a>
           <a
             href="/programs"
@@ -227,10 +227,10 @@ export default function Home() {
           <div style={{ textAlign: 'center', marginBottom: 72 }}>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>How it works</p>
             <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20 }}>
-              Four steps,<br /><em style={{ color: '#7A5F3A' }}>zero friction.</em>
+              Describe it. Follow along.<br /><em style={{ color: '#7A5F3A' }}>Get better over time.</em>
             </h2>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#7A5F3A', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
-              You describe. GPT plans. PromptFit plays. No app, no account, no setup.
+              Your coach plans. PromptFit plays. After each session, your next one gets smarter.
             </p>
           </div>
           <HowItWorksSection />
@@ -252,12 +252,12 @@ export default function Home() {
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-          }}>Ready for more?</p>
+          }}>Ready to start?</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px,4vw,48px)',
             fontWeight: 400, color: '#2C2018', marginBottom: 16,
           }}>
-            Start with a program.<br /><em style={{ color: '#7A5F3A' }}>Or build your own.</em>
+            Pick a program.<br /><em style={{ color: '#7A5F3A' }}>Or talk to your coach.</em>
           </h2>
         </div>
         <div style={{
@@ -303,14 +303,14 @@ export default function Home() {
             <p style={{
               fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
               color: '#7A5F3A', lineHeight: 1.7, marginBottom: 12,
-            }}>Tell ChatGPT what you need and get a workout built just for you.</p>
+            }}>Tell your AI coach what you need — it remembers your goals and adapts over time.</p>
             <div style={{
               display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 20,
               fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#8B6F47', fontStyle: 'italic',
             }}>
-              <p style={{ margin: 0 }}>"10 min, dumbbells only"</p>
-              <p style={{ margin: 0 }}>"Train back, bad knee"</p>
-              <p style={{ margin: 0 }}>"Fat burn, no jumping"</p>
+              <p style={{ margin: 0 }}>"30 min full body, dumbbells only"</p>
+              <p style={{ margin: 0 }}>"My knee hurts, skip jumping today"</p>
+              <p style={{ margin: 0 }}>"I did legs yesterday, what's next?"</p>
             </div>
             <a
               href={GPT_URL}
@@ -325,7 +325,7 @@ export default function Home() {
                 fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
-            ><ExternalLink style={{ width: 14, height: 14 }} />Build in ChatGPT</a>
+            ><ExternalLink style={{ width: 14, height: 14 }} />Talk to Your Coach</a>
           </div>
         </div>
       </div>

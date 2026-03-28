@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   validateWorkoutPlan,
+  parseAndValidateWorkout,
+  parseWorkoutFromUrl,
   EXERCISE_ALIASES,
   findClosestExerciseId,
   ALLOWED_EXERCISE_IDS,
@@ -115,13 +117,20 @@ describe('Exercise ID aliasing', () => {
     expect(result.valid).toBe(true);
     expect(result.plan!.steps[0].exercise_id).toBe('sumo_deadlift');
   });
+
+  it('resolves hyphenated exercise IDs to underscores', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'push-up' })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].exercise_id).toBe('push_up');
+  });
 });
 
 // ─── Feature 2: Fuzzy Match + Suggestion ──────────────────────────────────────
 
 describe('findClosestExerciseId', () => {
   it('suggests sumo_deadlift for kb_deadlift when not aliased', () => {
-    // Direct call — tests the fuzzy matching logic itself
     const match = findClosestExerciseId('kb_deadlifts');
     expect(match).toBe('sumo_deadlift');
   });
@@ -144,6 +153,16 @@ describe('findClosestExerciseId', () => {
   it('returns null for completely unrelated input', () => {
     const match = findClosestExerciseId('zzzz_nonsense_xyz');
     expect(match).toBeNull();
+  });
+
+  it('handles hyphenated input', () => {
+    const match = findClosestExerciseId('goblet-squat');
+    expect(match).toBe('goblet_squat');
+  });
+
+  it('finds match via substring containment', () => {
+    const match = findClosestExerciseId('plank');
+    expect(match).not.toBeNull();
   });
 });
 
@@ -178,7 +197,7 @@ describe('Auto-calc duration_sec from reps', () => {
       steps: [validStep({ reps: 10, duration_sec: undefined })],
     });
     expect(result.valid).toBe(true);
-    expect(result.plan!.steps[0].duration_sec).toBe(30); // 10 × 3
+    expect(result.plan!.steps[0].duration_sec).toBe(30);
   });
 
   it('calculates duration_sec = reps × 3 when duration_sec is null', () => {
@@ -186,7 +205,7 @@ describe('Auto-calc duration_sec from reps', () => {
       steps: [validStep({ reps: 12, duration_sec: null })],
     });
     expect(result.valid).toBe(true);
-    expect(result.plan!.steps[0].duration_sec).toBe(36); // 12 × 3
+    expect(result.plan!.steps[0].duration_sec).toBe(36);
   });
 
   it('does NOT override explicit duration_sec when reps is also present', () => {
@@ -210,7 +229,7 @@ describe('Auto-calc duration_sec from reps', () => {
       steps: [validStep({ reps: 1, duration_sec: undefined })],
     });
     expect(result.valid).toBe(true);
-    expect(result.plan!.steps[0].duration_sec).toBe(5); // min 5s, not 1×3=3
+    expect(result.plan!.steps[0].duration_sec).toBe(5);
   });
 });
 
@@ -293,5 +312,288 @@ describe('validateWorkoutPlan — baseline', () => {
     });
     expect(result.valid).toBe(true);
     expect(result.plan!.steps[0].label).toBe('Heavy Push-Up');
+  });
+
+  it('rejects non-object step', () => {
+    const result = validateWorkoutPlan({
+      steps: ['not an object'],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors[0].message).toContain('Each step must be an object');
+  });
+
+  it('rejects null step', () => {
+    const result = validateWorkoutPlan({
+      steps: [null],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors[0].message).toContain('Each step must be an object');
+  });
+
+  it('rejects missing type', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ type: undefined })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('type is required'))).toBe(true);
+  });
+
+  it('rejects missing exercise_id', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: undefined })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('exercise_id is required'))).toBe(true);
+  });
+
+  it('rejects non-integer sets', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ sets: 1.5 })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('sets must be a positive integer'))).toBe(true);
+  });
+
+  it('rejects zero sets', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ sets: 0 })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects negative set_rest_sec', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ set_rest_sec: -1 })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('set_rest_sec must be a non-negative number'))).toBe(true);
+  });
+
+  it('rejects negative rest_after_sec', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ rest_after_sec: -1 })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('rest_after_sec must be a non-negative number'))).toBe(true);
+  });
+
+  it('rejects non-string label', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ label: 123 })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('label must be a string'))).toBe(true);
+  });
+
+  it('rejects zero reps', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: 0 })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('reps must be a positive integer'))).toBe(true);
+  });
+
+  it('rejects negative reps', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: -5 })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects zero duration_sec', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ duration_sec: 0 })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('duration_sec must be a positive number'))).toBe(true);
+  });
+
+  it('rejects duration_sec as string', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ duration_sec: 'thirty' })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('duration_sec must be a positive number'))).toBe(true);
+  });
+
+  it('rejects missing sets', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ sets: undefined })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('sets is required'))).toBe(true);
+  });
+
+  it('rejects missing set_rest_sec', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ set_rest_sec: undefined })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('set_rest_sec is required'))).toBe(true);
+  });
+
+  it('rejects missing rest_after_sec', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ rest_after_sec: undefined })],
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some(e => e.message.includes('rest_after_sec is required'))).toBe(true);
+  });
+
+  it('rejects all removed fields: weight_kg, countdown_sec, note, rest_sec', () => {
+    for (const field of ['weight_kg', 'countdown_sec', 'note', 'rest_sec']) {
+      const result = validateWorkoutPlan({
+        steps: [validStep({ [field]: 'something' })],
+      });
+      expect(result.valid).toBe(false);
+      expect(result.errors.some(e => e.message.includes(`"${field}" is no longer part of the schema`))).toBe(true);
+    }
+  });
+
+  it('rejects sets as null', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ sets: null })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects set_rest_sec as null', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ set_rest_sec: null })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects rest_after_sec as null', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ rest_after_sec: null })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects set_rest_sec as string', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ set_rest_sec: 'ten' })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects rest_after_sec as string', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ rest_after_sec: 'ten' })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('rejects sets as string', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ sets: 'two' })],
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('does not auto-calc duration from non-positive reps', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ reps: -1, duration_sec: undefined })],
+    });
+    expect(result.valid).toBe(false);
+  });
+});
+
+// ─── parseAndValidateWorkout ─────────────────────────────────────────────────
+
+describe('parseAndValidateWorkout', () => {
+  it('parses valid JSON and validates', () => {
+    const json = JSON.stringify({ steps: [validStep()] });
+    const result = parseAndValidateWorkout(json);
+    expect(result.valid).toBe(true);
+  });
+
+  it('returns error for invalid JSON', () => {
+    const result = parseAndValidateWorkout('not json at all {{{');
+    expect(result.valid).toBe(false);
+    expect(result.errors[0].path).toBe('json');
+    expect(result.errors[0].message).toContain('Invalid JSON');
+  });
+
+  it('validates parsed JSON against schema', () => {
+    const result = parseAndValidateWorkout(JSON.stringify({ steps: [] }));
+    expect(result.valid).toBe(false);
+  });
+});
+
+// ─── parseWorkoutFromUrl ─────────────────────────────────────────────────────
+
+describe('parseWorkoutFromUrl', () => {
+  it('returns null when no data param', () => {
+    expect(parseWorkoutFromUrl('#')).toBeNull();
+    expect(parseWorkoutFromUrl('?foo=bar')).toBeNull();
+    expect(parseWorkoutFromUrl('')).toBeNull();
+  });
+
+  it('parses raw JSON from hash', () => {
+    const json = JSON.stringify({ steps: [validStep()] });
+    const encoded = encodeURIComponent(json);
+    const result = parseWorkoutFromUrl(`#data=${encoded}`);
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(true);
+  });
+
+  it('parses raw JSON from search params', () => {
+    const json = JSON.stringify({ steps: [validStep()] });
+    const encoded = encodeURIComponent(json);
+    const result = parseWorkoutFromUrl(`?data=${encoded}`);
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(true);
+  });
+
+  it('parses base64-encoded JSON', () => {
+    const json = JSON.stringify({ steps: [validStep()] });
+    const b64 = btoa(json);
+    const result = parseWorkoutFromUrl(`#data=${b64}`);
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(true);
+  });
+
+  it('parses base64url-encoded JSON (- and _ instead of + and /)', () => {
+    const json = JSON.stringify({ steps: [validStep()] });
+    const b64 = btoa(json).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const result = parseWorkoutFromUrl(`#data=${b64}`);
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(true);
+  });
+
+  it('handles hash without # prefix', () => {
+    const json = JSON.stringify({ steps: [validStep()] });
+    const encoded = encodeURIComponent(json);
+    const result = parseWorkoutFromUrl(`data=${encoded}`);
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(true);
+  });
+
+  it('returns validation errors for invalid workout in URL', () => {
+    const json = JSON.stringify({ steps: [] });
+    const encoded = encodeURIComponent(json);
+    const result = parseWorkoutFromUrl(`#data=${encoded}`);
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(false);
+  });
+
+  it('falls back to raw when base64 decode produces non-JSON', () => {
+    // A string that is valid base64 but decodes to non-JSON-looking text
+    // "abc" in base64 is "YWJj" — decoded is "abc" which doesn't start with { or [
+    // So it should fall back to treating "YWJj" as raw JSON, which will fail to parse
+    const result = parseWorkoutFromUrl('#data=YWJj');
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(false);
+  });
+
+  it('handles non-base64 data that looks like JSON', () => {
+    // Raw JSON that happens to not be valid base64
+    const json = JSON.stringify({ steps: [validStep()] });
+    // Use encodeURIComponent so the JSON characters are escaped
+    const result = parseWorkoutFromUrl(`#data=${encodeURIComponent(json)}`);
+    expect(result).not.toBeNull();
+    expect(result!.valid).toBe(true);
   });
 });

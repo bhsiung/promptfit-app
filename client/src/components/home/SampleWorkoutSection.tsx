@@ -140,18 +140,18 @@ export default function SampleWorkoutSection() {
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
-          }}>See it in action</p>
+          }}>Try it now</p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
           }}>
-            Pick a workout. <em style={{ color: '#7A5F3A' }}>Start moving.</em>
+            See what your coach <em style={{ color: '#7A5F3A' }}>builds for you.</em>
           </h2>
           <p style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
             color: '#7A5F3A', lineHeight: 1.7, maxWidth: 460, margin: '0 auto',
           }}>
-            Animated, timed, ready to go. No ChatGPT needed to try it.
+            Animated demos, voice cues, auto timers. Try a sample — no account needed.
           </p>
         </div>
 

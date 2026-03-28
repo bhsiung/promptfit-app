@@ -116,7 +116,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
             marginTop: 4,
           }}
         >
-          Your feedback helps us improve.
+          This helps us make your workouts better.
         </p>
       </div>
     );
@@ -145,7 +145,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
           background: 'transparent',
           border: 'none',
           cursor: 'pointer',
-          padding: 4,
+          padding: 8,
           color: '#B09878',
         }}
       >
@@ -172,7 +172,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
           marginBottom: 16,
         }}
       >
-        Quick feedback helps us improve.
+        Help us make your next workout even better.
       </p>
 
       {/* Rating buttons */}
@@ -224,7 +224,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
           data-testid="feedback-message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="What could be better?"
+          placeholder="How did it feel? Anything too hard or too easy?"
           rows={2}
           style={{
             width: '100%',

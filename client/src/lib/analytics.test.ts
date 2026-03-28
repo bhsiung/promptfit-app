@@ -57,6 +57,41 @@ describe('analytics', () => {
       expect(props.timezone.length).toBeGreaterThan(0);
     });
 
+    it('falls back to empty string when navigator.language is undefined', () => {
+      const mockTrack = vi.fn();
+      (window as any).umami = { track: mockTrack };
+      const origDesc = Object.getOwnPropertyDescriptor(Navigator.prototype, 'language');
+      // Set to undefined to trigger the || '' fallback
+      Object.defineProperty(Navigator.prototype, 'language', { value: undefined, configurable: true });
+
+      track('landing_page_view');
+
+      const props = mockTrack.mock.calls[0][1];
+      expect(props.locale).toBe('');
+
+      // Restore
+      if (origDesc) {
+        Object.defineProperty(Navigator.prototype, 'language', origDesc);
+      }
+    });
+
+    it('falls back to empty string when timezone is falsy', () => {
+      const mockTrack = vi.fn();
+      (window as any).umami = { track: mockTrack };
+      const origResolvedOptions = Intl.DateTimeFormat.prototype.resolvedOptions;
+      Intl.DateTimeFormat.prototype.resolvedOptions = function () {
+        return { ...origResolvedOptions.call(this), timeZone: '' };
+      };
+
+      track('landing_page_view');
+
+      const props = mockTrack.mock.calls[0][1];
+      expect(props.timezone).toBe('');
+
+      // Restore
+      Intl.DateTimeFormat.prototype.resolvedOptions = origResolvedOptions;
+    });
+
     it('allows props to override device_type', () => {
       const mockTrack = vi.fn();
       (window as any).umami = { track: mockTrack };
@@ -103,6 +138,17 @@ describe('analytics', () => {
       });
 
       expect(getUtmParams()).toEqual({});
+    });
+  });
+
+  describe('error handling', () => {
+    it('swallows errors thrown by umami.track (covers catch block)', () => {
+      (window as any).umami = {
+        track: () => { throw new Error('analytics exploded'); },
+      };
+
+      // Should not throw — the catch block silently swallows
+      expect(() => track('landing_page_view')).not.toThrow();
     });
   });
 

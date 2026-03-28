@@ -5,8 +5,10 @@
  * the prefetch logic is correct regardless of how <link> injection works.
  */
 
-import { describe, expect, it } from 'vitest';
-import { buildTTSPrefetchUrls, buildAnimationPrefetchUrls } from './prefetch';
+// @vitest-environment jsdom
+
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { buildTTSPrefetchUrls, buildAnimationPrefetchUrls, prefetchWorkoutAssets } from './prefetch';
 import type { InternalStep } from '@/hooks/useWorkoutPlayer';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -89,7 +91,6 @@ describe('buildAnimationPrefetchUrls', () => {
   it('deduplicates frames across repeated steps', () => {
     const steps = [makeStep('push_up'), makeStep('push_up')];
     const urls = buildAnimationPrefetchUrls(steps);
-    // push_up has 2 frames — should not be doubled
     const unique = new Set(urls);
     expect(unique.size).toBe(urls.length);
   });
@@ -97,7 +98,6 @@ describe('buildAnimationPrefetchUrls', () => {
   it('handles left and right sides independently', () => {
     const left = buildAnimationPrefetchUrls([makeStep('reverse_lunge', 'left')]);
     const right = buildAnimationPrefetchUrls([makeStep('reverse_lunge', 'right')]);
-    // Left and right should have different frame URLs
     expect(left[0]).not.toBe(right[0]);
   });
 
@@ -107,5 +107,114 @@ describe('buildAnimationPrefetchUrls', () => {
       expect(typeof url).toBe('string');
       expect(url.length).toBeGreaterThan(0);
     }
+  });
+});
+
+// ─── injectPreloadLink (via prefetchWorkoutAssets) ───────────────────────────
+
+describe('prefetchWorkoutAssets', () => {
+  let appendChildSpy: ReturnType<typeof vi.fn>;
+  let querySelectorSpy: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    appendChildSpy = vi.fn();
+    querySelectorSpy = vi.fn().mockReturnValue(null); // no existing preloads
+
+    vi.stubGlobal('document', {
+      querySelector: querySelectorSpy,
+      createElement: vi.fn().mockImplementation(() => ({
+        rel: '',
+        as: '',
+        href: '',
+      })),
+      head: {
+        appendChild: appendChildSpy,
+      },
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('injects preload links for TTS and animation assets', () => {
+    const steps = [makeStep('push_up')];
+    prefetchWorkoutAssets(steps);
+    // Should inject links for static TTS clips + exercise clip + animation frames
+    expect(appendChildSpy).toHaveBeenCalled();
+    const callCount = appendChildSpy.mock.calls.length;
+    // At least 8 static + 1 exercise + 2 animation frames = 11
+    expect(callCount).toBeGreaterThanOrEqual(11);
+  });
+
+  it('skips already-injected links', () => {
+    // Simulate that a link already exists
+    querySelectorSpy.mockReturnValue({ rel: 'preload' });
+    const steps = [makeStep('push_up')];
+    prefetchWorkoutAssets(steps);
+    // Nothing should be appended since all links "already exist"
+    expect(appendChildSpy).not.toHaveBeenCalled();
+  });
+
+  it('injects audio preloads with as="audio" and image preloads with as="image"', () => {
+    const createdLinks: Array<{ rel: string; as: string; href: string }> = [];
+    vi.stubGlobal('document', {
+      querySelector: vi.fn().mockReturnValue(null),
+      createElement: vi.fn().mockImplementation(() => {
+        const link = { rel: '', as: '', href: '' };
+        createdLinks.push(link);
+        return link;
+      }),
+      head: {
+        appendChild: vi.fn(),
+      },
+    });
+
+    const steps = [makeStep('push_up')];
+    prefetchWorkoutAssets(steps);
+
+    const audioLinks = createdLinks.filter(l => l.as === 'audio');
+    const imageLinks = createdLinks.filter(l => l.as === 'image');
+    expect(audioLinks.length).toBeGreaterThan(0);
+    expect(imageLinks.length).toBeGreaterThan(0);
+  });
+
+  it('sets correct rel and href on created links', () => {
+    const createdLinks: Array<{ rel: string; as: string; href: string }> = [];
+    vi.stubGlobal('document', {
+      querySelector: vi.fn().mockReturnValue(null),
+      createElement: vi.fn().mockImplementation(() => {
+        const link = { rel: '', as: '', href: '' };
+        createdLinks.push(link);
+        return link;
+      }),
+      head: {
+        appendChild: vi.fn(),
+      },
+    });
+
+    const steps = [makeStep('push_up')];
+    prefetchWorkoutAssets(steps);
+
+    for (const link of createdLinks) {
+      expect(link.rel).toBe('preload');
+      expect(link.href).toBeTruthy();
+    }
+  });
+});
+
+// ─── injectPreloadLink SSR guard ─────────────────────────────────────────────
+
+describe('prefetchWorkoutAssets — SSR (no document)', () => {
+  it('does not throw when document is undefined', () => {
+    // In vitest with jsdom, document exists. We simulate SSR by temporarily
+    // removing it.
+    const origDoc = globalThis.document;
+    // @ts-expect-error - simulating SSR
+    delete globalThis.document;
+
+    expect(() => prefetchWorkoutAssets([makeStep('push_up')])).not.toThrow();
+
+    globalThis.document = origDoc;
   });
 });
