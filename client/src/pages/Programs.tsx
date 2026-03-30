@@ -220,8 +220,8 @@ export default function Programs() {
 
   const handleCategoryChange = useCallback((cat: ProgramCategory | 'all') => {
     setActiveCategory(cat);
-    window.history.replaceState(null, '', cat === 'all' ? '/programs' : `/programs#${cat}`);
-  }, []);
+    window.history.replaceState(null, '', cat === 'all' ? lp('/programs') : `${lp('/programs')}#${cat}`);
+  }, [lp]);
 
   const filtered = activeCategory === 'all'
     ? PRESET_WORKOUTS
