@@ -262,7 +262,8 @@ app.get("*", async (c) => {
   }
 
   // ── Accept-Language redirect for root path ──────────────────────────────
-  if (url.pathname === '/') {
+  // Skip redirect if user explicitly chose a language (via lang switcher)
+  if (url.pathname === '/' && !url.searchParams.has('lang')) {
     const detectedLang = detectLangFromHeader(c.req.header('accept-language') || null);
     if (detectedLang !== 'en') {
       return c.redirect(`${url.origin}/${detectedLang}/`, 302);

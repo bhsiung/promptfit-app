@@ -57,7 +57,9 @@ export default function LanguageSwitcher() {
             onClick={(e) => {
               // Force full page navigation to switch language context
               e.preventDefault();
-              window.location.href = localePath(lang, location);
+              const target = localePath(lang, location);
+              // Add ?lang= to bypass Accept-Language auto-redirect
+              window.location.href = lang === 'en' ? `${target}${target.includes('?') ? '&' : '?'}lang=en` : target;
             }}
           >
             {LANG_LABELS[lang]}
