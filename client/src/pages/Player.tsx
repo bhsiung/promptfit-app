@@ -31,6 +31,7 @@ import SiteLogo from '@/components/SiteLogo';
 import { muscleKey } from '@/lib/muscleKey';
 import type { VoiceMode } from '@/lib/voiceMode';
 import { getVoiceMode } from '@/lib/voiceMode';
+import { setTTSLang } from '@/lib/tts';
 import { useTranslation } from 'react-i18next';
 
 type LoadState =
@@ -47,9 +48,13 @@ function formatTime(sec: number): string {
 }
 
 export default function Player() {
-  const { t: tp } = useTranslation('player');
+  const { t: tp, i18n } = useTranslation('player');
   const { t: tc } = useTranslation('common');
   const { t: te } = useTranslation('exercises');
+
+  // Set TTS language to match UI language — must be before any TTS playback
+  useEffect(() => { setTTSLang(i18n.language); }, [i18n.language]);
+
   const [location] = useLocation();
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' });
   const [showFeedback, setShowFeedback] = useState(true);
@@ -447,9 +452,10 @@ export default function Player() {
               >
                 <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
                 {state.nextStepName && (() => {
-                  const nextStepIndex = state.currentStepIndex + 1;
-                  const nextStep = plan?.steps[nextStepIndex];
-                  const translatedName = nextStep ? te(`${nextStep.exercise_id}.name`, { defaultValue: state.nextStepName }) : state.nextStepName;
+                  // Use nextStepExerciseId from state (derived from expanded internal steps)
+                  // NOT plan.steps[index] which is the unexpanded plan and mismatches for unilateral exercises
+                  const nextExId = state.nextStepExerciseId;
+                  const translatedName = nextExId ? te(`${nextExId}.name`, { defaultValue: state.nextStepName }) : state.nextStepName;
                   const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';
                   return (
                     <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>

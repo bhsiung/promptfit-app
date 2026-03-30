@@ -24,7 +24,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, announceEncouragingComplete, announceEncouragingRest, announceEncouragingPhrase, cancelSpeech, getClipDuration, shouldPlayRestCountdown, loadManifest, scheduleEncouragingCues } from '@/lib/tts';
+import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, announceDescDuringRest, announceEncouragingComplete, announceEncouragingRest, announceEncouragingPhrase, cancelSpeech, getClipDuration, shouldPlayRestCountdown, shouldPlayDescDuringRest, loadManifest, scheduleEncouragingCues } from '@/lib/tts';
 import type { WorkoutPlan, WorkoutStep } from '@/lib/workoutSchema';
 import { getExercise } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
@@ -127,6 +127,7 @@ export interface PlayerState {
   timeRemaining: number; // seconds countdown
   totalTime: number;     // total seconds for current step/rest
   nextStepName: string | null; // name of the next exercise (for rest preview)
+  nextStepExerciseId?: string; // exercise_id of the next step (from expanded internal steps)
   nextStepSide?: ExerciseSide; // side of next exercise if it's unilateral
   repCount: number;
   isLastThreeSeconds: boolean;
@@ -208,6 +209,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     timeRemaining: 0,
     totalTime: 0,
     nextStepName: null,
+    nextStepExerciseId: undefined,
     nextStepSide: undefined,
     repCount: 0,
     isLastThreeSeconds: false,
@@ -381,6 +383,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
       timeRemaining: remaining,
       totalTime: restSec,
       nextStepName: nextExerciseName ?? null,
+      nextStepExerciseId: nextExerciseId,
       nextStepSide: nextExerciseSide,
     }));
     // Announce "Rest." — encouraging mode prepends a "nice work" phrase
@@ -400,8 +403,21 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     // Trigger when: remaining = clipDur + 4 (countdown) + some buffer
     const restCountdownTriggerAt = canPlayRestCountdown ? Math.ceil(clipDur + 4) : -1;
 
+    // Description clip scheduling (encouraging mode only)
+    let descTriggered = false;
+    const canPlayDesc = nextExerciseId && voiceModeRef.current === 'encouraging' && shouldPlayDescDuringRest(restSec, nextExerciseId);
+    // Play desc ~3s after rest announce (give rest announce time to finish)
+    const descTriggerElapsed = 3;
+
     countdownRef.current = setInterval(() => {
       remaining -= 1;
+      const elapsed = restSec - remaining;
+
+      // Description clip (encouraging mode): play early in rest period
+      if (!descTriggered && canPlayDesc && elapsed >= descTriggerElapsed && nextExerciseId) {
+        descTriggered = true;
+        announceDescDuringRest(nextExerciseId);
+      }
 
       // "Next move [name], get ready." announcement
       if (!restCountdownTriggered && canPlayRestCountdown && remaining <= restCountdownTriggerAt && remaining > 3 && nextExerciseId) {
@@ -845,6 +861,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
       timeRemaining: 0,
       totalTime: 0,
       nextStepName: null,
+      nextStepExerciseId: undefined,
       nextStepSide: undefined,
       repCount: 0,
       isLastThreeSeconds: false,

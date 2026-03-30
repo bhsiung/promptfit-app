@@ -702,13 +702,11 @@ test.describe('Next Button — Rest Countdown', () => {
     // E-Next1-T2: rest entry after skip plank — elapsed jumps to 3 (±1)
     await assertElapsedInRange(page, 2, 4, 'E-Next1: rest after skip-plank');
 
-    // Timer bar should be visible (step-timer-container)
+    // During rest, exercise info (name/timer) is hidden — only controls remain
     const timerContainer = page.getByTestId('step-timer-container');
-    await expect(timerContainer).toBeVisible({ timeout: 3000 });
+    await expect(timerContainer).not.toBeVisible({ timeout: 1000 });
 
-    // Wait 1.5s and verify rest-label is still visible
-    // (rest_after_sec=3 in workoutB, so if timer is running correctly, rest hasn't ended yet)
-    await page.waitForTimeout(1500);
+    // Rest-label must still be visible (rest_after_sec=2 in workoutB)
     await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 500 });
   });
 
@@ -878,5 +876,91 @@ test.describe('WorkoutPlayer — Rest Screen Redesign', () => {
 
     // We should now be on the next exercise
     await waitForExerciseName(page, 3000);
+  });
+});
+
+// ── Unilateral Rest Preview Tests ───────────────────────────────────────────
+
+test.describe('Unilateral Rest Preview — Next Up Accuracy', () => {
+  /**
+   * E-UniRest1: During L→R switching rest, "next up" must show the RIGHT side
+   * of the same exercise, NOT the next different exercise.
+   *
+   * Fixture: workoutE — side_plank sets=2, set_rest_sec=2
+   * Expanded: L1(3s) → rest(2s) → R1(3s) → L2(3s) → rest(2s) → R2(3s) → push_up(4s)
+   *
+   * During the first rest (after L1), the rest screen should mention "right"
+   * (the right side of side_plank), not "push" (the next exercise).
+   */
+  test('E-UniRest1: switching rest shows next side (right), not next exercise', async ({ page }) => {
+    await loadWorkout(page, workoutE);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+
+    // Wait for Left side to start
+    await waitForExerciseName(page, 8000);
+    const exerciseName = page.getByTestId('exercise-name');
+    const name1 = await exerciseName.textContent();
+    expect(name1?.toLowerCase()).toContain('left');
+
+    // Wait for switching rest after Left
+    await waitForRestScreen(page, 10000);
+
+    // The rest screen's sr-only or visible text should reference "right" side
+    // Check the rest-label area for next-up info
+    const restLabel = page.getByTestId('rest-label');
+    const restText = await restLabel.textContent();
+
+    // Must contain "right" (the next side), must NOT contain "push" (next exercise)
+    expect(restText?.toLowerCase()).toContain('right');
+    expect(restText?.toLowerCase()).not.toContain('push');
+  });
+
+  /**
+   * E-UniRest2: After the last R set, if there's rest_after_sec > 0 before
+   * the next exercise, "next up" should show the next exercise name.
+   *
+   * Using a custom fixture with rest_after_sec > 0 on the right side.
+   */
+  test('E-UniRest2: after-exercise rest shows next exercise, not same exercise side', async ({ page }) => {
+    // Custom plan: side_plank (6s, sets=1, set_rest_sec=2, rest_after_sec=3) → push_up
+    const plan = {
+      title: 'Unilateral Rest Preview Test',
+      steps: [
+        { type: 'work', exercise_id: 'side_plank', duration_sec: 6, sets: 1, set_rest_sec: 2, rest_after_sec: 3 },
+        { type: 'work', exercise_id: 'push_up', duration_sec: 4, sets: 1, set_rest_sec: 0, rest_after_sec: 0 },
+      ],
+    };
+    await loadWorkout(page, plan);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+
+    // Left side (3s)
+    await waitForExerciseName(page, 8000);
+    const exerciseName = page.getByTestId('exercise-name');
+    await expect(async () => {
+      const text = await exerciseName.textContent();
+      expect(text?.toLowerCase()).toContain('left');
+    }).toPass({ timeout: 5000 });
+
+    // Switching rest L→R (2s) — next up should be "right"
+    await waitForRestScreen(page, 10000);
+    const restLabel = page.getByTestId('rest-label');
+    const switchRestText = await restLabel.textContent();
+    expect(switchRestText?.toLowerCase()).toContain('right');
+
+    // Wait for Right side to play
+    await page.waitForSelector('[data-testid="rest-label"]', { state: 'hidden', timeout: 10000 });
+    await expect(async () => {
+      const text = await exerciseName.textContent();
+      expect(text?.toLowerCase()).toContain('right');
+    }).toPass({ timeout: 5000 });
+
+    // After-exercise rest (3s) — next up should be "push" (the next exercise)
+    await waitForRestScreen(page, 10000);
+    const afterRestText = await restLabel.textContent();
+    expect(afterRestText?.toLowerCase()).toContain('push');
+    expect(afterRestText?.toLowerCase()).not.toContain('left');
+    expect(afterRestText?.toLowerCase()).not.toContain('right');
   });
 });

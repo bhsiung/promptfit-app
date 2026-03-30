@@ -3,9 +3,33 @@
  *
  * Pre-generated OpenAI TTS MP3 clips in /audio/tts/
  * Pure builder functions are kept for testability (unit tests).
+ *
+ * Multi-language support:
+ *   English clips: {id}.mp3 (no suffix)
+ *   Other langs:   {id}_{lang}.mp3 (e.g., push_up_zh-TW.mp3)
+ *   Call setTTSLang() once at app init to set the active language.
  */
 
 import { getVoiceMode } from './voiceMode';
+
+// ─── Language-aware clip resolution ─────────────────────────────────────────
+
+let _currentLang: string = 'en';
+
+/** Set the active language for TTS clip resolution. Call once at app init. */
+export function setTTSLang(lang: string): void {
+  _currentLang = lang;
+}
+
+/** Get the current TTS language. */
+export function getTTSLang(): string {
+  return _currentLang;
+}
+
+/** Returns '' for English, '_{lang}' for others. Used in clip path resolution. */
+function langSuffix(): string {
+  return _currentLang === 'en' ? '' : `_${_currentLang}`;
+}
 
 // ─── Clip resolution constants ───────────────────────────────────────────────
 
@@ -29,22 +53,27 @@ export function resolveExerciseStartClip(exerciseId: string, durationSec: number
   // Prefer reps clip if reps are specified
   if (reps !== undefined) {
     const nearestRep = nearestIn(reps, COMMON_REPS);
-    if (nearestRep !== null) return `/audio/tts/${exerciseId}_${nearestRep}r.mp3`;
-    return `/audio/tts/${exerciseId}.mp3`;
+    if (nearestRep !== null) return `/audio/tts/${exerciseId}_${nearestRep}r${langSuffix()}.mp3`;
+    return `/audio/tts/${exerciseId}${langSuffix()}.mp3`;
   }
   const nearestDur = nearestIn(durationSec, COMMON_DURATIONS);
-  if (nearestDur !== null) return `/audio/tts/${exerciseId}_${nearestDur}s.mp3`;
-  return `/audio/tts/${exerciseId}.mp3`;
+  if (nearestDur !== null) return `/audio/tts/${exerciseId}_${nearestDur}s${langSuffix()}.mp3`;
+  return `/audio/tts/${exerciseId}${langSuffix()}.mp3`;
 }
 
 /** Resolve rest countdown clip path. */
 export function resolveRestCountdownClip(nextExerciseId: string): string {
-  return `/audio/tts/rest_next_${nextExerciseId}.mp3`;
+  return `/audio/tts/rest_next_${nextExerciseId}${langSuffix()}.mp3`;
 }
 
 /** Resolve pro tip clip path. */
 export function resolveProTipClip(exerciseId: string): string {
-  return `/audio/tts/${exerciseId}_tip.mp3`;
+  return `/audio/tts/${exerciseId}_tip${langSuffix()}.mp3`;
+}
+
+/** Resolve description clip path. */
+export function resolveDescClip(exerciseId: string): string {
+  return `/audio/tts/${exerciseId}_desc${langSuffix()}.mp3`;
 }
 
 /**
@@ -55,6 +84,25 @@ export function resolveProTipClip(exerciseId: string): string {
 export function shouldPlayRestCountdown(restDurationSec: number, clipDurationSec: number): boolean {
   if (restDurationSec < 10) return false;
   const needed = clipDurationSec + 4 + 1;
+  return restDurationSec >= needed;
+}
+
+/**
+ * Check if there's enough rest time to play the exercise description during rest.
+ * Only in encouraging mode. Needs: desc clip duration + countdown clip duration + 5s buffer.
+ * Falls back to false if desc clip not in manifest.
+ */
+export function shouldPlayDescDuringRest(
+  restDurationSec: number,
+  nextExerciseId: string,
+): boolean {
+  const descKey = `${nextExerciseId}_desc${langSuffix()}`.replace('.mp3', '');
+  const descDuration = getClipDuration(descKey);
+  // If manifest returned fallback (2.5s), clip likely doesn't exist yet — skip
+  if (descDuration === 2.5 && !_manifest?.[descKey]) return false;
+  const countdownKey = `rest_next_${nextExerciseId}${langSuffix()}`;
+  const countdownDuration = getClipDuration(countdownKey);
+  const needed = descDuration + countdownDuration + 5; // 5s buffer for rest announce + gaps
   return restDurationSec >= needed;
 }
 
@@ -126,6 +174,9 @@ export function scheduleEncouragingCues(
 // ─── Duration manifest ──────────────────────────────────────────────────────
 
 let _manifest: Record<string, number> | null = null;
+
+/** Reset manifest cache — test helper only */
+export function _resetManifest(): void { _manifest = null; }
 
 export async function loadManifest(): Promise<void> {
   if (_manifest) return;
@@ -249,7 +300,7 @@ export function announceExercise(
   if (!exerciseId) return;
   const clipSrc = resolveExerciseStartClip(exerciseId, durationSec ?? 0, mode === 'reps' ? reps : undefined);
   if (side) {
-    playClipThen(`/audio/tts/phrase_the_${side}_side.mp3`, clipSrc);
+    playClipThen(`/audio/tts/phrase_the_${side}_side${langSuffix()}.mp3`, clipSrc);
   } else {
     playClip(clipSrc);
   }
@@ -258,11 +309,11 @@ export function announceExercise(
 export function announceCountdown(count: number): void {
   const text = buildCountdownText(count);
   if (!text) return;
-  playClip(`/audio/tts/phrase_${count}.mp3`);
+  playClip(`/audio/tts/phrase_${count}${langSuffix()}.mp3`);
 }
 
 export function announceCongrats(): void {
-  playClip('/audio/tts/phrase_complete.mp3');
+  playClip(`/audio/tts/phrase_complete${langSuffix()}.mp3`);
 }
 
 /** Announce workout completion with an encouraging clip. */
@@ -271,21 +322,21 @@ export function announceEncouragingComplete(clipId: string): void {
 }
 
 export function announceRest(seconds: number, nextExerciseName?: string): void {
-  playClip('/audio/tts/phrase_rest.mp3');
+  playClip(`/audio/tts/phrase_rest${langSuffix()}.mp3`);
 }
 
 /** Announce rest with an encouraging "nice work" clip followed by "Rest." */
 export function announceEncouragingRest(clipId: string): void {
-  playClipThen(`/audio/tts/${clipId}.mp3`, '/audio/tts/phrase_rest.mp3');
+  playClipThen(`/audio/tts/${clipId}${langSuffix()}.mp3`, `/audio/tts/phrase_rest${langSuffix()}.mp3`);
 }
 
 /** Play an encouraging phrase clip (halfway, finish, etc.). */
 export function announceEncouragingPhrase(clipId: string): void {
-  playClip(`/audio/tts/${clipId}.mp3`);
+  playClip(`/audio/tts/${clipId}${langSuffix()}.mp3`);
 }
 
 export function announceGetReady(seconds: number, firstExerciseName?: string): void {
-  playClip('/audio/tts/phrase_get_ready.mp3');
+  playClip(`/audio/tts/phrase_get_ready${langSuffix()}.mp3`);
 }
 
 /** Announce "Next move [name], get ready." during rest period. */
@@ -296,6 +347,11 @@ export function announceRestCountdown(nextExerciseId: string): void {
 /** Announce pro tip mid-exercise. */
 export function announceProTip(exerciseId: string): void {
   playClip(resolveProTipClip(exerciseId));
+}
+
+/** Announce exercise description during rest (encouraging mode only). */
+export function announceDescDuringRest(nextExerciseId: string): void {
+  playClip(resolveDescClip(nextExerciseId));
 }
 
 export function isSpeechSupported(): boolean {

@@ -32,6 +32,12 @@ import {
   announceGetReady,
   announceRestCountdown,
   announceProTip,
+  announceDescDuringRest,
+  resolveDescClip,
+  shouldPlayDescDuringRest,
+  setTTSLang,
+  getTTSLang,
+  _resetManifest,
   isSpeechSupported,
   COMMON_DURATIONS,
   COMMON_REPS,
@@ -712,5 +718,93 @@ describe('playClip — play rejection', () => {
   it('does not throw when play() rejects', () => {
     mockPlay.mockRejectedValueOnce(new Error('user interaction required'));
     expect(() => announceGetReady(5)).not.toThrow();
+  });
+});
+
+// ─── Language-aware clip resolution ─────────────────────────────────────────
+
+describe('TTS language support', () => {
+  afterEach(() => setTTSLang('en'));
+
+  it('defaults to en', () => {
+    expect(getTTSLang()).toBe('en');
+  });
+
+  it('setTTSLang changes the language', () => {
+    setTTSLang('zh-TW');
+    expect(getTTSLang()).toBe('zh-TW');
+  });
+
+  it('EN clips have no suffix', () => {
+    setTTSLang('en');
+    expect(resolveExerciseStartClip('push_up', 30)).toBe('/audio/tts/push_up_30s.mp3');
+    expect(resolveRestCountdownClip('plank')).toBe('/audio/tts/rest_next_plank.mp3');
+    expect(resolveProTipClip('push_up')).toBe('/audio/tts/push_up_tip.mp3');
+    expect(resolveDescClip('push_up')).toBe('/audio/tts/push_up_desc.mp3');
+  });
+
+  it('non-EN clips get _{lang} suffix', () => {
+    setTTSLang('zh-TW');
+    expect(resolveExerciseStartClip('push_up', 30)).toBe('/audio/tts/push_up_30s_zh-TW.mp3');
+    expect(resolveRestCountdownClip('plank')).toBe('/audio/tts/rest_next_plank_zh-TW.mp3');
+    expect(resolveProTipClip('push_up')).toBe('/audio/tts/push_up_tip_zh-TW.mp3');
+    expect(resolveDescClip('push_up')).toBe('/audio/tts/push_up_desc_zh-TW.mp3');
+  });
+
+  it('reps clips get lang suffix', () => {
+    setTTSLang('ja');
+    expect(resolveExerciseStartClip('push_up', 0, 10)).toBe('/audio/tts/push_up_10r_ja.mp3');
+  });
+
+  it('name-only fallback gets lang suffix', () => {
+    setTTSLang('zh-CN');
+    expect(resolveExerciseStartClip('push_up', 999)).toBe('/audio/tts/push_up_zh-CN.mp3');
+  });
+});
+
+describe('shouldPlayDescDuringRest', () => {
+  afterEach(() => setTTSLang('en'));
+
+  it('returns false when no desc clip in manifest', () => {
+    // No manifest loaded, getClipDuration returns fallback 2.5
+    expect(shouldPlayDescDuringRest(30, 'push_up')).toBe(false);
+  });
+
+  it('returns false when no desc clip in manifest (even with long rest)', () => {
+    setTTSLang('en');
+    expect(shouldPlayDescDuringRest(100, 'nonexistent_exercise')).toBe(false);
+  });
+
+  it('returns true when manifest has desc clip and rest is long enough', async () => {
+    setTTSLang('en');
+    _resetManifest();
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        'push_up_desc': 4.0,
+        'rest_next_push_up': 3.0,
+      }),
+    });
+    await loadManifest();
+    // Need: 4.0 + 3.0 + 5 = 12s
+    expect(shouldPlayDescDuringRest(15, 'push_up')).toBe(true);
+    expect(shouldPlayDescDuringRest(11, 'push_up')).toBe(false);
+  });
+});
+
+describe('announceDescDuringRest', () => {
+  afterEach(() => setTTSLang('en'));
+
+  it('plays desc clip for EN', () => {
+    mockVoiceMode = 'encouraging';
+    announceDescDuringRest('push_up');
+    expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/push_up_desc.mp3');
+  });
+
+  it('plays desc clip with lang suffix', () => {
+    mockVoiceMode = 'encouraging';
+    setTTSLang('zh-TW');
+    announceDescDuringRest('push_up');
+    expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/push_up_desc_zh-TW.mp3');
   });
 });
