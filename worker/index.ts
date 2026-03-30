@@ -304,13 +304,25 @@ app.get("*", async (c) => {
     // Non-SSR route — serve SPA shell with noindex to prevent accidental indexing
     const indexUrl = new URL("/index.html", c.req.url);
     const res = await c.env.ASSETS.fetch(indexUrl.toString());
-    const html = await res.text();
-    return new Response(
-      html
-        .replace('lang="en"', `lang="${lang}"`)
-        .replace('<!--ssr-head-->', '<meta name="robots" content="noindex, nofollow">'),
-      { status: res.status, headers: { ...Object.fromEntries(res.headers), 'Content-Type': 'text/html; charset=utf-8' } },
-    );
+    const clonedRes = res.clone();
+    const html = await clonedRes.text();
+
+    const processed = html
+      .replace('lang="en"', `lang="${lang}"`)
+      .replace('<!--ssr-head-->', '<meta name="robots" content="noindex, nofollow">');
+
+    const headers = new Headers();
+    for (const [key, value] of res.headers) {
+      if (key.toLowerCase() !== 'content-type') {
+        headers.set(key, value);
+      }
+    }
+    headers.set('Content-Type', 'text/html; charset=utf-8');
+
+    return new Response(processed, {
+      status: res.status,
+      headers,
+    });
   }
 
   // ── SSR render ───────────────────────────────────────────────────────────

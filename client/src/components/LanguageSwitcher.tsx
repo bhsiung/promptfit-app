@@ -1,71 +1,90 @@
 /**
- * LanguageSwitcher — Small language selector for the site header.
- * Design: Morning Linen — espresso text on surface, small and unobtrusive.
+ * LanguageSwitcher — Segmented control with sliding pill indicator + globe icon
+ * Design: Matches VoicePicker style — Morning Linen sliding pill
  */
 
+import { Globe } from 'lucide-react';
 import { useLang } from '@/contexts/LangContext';
 import { SUPPORTED_LANGUAGES, localePath, type SupportedLanguage } from '@/lib/i18n';
 import { useLocation } from 'wouter';
 
 const LANG_LABELS: Record<SupportedLanguage, string> = {
   en: 'EN',
-  'zh-TW': '中',
-  'zh-CN': '简',
-  ja: '日',
+  'zh-TW': '繁中',
+  'zh-CN': '简中',
+  ja: '日本',
 };
-
-const CSS = `
-  .lang-switcher {
-    display: flex;
-    gap: 2px;
-    align-items: center;
-
-    font-size: 11px;
-    letter-spacing: 0.03em;
-  }
-  .lang-switcher a {
-    color: #B09878;
-    text-decoration: none;
-    padding: 3px 6px;
-    border-radius: 4px;
-    transition: color 0.2s, background 0.2s;
-  }
-  .lang-switcher a:hover {
-    color: #2C2018;
-    background: #F3EDE3;
-  }
-  .lang-switcher a[aria-current="true"] {
-    color: #2C2018;
-    font-weight: 600;
-    background: #F3EDE3;
-  }
-`;
 
 export default function LanguageSwitcher() {
   const currentLang = useLang();
   const [location] = useLocation();
+  const activeIndex = SUPPORTED_LANGUAGES.indexOf(currentLang);
 
   return (
-    <>
-      <style>{CSS}</style>
-      <nav className="lang-switcher" aria-label="Language">
-        {SUPPORTED_LANGUAGES.map((lang) => (
-          <a
-            key={lang}
-            href={localePath(lang, location)}
-            aria-current={lang === currentLang ? 'true' : undefined}
-            onClick={(e) => {
-              // Force full page navigation to switch language context
-              e.preventDefault();
-              const target = localePath(lang, location);
-              // Add ?lang= to bypass Accept-Language auto-redirect
-              window.location.href = lang === 'en' ? `${target}${target.includes('?') ? '&' : '?'}lang=en` : target;
-            }}
-          >
-            {LANG_LABELS[lang]}
-          </a>
-        ))}
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+      <Globe style={{ width: 13, height: 13, color: '#B09878', flexShrink: 0 }} />
+      <nav
+        role="radiogroup"
+        aria-label="Language"
+        style={{
+          position: 'relative',
+          display: 'inline-flex',
+          borderRadius: 9999,
+          padding: 2,
+          background: 'rgba(221,208,186,0.4)',
+        }}
+      >
+        {/* Sliding pill indicator */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 2,
+            bottom: 2,
+            width: `calc(${100 / SUPPORTED_LANGUAGES.length}% - 1px)`,
+            transform: `translateX(calc(${activeIndex * 100}% + ${activeIndex}px))`,
+            background: '#FDFAF5',
+            borderRadius: 9999,
+            boxShadow: '0 1px 3px rgba(44,32,24,0.1)',
+            transition: 'transform 200ms ease-out',
+          }}
+        />
+        {SUPPORTED_LANGUAGES.map((lang) => {
+          const isActive = lang === currentLang;
+          return (
+            <a
+              key={lang}
+              href={localePath(lang, location)}
+              role="radio"
+              aria-checked={isActive}
+              aria-label={lang}
+              onClick={(e) => {
+                e.preventDefault();
+                const target = localePath(lang, location);
+                window.location.href = lang === 'en' ? `${target}${target.includes('?') ? '&' : '?'}lang=en` : target;
+              }}
+              style={{
+                position: 'relative',
+                zIndex: 1,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '4px 10px',
+                borderRadius: 9999,
+                fontFamily: "'Outfit', sans-serif",
+                fontSize: 11,
+                fontWeight: isActive ? 600 : 400,
+                color: isActive ? '#2C2018' : '#B09878',
+                textDecoration: 'none',
+                transition: 'color 200ms',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {LANG_LABELS[lang]}
+            </a>
+          );
+        })}
       </nav>
-    </>
+    </div>
   );
 }

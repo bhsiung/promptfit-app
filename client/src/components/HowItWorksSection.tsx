@@ -10,6 +10,7 @@ import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
 import { ExerciseInfoCard } from '@/components/workout/ExerciseInfoCard';
 import { StepProgressBar } from '@/components/workout/StepProgressBar';
 import { getExercise } from '@/lib/exercises';
+import { muscleKey } from '@/lib/muscleKey';
 
 const CSS = `
   .hiw-steps { display: flex; flex-direction: column; gap: 80px; }
@@ -193,10 +194,13 @@ function PlanOverviewScreen() {
 
 function PlayerScreen() {
   const { t: tp } = useTranslation('player');
+  const { t: te } = useTranslation('exercises');
+  const { t: tc } = useTranslation('common');
   const step = MOCK_STEPS[0];
   const exInfo = getExercise(step.exercise_id);
   const muscles = exInfo?.primary_muscles ?? [];
-  const tip = exInfo?.pro_tips?.[0];
+  const rawTip = exInfo?.pro_tips?.[0];
+  const tip = rawTip ? te(`${step.exercise_id}.pro_tips.0`, { defaultValue: rawTip }) : undefined;
   return (
     <div style={{ width: PHONE_W, height: PHONE_H, background: '#F9F5EE', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
       <header style={{ flexShrink: 0, display: 'flex', alignItems: 'center', padding: '16px 20px 8px' }}>
@@ -223,7 +227,7 @@ function PlayerScreen() {
               {tip && <div style={{ position: 'absolute', bottom: 13, left: 14, maxWidth: 'calc(100% - 160px)' }}><span style={{ fontStyle: 'italic', fontSize: 13, color: 'rgba(44,32,24,0.62)' }}>{tip}</span></div>}
               {muscles.length > 0 && (
                 <div style={{ position: 'absolute', bottom: 12, right: 14, display: 'flex', gap: 5, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                  {muscles.slice(0, 3).map(m => <span key={m} style={{ fontSize: 10, fontWeight: 500, color: '#2C2018', background: 'rgba(253,250,245,0.72)', border: '1px solid rgba(221,208,186,0.55)', borderRadius: 99, padding: '3px 9px' }}>{m}</span>)}
+                  {muscles.slice(0, 3).map(m => <span key={m} style={{ fontSize: 10, fontWeight: 500, color: '#2C2018', background: 'rgba(253,250,245,0.72)', border: '1px solid rgba(221,208,186,0.55)', borderRadius: 99, padding: '3px 9px' }}>{tc('muscles.' + muscleKey(m), { defaultValue: m })}</span>)}
                 </div>
               )}
             </>

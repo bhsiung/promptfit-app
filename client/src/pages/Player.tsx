@@ -55,6 +55,7 @@ export default function Player() {
   const [showFeedback, setShowFeedback] = useState(true);
   const [voiceMode, setVoiceMode] = useState<VoiceMode>(() => getVoiceMode());
 
+  // Only fetch data in browser (client-side only)
   useEffect(() => {
     const search = window.location.search;
     const hash = window.location.hash;
@@ -446,7 +447,8 @@ export default function Player() {
             ) : (() => {
               const exInfo = getExercise(currentStep.exercise_id);
               const muscles = exInfo?.primary_muscles ?? [];
-              const tip = exInfo?.pro_tips?.[0];
+              const rawTip = exInfo?.pro_tips?.[0];
+              const tip = rawTip ? te(`${currentStep.exercise_id}.pro_tips.0`, { defaultValue: rawTip }) : undefined;
               return (
                 <div data-testid="animation-container" style={{ position: 'relative', width: '100%', flex: '1 1 0', minHeight: 0, borderRadius: 24, border: '1px solid #DDD0BA', overflow: 'hidden', ...(isMobile ? {} : { maxHeight: 512, margin: '0 auto', alignSelf: 'center' as const }) }}>
                   <ExerciseAnimation
