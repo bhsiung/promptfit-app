@@ -527,6 +527,7 @@ export default function Player() {
               timeRemaining={timeRemaining}
               totalTime={totalTime}
               isPlaying={isPlaying}
+              isResting={isResting}
               isLastThree={isLastThreeSeconds}
               canGoPrev={canGoPrev}
               canGoNext={canGoNext}
