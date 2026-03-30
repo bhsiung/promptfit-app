@@ -13,10 +13,14 @@ import {
   type SupportedLanguage,
 } from "../client/src/lib/i18n";
 
+import { createLogger } from './logger';
+
 type Bindings = {
   REDIS_URL: string;
   REDIS_TOKEN: string;
   GITHUB_PAT?: string;
+  LOGFLARE_SOURCE_ID?: string;
+  LOGFLARE_API_KEY?: string;
   ASSETS: Fetcher;
 };
 
@@ -44,12 +48,27 @@ function isRateLimited(ip: string): boolean {
 
 const GITHUB_REPO = "bhsiung/promptfit-app";
 
-const app = new Hono<{ Bindings: Bindings }>();
+const app = new Hono<{ Bindings: Bindings & { _logger?: ReturnType<typeof createLogger> } }>();
+
+// ── Logger middleware — creates per-request logger, flushes on completion ────
+app.use('*', async (c, next) => {
+  const log = createLogger(c.env, {
+    url: c.req.url,
+    method: c.req.method,
+    ip: c.req.header('cf-connecting-ip') ?? 'unknown',
+    userAgent: c.req.header('user-agent')?.slice(0, 100),
+  });
+  c.set('_logger' as any, log);
+  await next();
+  // Flush logs after response (non-blocking)
+  c.executionCtx?.waitUntil(log.flush());
+});
 
 app.use("/api/*", cors());
 
 // ── POST /api/get-plan-id ────────────────────────────────────────────────────
 app.post("/api/get-plan-id", async (c) => {
+  const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
   const requestId = crypto.randomUUID();
   let body: unknown;
   try {
@@ -58,13 +77,14 @@ app.post("/api/get-plan-id", async (c) => {
     // Payload size check (64KB)
     const payload = JSON.stringify(body);
     if (new TextEncoder().encode(payload).length > 64 * 1024) {
+      log?.warn('plan_payload_too_large', { requestId, bytes: new TextEncoder().encode(payload).length });
       return c.json({ error: "Payload too large", max_bytes: 65536 }, 413);
     }
 
     // Schema validation
     const result = validateWorkoutPlan(body);
     if (!result.valid) {
-      console.error(`[${requestId}] validation_failed:`, JSON.stringify({ errors: result.errors, body }));
+      log?.warn('plan_validation_failed', { requestId, errors: result.errors });
       return c.json({ error: "Validation failed", details: result.errors }, 422);
     }
 
@@ -85,14 +105,38 @@ app.post("/api/get-plan-id", async (c) => {
     }
 
     const playUrl = `${baseUrl}/play?id=${planId}`;
+    log?.info('plan_created', { requestId, planId, exerciseCount: (body as any)?.steps?.length });
 
     return c.json({ id: planId, play_url: playUrl }, 201, {
       "X-Plan-Id": planId,
       "Access-Control-Expose-Headers": "X-Plan-Id",
     });
   } catch (err) {
-    console.error(`[${requestId}] plan_create_error:`, err, JSON.stringify({ body: body ?? "json_parse_failed" }));
+    log?.error('plan_create_error', { requestId, error: (err as Error).message });
     return c.json({ error: "Internal server error" }, 500);
+  }
+});
+
+// ── POST /api/tts-alert — Client-side TTS conflict/error alerts ──────────────
+app.post("/api/tts-alert", async (c) => {
+  const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
+  try {
+    const { alerts } = await c.req.json();
+    if (Array.isArray(alerts)) {
+      for (const alert of alerts) {
+        log?.warn('tts_conflict', {
+          type: alert.type,
+          src: alert.src,
+          reason: alert.reason,
+          voiceMode: alert.voiceMode,
+          lang: alert.lang,
+          clientTimestamp: alert.timestamp,
+        });
+      }
+    }
+    return c.json({ ok: true });
+  } catch {
+    return c.json({ ok: true }); // never fail on alert ingestion
   }
 });
 

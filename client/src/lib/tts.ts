@@ -27,12 +27,38 @@ const _ttsLog: TTSLogEntry[] = [];
 const MAX_LOG_ENTRIES = 200;
 
 function ttsDebug(entry: Omit<TTSLogEntry, 'timestamp'>): void {
-  _ttsLog.push({ ...entry, timestamp: Date.now() });
+  const fullEntry = { ...entry, timestamp: Date.now() };
+  _ttsLog.push(fullEntry);
   if (_ttsLog.length > MAX_LOG_ENTRIES) _ttsLog.shift();
   if (entry.type === 'error') {
     console.warn(`[TTS] ${entry.reason} — ${entry.src}`);
   }
+  // Send conflict alerts (cancel = clip cutoff, error = missing/failed clip) to server
+  if ((entry.type === 'cancel' || entry.type === 'error') && typeof window !== 'undefined') {
+    _sendTTSAlert(fullEntry);
+  }
 }
+
+/** Batch and send TTS alerts to /api/tts-alert (non-blocking) */
+const _alertQueue: TTSLogEntry[] = [];
+let _alertTimer: ReturnType<typeof setTimeout> | null = null;
+
+/* v8 ignore start -- fire-and-forget alert pipeline, tested via e2e */
+function _sendTTSAlert(entry: TTSLogEntry): void {
+  _alertQueue.push(entry);
+  if (_alertTimer) return;
+  _alertTimer = setTimeout(() => {
+    const batch = _alertQueue.splice(0);
+    _alertTimer = null;
+    if (batch.length === 0) return;
+    fetch('/api/tts-alert', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ alerts: batch }),
+    }).catch(() => {});
+  }, 2000);
+}
+/* v8 ignore stop */
 
 /** Get the TTS debug log — call from browser console: getTTSDebugLog() */
 export function getTTSDebugLog(): TTSLogEntry[] {

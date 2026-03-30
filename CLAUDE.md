@@ -1,5 +1,29 @@
 # PromptFit — Project Instructions
 
+## 3rd Party Services & Tools
+
+> **Keep this table up to date.** When adding, removing, or changing any external dependency, service, or tool, update this table in the same commit.
+
+| Service | Purpose | Where |
+|---------|---------|-------|
+| **Cloudflare Workers** | Hosting, deployment, static assets | `wrangler.toml`, `npm run deploy` |
+| **Upstash Redis** | Plan caching, session storage | `server/redis.ts`, `@upstash/redis` |
+| **LogFlare** | Error tracking, structured logs (5M events/month free) | `worker/`, `.dev.vars` LOGFLARE_SOURCE_ID + LOGFLARE_API_KEY |
+| **Umami** | Web analytics (privacy-friendly) | `client/src/lib/analytics.ts` |
+| **GitHub** | Source control, CI/CD (Actions), issue tracking, feedback API | `.github/workflows/deploy.yml` |
+| **OpenAI TTS** | Pre-generated voice clips (Nova) | `tools/gen-tts/`, `OPENAI_API_KEY` |
+| **Replicate** | Animation frames (`nano-banana-2`), hero images (`imagen-4`), videos (`veo-3`) | External → `assets/exercises/` |
+| **Lucide** | Icon library | `lucide-react` throughout UI |
+| **Sharp** | PNG → WebP resize pipeline | `tools/resize-frames.mjs` |
+| **Hono** | HTTP framework (worker runtime) | `server/`, worker endpoints |
+| **tRPC** | Type-safe API layer | `server/` ↔ `client/src/lib/trpc.ts` |
+| **Tailwind CSS** | Utility-first styling | Global, Morning Linen design system |
+| **Playwright** | E2E testing | `e2e/`, `playwright.config.ts` |
+| **Vitest** | Unit testing | `client/src/lib/*.test.ts` |
+| **i18next** | Internationalization | `client/src/lib/i18n.ts`, translation JSONs |
+
+---
+
 ## Proto Pages
 
 The `/proto` route hosts long-lived design prototype pages for component exploration and design decision reference.
