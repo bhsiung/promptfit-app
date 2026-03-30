@@ -6,7 +6,6 @@
 import { LayoutGrid, BookOpen, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SiteLogo from './SiteLogo';
-import LanguageSwitcher from './LanguageSwitcher';
 import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
 
@@ -109,7 +108,6 @@ export default function SiteHeader() {
         <nav className="site-header-nav">
           <a href={lp('/programs')} className="site-header-link"><LayoutGrid style={{ width: 14, height: 14 }} />{t('nav.programs')}</a>
           <a href={lp('/library')} className="site-header-link"><BookOpen style={{ width: 14, height: 14 }} />{t('nav.library')}</a>
-          <LanguageSwitcher />
           <a
             href={GPT_URL}
             target="_blank"
@@ -119,7 +117,7 @@ export default function SiteHeader() {
           ><ExternalLink style={{ width: 12, height: 12 }} />{t('nav.openInChatGPT')}</a>
         </nav>
         {/* Mobile nav — icon-only to avoid logo overflow */}
-        <nav className="site-header-nav-mobile" aria-label="Main navigation">
+        <nav className="site-header-nav-mobile" aria-label={t('nav.mainNav')}>
           <a href={lp('/programs')} className="site-header-icon-link" aria-label={t('nav.programs')}>
             <LayoutGrid style={{ width: 20, height: 20 }} />
           </a>

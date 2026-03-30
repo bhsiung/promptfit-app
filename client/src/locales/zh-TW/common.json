@@ -19,8 +19,10 @@
     "conditioning": "體能"
   },
   "equipment": {
+    "none": "不需器材",
     "bodyweight": "徒手",
     "dumbbell": "啞鈴",
+    "kettlebellDumbbell": "壺鈴 + 啞鈴",
     "kettlebell": "壺鈴",
     "bench": "臥推椅",
     "pullupBar": "單槓",
@@ -88,7 +90,9 @@
     "goHome": "回首頁",
     "clearSearch": "清除搜尋",
     "restart": "重新開始",
-    "generateNew": "重新產生訓練"
+    "generateNew": "重新產生訓練",
+    "manusLogin": "使用 Manus 登入",
+    "manusLoginDesc": "請使用 Manus 登入以繼續"
   },
   "voice": {
     "mute": "靜音",
@@ -112,5 +116,42 @@
     "ja": "日"
   },
   "loading": "載入中…",
-  "startWorkout": "開始訓練"
+  "startWorkout": "開始訓練",
+  "compiler": {
+    "title": "貼上你的訓練計畫",
+    "description": "貼上 JSON 訓練計畫，啟動你的訓練。GPT 可以產生計畫並直接連結到這裡。",
+    "valid": "有效",
+    "errorCount": "{{count}} 個錯誤",
+    "sample": "範例",
+    "loadSampleHint": "載入範例訓練來試試看：",
+    "loadSampleCta": "快速上肢訓練 (4 個動作) →",
+    "generating": "產生連結中...",
+    "integrationTitle": "GPT 整合",
+    "integrationDesc": "GPT 送出計畫 JSON，取得穩定的內容定址 ID，然後直接連結：",
+    "integrationNote": "同樣的計畫 JSON 永遠產生相同的 ID（SHA-256 Base62）。快取 30 天，滑動過期。"
+  },
+  "errorBoundary": {
+    "title": "發生了意外的錯誤。",
+    "reload": "重新載入頁面"
+  },
+  "difficulty": {
+    "beginner": "初學者",
+    "intermediate": "中階",
+    "advanced": "進階"
+  },
+  "a11y": {
+    "searchExercises": "搜尋動作",
+    "voiceMode": "語音模式",
+    "skipFeedback": "跳過回饋",
+    "previousExercise": "上一個動作",
+    "nextExercise": "下一個動作",
+    "pauseWorkout": "暫停訓練",
+    "playWorkout": "播放訓練",
+    "filterBy": "篩選 {{label}}",
+    "skipToContent": "跳到主要內容",
+    "toggleNavigation": "切換導航"
+  },
+  "sample": {
+    "exerciseSummary": "{{count}} 個動作 · 約 {{min}} 分鐘"
+  }
 }

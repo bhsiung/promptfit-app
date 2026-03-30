@@ -22,7 +22,7 @@ export default function SiteLogo({ size = 44, showWordmark = true, className }: 
         'flex items-center gap-2 hover:opacity-80 transition-opacity select-none',
         className,
       )}
-      aria-label={t('goHome')}
+      aria-label={t('actions.goHome')}
     >
       <img src="/logo.svg" alt="" width={size * 0.5} height={size * 0.44} style={{ display: 'block' }} />
       {showWordmark && (

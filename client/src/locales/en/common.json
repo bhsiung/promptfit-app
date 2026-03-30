@@ -19,8 +19,10 @@
     "conditioning": "Conditioning"
   },
   "equipment": {
+    "none": "None",
     "bodyweight": "Bodyweight",
     "dumbbell": "Dumbbell",
+    "kettlebellDumbbell": "Kettlebell + Dumbbell",
     "kettlebell": "Kettlebell",
     "bench": "Bench",
     "pullupBar": "Pullup Bar",
@@ -88,7 +90,9 @@
     "goHome": "Go Home",
     "clearSearch": "Clear search",
     "restart": "Restart Workout",
-    "generateNew": "Generate New Workout"
+    "generateNew": "Generate New Workout",
+    "manusLogin": "Login with Manus",
+    "manusLoginDesc": "Please login with Manus to continue"
   },
   "voice": {
     "mute": "Mute",
@@ -112,5 +116,42 @@
     "ja": "日"
   },
   "loading": "Loading…",
-  "startWorkout": "Start Workout"
+  "startWorkout": "Start Workout",
+  "compiler": {
+    "title": "Paste Your Workout Plan",
+    "description": "Paste a JSON workout plan below and launch your session. GPT can generate plans and link directly to this page.",
+    "valid": "Valid",
+    "errorCount": "{{count}} error(s)",
+    "sample": "Sample",
+    "loadSampleHint": "Load a sample workout to get started:",
+    "loadSampleCta": "Quick Upper Body (4 exercises) →",
+    "generating": "Generating link...",
+    "integrationTitle": "GPT Integration",
+    "integrationDesc": "GPT posts the plan JSON, receives a stable content-addressed ID, then links directly:",
+    "integrationNote": "Same plan JSON always produces the same ID (SHA-256 Base62). Plans are cached for 30 days with sliding expiration."
+  },
+  "errorBoundary": {
+    "title": "An unexpected error occurred.",
+    "reload": "Reload Page"
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "a11y": {
+    "searchExercises": "Search exercises",
+    "voiceMode": "Voice mode",
+    "skipFeedback": "Skip feedback",
+    "previousExercise": "Previous exercise",
+    "nextExercise": "Next exercise",
+    "pauseWorkout": "Pause workout",
+    "playWorkout": "Play workout",
+    "filterBy": "Filter by {{label}}",
+    "skipToContent": "Skip to main content",
+    "toggleNavigation": "Toggle navigation"
+  },
+  "sample": {
+    "exerciseSummary": "{{count}} exercises · ~{{min}} min"
+  }
 }

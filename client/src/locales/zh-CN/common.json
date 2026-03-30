@@ -19,8 +19,10 @@
     "conditioning": "体能"
   },
   "equipment": {
+    "none": "不需器材",
     "bodyweight": "徒手",
     "dumbbell": "哑铃",
+    "kettlebellDumbbell": "壶铃 + 哑铃",
     "kettlebell": "壶铃",
     "bench": "卧推凳",
     "pullupBar": "单杠",
@@ -88,7 +90,9 @@
     "goHome": "回首页",
     "clearSearch": "清除搜索",
     "restart": "重新开始",
-    "generateNew": "重新生成训练"
+    "generateNew": "重新生成训练",
+    "manusLogin": "使用 Manus 登录",
+    "manusLoginDesc": "请使用 Manus 登录以继续"
   },
   "voice": {
     "mute": "静音",
@@ -112,5 +116,42 @@
     "ja": "日"
   },
   "loading": "加载中…",
-  "startWorkout": "开始训练"
+  "startWorkout": "开始训练",
+  "compiler": {
+    "title": "粘贴你的训练计划",
+    "description": "粘贴 JSON 训练计划，启动你的训练。GPT 可以生成计划并直接链接到这里。",
+    "valid": "有效",
+    "errorCount": "{{count}} 个错误",
+    "sample": "示例",
+    "loadSampleHint": "加载示例训练来试试看：",
+    "loadSampleCta": "快速上肢训练 (4 个动作) →",
+    "generating": "生成链接中...",
+    "integrationTitle": "GPT 集成",
+    "integrationDesc": "GPT 发送计划 JSON，获取稳定的内容寻址 ID，然后直接链接：",
+    "integrationNote": "同样的计划 JSON 永远产生相同的 ID（SHA-256 Base62）。缓存 30 天，滑动过期。"
+  },
+  "errorBoundary": {
+    "title": "发生了意外错误。",
+    "reload": "重新加载页面"
+  },
+  "difficulty": {
+    "beginner": "初学者",
+    "intermediate": "中阶",
+    "advanced": "进阶"
+  },
+  "a11y": {
+    "searchExercises": "搜索动作",
+    "voiceMode": "语音模式",
+    "skipFeedback": "跳过反馈",
+    "previousExercise": "上一个动作",
+    "nextExercise": "下一个动作",
+    "pauseWorkout": "暂停训练",
+    "playWorkout": "播放训练",
+    "filterBy": "筛选 {{label}}",
+    "skipToContent": "跳到主要内容",
+    "toggleNavigation": "切换导航"
+  },
+  "sample": {
+    "exerciseSummary": "{{count}} 个动作 · 约 {{min}} 分钟"
+  }
 }

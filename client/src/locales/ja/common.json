@@ -19,8 +19,10 @@
     "conditioning": "コンディショニング"
   },
   "equipment": {
+    "none": "器具なし",
     "bodyweight": "自重",
     "dumbbell": "ダンベル",
+    "kettlebellDumbbell": "ケトルベル + ダンベル",
     "kettlebell": "ケトルベル",
     "bench": "ベンチ",
     "pullupBar": "懸垂バー",
@@ -88,7 +90,9 @@
     "goHome": "ホームへ",
     "clearSearch": "検索クリア",
     "restart": "もう一度やる",
-    "generateNew": "ワークアウトを再作成"
+    "generateNew": "ワークアウトを再作成",
+    "manusLogin": "Manus でログイン",
+    "manusLoginDesc": "続行するには Manus でログインしてください"
   },
   "voice": {
     "mute": "ミュート",
@@ -112,5 +116,42 @@
     "ja": "日"
   },
   "loading": "読み込み中…",
-  "startWorkout": "ワークアウト開始"
+  "startWorkout": "ワークアウト開始",
+  "compiler": {
+    "title": "ワークアウトプランを貼り付け",
+    "description": "JSON ワークアウトプランを貼り付けてセッションを開始。GPT がプランを生成してここに直接リンクできます。",
+    "valid": "有効",
+    "errorCount": "{{count}} 件のエラー",
+    "sample": "サンプル",
+    "loadSampleHint": "サンプルワークアウトを読み込んで始めましょう：",
+    "loadSampleCta": "クイック上半身 (4エクササイズ) →",
+    "generating": "リンク生成中...",
+    "integrationTitle": "GPT 連携",
+    "integrationDesc": "GPT がプラン JSON を送信し、安定したコンテンツアドレス ID を取得してから直接リンクします：",
+    "integrationNote": "同じプラン JSON は常に同じ ID を生成します（SHA-256 Base62）。プランはスライディング有効期限付きで 30 日間キャッシュされます。"
+  },
+  "errorBoundary": {
+    "title": "予期しないエラーが発生しました。",
+    "reload": "ページを再読み込み"
+  },
+  "difficulty": {
+    "beginner": "初心者",
+    "intermediate": "中級",
+    "advanced": "上級"
+  },
+  "a11y": {
+    "searchExercises": "エクササイズを検索",
+    "voiceMode": "音声モード",
+    "skipFeedback": "フィードバックをスキップ",
+    "previousExercise": "前のエクササイズ",
+    "nextExercise": "次のエクササイズ",
+    "pauseWorkout": "ワークアウトを一時停止",
+    "playWorkout": "ワークアウトを再生",
+    "filterBy": "{{label}}でフィルター",
+    "skipToContent": "メインコンテンツへスキップ",
+    "toggleNavigation": "ナビゲーションを切り替える"
+  },
+  "sample": {
+    "exerciseSummary": "{{count}} エクササイズ · 約 {{min}} 分"
+  }
 }

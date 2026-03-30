@@ -28,13 +28,14 @@ export function WorkoutControls({
   onNext,
   className,
 }: WorkoutControlsProps) {
+  const { t } = useTranslation('common');
   return (
     <div className={cn('flex items-center justify-center gap-4', className)}>
       {/* Previous */}
       <button
         onClick={onPrev}
         disabled={!canGoPrev}
-        aria-label="Previous exercise"
+        aria-label={t('a11y.previousExercise')}
         className={cn(
           'w-12 h-12 rounded-full flex items-center justify-center',
           'bg-[#F5F5F7] text-[#1D1D1F]',
@@ -69,7 +70,7 @@ export function WorkoutControls({
       <button
         onClick={onNext}
         disabled={!canGoNext}
-        aria-label="Next exercise"
+        aria-label={t('a11y.nextExercise')}
         className={cn(
           'w-12 h-12 rounded-full flex items-center justify-center',
           'bg-[#F5F5F7] text-[#1D1D1F]',
