@@ -246,6 +246,175 @@ Rotate randomly, avoid repeating the same phrase back-to-back.
 
 ---
 
+## i18n — Internationalization
+
+The app supports 4 languages: English, 日本語, 简体中文, 繁體中文.
+
+### Localization Files Organization
+
+**Location:** `client/src/locales/{lang}/`
+
+**Languages:** `en`, `ja`, `zh-CN`, `zh-TW`
+
+**Files per language** (10 files, consistent across all 4):
+
+| File | Purpose | Content |
+|------|---------|---------|
+| `common.json` | Global UI strings, nav, footer, equipment, difficulty, muscle groups, accessibility labels, errors, loading states | Equipment types, difficulty levels, muscle names, action buttons, error messages |
+| `home.json` | Landing page sections | Hero, how-it-works, value pillars, testimonials, FAQ, sample workouts, CTA |
+| `about.json` | About page | Team, mission, values |
+| `programs.json` | Programs/browse workouts UI + preset workout titles | Category names, descriptions, duration strings, difficulty levels, preset workout titles & descriptions |
+| `player.json` | Workout player UI | Timer, controls, voice cues, feedback, completion messages |
+| `library.json` | Exercise library UI | Filters, search, sorting, empty states |
+| `detail.json` | Exercise detail page | Instructions, muscles, difficulty, cues |
+| `exercises.json` | Exercise names & descriptions | `{id}.name`, `{id}.description` for all 100 exercises |
+| `terms.json` | Terms of service content | Sections and legal text |
+| `privacy.json` | Privacy policy content | Sections and privacy details |
+
+### Key Translation Patterns
+
+**1. Exercise Names & Descriptions** (`exercises.json`)
+```json
+{
+  "push_up": {
+    "name": "Push-up",
+    "description": "Classic upper body..."
+  }
+}
+```
+Used in: ExerciseAnimation, Detail page, Player, Library
+
+**2. Equipment Keys** (`common.json` → `equipment.*`)
+```json
+{
+  "equipment": {
+    "none": "None",
+    "dumbbell": "Dumbbell",
+    "kettlebellDumbbell": "Kettlebell + Dumbbell"
+  }
+}
+```
+Map preset data: `{ equipment: "None" }` → `equipment.none` translation key
+
+**3. Difficulty Levels** (`common.json` → `difficulty.*`)
+```json
+{
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  }
+}
+```
+
+**4. Duration** (`programs.json` → `duration.*`)
+```json
+{
+  "duration": {
+    "10min": "10 min",
+    "12min": "12 min",
+    "15min": "15 min",
+    "20min": "20 min",
+    "25min": "25 min",
+    "30min": "30 min"
+  }
+}
+```
+
+**5. Preset Workout Titles & Descriptions** (`programs.json` → `presets.*`)
+```json
+{
+  "presets": {
+    "15-Min Bodyweight Burn": {
+      "title": "15-Min Bodyweight Burn",
+      "description": "No equipment needed..."
+    }
+  }
+}
+```
+
+### i18n Architecture
+
+**Setup:** `client/src/lib/i18n.ts`
+
+```tsx
+// Usage in components
+const { t } = useTranslation('common');           // global strings
+const { t: tHome } = useTranslation('home');      // page-specific
+const { t: tEx } = useTranslation('exercises');   // exercise names
+```
+
+**Data Structure Translation Pattern:**
+
+For data from `presetWorkouts.ts` (equipment, difficulty, duration):
+```tsx
+// Instead of rendering raw: {workout.equipment}
+// Use translation key mapping:
+import { equipmentKey, durationKey } from './path';
+
+const equipmentTranslated = tc('equipment.' + equipmentKey(workout.equipment),
+  { defaultValue: workout.equipment });
+const durationTranslated = tProg(durationKey(workout.duration),
+  { defaultValue: workout.duration });
+```
+
+### Adding a New Translation Key
+
+1. **Add to all 4 language files** under the same namespace:
+   ```json
+   // en/common.json
+   { "actions": { "newKey": "New Action" } }
+
+   // zh-TW/common.json
+   { "actions": { "newKey": "新動作" } }
+
+   // zh-CN/common.json
+   { "actions": { "newKey": "新操作" } }
+
+   // ja/common.json
+   { "actions": { "newKey": "新しいアクション" } }
+   ```
+
+2. **Use in component:**
+   ```tsx
+   const { t } = useTranslation('common');
+   return <button>{t('actions.newKey')}</button>;
+   ```
+
+3. **Run tests:** `npm test` verifies all keys exist in all languages
+
+### Completeness Validation
+
+**Test:** `client/src/lib/i18n-completeness.test.ts`
+
+Checks:
+- All languages have same file sets
+- All keys exist in all languages (no missing translations)
+- No orphaned keys (keys in one language but not others)
+- JSON validity
+
+**Hardcoded Text Detection**
+
+**Test:** `client/src/lib/i18n-hardcoded.test.ts`
+**ESLint Rule:** `no-untranslated-text` (error)
+
+Detects hardcoded text in JSX and enforces translation. Ignores:
+- UI library components (`client/src/components/ui/`)
+- Proto pages (`Proto.tsx` files)
+- ComponentShowcase page
+- Technical strings (API paths, CSS, single words, symbols)
+
+### Adding a New Language
+
+1. Create folder: `client/src/locales/{lang}/`
+2. Copy all 10 JSON files from `en/`
+3. Translate all content
+4. Run tests: `npm test` — coverage will verify completeness
+5. Update `i18n.ts` to add language option
+6. Update language switcher UI
+
+---
+
 ## Architecture Notes
 
 - **Router:** wouter
