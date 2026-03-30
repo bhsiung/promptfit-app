@@ -1,8 +1,8 @@
 {
   "title": "動作庫",
   "count": "{{count}} 個動作",
-  "searchPlaceholder": "搜尋動作、肌群...",
+  "searchPlaceholder": "找動作、肌群…",
   "all": "全部",
-  "noResults": "找不到「{{query}}」相關的動作",
+  "noResults": "找不到跟「{{query}}」有關的動作耶",
   "preview": "預覽"
 }

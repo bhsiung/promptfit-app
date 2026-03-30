@@ -13,8 +13,8 @@
   },
   "categories": {
     "lower": "下肢",
-    "push": "推系列",
-    "pull": "拉系列",
+    "push": "推类",
+    "pull": "拉类",
     "core": "核心",
     "conditioning": "体能"
   },
@@ -24,7 +24,7 @@
     "dumbbell": "哑铃",
     "kettlebellDumbbell": "壶铃 + 哑铃",
     "kettlebell": "壶铃",
-    "bench": "卧推凳",
+    "bench": "训练凳",
     "pullupBar": "单杠",
     "band": "弹力带",
     "resistanceBand": "阻力带",
@@ -53,7 +53,7 @@
     "forearms": "前臂",
     "lats": "背阔肌",
     "traps": "斜方肌",
-    "adductors": "内收肌",
+    "adductors": "大腿内侧",
     "hipFlexors": "髋屈肌",
     "obliques": "腹斜肌",
     "abs": "腹肌",
@@ -65,7 +65,7 @@
     "ankles": "脚踝",
     "wrists": "手腕",
     "gripStrength": "握力",
-    "scapularStabilizers": "肩胛稳定肌",
+    "scapularStabilizers": "肩胛稳定肌群",
     "frontDelts": "前三角肌",
     "sideDelts": "侧三角肌",
     "upperTraps": "上斜方肌",
@@ -74,7 +74,7 @@
     "serratus": "前锯肌",
     "erectors": "竖脊肌",
     "brachialis": "肱肌",
-    "abductors": "外展肌",
+    "abductors": "大腿外侧",
     "upperChest": "上胸",
     "lowerAbs": "下腹",
     "upperAbs": "上腹",
@@ -90,24 +90,24 @@
     "goHome": "回首页",
     "clearSearch": "清除搜索",
     "restart": "重新开始",
-    "generateNew": "重新生成训练",
+    "generateNew": "再出一套课表",
     "manusLogin": "使用 Manus 登录",
     "manusLoginDesc": "请使用 Manus 登录以继续"
   },
   "voice": {
     "mute": "静音",
-    "normal": "普通",
+    "normal": "标准",
     "coach": "私教"
   },
   "notFound": {
     "title": "页面没找到",
     "code": "404",
-    "message": "这个页面不存在，可能已经搬家或被删掉了。"
+    "message": "这个页面不存在了，可能已经被移走了。"
   },
   "errors": {
-    "planNotFound": "训练计划找不到了或已过期，请重新生成。",
-    "serverError": "服务器出了点状况 ({{status}})，请再试一次。",
-    "networkError": "网络好像断了，检查一下连接再试试？"
+    "planNotFound": "课表找不到了，可能过期了。再出一套？",
+    "serverError": "服务器开小差了 ({{status}})，再试一次？",
+    "networkError": "网络断了？检查一下连接再试试。"
   },
   "langSwitcher": {
     "en": "EN",

@@ -1,11 +1,11 @@
 {
-  "loading": "載入訓練中...",
+  "loading": "課表載入中...",
   "noData": {
-    "title": "沒有載入訓練",
-    "description": "從 ChatGPT 開始，或瀏覽動作庫來開始。"
+    "title": "還沒有課表",
+    "description": "從 ChatGPT 產生一組，或去動作庫逛逛。"
   },
   "countdown": {
-    "getReady": "準備好",
+    "getReady": "準備！",
     "startingIn": "{{seconds}} 秒後開始",
     "firstUp": "第一個動作",
     "seconds": "秒",
@@ -18,55 +18,55 @@
     "duration": "約 {{min}} 分鐘",
     "kcal": "約 {{kcal}} 大卡",
     "startWorkout": "開始訓練",
-    "elapsed": "已經過 {{time}}",
-    "remaining": "剩餘約 {{time}}"
+    "elapsed": "已過 {{time}}",
+    "remaining": "還剩約 {{time}}"
   },
   "idle": {
     "setsCount": "{{count}} 組",
     "repsDuration": "{{reps}} 下 × {{sec}}秒"
   },
   "rest": {
-    "label": "休息一下。",
+    "label": "休息。",
     "nextUpLabel": "下一個：",
     "nextUp": "下一個：{{exercise}}",
     "sideLeft": "左側",
     "sideRight": "右側"
   },
   "completion": {
-    "title": "訓練完成！",
+    "title": "練完了！",
     "crushed": "你搞定了 {{count}} 個動作！",
     "crushed_plural": "你搞定了 {{count}} 個動作！",
     "kcalBurned": "消耗約 {{kcal}} 大卡",
     "basisNote": "（以 70 公斤為基準）",
-    "encouragement": "做得好，繼續保持！",
+    "encouragement": "今天有練就是贏，繼續保持！",
     "coachPrompt": "告訴教練這次練得怎樣：",
-    "coachPasteHint": "貼到 ChatGPT 讓教練幫你調整下次訓練",
+    "coachPasteHint": "複製貼到 ChatGPT，讓教練幫你調下次課表",
     "snippetDefaultTitle": "我的訓練",
     "snippetDuration": "{{min}} 分鐘",
     "snippetQuickSession": "快速訓練",
     "snippetKcal": "，約 {{kcal}} 大卡",
     "snippetTemplate": "剛完成「{{name}}」— {{duration}}、{{count}} 個動作{{kcal}}。100% 完成。",
-    "restart": "重新開始",
-    "browseMore": "瀏覽更多訓練"
+    "restart": "再來一次",
+    "browseMore": "看更多課表"
   },
   "error": {
     "planNotFound": "找不到訓練計畫",
-    "invalidPlan": "訓練計畫格式有誤",
+    "invalidPlan": "課表好像壞掉了",
     "errorsFound": "發現 {{count}} 個錯誤",
     "errorsFound_plural": "發現 {{count}} 個錯誤"
   },
   "feedback": {
-    "title": "這次訓練怎麼樣？",
-    "subtitle": "你的回饋會讓下次訓練更好。",
-    "great": "很棒",
+    "title": "練得怎樣？",
+    "subtitle": "你的回饋會讓下次更好。",
+    "great": "超讚",
     "ok": "還行",
-    "needsWork": "需要改進",
-    "placeholder": "感覺怎麼樣？有什麼太難或太簡單的嗎？",
-    "send": "送出回饋",
+    "needsWork": "要調整",
+    "placeholder": "感覺怎樣？有太操或太輕鬆嗎？",
+    "send": "送出",
     "sending": "送出中...",
-    "thanks": "謝謝你！",
-    "thanksMessage": "這會幫助我們改善你的訓練。",
-    "error": "出了點問題，請再試一次。"
+    "thanks": "收到！",
+    "thanksMessage": "下次課表會更適合你。",
+    "error": "送出失敗了，再試一次？"
   },
   "step": {
     "progress": "第 {{current}} 步 / 共 {{total}} 步"

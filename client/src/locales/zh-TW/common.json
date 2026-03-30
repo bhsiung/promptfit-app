@@ -13,8 +13,8 @@
   },
   "categories": {
     "lower": "下肢",
-    "push": "推系列",
-    "pull": "拉系列",
+    "push": "推",
+    "pull": "拉",
     "core": "核心",
     "conditioning": "體能"
   },
@@ -24,17 +24,17 @@
     "dumbbell": "啞鈴",
     "kettlebellDumbbell": "壺鈴 + 啞鈴",
     "kettlebell": "壺鈴",
-    "bench": "臥推椅",
+    "bench": "訓練椅",
     "pullupBar": "單槓",
     "band": "彈力帶",
     "resistanceBand": "阻力帶",
     "parallelBars": "雙槓",
     "box": "跳箱",
-    "cable": "滑輪",
-    "machine": "機械",
+    "cable": "繩索",
+    "machine": "器械",
     "barbell": "槓鈴",
     "trx": "TRX",
-    "sled": "雪橇",
+    "sled": "Sled",
     "battleRope": "戰繩",
     "rowingMachine": "划船機",
     "jumpRope": "跳繩"
@@ -53,7 +53,7 @@
     "forearms": "前臂",
     "lats": "闊背肌",
     "traps": "斜方肌",
-    "adductors": "內收肌",
+    "adductors": "大腿內側",
     "hipFlexors": "髖屈肌",
     "obliques": "腹斜肌",
     "abs": "腹肌",
@@ -65,7 +65,7 @@
     "ankles": "腳踝",
     "wrists": "手腕",
     "gripStrength": "握力",
-    "scapularStabilizers": "肩胛穩定肌",
+    "scapularStabilizers": "肩胛穩定肌群",
     "frontDelts": "前三角肌",
     "sideDelts": "側三角肌",
     "upperTraps": "上斜方肌",
@@ -74,7 +74,7 @@
     "serratus": "前鋸肌",
     "erectors": "豎脊肌",
     "brachialis": "肱肌",
-    "abductors": "外展肌",
+    "abductors": "大腿外側",
     "upperChest": "上胸",
     "lowerAbs": "下腹",
     "upperAbs": "上腹",
@@ -90,7 +90,7 @@
     "goHome": "回首頁",
     "clearSearch": "清除搜尋",
     "restart": "重新開始",
-    "generateNew": "重新產生訓練",
+    "generateNew": "再出一組課表",
     "manusLogin": "使用 Manus 登入",
     "manusLoginDesc": "請使用 Manus 登入以繼續"
   },
@@ -102,12 +102,12 @@
   "notFound": {
     "title": "找不到頁面",
     "code": "404",
-    "message": "這個頁面不存在，可能已經搬家或被刪除了。"
+    "message": "找不到這個頁面耶，可能搬家了。"
   },
   "errors": {
-    "planNotFound": "訓練計畫不見了或已過期，請重新產生。",
-    "serverError": "伺服器出了點狀況 ({{status}})，請再試一次。",
-    "networkError": "網路好像斷了，檢查一下連線再試試？"
+    "planNotFound": "課表找不到了，可能過期了。再產一個吧！",
+    "serverError": "伺服器鬧脾氣了 ({{status}})，再試一次？",
+    "networkError": "網路斷了？檢查一下連線再試試。"
   },
   "langSwitcher": {
     "en": "EN",
