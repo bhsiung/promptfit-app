@@ -298,7 +298,7 @@ export default function Player() {
   const showCountdownOverlay = isCountdown || showBurst; // keep visible during burst fade
   const cdProgress = isCountdown ? state.countdownRemaining / START_COUNTDOWN_SEC : 0;
 
-  const { currentStep, timeRemaining, totalTime, isLastThreeSeconds, frameIndex, status, currentSet, totalSets, workoutElapsed, workoutTotal, side } = state;
+  const { currentStep, timeRemaining, totalTime, isLastThreeSeconds, frameIndex, status, currentSet, totalSets, workoutElapsed, workoutTotal, side, nextStepExerciseId, nextStepSide } = state;
   const isPlaying = status === 'playing';
   const isResting = status === 'rest';
   const workoutRemaining = Math.max(0, workoutTotal - workoutElapsed);
@@ -430,20 +430,60 @@ export default function Player() {
         {currentStep && (
           <div className="flex flex-col gap-3 w-full flex-1 min-h-0 mx-auto" style={{ maxWidth: 640 }}>
             {/* Animation card — during rest, show large "Rest" text instead of exercise image */}
-            {isResting ? (
-              <div
-                data-testid="rest-label"
-                className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
-                style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
-              >
-                <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
-                {state.nextStepName && (
-                  <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
-                    {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{state.nextStepName}</span>
-                  </p>
-                )}
-              </div>
-            ) : (() => {
+            {isResting ? (() => {
+              const nextExInfo = nextStepExerciseId ? getExercise(nextStepExerciseId) : null;
+              const nextTip = nextExInfo?.pro_tips?.[0];
+              return (
+                <div
+                  data-testid="rest-label"
+                  className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
+                  style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', position: 'relative', overflow: 'hidden', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
+                >
+                  {/* Next exercise preview animation (static first frame) */}
+                  {nextStepExerciseId ? (
+                    <div style={{ flex: '1 1 0', minHeight: 0, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.55 }}>
+                      <ExerciseAnimation
+                        exerciseId={nextStepExerciseId}
+                        frameIndex={0}
+                        isPlaying={false}
+                        side={nextStepSide}
+                        size={animSize}
+                        style={{ width: '100%', height: '100%' }}
+                      />
+                    </div>
+                  ) : (
+                    <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
+                  )}
+                  {/* "Next up" label + exercise name overlay */}
+                  {state.nextStepName && (
+                    <div style={{
+                      position: 'absolute', bottom: 0, left: 0, right: 0,
+                      background: 'linear-gradient(to top, rgba(243,237,227,0.97) 0%, rgba(243,237,227,0.85) 60%, transparent 100%)',
+                      padding: '32px 16px 14px',
+                      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
+                    }}>
+                      <p className="text-xs uppercase tracking-widest" style={{ color: '#B09878', letterSpacing: '0.15em', fontWeight: 500 }}>
+                        {tp('rest.nextUpLabel')}
+                      </p>
+                      <p style={{ color: '#2C2018', fontWeight: 400, fontSize: 20, fontFamily: 'Cormorant Garamond, serif', textAlign: 'center' }}>
+                        {state.nextStepName}
+                      </p>
+                      {nextTip && (
+                        <p style={{
+                          fontStyle: 'italic', fontSize: 12, lineHeight: 1.4,
+                          color: '#B09878', textAlign: 'center',
+                          maxWidth: 280, marginTop: 2,
+                          display: '-webkit-box', WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical', overflow: 'hidden',
+                        } as React.CSSProperties}>
+                          {nextTip}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })() : (() => {
               const exInfo = getExercise(currentStep.exercise_id);
               const muscles = exInfo?.primary_muscles ?? [];
               const tip = exInfo?.pro_tips?.[0];

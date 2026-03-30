@@ -127,6 +127,8 @@ export interface PlayerState {
   timeRemaining: number; // seconds countdown
   totalTime: number;     // total seconds for current step/rest
   nextStepName: string | null; // name of the next exercise (for rest preview)
+  nextStepExerciseId: string | null; // exercise_id of the next exercise (for rest preview)
+  nextStepSide?: ExerciseSide;       // side of the next exercise (for rest preview, unilateral)
   repCount: number;
   isLastThreeSeconds: boolean;
   frameIndex: number;    // 0..frameCount-1 for animation frame switching
@@ -207,6 +209,8 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     timeRemaining: 0,
     totalTime: 0,
     nextStepName: null,
+    nextStepExerciseId: null,
+    nextStepSide: undefined,
     repCount: 0,
     isLastThreeSeconds: false,
     frameIndex: 0,
@@ -370,7 +374,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
   }, [clearCountdown]);
 
   // Start rest countdown between sets or exercises
-  const startRestCountdown = useCallback((restSec: number, onDone: () => void, nextExerciseName?: string, nextExerciseId?: string) => {
+  const startRestCountdown = useCallback((restSec: number, onDone: () => void, nextExerciseName?: string, nextExerciseId?: string, nextExerciseSide?: ExerciseSide) => {
     clearCountdown();
     let remaining = restSec;
     setState(prev => ({
@@ -379,6 +383,8 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
       timeRemaining: remaining,
       totalTime: restSec,
       nextStepName: nextExerciseName ?? null,
+      nextStepExerciseId: nextExerciseId ?? null,
+      nextStepSide: nextExerciseSide,
     }));
     // Announce "Rest." — encouraging mode prepends a "nice work" phrase
     if (restSec > 0) {
@@ -488,10 +494,11 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
         const restSec = prev.currentStep?.set_rest_sec ?? 0;
         const currentStepName = prev.currentStep ? getStepDisplayName(prev.currentStep) : undefined;
         const currentStepId = prev.currentStep?.exercise_id;
+        const currentStepSide = prev.currentStep?._side;
         setTimeout(() => {
           startRestCountdown(restSec, () => {
             loadStep(prev.currentStepIndex, true, nextSet);
-          }, currentStepName, currentStepId);
+          }, currentStepName, currentStepId, currentStepSide);
         }, 0);
         // Set pendingNextSet so skipRest can navigate without the callback
         return { ...prev, pendingNextSet: nextSet, pendingNextIndex: undefined };
@@ -515,11 +522,12 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
       const nextStep = steps[nextIndex];
       const nextStepName = getStepDisplayName(nextStep);
       const nextStepId = nextStep.exercise_id;
+      const nextStepSide = nextStep._side;
       if (interRestSec > 0) {
         setTimeout(() => {
           startRestCountdown(interRestSec, () => {
             loadStep(nextIndex, true, 1);
-          }, nextStepName, nextStepId);
+          }, nextStepName, nextStepId, nextStepSide);
         }, 0);
         // Set pendingNextIndex so skipRest can navigate without the callback
         return { ...prev, pendingNextIndex: nextIndex, pendingNextSet: undefined };
@@ -632,7 +640,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
       setTimeout(() => {
         startRestCountdown(restDuration, () => {
           loadStep(currentState.currentStepIndex, true, nextSet);
-        }, currentStepName, step.exercise_id);
+        }, currentStepName, step.exercise_id, step._side);
       }, 0);
       return;
     }
@@ -666,7 +674,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     setTimeout(() => {
       startRestCountdown(restDuration, () => {
         loadStep(nextIndex, true, 1);
-      }, nextStepName, nextStepId);
+      }, nextStepName, nextStepId, nextStep._side);
     }, 0);
   }, [clearAllTimers, startRestCountdown, loadStep]);
 
@@ -839,6 +847,8 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
       timeRemaining: 0,
       totalTime: 0,
       nextStepName: null,
+      nextStepExerciseId: null,
+      nextStepSide: undefined,
       repCount: 0,
       isLastThreeSeconds: false,
       frameIndex: 0,
