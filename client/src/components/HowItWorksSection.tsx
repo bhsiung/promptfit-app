@@ -132,6 +132,10 @@ const MOCK_STEPS = SAMPLE_PLAN_STEPS;
 // ─── Live screens ─────────────────────────────────────────────────────────────
 
 function PlanOverviewScreen() {
+  const { t: tProg } = useTranslation('programs');
+  const { t: tp } = useTranslation('player');
+  const { t: tc } = useTranslation('common');
+  const { t: te } = useTranslation('exercises');
   const totalMin = Math.round(MOCK_STEPS.reduce((acc, s) => acc + s.duration_sec * s.sets + s.set_rest_sec * (s.sets - 1) + s.rest_after_sec, 0) / 60);
   return (
     <div style={{ width: PHONE_W, height: PHONE_H, background: '#F9F5EE', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
@@ -144,16 +148,16 @@ function PlanOverviewScreen() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <h2 style={{ fontWeight: 400, fontSize: 32, color: '#2C2018', lineHeight: 1.2, margin: 0 }}>
-            30-Min Kettlebell +<br />Dumbbell Leg Builder
+            {tProg('presets.30-Min Kettlebell + Dumbbell Leg Builder.title', { defaultValue: '30-Min Kettlebell + Dumbbell Leg Builder' })}
           </h2>
           <p style={{ fontWeight: 300, fontSize: 14, color: '#7A5F3A', lineHeight: 1.6, margin: 0, maxWidth: 280 }}>
-            Lower-body strength session using kettlebells and dumbbells.
+            {tProg('presets.30-Min Kettlebell + Dumbbell Leg Builder.description', { defaultValue: 'Lower-body strength session using kettlebells and dumbbells.' })}
           </p>
           <p style={{ fontSize: 12, color: '#7D6340', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-            {MOCK_STEPS.length} exercises · ~{totalMin} min
+            {tc('sample.exerciseSummary', { count: MOCK_STEPS.length, min: totalMin })}
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
               <Flame style={{ width: 12, height: 12, color: '#FF6B00' }} />
-              <span>~86 kcal</span>
+              <span>{tp('workout.kcal', { kcal: 86 })}</span>
             </span>
           </p>
         </div>
@@ -165,13 +169,14 @@ function PlanOverviewScreen() {
           boxShadow: '0 4px 22px rgba(44,32,24,0.22)',
         }}>
           <Play style={{ width: 20, height: 20, fill: '#F9F5EE' }} />
-          Start Workout
+          {tp('workout.startWorkout')}
         </button>
         <div style={{ width: '100%', maxWidth: 320, textAlign: 'left', borderRadius: 16, background: 'rgba(249,245,238,0.8)', border: '1px solid #DDD0BA', overflow: 'hidden' }}>
           {MOCK_STEPS.map((step, i) => {
             const info = getExercise(step.exercise_id);
-            const name = info?.name ?? step.exercise_id.replace(/_/g, ' ');
-            const detail = step.sets > 1 ? `${step.sets} sets · ${step.duration_sec}s` : `${step.duration_sec}s`;
+            const name = te(`${step.exercise_id}.name`, { defaultValue: info?.name ?? step.exercise_id.replace(/_/g, ' ') });
+            const setsLabel = step.sets > 1 ? tp('idle.setsCount', { count: step.sets }) : '';
+            const detail = [setsLabel, `${step.duration_sec}s`].filter(Boolean).join(' · ');
             return (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderBottom: i < MOCK_STEPS.length - 1 ? '1px solid #DDD0BA' : 'none' }}>
                 <CheckCircle2 style={{ width: 16, height: 16, flexShrink: 0, color: '#567348' }} />
@@ -187,6 +192,7 @@ function PlanOverviewScreen() {
 }
 
 function PlayerScreen() {
+  const { t: tp } = useTranslation('player');
   const step = MOCK_STEPS[0];
   const exInfo = getExercise(step.exercise_id);
   const muscles = exInfo?.primary_muscles ?? [];
@@ -198,8 +204,8 @@ function PlayerScreen() {
       </header>
       <div style={{ flexShrink: 0, padding: '0 20px 12px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-          <span style={{ fontSize: 11, color: '#7D6340' }}>0:14 elapsed</span>
-          <span style={{ fontSize: 11, color: '#7D6340' }}>~22:12 left</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>{tp('workout.elapsed', { time: '0:14' })}</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>{tp('workout.remaining', { time: '22:12' })}</span>
         </div>
         <div style={{ height: 6, borderRadius: 99, background: '#DDD0BA', overflow: 'hidden' }}>
           <div style={{ width: '1%', height: '100%', borderRadius: 99, background: '#7A5F3A' }} />

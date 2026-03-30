@@ -4,7 +4,7 @@
   "content": "PromptFit 把 ChatGPT 对话变成引导式训练 — 动画示范、倒计时、语音提示。不用装 App、不用注册、完全免费。",
   "intro": "PromptFit 是一个 AI 训练编译器，连接 ChatGPT 和实时训练播放器。用自然语言描述你想要的训练 — GPT 编译成结构化计划，直接给你链接开始。",
   "whatIsIt": "PromptFit 是什么？",
-  "whatIsItP1": "PromptFit 是一个 GPT Action 集成工具 — 让你用中文描述训练，马上就能拿到可播放的动画训练课程。不用下载 App，不用创建账号。",
+  "whatIsItP1": "PromptFit 是一个 GPT Action 集成工具 — 让你用自然语言描述训练，马上就能拿到可播放的动画训练课程。不用下载 App，不用创建账号。",
   "whatIsItP2": "背后的运作方式是：GPT 把结构化训练计划传给 PromptFit API，API 验证计划、生成稳定的内容寻址 ID，然后返回直接播放的网址。每个动作都有两帧动画、倒计时和语音提示。",
   "howItWorks": "运作方式",
   "step1Title": "你描述训练",

@@ -9,6 +9,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface LiquidFillProps {
   /** Elapsed / total (0 → 1) */
@@ -27,6 +28,7 @@ interface LiquidFillProps {
 }
 
 export function LiquidFill({ progress, remaining, isLastThree, w, h, fontSize = 38, fontWeight = 300 }: LiquidFillProps) {
+  const { t: tp } = useTranslation('player');
   const [exitingNum, setExitingNum] = useState<number | null>(null);
   const prevRemaining = useRef(remaining);
 
@@ -119,7 +121,7 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h, fontSize = 
           color: isLastThree ? 'rgba(192,74,53,0.55)' : 'rgba(44,32,24,0.3)',
           transition: 'color .3s',
           marginTop: 2,
-        }}>sec</span>
+        }}>{tp('countdown.sec')}</span>
       </div>
     </>
   );

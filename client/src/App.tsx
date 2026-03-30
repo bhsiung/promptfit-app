@@ -17,6 +17,7 @@ import NotFound from '@/pages/NotFound';
 import { Route, Switch } from 'wouter';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 // SSR routes — static imports (included in SSR bundle)
 import Home from './pages/Home';
@@ -82,6 +83,7 @@ function AppRouter() {
  */
 export default function App({ trpcClient }: { trpcClient: ReturnType<typeof trpc.createClient> }) {
   const [mounted, setMounted] = useState(false);
+  const { t: tc } = useTranslation('common');
   useEffect(() => setMounted(true), []);
 
   return (
@@ -90,7 +92,7 @@ export default function App({ trpcClient }: { trpcClient: ReturnType<typeof trpc
         <ErrorBoundary>
           <ThemeProvider defaultTheme="light">
             <TooltipProvider>
-              <a href="#main" className="skip-link">Skip to main content</a>
+              <a href="#main" className="skip-link">{tc('a11y.skipToContent')}</a>
               {mounted && <Toaster />}
               <AppRouter />
             </TooltipProvider>

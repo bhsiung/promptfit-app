@@ -6,6 +6,7 @@
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { useLocalePath } from '@/contexts/LangContext';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Footer() {
   const [location] = useLocation();
@@ -49,6 +50,7 @@ export default function Footer() {
               {label}
             </a>
           ))}
+          <LanguageSwitcher />
         </nav>
       </div>
     </footer>

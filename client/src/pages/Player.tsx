@@ -28,8 +28,10 @@ import { estimateCalories, formatCalories } from '@/lib/calories';
 import { Link } from 'wouter';
 import { useIsMobile } from '@/hooks/useMobile';
 import SiteLogo from '@/components/SiteLogo';
+import { muscleKey } from '@/lib/muscleKey';
 import type { VoiceMode } from '@/lib/voiceMode';
 import { getVoiceMode } from '@/lib/voiceMode';
+import { useTranslation } from 'react-i18next';
 
 type LoadState =
   | { status: 'loading' }
@@ -45,6 +47,9 @@ function formatTime(sec: number): string {
 }
 
 export default function Player() {
+  const { t: tp } = useTranslation('player');
+  const { t: tc } = useTranslation('common');
+  const { t: te } = useTranslation('exercises');
   const [location] = useLocation();
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' });
   const [showFeedback, setShowFeedback] = useState(true);
@@ -63,7 +68,7 @@ export default function Player() {
           if (res.status === 404) {
             setLoadState({
               status: 'error',
-              errors: [{ path: 'planId', message: 'Plan not found or expired. Please regenerate your workout.' }],
+              errors: [{ path: 'planId', message: tc('errors.planNotFound') }],
               isNotFound: true,
             });
             return;
@@ -71,7 +76,7 @@ export default function Player() {
           if (!res.ok) {
             setLoadState({
               status: 'error',
-              errors: [{ path: 'server', message: `Server error (${res.status}). Please try again.` }],
+              errors: [{ path: 'server', message: tc('errors.serverError', { status: res.status }) }],
             });
             return;
           }
@@ -91,7 +96,7 @@ export default function Player() {
         .catch(() => {
           setLoadState({
             status: 'error',
-            errors: [{ path: 'network', message: 'Network error. Please check your connection and retry.' }],
+            errors: [{ path: 'network', message: tc('errors.networkError') }],
           });
         });
     } else if (hash || search) {
@@ -188,7 +193,7 @@ export default function Player() {
     return (
       <div id="main" data-testid="complete-screen" className="min-h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-y-auto">
         {/* Hidden elapsed element so E2E tests can read final elapsed value */}
-        <span data-testid="workout-elapsed" className="sr-only">{formatTime(state.workoutElapsed)} elapsed</span>
+        <span data-testid="workout-elapsed" className="sr-only">{tp('workout.elapsed', { time: formatTime(state.workoutElapsed) })}</span>
         <div className="w-full max-w-md px-5">
           <CompletionScreen
             totalSteps={totalSteps}
@@ -224,14 +229,14 @@ export default function Player() {
             <Dumbbell className="w-10 h-10" style={{ color: '#7A5F3A' }} />
           </div>
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-bold text-[#2C2018]" style={{ fontWeight: 400, fontSize: 32 }}>{plan.title ?? 'Workout'}</h2>
+            <h2 className="text-2xl font-bold text-[#2C2018]" style={{ fontWeight: 400, fontSize: 32 }}>{plan.title ?? tp('workout.defaultTitle')}</h2>
             {plan.description && (
               <p className="text-sm leading-relaxed max-w-xs mx-auto" style={{ color: '#7A5F3A', fontWeight: 300 }}>
                 {plan.description}
               </p>
             )}
             <p className="text-xs mt-1" style={{ color: '#7D6340' }} data-testid="workout-duration-summary">
-              {totalSteps} exercise{totalSteps !== 1 ? 's' : ''} · ~{Math.round(state.workoutTotal / 60)} min
+              {tp(totalSteps !== 1 ? 'workout.exercises_plural' : 'workout.exercises', { count: totalSteps })} · {tp('workout.duration', { min: Math.round(state.workoutTotal / 60) })}
               {estimatedCalories > 0 && (
                 <span className="ml-2 inline-flex items-center gap-0.5">
                   <Flame className="w-3 h-3 text-[#FF6B00]" />
@@ -253,7 +258,7 @@ export default function Player() {
             }}
           >
             <Play className="w-5 h-5 fill-current" />
-            Start Workout
+            {tp('workout.startWorkout')}
           </button>
 
           {/* Exercise checklist */}
@@ -267,10 +272,11 @@ export default function Player() {
           >
             {plan.steps.map((step, i) => {
               const info = getExercise(step.exercise_id);
-              const displayName = info?.name ?? step.exercise_id.replace(/_/g, ' ');
-              const setsLabel = step.sets > 1 ? `${step.sets} sets` : '';
+              const translatedName = te(`${step.exercise_id}.name`, { defaultValue: '' });
+              const displayName = translatedName || (info?.name ?? step.exercise_id.replace(/_/g, ' '));
+              const setsLabel = step.sets > 1 ? tp('idle.setsCount', { count: step.sets }) : '';
               const durationLabel = step.reps
-                ? `${step.reps} reps × ${step.duration_sec}s`
+                ? tp('idle.repsDuration', { reps: step.reps, sec: step.duration_sec })
                 : `${step.duration_sec}s`;
               const detail = [setsLabel, durationLabel].filter(Boolean).join(' · ');
               return (
@@ -341,8 +347,8 @@ export default function Player() {
             pointerEvents: isCountdown ? 'auto' : 'none',
           }}
         >
-          <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', letterSpacing: '0.22em' }}>Get Ready</p>
-          <span className="sr-only">{isCountdown ? `Starting in ${state.countdownRemaining} seconds` : ''}</span>
+          <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', letterSpacing: '0.22em' }}>{tp('countdown.getReady')}</p>
+          <span className="sr-only">{isCountdown ? tp('countdown.startingIn', { seconds: state.countdownRemaining }) : ''}</span>
           <div className="relative flex items-center justify-center mb-6">
             <svg className="w-36 h-36 -rotate-90" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
@@ -358,12 +364,12 @@ export default function Player() {
               <span className="text-5xl tabular-nums leading-none" style={{ fontWeight: 300, color: '#F9F5EE' }}>
                 {isCountdown ? state.countdownRemaining : ''}
               </span>
-              <span className="text-xs mt-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.15em' }}>seconds</span>
+              <span className="text-xs mt-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.15em' }}>{tp('countdown.seconds')}</span>
             </div>
           </div>
           {isCountdown && state.nextStepName && (
             <div className="text-center mb-8">
-              <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>First up</p>
+              <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>{tp('countdown.firstUp')}</p>
               <p className="text-lg" style={{ color: '#F9F5EE', fontSize: 22, fontWeight: 400 }}>{state.nextStepName}</p>
             </div>
           )}
@@ -379,7 +385,7 @@ export default function Player() {
                 fontSize: 13,
               }}
             >
-              Skip
+              {tc('actions.skip')}
             </button>
           )}
         </div>
@@ -394,10 +400,10 @@ export default function Player() {
       <div className="flex-none px-5 pb-3">
         <div className="flex items-center justify-between mb-1">
           <span data-testid="workout-elapsed" className="text-[11px]" style={{ color: '#7D6340' }}>
-            {formatTime(workoutElapsed)} elapsed
+            {tp('workout.elapsed', { time: formatTime(workoutElapsed) })}
           </span>
           <span data-testid="workout-remaining" className="text-[11px]" style={{ color: '#7D6340' }}>
-            ~{formatTime(workoutRemaining)} left
+            {tp('workout.remaining', { time: formatTime(workoutRemaining) })}
           </span>
         </div>
         <div className="h-1.5 rounded-full overflow-hidden" style={{ background: '#DDD0BA' }}>
@@ -412,10 +418,10 @@ export default function Player() {
       {/* Visually hidden exercise transition announcements for screen readers */}
       <div aria-live="polite" className="sr-only">
         {currentStep && isPlaying && (
-          <span>{getExercise(currentStep.exercise_id)?.name ?? currentStep.exercise_id.replace(/_/g, ' ')}{side ? ` — ${side} side` : ''}, set {currentSet} of {totalSets}</span>
+          <span>{te(`${currentStep.exercise_id}.name`, { defaultValue: getExercise(currentStep.exercise_id)?.name ?? currentStep.exercise_id.replace(/_/g, ' ') })}{side ? ` — ${side}` : ''}, {tp('exerciseInfo.set', { current: currentSet, total: totalSets })}</span>
         )}
         {isResting && (
-          <span>Rest. {state.nextStepName ? `Next up: ${state.nextStepName}` : ''}</span>
+          <span>{tp('rest.label')} {state.nextStepName ? tp('rest.nextUp', { exercise: state.nextStepName }) : ''}</span>
         )}
       </div>
 
@@ -430,10 +436,10 @@ export default function Player() {
                 className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
                 style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
               >
-                <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>Rest.</span>
+                <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
                 {state.nextStepName && (
                   <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
-                    Next up: <span style={{ color: '#2C2018', fontWeight: 500 }}>{state.nextStepName}</span>
+                    {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{state.nextStepName}</span>
                   </p>
                 )}
               </div>
@@ -486,7 +492,7 @@ export default function Player() {
                               WebkitBackdropFilter: 'blur(10px)',
                               border: '1px solid rgba(221,208,186,0.55)',
                               borderRadius: 99, padding: '3px 9px',
-                            }}>{m}</span>
+                            }}>{tc('muscles.' + muscleKey(m), { defaultValue: m })}</span>
                           ))}
                         </div>
                       )}
@@ -534,15 +540,18 @@ function PlayerShell({ children }: { children: ReactNode }) {
 }
 
 function LoadingScreen() {
+  const { t } = useTranslation('player');
   return (
     <PlayerShell>
       <Loader2 className="w-9 h-9 animate-spin mb-4" style={{ color: '#7A5F3A' }} />
-      <p style={{ fontSize: 14, color: '#7D6340' }}>Loading workout...</p>
+      <p style={{ fontSize: 14, color: '#7D6340' }}>{t('loading')}</p>
     </PlayerShell>
   );
 }
 
 function NoDataScreen() {
+  const { t } = useTranslation('player');
+  const { t: tc } = useTranslation('common');
   return (
     <PlayerShell>
       <div style={{
@@ -553,10 +562,10 @@ function NoDataScreen() {
         <Dumbbell style={{ width: 30, height: 30, color: '#7A5F3A' }} />
       </div>
       <h1 style={{ fontWeight: 400, fontSize: 28, color: '#2C2018', marginBottom: 8 }}>
-        No Workout Loaded
+        {t('noData.title')}
       </h1>
       <p style={{ fontWeight: 300, fontSize: 14, color: '#7A5F3A', marginBottom: 24, maxWidth: 280, lineHeight: 1.7 }}>
-        Start from ChatGPT or browse the exercise library to begin.
+        {t('noData.description')}
       </p>
       <Link href="/library">
         <button style={{
@@ -565,7 +574,7 @@ function NoDataScreen() {
           fontWeight: 500, fontSize: 14,
           boxShadow: '0 4px 16px rgba(44,32,24,0.22)', cursor: 'pointer',
         }}>
-          Browse Exercises
+          {tc('actions.browseExercises')}
         </button>
       </Link>
     </PlayerShell>
@@ -573,6 +582,8 @@ function NoDataScreen() {
 }
 
 function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; message: string }>; isNotFound?: boolean }) {
+  const { t } = useTranslation('player');
+  const { t: tc } = useTranslation('common');
   return (
     <PlayerShell>
       <div className="w-full max-w-md rounded-2xl p-6 text-left" style={{ background: '#FDFAF5', border: '1px solid #DDD0BA' }}>
@@ -586,10 +597,10 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
           </div>
           <div>
             <h2 style={{ fontWeight: 500, fontSize: 18, color: '#2C2018' }}>
-              {isNotFound ? 'Plan Not Found' : 'Invalid Workout Plan'}
+              {isNotFound ? t('error.planNotFound') : t('error.invalidPlan')}
             </h2>
             <p style={{ fontSize: 11, color: '#7D6340' }}>
-              {errors.length} error{errors.length !== 1 ? 's' : ''} found
+              {t(errors.length !== 1 ? 'error.errorsFound_plural' : 'error.errorsFound', { count: errors.length })}
             </p>
           </div>
         </div>
@@ -608,7 +619,7 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
               background: '#2C2018', color: '#F9F5EE', border: 'none',
               fontWeight: 500, fontSize: 14, cursor: 'pointer',
             }}>
-              {isNotFound ? 'Generate New Workout' : 'Try Again'}
+              {isNotFound ? tc('actions.generateNew') : tc('actions.tryAgain')}
             </button>
           </Link>
         </div>

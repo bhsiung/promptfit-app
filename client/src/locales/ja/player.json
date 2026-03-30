@@ -8,9 +8,11 @@
     "getReady": "準備して",
     "startingIn": "{{seconds}} 秒後にスタート",
     "firstUp": "最初のエクササイズ",
-    "seconds": "秒"
+    "seconds": "秒",
+    "sec": "秒"
   },
   "workout": {
+    "defaultTitle": "ワークアウト",
     "exercises": "{{count}} エクササイズ",
     "exercises_plural": "{{count}} エクササイズ",
     "duration": "約 {{min}} 分",
@@ -19,8 +21,13 @@
     "elapsed": "経過 {{time}}",
     "remaining": "残り約 {{time}}"
   },
+  "idle": {
+    "setsCount": "{{count}} セット",
+    "repsDuration": "{{reps}} レップ × {{sec}}秒"
+  },
   "rest": {
     "label": "休憩。",
+    "nextUpLabel": "次は：",
     "nextUp": "次は：{{exercise}}"
   },
   "completion": {
@@ -32,6 +39,11 @@
     "encouragement": "よくがんばりました — この調子で！",
     "coachPrompt": "コーチに感想を伝えてください：",
     "coachPasteHint": "ChatGPTに貼り付けて次回のワークアウトを調整してもらいましょう",
+    "snippetDefaultTitle": "ワークアウト",
+    "snippetDuration": "{{min}} 分",
+    "snippetQuickSession": "クイックセッション",
+    "snippetKcal": "、約 {{kcal}} kcal",
+    "snippetTemplate": "「{{name}}」完了 — {{duration}}、{{count}} エクササイズ{{kcal}}。100% 完了。",
     "restart": "もう一度やる",
     "browseMore": "もっとワークアウトを探す"
   },
@@ -53,6 +65,9 @@
     "thanks": "ありがとうございます！",
     "thanksMessage": "ワークアウトの改善に役立てます。",
     "error": "問題が発生しました。もう一度お試しください。"
+  },
+  "step": {
+    "progress": "ステップ {{current}} / {{total}}"
   },
   "exerciseInfo": {
     "set": "セット {{current}} / {{total}}",

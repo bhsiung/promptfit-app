@@ -30,6 +30,7 @@ function ratingToCategory(rating: Rating): FeedbackCategory | null {
 
 export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFeedbackProps) {
   const { t } = useTranslation('player');
+  const { t: tc } = useTranslation('common');
   const [rating, setRating] = useState<Rating | null>(null);
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -137,7 +138,7 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
       <button
         data-testid="feedback-skip"
         onClick={handleSkip}
-        aria-label="Skip feedback"
+        aria-label={tc('a11y.skipFeedback')}
         style={{
           position: 'absolute',
           top: 12,

@@ -100,6 +100,7 @@ function computeTotalMin(steps: PresetWorkout['steps']): number {
 
 export default function SampleWorkoutSection() {
   const { t } = useTranslation('home');
+  const { t: tc } = useTranslation('common');
   const { t: tExercises } = useTranslation('exercises');
   const { t: tPrograms } = useTranslation('programs');
   const lp = useLocalePath();
@@ -263,7 +264,7 @@ export default function SampleWorkoutSection() {
                 fontSize: 12,
                 color: '#7D6340', margin: 0,
               }}>
-                {selected.steps.length} exercises · ~{totalMin} min
+                {tc('sample.exerciseSummary', { count: selected.steps.length, min: totalMin })}
               </p>
             </div>
             <div style={{ borderTop: '1px solid #EDE4D4' }}>

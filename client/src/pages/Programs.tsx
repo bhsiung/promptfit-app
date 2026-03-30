@@ -17,6 +17,16 @@ import { track } from '@/lib/analytics';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
+/** Map raw equipment strings from preset data to common.json translation keys */
+function equipmentKey(raw: string): string {
+  const map: Record<string, string> = {
+    'None': 'none',
+    'Dumbbells': 'dumbbell',
+    'Kettlebell + Dumbbell': 'kettlebellDumbbell',
+  };
+  return map[raw] ?? raw.toLowerCase();
+}
+
 const CSS = `
   .programs-header { padding: 14px 48px; }
   .programs-hero {
@@ -58,6 +68,8 @@ const CSS = `
 
 function WorkoutCard({ workout }: { workout: PresetWorkout }) {
   const { t: tProg } = useTranslation('programs');
+  const { t: tc } = useTranslation('common');
+  const { t: te } = useTranslation('exercises');
   const [, navigate] = useLocation();
   const [loading, setLoading] = useState(false);
   const cardImage = getProgramCardImage(workout);
@@ -115,11 +127,11 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
       }}>{displayDesc}</p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         {[
-          { icon: Clock, text: workout.duration },
-          { icon: Dumbbell, text: workout.equipment },
-          { icon: Gauge, text: workout.difficulty },
-        ].map(({ icon: Icon, text }) => (
-          <span key={text} style={{
+          { icon: Clock, text: tProg('workoutCard.duration', { duration: workout.duration }) },
+          { icon: Dumbbell, text: tc('equipment.' + equipmentKey(workout.equipment), { defaultValue: workout.equipment }) },
+          { icon: Gauge, text: tc('difficulty.' + workout.difficulty.toLowerCase(), { defaultValue: workout.difficulty }) },
+        ].map(({ icon: Icon, text }, idx) => (
+          <span key={idx} style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
             fontSize: 11, color: '#8B6F47',
           }}>
@@ -136,7 +148,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
       }}>
         {workout.steps.map((s, i) => {
           const ex = getExercise(s.exercise_id);
-          const name = ex?.name ?? s.exercise_id;
+          const name = te(`${s.exercise_id}.name`, { defaultValue: ex?.name ?? s.exercise_id });
           return (
             <span key={s.exercise_id + i}>
               {i > 0 && ' · '}
@@ -222,7 +234,7 @@ export default function Programs() {
         <p style={{
           fontWeight: 300, fontSize: 16,
           color: '#7A5F3A', lineHeight: 1.8, maxWidth: 480, margin: '0 auto',
-        }}>Coach-designed programs you can start in seconds. No account, no app, just go.</p>
+        }}>{t('hero.description')}</p>
       </div>
 
       {/* Category filter */}
@@ -277,24 +289,24 @@ export default function Programs() {
           <p style={{
             fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 16,
-          }}>Want something different?</p>
+          }}>{t('custom.label')}</p>
           <h2 style={{
             fontSize: 'clamp(28px, 4vw, 42px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
-          }}>Build your own with your AI coach</h2>
+          }}>{t('custom.heading')}</h2>
           <p style={{
             fontWeight: 300, fontSize: 15,
             color: '#7A5F3A', lineHeight: 1.8, marginBottom: 24,
           }}>
-            Tell your coach what you need — time, muscles, equipment, how you feel today — and get a workout designed just for you.
+            {t('custom.description')}
           </p>
           <div style={{
             display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 28,
             fontSize: 13, color: '#8B6F47', fontStyle: 'italic',
           }}>
-            <p style={{ margin: 0 }}>"I have 10 minutes and a pair of dumbbells"</p>
-            <p style={{ margin: 0 }}>"Help me train back — I have a bad knee"</p>
-            <p style={{ margin: 0 }}>"Quick fat burn before work, no jumping"</p>
+            <p style={{ margin: 0 }}>"{t('custom.example1')}"</p>
+            <p style={{ margin: 0 }}>"{t('custom.example2')}"</p>
+            <p style={{ margin: 0 }}>"{t('custom.example3')}"</p>
           </div>
           <a
             href={GPT_URL}
@@ -308,7 +320,7 @@ export default function Programs() {
               fontSize: 14, fontWeight: 500,
               textDecoration: 'none', transition: 'all .15s',
             }}
-          ><ExternalLink style={{ width: 14, height: 14 }} />Talk to Your Coach</a>
+          ><ExternalLink style={{ width: 14, height: 14 }} />{tc('nav.talkToCoach')}</a>
         </div>
       </div>
       </main>

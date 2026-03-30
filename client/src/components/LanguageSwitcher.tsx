@@ -54,6 +54,11 @@ export default function LanguageSwitcher() {
             key={lang}
             href={localePath(lang, location)}
             aria-current={lang === currentLang ? 'true' : undefined}
+            onClick={(e) => {
+              // Force full page navigation to switch language context
+              e.preventDefault();
+              window.location.href = localePath(lang, location);
+            }}
           >
             {LANG_LABELS[lang]}
           </a>

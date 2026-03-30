@@ -8,9 +8,11 @@
     "getReady": "準備好",
     "startingIn": "{{seconds}} 秒後開始",
     "firstUp": "第一個動作",
-    "seconds": "秒"
+    "seconds": "秒",
+    "sec": "秒"
   },
   "workout": {
+    "defaultTitle": "訓練",
     "exercises": "{{count}} 個動作",
     "exercises_plural": "{{count}} 個動作",
     "duration": "約 {{min}} 分鐘",
@@ -19,19 +21,29 @@
     "elapsed": "已經過 {{time}}",
     "remaining": "剩餘約 {{time}}"
   },
+  "idle": {
+    "setsCount": "{{count}} 組",
+    "repsDuration": "{{reps}} 下 × {{sec}}秒"
+  },
   "rest": {
     "label": "休息一下。",
+    "nextUpLabel": "下一個：",
     "nextUp": "下一個：{{exercise}}"
   },
   "completion": {
     "title": "訓練完成！",
-    "crushed": "你完成了 {{count}} 個動作。",
-    "crushed_plural": "你完成了 {{count}} 個動作。",
+    "crushed": "你搞定了 {{count}} 個動作！",
+    "crushed_plural": "你搞定了 {{count}} 個動作！",
     "kcalBurned": "消耗約 {{kcal}} 大卡",
     "basisNote": "（以 70 公斤為基準）",
     "encouragement": "做得好，繼續保持！",
     "coachPrompt": "告訴教練這次練得怎樣：",
     "coachPasteHint": "貼到 ChatGPT 讓教練幫你調整下次訓練",
+    "snippetDefaultTitle": "我的訓練",
+    "snippetDuration": "{{min}} 分鐘",
+    "snippetQuickSession": "快速訓練",
+    "snippetKcal": "，約 {{kcal}} 大卡",
+    "snippetTemplate": "剛完成「{{name}}」— {{duration}}、{{count}} 個動作{{kcal}}。100% 完成。",
     "restart": "重新開始",
     "browseMore": "瀏覽更多訓練"
   },
@@ -43,7 +55,7 @@
   },
   "feedback": {
     "title": "這次訓練怎麼樣？",
-    "subtitle": "幫助我們讓你的下次訓練更好。",
+    "subtitle": "你的回饋會讓下次訓練更好。",
     "great": "很棒",
     "ok": "還行",
     "needsWork": "需要改進",
@@ -53,6 +65,9 @@
     "thanks": "謝謝你！",
     "thanksMessage": "這會幫助我們改善你的訓練。",
     "error": "出了點問題，請再試一次。"
+  },
+  "step": {
+    "progress": "第 {{current}} 步 / 共 {{total}} 步"
   },
   "exerciseInfo": {
     "set": "第 {{current}} 組 / 共 {{total}} 組",

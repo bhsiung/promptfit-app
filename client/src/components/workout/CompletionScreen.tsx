@@ -19,18 +19,26 @@ interface CompletionScreenProps {
   className?: string;
 }
 
-function buildCoachSnippet(title: string | undefined, durationMin: number | undefined, totalSteps: number, caloriesBurned: number | undefined): string {
-  const name = title ?? 'My workout';
-  const dur = durationMin && durationMin > 0 ? `${durationMin} min` : 'quick session';
-  const cal = caloriesBurned && caloriesBurned > 0 ? `, ~${Math.round(caloriesBurned)} kcal` : '';
-  return `Just finished "${name}" — ${dur}, ${totalSteps} exercise${totalSteps !== 1 ? 's' : ''}${cal}. Completed 100%.`;
+function buildCoachSnippet(
+  title: string | undefined,
+  durationMin: number | undefined,
+  totalSteps: number,
+  caloriesBurned: number | undefined,
+  t: (key: string, opts?: Record<string, unknown>) => string,
+): string {
+  const name = title ?? t('completion.snippetDefaultTitle');
+  const dur = durationMin && durationMin > 0
+    ? t('completion.snippetDuration', { min: durationMin })
+    : t('completion.snippetQuickSession');
+  const cal = caloriesBurned && caloriesBurned > 0 ? t('completion.snippetKcal', { kcal: Math.round(caloriesBurned) }) : '';
+  return t('completion.snippetTemplate', { name, duration: dur, count: totalSteps, kcal: cal });
 }
 
 export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, durationMin, onRestart, className }: CompletionScreenProps) {
   const { t } = useTranslation('player');
   const lp = useLocalePath();
   const [copied, setCopied] = useState(false);
-  const snippet = buildCoachSnippet(workoutTitle, durationMin, totalSteps, caloriesBurned);
+  const snippet = buildCoachSnippet(workoutTitle, durationMin, totalSteps, caloriesBurned, t);
 
   const handleCopy = async () => {
     try {
@@ -90,7 +98,7 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
       {/* Coach snippet */}
       <div className="w-full max-w-xs mb-8">
         <p className="text-xs text-[#8B6F47] mb-2" style={{  }}>
-          Tell your coach how it went:
+          {t('completion.coachPrompt')}
         </p>
         <div
           className="relative rounded-xl border border-[#DDD0BA] bg-[#FDFAF5] px-4 py-3 text-left cursor-pointer transition-colors hover:bg-[#F3EDE3]"
@@ -108,7 +116,7 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
           </div>
         </div>
         <p className="text-[10px] text-[#B09878] mt-1.5" style={{  }}>
-          Paste in ChatGPT so your coach can adjust next time
+          {t('completion.coachPasteHint')}
         </p>
       </div>
 

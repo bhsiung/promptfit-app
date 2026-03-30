@@ -8,9 +8,11 @@
     "getReady": "Get Ready",
     "startingIn": "Starting in {{seconds}} seconds",
     "firstUp": "First up",
-    "seconds": "seconds"
+    "seconds": "seconds",
+    "sec": "sec"
   },
   "workout": {
+    "defaultTitle": "Workout",
     "exercises": "{{count}} exercise",
     "exercises_plural": "{{count}} exercises",
     "duration": "~{{min}} min",
@@ -19,8 +21,13 @@
     "elapsed": "{{time}} elapsed",
     "remaining": "~{{time}} left"
   },
+  "idle": {
+    "setsCount": "{{count}} sets",
+    "repsDuration": "{{reps}} reps × {{sec}}s"
+  },
   "rest": {
     "label": "Rest.",
+    "nextUpLabel": "Next up:",
     "nextUp": "Next up: {{exercise}}"
   },
   "completion": {
@@ -32,6 +39,11 @@
     "encouragement": "Great job — keep up the momentum!",
     "coachPrompt": "Tell your coach how it went:",
     "coachPasteHint": "Paste in ChatGPT so your coach can adjust next time",
+    "snippetDefaultTitle": "My workout",
+    "snippetDuration": "{{min}} min",
+    "snippetQuickSession": "quick session",
+    "snippetKcal": ", ~{{kcal}} kcal",
+    "snippetTemplate": "Just finished \"{{name}}\" — {{duration}}, {{count}} exercises{{kcal}}. Completed 100%.",
     "restart": "Restart Workout",
     "browseMore": "Browse More Workouts"
   },
@@ -53,6 +65,9 @@
     "thanks": "Thank you!",
     "thanksMessage": "This helps us make your workouts better.",
     "error": "Something went wrong. Please try again."
+  },
+  "step": {
+    "progress": "Step {{current}} of {{total}}"
   },
   "exerciseInfo": {
     "set": "Set {{current}} / {{total}}",

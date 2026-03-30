@@ -43,7 +43,7 @@ export function VoicePicker({ voiceMode, onVoiceModeChange }: VoicePickerProps) 
       className="relative flex rounded-full p-0.5"
       style={{ background: 'rgba(221,208,186,0.4)' }}
       role="radiogroup"
-      aria-label="Voice mode"
+      aria-label={t('a11y.voiceMode')}
     >
       {/* Sliding indicator */}
       <div

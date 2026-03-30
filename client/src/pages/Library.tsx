@@ -9,6 +9,7 @@ import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
 
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
+import { muscleKey } from '@/lib/muscleKey';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
 import { useLocalePath } from '@/contexts/LangContext';
@@ -67,6 +68,8 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
   const meta = getExerciseFrames(exercise.exercise_id);
   const [, navigate] = useLocation();
   const { t: te } = useTranslation('exercises');
+  const { t: tl } = useTranslation('library');
+  const { t: tc } = useTranslation('common');
   const lp = useLocalePath();
   const [hovered, setHovered] = useState(false);
 
@@ -119,7 +122,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
             position: 'absolute', top: 7, right: 7,
             background: 'rgba(249,245,238,0.9)', borderRadius: 99, padding: '2px 7px',
           }}>
-            <span style={{ fontSize: 9, color: '#7D6340' }}>Preview</span>
+            <span style={{ fontSize: 9, color: '#7D6340' }}>{tl('preview')}</span>
           </div>
         )}
       </div>
@@ -139,7 +142,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
               fontSize: 9, color: '#7A5F3A',
               background: '#F3EDE3', border: '1px solid #DDD0BA',
               borderRadius: 4, padding: '2px 7px',
-            }}>{m}</span>
+            }}>{tc('muscles.' + muscleKey(m), { defaultValue: m })}</span>
           ))}
         </div>
       </div>
@@ -182,7 +185,7 @@ export default function Library() {
     { key: 'all', label: t('all'), count: EXERCISES.length },
     ...(['lower', 'push', 'pull', 'core', 'conditioning'] as ExerciseCategory[]).map(cat => ({
       key: cat,
-      label: CATEGORY_CONFIG[cat].label,
+      label: tc('categories.' + cat, { defaultValue: CATEGORY_CONFIG[cat].label }),
       count: EXERCISES.filter(e => e.category === cat).length,
     })),
   ];
@@ -199,7 +202,7 @@ export default function Library() {
           <source type="image/webp" srcSet="/library-hero-tall.webp" />
           <img
             src="/library-hero-tall.jpg"
-            alt="Exercise Library"
+            alt={t('title')}
             width={1376}
             height={768}
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 33%', display: 'block' }}
@@ -219,7 +222,7 @@ export default function Library() {
               fontSize: 46,
               fontWeight: 400, color: '#FDFAF5', lineHeight: 1.05, margin: 0,
               textShadow: '0 2px 14px rgba(0,0,0,0.3)',
-            }}>Exercise Library</h1>
+            }}>{t('title')}</h1>
           </div>
           {/* Search inside hero */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -232,7 +235,7 @@ export default function Library() {
               <input
                 className="lib-search-box"
                 type="text"
-                aria-label="Search exercises"
+                aria-label={tc('a11y.searchExercises')}
                 placeholder={t('searchPlaceholder')}
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
@@ -242,7 +245,7 @@ export default function Library() {
               {categories.map(cat => (
                 <button
                   key={cat.key}
-                  aria-label={`Filter by ${cat.label}`}
+                  aria-label={tc('a11y.filterBy', { label: cat.label })}
                   aria-pressed={activeCategory === cat.key}
                   onClick={() => { track('library_filter', { category: cat.key }); setActiveCategory(cat.key); }}
                   style={{
@@ -280,7 +283,7 @@ export default function Library() {
                   fontSize: 13, color: '#7A5F3A',
                 }}
               >
-                Clear search
+                {tc('actions.clearSearch')}
               </button>
             </div>
           ) : (

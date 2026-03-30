@@ -84,6 +84,7 @@ export default function Detail() {
   const [, navigate] = useLocation();
   const { t: te } = useTranslation('exercises');
   const { t: tc } = useTranslation('common');
+  const { t: td } = useTranslation('detail');
   const lp = useLocalePath();
   const exerciseId = params.exercise_id ?? '';
   const exercise = EXERCISE_MAP.get(exerciseId);
@@ -145,7 +146,7 @@ export default function Detail() {
   }
 
   const heroSrc = getExerciseHeroImage(exerciseId);
-  const categoryLabel = { lower: 'Lower Body', push: 'Push', pull: 'Pull', core: 'Core', conditioning: 'Conditioning' }[exercise.category];
+  const categoryLabel = tc(`categories.${exercise.category}`, { defaultValue: exercise.category });
 
   return (
     <div style={{ background: '#F9F5EE', minHeight: '100vh' }}>
@@ -235,7 +236,7 @@ export default function Detail() {
               {loading
                 ? <Loader2 style={{ width: 15, height: 15 }} className="animate-spin" />
                 : <Play style={{ width: 15, height: 15, fill: '#2C2018' }} />}
-              {loading ? 'Loading…' : 'Try 30s Demo'}
+              {loading ? tc('loading') : td('tryDemo')}
             </button>
           </div>
         </div>
@@ -257,15 +258,15 @@ export default function Detail() {
                 fontSize: 11,
                 color: '#7D6340', letterSpacing: '0.1em', textAlign: 'center',
                 marginTop: 10, textTransform: 'uppercase',
-              }}>↻ Live preview</p>
+              }}>{td('livePreview')}</p>
             )}
 
             {/* Meta chips */}
             <div className="detail-meta-chips" style={{ marginTop: 16 }}>
               {[
-                ['Equipment', exercise.equipment.join(', ') || 'Bodyweight'],
-                ['Primary', exercise.primary_muscles.join(', ')],
-                ['Category', categoryLabel],
+                [td('equipment'), exercise.equipment.join(', ') || tc('equipment.bodyweight', { defaultValue: 'Bodyweight' })],
+                [td('primary'), exercise.primary_muscles.map(m => tc(`muscles.${m.replace(/\s+/g, '').replace(/^(.)/, (_: string, c: string) => c.toLowerCase())}`, { defaultValue: m })).join(', ')],
+                [td('category'), categoryLabel],
               ].map(([k, v]) => (
                 <div key={k} style={{
                   background: '#F3EDE3', border: '1px solid #DDD0BA',
@@ -335,7 +336,7 @@ export default function Detail() {
                 <p style={{
                   fontSize: 10, letterSpacing: '0.15em',
                   color: '#7D6340', textTransform: 'uppercase', marginBottom: 12,
-                }}>Pro Tips</p>
+                }}>{td('proTips')}</p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {(te(`${exerciseId}.pro_tips`, { returnObjects: true, defaultValue: exercise.pro_tips }) as string[]).map((tip, i) => (
                     <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
@@ -360,7 +361,7 @@ export default function Detail() {
               <p style={{
                 fontWeight: 300, fontSize: 13,
                 color: '#7D6340', marginBottom: 10, lineHeight: 1.6,
-              }}>Exercise ID for your AI coach:</p>
+              }}>{td('exerciseIdLabel')}</p>
               <div style={{
                 background: '#2C2018', borderRadius: 10, padding: '13px 18px',
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',

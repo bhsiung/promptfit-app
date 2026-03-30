@@ -170,7 +170,7 @@ export function ExerciseInfoCard({
             data-testid="prev-exercise-btn"
             onClick={onPrev}
             disabled={!canGoPrev}
-            aria-label="Previous exercise"
+            aria-label={tCommon('a11y.previousExercise')}
             style={{
               width: 36, height: 36, borderRadius: '50%',
               background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',
@@ -184,7 +184,7 @@ export function ExerciseInfoCard({
 
           <button
             onClick={isPlaying ? onPause : onPlay}
-            aria-label={isPlaying ? 'Pause workout' : 'Play workout'}
+            aria-label={isPlaying ? tCommon('a11y.pauseWorkout') : tCommon('a11y.playWorkout')}
             style={{
               width: 52, height: 52, borderRadius: '50%',
               background: '#2C2018', border: 'none', color: '#F9F5EE',
@@ -202,7 +202,7 @@ export function ExerciseInfoCard({
             data-testid="next-exercise-btn"
             onClick={onNext}
             disabled={!canGoNext}
-            aria-label="Next exercise"
+            aria-label={tCommon('a11y.nextExercise')}
             style={{
               width: 36, height: 36, borderRadius: '50%',
               background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',

@@ -16,6 +16,7 @@
 import { cn } from '@/lib/utils';
 import { getActiveFrames, getExerciseFrames } from '@/lib/imageAssets';
 import type { ExerciseFrameSet } from '@/lib/imageAssets';
+import { useTranslation } from 'react-i18next';
 
 // Local fallback — incline_push_up bilateral f1 at 300px
 const FALLBACK_URL = '/images/exercises/incline_push_up_bilateral_f1_300.webp';
@@ -52,6 +53,7 @@ export function ExerciseAnimation({
   className,
   style,
 }: ExerciseAnimationProps) {
+  const { t: tp } = useTranslation('player');
   const frames = getActiveFrames(exerciseId, side);
   const meta = getExerciseFrames(exerciseId, side);
 
@@ -128,7 +130,7 @@ export function ExerciseAnimation({
       {/* Placeholder badge */}
       {meta.isPlaceholder && (
         <div className="absolute top-3 right-3 bg-[#F5F5F7] rounded-full px-2 py-0.5">
-          <span className="text-[10px] font-medium text-[#6E6E73]">Preview</span>
+          <span className="text-[10px] font-medium text-[#6E6E73]">{tp('exerciseInfo.preview')}</span>
         </div>
       )}
     </div>

@@ -4,6 +4,7 @@
  */
 
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface StepProgressBarProps {
   totalSteps: number;
@@ -12,6 +13,7 @@ interface StepProgressBarProps {
 }
 
 export function StepProgressBar({ totalSteps, currentStep, className }: StepProgressBarProps) {
+  const { t: tp } = useTranslation('player');
   if (totalSteps <= 1) return null;
 
   if (totalSteps > 12) {
@@ -20,7 +22,7 @@ export function StepProgressBar({ totalSteps, currentStep, className }: StepProg
       <div className={cn('w-full', className)}>
         <div className="flex items-center justify-between mb-1.5">
           <span style={{ fontSize: 11, color: '#7D6340' }}>
-            Step {currentStep + 1} of {totalSteps}
+            {tp('step.progress', { current: currentStep + 1, total: totalSteps })}
           </span>
           <span style={{ fontSize: 11, color: '#7D6340' }}>
             {Math.round(progress)}%
