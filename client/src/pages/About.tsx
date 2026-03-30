@@ -139,7 +139,8 @@ export default function About() {
               fontFamily: 'monospace', fontSize: 12,
               background: '#F3EDE3', border: '1px solid #DDD0BA',
               borderRadius: 4, padding: '1px 6px', color: '#2C2018',
-            }}>/api/get-plan-id</code>{' '}
+            }}>/api/get-plan-id</code>
+            {' '}
             {t('forDevelopersDesc2')}
           </p>
           <a href="/compile" style={{

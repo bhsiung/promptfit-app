@@ -10,6 +10,7 @@ import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 import { parseAndValidateWorkout } from '@/lib/workoutSchema';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 // Short test workout (~40s total) covering key schema scenarios:
 // 1. Timer-only step (no reps)
@@ -52,6 +53,7 @@ const SAMPLE_WORKOUT = JSON.stringify(
 );
 
 export default function Compiler() {
+  const { t } = useTranslation('common');
   const [, navigate] = useLocation();
   const [jsonInput, setJsonInput] = useState('');
   const [validationState, setValidationState] = useState<'idle' | 'valid' | 'error'>('idle');
@@ -97,10 +99,10 @@ export default function Compiler() {
         navigate(`/play?id=${encodeURIComponent(id)}`);
       } else {
         const err = await res.json().catch(() => ({}));
-        setLaunchError(err.error ?? `Server error (${res.status})`);
+        setLaunchError(err.error ?? t('errors.serverError', { status: res.status }));
       }
     } catch {
-      setLaunchError('Network error. Please try again.');
+      setLaunchError(t('errors.networkError'));
     } finally {
       setLaunching(false);
     }
@@ -121,10 +123,10 @@ export default function Compiler() {
           <div className="flex items-center gap-4">
             <a href="/library" className="flex items-center gap-1.5 text-[#007AFF] text-sm font-medium hover:opacity-70 transition-opacity">
               <BookOpen className="w-4 h-4" />
-              Library
+              {t('nav.library')}
             </a>
             <a href="/" className="text-sm text-[#6E6E73] font-medium hover:opacity-70 transition-opacity">
-              ← Home
+              {t('actions.back')}
             </a>
           </div>
         </div>
@@ -135,10 +137,10 @@ export default function Compiler() {
         {/* Hero */}
         <div className="text-center">
           <h2 className="text-2xl font-bold text-[#1D1D1F] mb-2 tracking-tight">
-            Paste Your Workout Plan
+            {t('compiler.title')}
           </h2>
           <p className="text-[#6E6E73] text-sm leading-relaxed">
-            Paste a JSON workout plan below and launch your session. GPT can generate plans and link directly to this page.
+            {t('compiler.description')}
           </p>
         </div>
 
@@ -153,20 +155,20 @@ export default function Compiler() {
               {validationState === 'valid' && (
                 <div className="flex items-center gap-1 text-[#34C759]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span className="text-xs font-medium">Valid</span>
+                  <span className="text-xs font-medium">{t('compiler.valid')}</span>
                 </div>
               )}
               {validationState === 'error' && (
                 <div className="flex items-center gap-1 text-[#FF3B30]">
                   <AlertCircle className="w-3.5 h-3.5" />
-                  <span className="text-xs font-medium">{errors.length} error{errors.length !== 1 ? 's' : ''}</span>
+                  <span className="text-xs font-medium">{t('compiler.errorCount', { count: errors.length })}</span>
                 </div>
               )}
               <button
                 onClick={() => setShowSample(s => !s)}
                 className="flex items-center gap-1 text-xs font-medium text-[#007AFF] hover:opacity-70 transition-opacity"
               >
-                Sample
+                {t('compiler.sample')}
                 <ChevronDown className={cn('w-3 h-3 transition-transform', showSample && 'rotate-180')} />
               </button>
             </div>
@@ -175,12 +177,12 @@ export default function Compiler() {
           {/* Sample dropdown */}
           {showSample && (
             <div className="px-4 py-3 bg-[#F9F9FB] border-b border-[#F0F0F5]">
-              <p className="text-xs text-[#6E6E73] mb-2">Load a sample workout to get started:</p>
+              <p className="text-xs text-[#6E6E73] mb-2">{t('compiler.loadSampleHint')}</p>
               <button
                 onClick={handleLoadSample}
                 className="text-xs font-medium text-[#007AFF] hover:opacity-70 transition-opacity"
               >
-                Quick Upper Body (4 exercises) →
+                {t('compiler.loadSampleCta')}
               </button>
             </div>
           )}
@@ -235,7 +237,7 @@ export default function Compiler() {
           ) : (
             <Play className={cn('w-5 h-5', validationState === 'valid' ? 'fill-white' : 'fill-[#8E8E93]')} />
           )}
-          {launching ? 'Generating link...' : 'Start Workout'}
+          {launching ? t('compiler.generating') : t('startWorkout')}
         </button>
         {launchError && (
           <div className="flex items-center gap-2 text-[#FF3B30] text-xs bg-[#FFF5F5] rounded-xl px-4 py-3">
@@ -247,16 +249,17 @@ export default function Compiler() {
         {/* URL param info */}
         <div className="bg-white rounded-2xl p-4 shadow-[0_1px_8px_rgba(0,0,0,0.05)]">
           <h3 className="text-xs font-bold text-[#3C3C43] uppercase tracking-wider mb-2">
-            GPT Integration
+            {t('compiler.integrationTitle')}
           </h3>
           <p className="text-xs text-[#6E6E73] leading-relaxed mb-2">
-            GPT posts the plan JSON to <code className="bg-[#F5F5F7] px-1 rounded">POST /api/get-plan-id</code>, receives a stable content-addressed ID, then links directly:
+            {t('compiler.integrationDesc')}{' '}
+            <code className="bg-[#F5F5F7] px-1 rounded">POST /api/get-plan-id</code>
           </p>
           <code className="block text-[10px] font-mono bg-[#F5F5F7] rounded-lg px-3 py-2 text-[#3C3C43] break-all">
             {window.location.origin}/play?id=&lt;planId&gt;
           </code>
           <p className="text-[10px] text-[#8E8E93] mt-2 leading-relaxed">
-            Same plan JSON always produces the same ID (SHA-256 Base62). Plans are cached for 30 days with sliding expiration.
+            {t('compiler.integrationNote')}
           </p>
         </div>
       </main>
