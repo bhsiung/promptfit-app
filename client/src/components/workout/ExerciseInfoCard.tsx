@@ -28,6 +28,7 @@ interface ExerciseInfoCardProps {
   isPlaying?: boolean;
   canGoPrev?: boolean;
   canGoNext?: boolean;
+  isResting?: boolean;
   onPlay?: () => void;
   onPause?: () => void;
   onPrev?: () => void;
@@ -46,6 +47,7 @@ export function ExerciseInfoCard({
   isPlaying = false,
   canGoPrev = false,
   canGoNext = false,
+  isResting = false,
   onPlay,
   onPause,
   onPrev,
@@ -57,7 +59,9 @@ export function ExerciseInfoCard({
   const exercise = getExercise(step.exercise_id);
   const internalStep = step as InternalStep;
   const translatedName = tExercises(`${step.exercise_id}.name`, { defaultValue: '' });
-  const displayName = internalStep._displayName ?? step.label ?? (translatedName || exercise?.name) ?? step.exercise_id.replace(/_/g, ' ');
+  const baseName = translatedName || step.label || internalStep._displayName || exercise?.name || step.exercise_id.replace(/_/g, ' ');
+  const sideLabel = side === 'left' ? t('rest.sideLeft', { defaultValue: 'Left' }) : side === 'right' ? t('rest.sideRight', { defaultValue: 'Right' }) : '';
+  const displayName = sideLabel ? `${baseName}，${sideLabel}` : baseName;
 
   const hasMultipleSets = totalSets !== undefined && totalSets > 1;
   const setLabel = hasMultipleSets && currentSet ? t('exerciseInfo.set', { current: currentSet, total: totalSets }) : null;
@@ -65,9 +69,6 @@ export function ExerciseInfoCard({
   const hasTimer = timeRemaining !== undefined && totalTime !== undefined && totalTime > 0;
   const progress = hasTimer ? Math.max(0, Math.min(1, 1 - timeRemaining! / totalTime!)) : 0;
 
-  // Add side label if this is a unilateral exercise
-  const sideLabel = side ? `, ${t(`rest.side${side === 'left' ? 'Left' : 'Right'}`)}` : '';
-  const fullDisplayName = displayName + sideLabel;
 
   return (
     <div
@@ -78,8 +79,8 @@ export function ExerciseInfoCard({
         boxShadow: '0 1px 8px rgba(44,32,24,0.06)',
       }}
     >
-      {/* Header: category + set badge */}
-      <div style={{
+      {/* Header: category + set badge — hidden during rest */}
+      {!isResting && <div style={{
         padding: '12px 16px 10px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         borderBottom: '1px solid #EDE4D4',
@@ -103,66 +104,68 @@ export function ExerciseInfoCard({
             {setLabel}
           </span>
         )}
-      </div>
+      </div>}
 
-      {/* Editorial split: name left | liquid timer right */}
-      <div style={{ display: 'grid', gridTemplateColumns: hasTimer ? `1fr ${LQ_W}px` : '1fr' }}>
-        {/* Left: exercise name */}
-        <div style={{
-          padding: '16px 12px 14px 16px',
-          borderRight: hasTimer ? '1px solid #EDE4D4' : 'none',
-          display: 'flex', alignItems: 'center',
-          minHeight: LQ_H, overflow: 'hidden',
-        }}>
-          <div>
-            <h2
-              data-testid="exercise-name"
-              style={{
-                fontSize: 28, fontWeight: 400,
-                color: '#2C2018', lineHeight: 1.1, margin: 0,
-                display: '-webkit-box',
-                WebkitLineClamp: 3,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-              } as React.CSSProperties}
-            >
-              {fullDisplayName}
-            </h2>
-            {step.reps && (
-              <p
-                data-testid="reps-label"
+      {/* Editorial split: name left | liquid timer right — hidden during rest */}
+      {!isResting && (
+        <div style={{ display: 'grid', gridTemplateColumns: hasTimer ? `1fr ${LQ_W}px` : '1fr' }}>
+          {/* Left: exercise name */}
+          <div style={{
+            padding: '16px 12px 14px 16px',
+            borderRight: hasTimer ? '1px solid #EDE4D4' : 'none',
+            display: 'flex', alignItems: 'center',
+            minHeight: LQ_H, overflow: 'hidden',
+          }}>
+            <div>
+              <h2
+                data-testid="exercise-name"
                 style={{
-                  fontSize: 12, fontWeight: 500,
-                  color: '#B09878', margin: '6px 0 0',
-                }}
+                  fontSize: 28, fontWeight: 400,
+                  color: '#2C2018', lineHeight: 1.1, margin: 0,
+                  display: '-webkit-box',
+                  WebkitLineClamp: 3,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                } as React.CSSProperties}
               >
-                {t('exerciseInfo.reps', { count: step.reps })}
-              </p>
-            )}
+                {displayName}
+              </h2>
+              {step.reps && (
+                <p
+                  data-testid="reps-label"
+                  style={{
+                    fontSize: 12, fontWeight: 500,
+                    color: '#B09878', margin: '6px 0 0',
+                  }}
+                >
+                  {t('exerciseInfo.reps', { count: step.reps })}
+                </p>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* Right: liquid fill widget */}
-        {hasTimer && (
-          <div
-            data-testid="step-timer-container"
-            style={{
-              position: 'relative', width: LQ_W, height: LQ_H,
-              overflow: 'hidden',
-            }}
-          >
-            <LiquidFill
-              progress={progress}
-              remaining={timeRemaining!}
-              isLastThree={isLastThree}
-              w={LQ_W}
-              h={LQ_H}
-              fontSize={52}
-              fontWeight={400}
-            />
-          </div>
-        )}
-      </div>
+          {/* Right: liquid fill widget */}
+          {hasTimer && (
+            <div
+              data-testid="step-timer-container"
+              style={{
+                position: 'relative', width: LQ_W, height: LQ_H,
+                overflow: 'hidden',
+              }}
+            >
+              <LiquidFill
+                progress={progress}
+                remaining={timeRemaining!}
+                isLastThree={isLastThree}
+                w={LQ_W}
+                h={LQ_H}
+                fontSize={52}
+                fontWeight={400}
+              />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Controls */}
       {(onPlay || onPause) && (
