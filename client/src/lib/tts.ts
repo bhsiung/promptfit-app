@@ -102,8 +102,12 @@ export function shouldPlayDescDuringRest(
   if (descDuration === 2.5 && !_manifest?.[descKey]) return false;
   const countdownKey = `rest_next_${nextExerciseId}${langSuffix()}`;
   const countdownDuration = getClipDuration(countdownKey);
-  const needed = descDuration + countdownDuration + 5; // 5s buffer for rest announce + gaps
-  return restDurationSec >= needed;
+  // Timeline: desc starts at t=3, next_countdown starts at rest - ceil(countdownDuration + 4)
+  // Need desc to finish before next_countdown starts: 3 + descDuration < rest - ceil(countdownDuration + 4)
+  // With 1s safety buffer between desc end and countdown start
+  const descEnd = 3 + descDuration;
+  const countdownStart = restDurationSec - Math.ceil(countdownDuration + 4);
+  return countdownStart - descEnd >= 1; // at least 1s gap
 }
 
 // ─── Encouraging cue scheduler (pure, testable) ─────────────────────────────

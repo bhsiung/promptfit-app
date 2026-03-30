@@ -106,10 +106,10 @@ export function ExerciseInfoCard({
         )}
       </div>}
 
-      {/* Editorial split: name left | liquid timer right — hidden during rest */}
-      {!isResting && (
-        <div style={{ display: 'grid', gridTemplateColumns: hasTimer ? `1fr ${LQ_W}px` : '1fr' }}>
-          {/* Left: exercise name */}
+      {/* Editorial split: name left | liquid timer right */}
+      <div style={{ display: 'grid', gridTemplateColumns: hasTimer && !isResting ? `1fr ${LQ_W}px` : '1fr' }}>
+        {/* Left: exercise name — hidden during rest */}
+        {!isResting && (
           <div style={{
             padding: '16px 12px 14px 16px',
             borderRight: hasTimer ? '1px solid #EDE4D4' : 'none',
@@ -143,16 +143,31 @@ export function ExerciseInfoCard({
               )}
             </div>
           </div>
+        )}
 
-          {/* Right: liquid fill widget */}
-          {hasTimer && (
-            <div
-              data-testid="step-timer-container"
-              style={{
-                position: 'relative', width: LQ_W, height: LQ_H,
-                overflow: 'hidden',
-              }}
-            >
+        {/* Timer — visible during both exercise and rest, centered when resting */}
+        {hasTimer && (
+          <div
+            data-testid="step-timer-container"
+            style={{
+              position: 'relative', width: isResting ? '100%' : LQ_W, height: LQ_H,
+              overflow: 'hidden',
+              ...(isResting ? { display: 'flex', alignItems: 'center', justifyContent: 'center' } : {}),
+            }}
+          >
+            {isResting ? (
+              <div style={{ position: 'relative', width: LQ_W, height: LQ_H, overflow: 'hidden' }}>
+                <LiquidFill
+                  progress={progress}
+                  remaining={timeRemaining!}
+                  isLastThree={isLastThree}
+                  w={LQ_W}
+                  h={LQ_H}
+                  fontSize={52}
+                  fontWeight={400}
+                />
+              </div>
+            ) : (
               <LiquidFill
                 progress={progress}
                 remaining={timeRemaining!}
@@ -162,10 +177,10 @@ export function ExerciseInfoCard({
                 fontSize={52}
                 fontWeight={400}
               />
-            </div>
-          )}
-        </div>
-      )}
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Controls */}
       {(onPlay || onPause) && (

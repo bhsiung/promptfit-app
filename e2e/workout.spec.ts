@@ -702,9 +702,9 @@ test.describe('Next Button — Rest Countdown', () => {
     // E-Next1-T2: rest entry after skip plank — elapsed jumps to 3 (±1)
     await assertElapsedInRange(page, 2, 4, 'E-Next1: rest after skip-plank');
 
-    // During rest, exercise info (name/timer) is hidden — only controls remain
+    // During rest, exercise name is hidden but timer remains visible (centered)
     const timerContainer = page.getByTestId('step-timer-container');
-    await expect(timerContainer).not.toBeVisible({ timeout: 1000 });
+    await expect(timerContainer).toBeVisible({ timeout: 3000 });
 
     // Rest-label must still be visible (rest_after_sec=2 in workoutB)
     await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 500 });
