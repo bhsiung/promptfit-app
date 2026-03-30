@@ -201,13 +201,16 @@ export default function Detail() {
                   color: 'rgba(253,250,245,0.75)', border: '1px solid rgba(253,250,245,0.28)',
                   borderRadius: 6, padding: '3px 9px',
                 }}>{categoryLabel}</span>
-                {exercise.primary_muscles.slice(0, 2).map(m => (
-                  <span key={m} style={{
-                    fontSize: 10,
-                    color: 'rgba(253,250,245,0.65)', border: '1px solid rgba(253,250,245,0.2)',
-                    borderRadius: 6, padding: '3px 9px',
-                  }}>{m}</span>
-                ))}
+                {exercise.primary_muscles.slice(0, 2).map(m => {
+                  const mk = m.replace(/\s+/g, '').replace(/^(.)/, (_: string, c: string) => c.toLowerCase());
+                  return (
+                    <span key={m} style={{
+                      fontSize: 10,
+                      color: 'rgba(253,250,245,0.65)', border: '1px solid rgba(253,250,245,0.2)',
+                      borderRadius: 6, padding: '3px 9px',
+                    }}>{tc(`muscles.${mk}`, { defaultValue: m })}</span>
+                  );
+                })}
               </div>
               <h1
                 data-testid="exercise-hero-title"
@@ -264,7 +267,7 @@ export default function Detail() {
             {/* Meta chips */}
             <div className="detail-meta-chips" style={{ marginTop: 16 }}>
               {[
-                [td('equipment'), exercise.equipment.join(', ') || tc('equipment.bodyweight', { defaultValue: 'Bodyweight' })],
+                [td('equipment'), exercise.equipment.length > 0 ? exercise.equipment.map(e => tc(`equipment.${e.toLowerCase().replace(/\s+/g, '')}`, { defaultValue: e })).join(', ') : tc('equipment.bodyweight', { defaultValue: 'Bodyweight' })],
                 [td('primary'), exercise.primary_muscles.map(m => tc(`muscles.${m.replace(/\s+/g, '').replace(/^(.)/, (_: string, c: string) => c.toLowerCase())}`, { defaultValue: m })).join(', ')],
                 [td('category'), categoryLabel],
               ].map(([k, v]) => (

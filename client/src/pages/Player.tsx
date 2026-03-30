@@ -373,11 +373,8 @@ export default function Player() {
             const nextStepData = plan?.steps[nextStepIdx];
             if (!nextStepData) return null;
             const nextExName = te(`${nextStepData.exercise_id}.name`, { defaultValue: nextStepData.exercise_id });
-            // Extract side info from nextStepName if it contains ", the left side" or ", the right side"
-            const sideMatch = state.nextStepName.match(/, the (left|right) side$/);
-            const displayName = sideMatch
-              ? `${nextExName}, ${tp(`rest.side${sideMatch[1].charAt(0).toUpperCase() + sideMatch[1].slice(1)}`, { defaultValue: `the ${sideMatch[1]} side` })}`
-              : nextExName;
+            const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';
+            const displayName = nextExName + sideLabel;
             return (
               <div className="text-center mb-8">
                 <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>{tp('countdown.firstUp')}</p>
@@ -433,7 +430,7 @@ export default function Player() {
           <span>{te(`${currentStep.exercise_id}.name`, { defaultValue: getExercise(currentStep.exercise_id)?.name ?? currentStep.exercise_id.replace(/_/g, ' ') })}{side ? ` — ${side}` : ''}, {tp('exerciseInfo.set', { current: currentSet, total: totalSets })}</span>
         )}
         {isResting && (
-          <span>{tp('rest.label')} {state.nextStepName ? tp('rest.nextUp', { exercise: state.nextStepName }) : ''}</span>
+          <span>{tp('rest.label')} {state.nextStepName ? tp('rest.nextUp', { exercise: state.nextStepName + (state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '') }) : ''}</span>
         )}
       </div>
 
@@ -453,9 +450,10 @@ export default function Player() {
                   const nextStepIndex = state.currentStepIndex + 1;
                   const nextStep = plan?.steps[nextStepIndex];
                   const translatedName = nextStep ? te(`${nextStep.exercise_id}.name`, { defaultValue: state.nextStepName }) : state.nextStepName;
+                  const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';
                   return (
                     <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
-                      {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{translatedName}</span>
+                      {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{translatedName}{sideLabel}</span>
                     </p>
                   );
                 })()}
