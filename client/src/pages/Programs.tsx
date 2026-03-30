@@ -27,6 +27,19 @@ function equipmentKey(raw: string): string {
   return map[raw] ?? raw.toLowerCase();
 }
 
+/** Map raw duration strings from preset data to programs.json translation keys */
+function durationKey(raw: string): string {
+  const map: Record<string, string> = {
+    '10 min': 'duration.10min',
+    '12 min': 'duration.12min',
+    '15 min': 'duration.15min',
+    '20 min': 'duration.20min',
+    '25 min': 'duration.25min',
+    '30 min': 'duration.30min',
+  };
+  return map[raw] ?? raw;
+}
+
 const CSS = `
   .programs-header { padding: 14px 48px; }
   .programs-hero {
@@ -127,7 +140,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
       }}>{displayDesc}</p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         {[
-          { icon: Clock, text: tProg('workoutCard.duration', { duration: workout.duration }) },
+          { icon: Clock, text: tProg(durationKey(workout.duration), { defaultValue: workout.duration }) },
           { icon: Dumbbell, text: tc('equipment.' + equipmentKey(workout.equipment), { defaultValue: workout.equipment }) },
           { icon: Gauge, text: tc('difficulty.' + workout.difficulty.toLowerCase(), { defaultValue: workout.difficulty }) },
         ].map(({ icon: Icon, text }, idx) => (

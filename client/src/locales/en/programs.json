@@ -26,6 +26,14 @@
     "equipment": "{{equipment}}",
     "duration": "{{duration}}"
   },
+  "duration": {
+    "10min": "10 min",
+    "12min": "12 min",
+    "15min": "15 min",
+    "20min": "20 min",
+    "25min": "25 min",
+    "30min": "30 min"
+  },
   "presets": {
     "15-Min Bodyweight Burn": { "title": "15-Min Bodyweight Burn", "description": "No equipment needed. Just you and 15 minutes." },
     "10-Min Express Full Body": { "title": "10-Min Express Full Body", "description": "Maximum effort, minimum time. Perfect for busy days." },

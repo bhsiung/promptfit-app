@@ -98,6 +98,29 @@ function computeTotalMin(steps: PresetWorkout['steps']): number {
   );
 }
 
+/** Map raw equipment strings from preset data to common.json translation keys */
+function equipmentKey(raw: string): string {
+  const map: Record<string, string> = {
+    'None': 'none',
+    'Dumbbells': 'dumbbell',
+    'Kettlebell + Dumbbell': 'kettlebellDumbbell',
+  };
+  return map[raw] ?? raw.toLowerCase();
+}
+
+/** Map raw duration strings from preset data to programs.json translation keys */
+function durationKey(raw: string): string {
+  const map: Record<string, string> = {
+    '10 min': 'duration.10min',
+    '12 min': 'duration.12min',
+    '15 min': 'duration.15min',
+    '20 min': 'duration.20min',
+    '25 min': 'duration.25min',
+    '30 min': 'duration.30min',
+  };
+  return map[raw] ?? raw;
+}
+
 export default function SampleWorkoutSection() {
   const { t } = useTranslation('home');
   const { t: tc } = useTranslation('common');
@@ -175,7 +198,7 @@ export default function SampleWorkoutSection() {
             >
               <span>{w.tag}</span>
               <span style={{ opacity: 0.7 }}>·</span>
-              <span>{w.duration}</span>
+              <span>{tPrograms(durationKey(w.duration), { defaultValue: w.duration })}</span>
             </button>
           ))}
           <a
@@ -210,15 +233,15 @@ export default function SampleWorkoutSection() {
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <span className="info-chip">
                   <Clock style={{ width: 12, height: 12 }} />
-                  {selected.duration}
+                  {tPrograms(durationKey(selected.duration), { defaultValue: selected.duration })}
                 </span>
                 <span className="info-chip">
                   <Dumbbell style={{ width: 12, height: 12 }} />
-                  {selected.equipment}
+                  {tc('equipment.' + equipmentKey(selected.equipment), { defaultValue: selected.equipment })}
                 </span>
                 <span className="info-chip">
                   <Gauge style={{ width: 12, height: 12 }} />
-                  {selected.difficulty}
+                  {tc('difficulty.' + selected.difficulty.toLowerCase(), { defaultValue: selected.difficulty })}
                 </span>
               </div>
             </div>

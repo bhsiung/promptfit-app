@@ -26,6 +26,14 @@
     "equipment": "{{equipment}}",
     "duration": "{{duration}}"
   },
+  "duration": {
+    "10min": "10 分鐘",
+    "12min": "12 分鐘",
+    "15min": "15 分鐘",
+    "20min": "20 分鐘",
+    "25min": "25 分鐘",
+    "30min": "30 分鐘"
+  },
   "presets": {
     "15-Min Bodyweight Burn": { "title": "15 分鐘徒手燃脂", "description": "不需要器材，只要你和 15 分鐘。" },
     "10-Min Express Full Body": { "title": "10 分鐘快速全身", "description": "最大努力，最短時間。忙碌日子的最佳選擇。" },
