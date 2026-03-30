@@ -368,12 +368,23 @@ export default function Player() {
               <span className="text-xs mt-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.15em' }}>{tp('countdown.seconds')}</span>
             </div>
           </div>
-          {isCountdown && state.nextStepName && (
-            <div className="text-center mb-8">
-              <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>{tp('countdown.firstUp')}</p>
-              <p className="text-lg" style={{ color: '#F9F5EE', fontSize: 22, fontWeight: 400 }}>{state.nextStepName}</p>
-            </div>
-          )}
+          {isCountdown && state.nextStepName && (() => {
+            const nextStepIdx = state.currentStepIndex + 1;
+            const nextStepData = plan?.steps[nextStepIdx];
+            if (!nextStepData) return null;
+            const nextExName = te(`${nextStepData.exercise_id}.name`, { defaultValue: nextStepData.exercise_id });
+            // Extract side info from nextStepName if it contains ", the left side" or ", the right side"
+            const sideMatch = state.nextStepName.match(/, the (left|right) side$/);
+            const displayName = sideMatch
+              ? `${nextExName}, ${tp(`rest.side${sideMatch[1].charAt(0).toUpperCase() + sideMatch[1].slice(1)}`, { defaultValue: `the ${sideMatch[1]} side` })}`
+              : nextExName;
+            return (
+              <div className="text-center mb-8">
+                <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>{tp('countdown.firstUp')}</p>
+                <p className="text-lg" style={{ color: '#F9F5EE', fontSize: 22, fontWeight: 400 }}>{displayName}</p>
+              </div>
+            );
+          })()}
           {isCountdown && (
             <button
               data-testid="skip-countdown-btn"

@@ -28,7 +28,9 @@
   "rest": {
     "label": "休憩。",
     "nextUpLabel": "次は：",
-    "nextUp": "次は：{{exercise}}"
+    "nextUp": "次は：{{exercise}}",
+    "sideLeft": "左側",
+    "sideRight": "右側"
   },
   "completion": {
     "title": "ワークアウト完了！",

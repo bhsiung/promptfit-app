@@ -28,7 +28,9 @@
   "rest": {
     "label": "休息一下。",
     "nextUpLabel": "下一个：",
-    "nextUp": "下一个：{{exercise}}"
+    "nextUp": "下一个：{{exercise}}",
+    "sideLeft": "左侧",
+    "sideRight": "右侧"
   },
   "completion": {
     "title": "训练完成！",

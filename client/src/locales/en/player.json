@@ -28,7 +28,9 @@
   "rest": {
     "label": "Rest.",
     "nextUpLabel": "Next up:",
-    "nextUp": "Next up: {{exercise}}"
+    "nextUp": "Next up: {{exercise}}",
+    "sideLeft": "the left side",
+    "sideRight": "the right side"
   },
   "completion": {
     "title": "Workout Complete!",
