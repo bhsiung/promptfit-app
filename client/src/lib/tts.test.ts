@@ -37,6 +37,7 @@ import {
   shouldPlayDescDuringRest,
   setTTSLang,
   getTTSLang,
+  getTTSDebugLog,
   _resetManifest,
   isSpeechSupported,
   COMMON_DURATIONS,
@@ -806,5 +807,64 @@ describe('announceDescDuringRest', () => {
     setTTSLang('zh-TW');
     announceDescDuringRest('push_up');
     expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/push_up_desc_zh-TW.mp3');
+  });
+});
+
+describe('Countdown numbers — no lang suffix', () => {
+  afterEach(() => setTTSLang('en'));
+
+  it('countdown uses phrase_3.mp3 even when lang is zh-TW', () => {
+    mockVoiceMode = 'default';
+    setTTSLang('zh-TW');
+    announceCountdown(3);
+    expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/phrase_3.mp3');
+  });
+
+  it('countdown uses phrase_1.mp3 for ja', () => {
+    mockVoiceMode = 'default';
+    setTTSLang('ja');
+    announceCountdown(1);
+    expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/phrase_1.mp3');
+  });
+});
+
+describe('TTS debug log', () => {
+  afterEach(() => setTTSLang('en'));
+
+  it('logs play events', () => {
+    mockVoiceMode = 'default';
+    announceGetReady(5);
+    const log = getTTSDebugLog();
+    const lastPlay = log.filter(e => e.type === 'play').pop();
+    expect(lastPlay).toBeDefined();
+    expect(lastPlay!.src).toContain('phrase_get_ready');
+  });
+
+  it('logs skip events when muted', () => {
+    mockVoiceMode = 'mute';
+    announceRest(10);
+    const log = getTTSDebugLog();
+    const lastSkip = log.filter(e => e.type === 'skip').pop();
+    expect(lastSkip).toBeDefined();
+    expect(lastSkip!.reason).toBe('muted');
+  });
+
+  it('logs cancel when replacing current audio', () => {
+    mockVoiceMode = 'default';
+    announceGetReady(5); // first clip
+    announceRest(10);    // replaces first
+    const log = getTTSDebugLog();
+    const cancels = log.filter(e => e.type === 'cancel');
+    expect(cancels.length).toBeGreaterThan(0);
+  });
+
+  it('logs play event with lang info', () => {
+    mockVoiceMode = 'default';
+    setTTSLang('zh-TW');
+    announceGetReady(5);
+    const log = getTTSDebugLog();
+    const lastPlay = log.filter(e => e.type === 'play').pop();
+    expect(lastPlay?.lang).toBe('zh-TW');
+    setTTSLang('en');
   });
 });

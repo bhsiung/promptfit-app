@@ -12,6 +12,38 @@
 
 import { getVoiceMode } from './voiceMode';
 
+// ─── TTS Debug Log ──────────────────────────────────────────────────────────
+
+interface TTSLogEntry {
+  timestamp: number;
+  type: 'play' | 'cancel' | 'error' | 'skip';
+  src?: string;
+  reason?: string;
+  voiceMode?: string;
+  lang?: string;
+}
+
+const _ttsLog: TTSLogEntry[] = [];
+const MAX_LOG_ENTRIES = 200;
+
+function ttsDebug(entry: Omit<TTSLogEntry, 'timestamp'>): void {
+  _ttsLog.push({ ...entry, timestamp: Date.now() });
+  if (_ttsLog.length > MAX_LOG_ENTRIES) _ttsLog.shift();
+  if (entry.type === 'error') {
+    console.warn(`[TTS] ${entry.reason} — ${entry.src}`);
+  }
+}
+
+/** Get the TTS debug log — call from browser console: getTTSDebugLog() */
+export function getTTSDebugLog(): TTSLogEntry[] {
+  return [..._ttsLog];
+}
+
+/** Expose on window for browser console access */
+if (typeof window !== 'undefined') {
+  (window as any).getTTSDebugLog = getTTSDebugLog;
+}
+
 // ─── Language-aware clip resolution ─────────────────────────────────────────
 
 let _currentLang: string = 'en';
@@ -247,14 +279,26 @@ let _currentAudio: HTMLAudioElement | null = null;
  */
 function playClip(src: string): void {
   if (typeof window === 'undefined') return;
-  if (getVoiceMode() === 'mute') return;
+  if (getVoiceMode() === 'mute') {
+    ttsDebug({ type: 'skip', src, reason: 'muted', voiceMode: 'mute', lang: _currentLang });
+    return;
+  }
   if (_currentAudio) {
+    ttsDebug({ type: 'cancel', src: (_currentAudio as any).src, reason: 'replaced by ' + src });
     _currentAudio.pause();
     _currentAudio = null;
   }
   const audio = new Audio(src);
   _currentAudio = audio;
-  audio.play().catch(() => {});
+  ttsDebug({ type: 'play', src, voiceMode: getVoiceMode(), lang: _currentLang });
+  /* v8 ignore next 3 -- defensive error logging, triggered by browser Audio errors */
+  audio.addEventListener('error', () => {
+    ttsDebug({ type: 'error', src, reason: `Audio load failed (${audio.error?.code ?? 'unknown'})`, lang: _currentLang });
+  });
+  /* v8 ignore next 3 -- defensive error logging */
+  audio.play().catch((err) => {
+    ttsDebug({ type: 'error', src, reason: err.message, lang: _currentLang });
+  });
 }
 
 /**
@@ -263,21 +307,41 @@ function playClip(src: string): void {
  */
 function playClipThen(src: string, thenSrc: string): void {
   if (typeof window === 'undefined') return;
-  if (getVoiceMode() === 'mute') return;
+  if (getVoiceMode() === 'mute') {
+    ttsDebug({ type: 'skip', src, reason: 'muted', voiceMode: 'mute', lang: _currentLang });
+    return;
+  }
   if (_currentAudio) {
+    ttsDebug({ type: 'cancel', src: (_currentAudio as any).src, reason: 'replaced by ' + src });
     _currentAudio.pause();
     _currentAudio = null;
   }
   const audio = new Audio(src);
   _currentAudio = audio;
+  ttsDebug({ type: 'play', src, voiceMode: getVoiceMode(), lang: _currentLang });
+  /* v8 ignore next 3 -- defensive error logging, triggered by browser Audio errors */
+  audio.addEventListener('error', () => {
+    ttsDebug({ type: 'error', src, reason: `Audio load failed (${audio.error?.code ?? 'unknown'})`, lang: _currentLang });
+  });
   audio.addEventListener('ended', () => {
     if (getVoiceMode() !== 'mute') {
       const next = new Audio(thenSrc);
       _currentAudio = next;
-      next.play().catch(() => {});
+      ttsDebug({ type: 'play', src: thenSrc, voiceMode: getVoiceMode(), lang: _currentLang });
+      /* v8 ignore next 3 -- defensive error logging */
+      next.addEventListener('error', () => {
+        ttsDebug({ type: 'error', src: thenSrc, reason: `Audio load failed (${next.error?.code ?? 'unknown'})`, lang: _currentLang });
+      });
+      /* v8 ignore next 3 -- defensive error logging */
+      next.play().catch((err) => {
+        ttsDebug({ type: 'error', src: thenSrc, reason: err.message, lang: _currentLang });
+      });
     }
   });
-  audio.play().catch(() => {});
+  /* v8 ignore next 3 -- defensive error logging */
+  audio.play().catch((err) => {
+    ttsDebug({ type: 'error', src, reason: err.message, lang: _currentLang });
+  });
 }
 
 export function cancelSpeech(): void {
@@ -313,7 +377,8 @@ export function announceExercise(
 export function announceCountdown(count: number): void {
   const text = buildCountdownText(count);
   if (!text) return;
-  playClip(`/audio/tts/phrase_${count}${langSuffix()}.mp3`);
+  // Countdown numbers (1, 2, 3) are universal — no lang suffix
+  playClip(`/audio/tts/phrase_${count}.mp3`);
 }
 
 export function announceCongrats(): void {
