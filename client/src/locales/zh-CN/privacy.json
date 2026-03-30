@@ -15,10 +15,20 @@
   "infoCollectAnalyticsDesc": "我们可能会收集匿名化的使用分析（页面浏览量、会话数），以了解 PromptFit 的使用方式。这些分析不包含任何个人可识别信息。",
   "infoNotCollect": "我们不收集的信息",
   "infoNotCollectIntro": "我们不会收集、存储或处理：",
-  "infoNotCollectList": ["姓名、电子邮件或联系信息", "支付信息", "健康或生物识别数据", "位置数据", "用于跟踪或广告目的的 Cookie"],
+  "infoNotCollectList": [
+    "姓名、电子邮件或联系信息",
+    "支付信息",
+    "健康或生物识别数据",
+    "位置数据",
+    "用于跟踪或广告目的的 Cookie"
+  ],
   "howWeUse": "我们如何使用你的信息",
   "howWeUseIntro": "我们收集的信息仅用于：",
-  "howWeUseList": ["在你访问播放网址时提供训练计划", "维护系统可靠性和诊断错误", "了解整体使用模式以改善服务"],
+  "howWeUseList": [
+    "在你访问播放网址时提供训练计划",
+    "维护系统可靠性和诊断错误",
+    "了解整体使用模式以改善服务"
+  ],
   "howWeUseNote": "我们不会为营销目的出售、出租或与第三方分享你的信息。",
   "thirdParty": "第三方服务",
   "thirdPartyDesc": "PromptFit 通过 GPT Action 与 OpenAI 的 ChatGPT 集成。当你使用 PromptFit GPT 时，你的对话受 OpenAI 隐私政策规范。PromptFit 只接收 GPT 发送到我们 API 的结构化训练计划数据 — 我们不会接收你的对话记录。",

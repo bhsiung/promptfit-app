@@ -5,6 +5,6 @@
   "primary": "主要",
   "secondary": "辅助",
   "category": "分类",
-  "proTips": "教练提醒",
-  "exerciseIdLabel": "AI 教练用的动作代码："
+  "proTips": "私教提醒",
+  "exerciseIdLabel": "AI 私教用的动作代码："
 }

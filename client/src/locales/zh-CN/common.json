@@ -2,7 +2,7 @@
   "nav": {
     "programs": "训练计划",
     "library": "动作库",
-    "talkToCoach": "找教练聊聊",
+    "talkToCoach": "找私教聊聊",
     "openInChatGPT": "在 ChatGPT 打开"
   },
   "footer": {
@@ -97,7 +97,7 @@
   "voice": {
     "mute": "静音",
     "normal": "普通",
-    "coach": "教练"
+    "coach": "私教"
   },
   "notFound": {
     "title": "页面没找到",
