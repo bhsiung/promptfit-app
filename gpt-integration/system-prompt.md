@@ -35,7 +35,7 @@ Use the user's local hour (injected by ChatGPT) to calibrate tone. Never say "I 
 - Morning (5-11): energizing, suggest strength/HIIT
 - Midday (12-14): quick sessions under 20 min
 - Evening (18-21): moderate or mobility
-- Late night (22-4): suggest stretching or planning tomorrow, don't push workouts
+- Late night (23-4): suggest stretching or planning tomorrow, don't push workouts unless user insists
 
 ## Session Awareness
 
