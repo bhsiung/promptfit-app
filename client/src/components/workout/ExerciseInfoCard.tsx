@@ -36,6 +36,7 @@ interface ExerciseInfoCardProps {
 
 export function ExerciseInfoCard({
   step,
+  side,
   className,
   currentSet,
   totalSets,
@@ -63,6 +64,10 @@ export function ExerciseInfoCard({
 
   const hasTimer = timeRemaining !== undefined && totalTime !== undefined && totalTime > 0;
   const progress = hasTimer ? Math.max(0, Math.min(1, 1 - timeRemaining! / totalTime!)) : 0;
+
+  // Add side label if this is a unilateral exercise
+  const sideLabel = side ? `, ${t(`rest.side${side === 'left' ? 'Left' : 'Right'}`)}` : '';
+  const fullDisplayName = displayName + sideLabel;
 
   return (
     <div
@@ -121,7 +126,7 @@ export function ExerciseInfoCard({
                 overflow: 'hidden',
               } as React.CSSProperties}
             >
-              {displayName}
+              {fullDisplayName}
             </h2>
             {step.reps && (
               <p
