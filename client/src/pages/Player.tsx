@@ -438,11 +438,16 @@ export default function Player() {
                 style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
               >
                 <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
-                {state.nextStepName && (
-                  <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
-                    {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{state.nextStepName}</span>
-                  </p>
-                )}
+                {state.nextStepName && (() => {
+                  const nextStepIndex = state.currentStepIndex + 1;
+                  const nextStep = plan?.steps[nextStepIndex];
+                  const translatedName = nextStep ? te(`${nextStep.exercise_id}.name`, { defaultValue: state.nextStepName }) : state.nextStepName;
+                  return (
+                    <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
+                      {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{translatedName}</span>
+                    </p>
+                  );
+                })()}
               </div>
             ) : (() => {
               const exInfo = getExercise(currentStep.exercise_id);
