@@ -133,10 +133,10 @@ export default function Detail() {
           <SiteLogo />
         </header>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: '#2C2018' }}>{tc('notFound.title')}</p>
+          <p style={{ fontSize: 22, color: '#2C2018' }}>{tc('notFound.title')}</p>
           <button onClick={() => navigate('/library')} style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
+            fontSize: 13, color: '#7A5F3A',
           }}>{tc('actions.back')}</button>
         </div>
         <Footer />
@@ -161,13 +161,13 @@ export default function Detail() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <SiteLogo />
-          <span style={{ color: '#DDD0BA', fontFamily: "'Outfit', sans-serif", fontSize: 14, margin: '0 4px' }}>›</span>
+          <span style={{ color: '#DDD0BA', fontSize: 14, margin: '0 4px' }}>›</span>
           <button onClick={() => navigate('/library')} style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7D6340',
+            fontSize: 13, color: '#7D6340',
           }}>{tc('nav.library')}</button>
-          <span style={{ color: '#DDD0BA', fontFamily: "'Outfit', sans-serif", fontSize: 14, margin: '0 4px' }}>›</span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018' }}>{te(`${exerciseId}.name`, exercise.name)}</span>
+          <span style={{ color: '#DDD0BA', fontSize: 14, margin: '0 4px' }}>›</span>
+          <span style={{ fontSize: 13, color: '#2C2018' }}>{te(`${exerciseId}.name`, exercise.name)}</span>
         </div>
       </header>
 
@@ -196,13 +196,13 @@ export default function Detail() {
             <div>
               <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
                 <span style={{
-                  fontFamily: "'Outfit', sans-serif", fontSize: 10,
+                  fontSize: 10,
                   color: 'rgba(253,250,245,0.75)', border: '1px solid rgba(253,250,245,0.28)',
                   borderRadius: 6, padding: '3px 9px',
                 }}>{categoryLabel}</span>
                 {exercise.primary_muscles.slice(0, 2).map(m => (
                   <span key={m} style={{
-                    fontFamily: "'Outfit', sans-serif", fontSize: 10,
+                    fontSize: 10,
                     color: 'rgba(253,250,245,0.65)', border: '1px solid rgba(253,250,245,0.2)',
                     borderRadius: 6, padding: '3px 9px',
                   }}>{m}</span>
@@ -212,7 +212,7 @@ export default function Detail() {
                 data-testid="exercise-hero-title"
                 className="detail-hero-title"
                 style={{
-                  fontFamily: "'Cormorant Garamond', serif", fontSize: 46,
+                  fontSize: 46,
                   fontWeight: 400, color: '#FDFAF5', lineHeight: 1.05, margin: 0,
                   textShadow: '0 2px 14px rgba(0,0,0,0.3)',
                 }}
@@ -225,7 +225,7 @@ export default function Detail() {
               style={{
                 background: '#F9F5EE', color: '#2C2018', border: 'none',
                 borderRadius: 12, padding: '12px 26px',
-                fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
+                fontSize: 14, fontWeight: 500,
                 cursor: loading ? 'default' : 'pointer', flexShrink: 0,
                 boxShadow: '0 4px 20px rgba(0,0,0,0.28)',
                 display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -254,7 +254,7 @@ export default function Detail() {
             </div>
             {frameCount > 1 && (
               <p style={{
-                fontFamily: "'Outfit', sans-serif", fontSize: 11,
+                fontSize: 11,
                 color: '#7D6340', letterSpacing: '0.1em', textAlign: 'center',
                 marginTop: 10, textTransform: 'uppercase',
               }}>↻ Live preview</p>
@@ -272,11 +272,11 @@ export default function Detail() {
                   borderRadius: 10, padding: '10px 12px', textAlign: 'center',
                 }}>
                   <div style={{
-                    fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.15em',
+                    fontSize: 9, letterSpacing: '0.15em',
                     color: '#7D6340', textTransform: 'uppercase', marginBottom: 4,
                   }}>{k}</div>
                   <div style={{
-                    fontFamily: "'Cormorant Garamond', serif", fontSize: 13,
+                    fontSize: 13,
                     fontWeight: 500, color: '#2C2018',
                     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   }}>{v}</div>
@@ -293,29 +293,31 @@ export default function Detail() {
                 {exercise.primary_muscles.length > 0 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{
-                      fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#7D6340',
+                      fontSize: 10, color: '#7D6340',
                       letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 56,
-                    }}>Primary</span>
-                    {exercise.primary_muscles.map(m => (
-                      <span key={m} style={{
-                        fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#567348',
+                    }}>{td('primary')}</span>
+                    {exercise.primary_muscles.map(m => {
+                      const mk = m.replace(/\s+/g, '').replace(/^(.)/, (_: string, c: string) => c.toLowerCase());
+                      return <span key={m} style={{
+                        fontSize: 11, color: '#567348',
                         border: '1px solid #B0C4A8', borderRadius: 6, padding: '3px 10px',
-                      }}>{m}</span>
-                    ))}
+                      }}>{tc(`muscles.${mk}`, { defaultValue: m })}</span>;
+                    })}
                   </div>
                 )}
                 {exercise.secondary_muscles.length > 0 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{
-                      fontFamily: "'Outfit', sans-serif", fontSize: 10, color: '#7D6340',
+                      fontSize: 10, color: '#7D6340',
                       letterSpacing: '0.12em', textTransform: 'uppercase', minWidth: 56,
-                    }}>Secondary</span>
-                    {exercise.secondary_muscles.map(m => (
-                      <span key={m} style={{
-                        fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7A5F3A',
+                    }}>{td('secondary')}</span>
+                    {exercise.secondary_muscles.map(m => {
+                      const mk = m.replace(/\s+/g, '').replace(/^(.)/, (_: string, c: string) => c.toLowerCase());
+                      return <span key={m} style={{
+                        fontSize: 11, color: '#7A5F3A',
                         border: '1px solid #DDD0BA', borderRadius: 6, padding: '3px 10px',
-                      }}>{m}</span>
-                    ))}
+                      }}>{tc(`muscles.${mk}`, { defaultValue: m })}</span>;
+                    })}
                   </div>
                 )}
               </div>
@@ -323,7 +325,7 @@ export default function Detail() {
 
             {/* Description */}
             <p style={{
-              fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
+              fontWeight: 300, fontSize: 16,
               color: '#2C2018', lineHeight: 1.85, margin: 0,
             }}>{te(`${exerciseId}.description`, exercise.description)}</p>
 
@@ -331,7 +333,7 @@ export default function Detail() {
             {(te(`${exerciseId}.pro_tips`, { returnObjects: true, defaultValue: exercise.pro_tips }) as string[]).length > 0 && (
               <div>
                 <p style={{
-                  fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.15em',
+                  fontSize: 10, letterSpacing: '0.15em',
                   color: '#7D6340', textTransform: 'uppercase', marginBottom: 12,
                 }}>Pro Tips</p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -341,10 +343,10 @@ export default function Detail() {
                         width: 20, height: 20, borderRadius: '50%', flexShrink: 0,
                         background: '#7A5F3A', color: '#F9F5EE',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 600, marginTop: 2,
+                        fontSize: 10, fontWeight: 600, marginTop: 2,
                       }}>{i + 1}</span>
                       <span style={{
-                        fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 15,
+                        fontWeight: 300, fontSize: 15,
                         color: '#2C2018', lineHeight: 1.7,
                       }}>{tip}</span>
                     </li>
@@ -356,7 +358,7 @@ export default function Detail() {
             {/* Exercise ID */}
             <div style={{ marginTop: 4 }}>
               <p style={{
-                fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 13,
+                fontWeight: 300, fontSize: 13,
                 color: '#7D6340', marginBottom: 10, lineHeight: 1.6,
               }}>Exercise ID for your AI coach:</p>
               <div style={{

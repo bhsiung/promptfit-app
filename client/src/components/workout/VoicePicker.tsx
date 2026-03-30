@@ -69,7 +69,6 @@ export function VoicePicker({ voiceMode, onVoiceModeChange }: VoicePickerProps) 
               'sm:px-3',
             )}
             style={{
-              fontFamily: "'Outfit', sans-serif",
               fontSize: 11,
               fontWeight: isActive ? 500 : 400,
               color: isActive

@@ -94,7 +94,7 @@ function ScreenshotFrame({ src, alt, highlight }: {
             {highlight.label && (
               <span style={{
                 position: 'absolute', top: -10, right: 0,
-                fontFamily: "'Outfit', sans-serif", fontSize: 9,
+                fontSize: 9,
                 fontWeight: 600, color: '#C04A35', whiteSpace: 'nowrap',
                 letterSpacing: '0.05em', textTransform: 'uppercase',
               }}>{highlight.label}</span>
@@ -143,13 +143,13 @@ function PlanOverviewScreen() {
           <Dumbbell style={{ width: 40, height: 40, color: '#7A5F3A' }} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 32, color: '#2C2018', lineHeight: 1.2, margin: 0 }}>
+          <h2 style={{ fontWeight: 400, fontSize: 32, color: '#2C2018', lineHeight: 1.2, margin: 0 }}>
             30-Min Kettlebell +<br />Dumbbell Leg Builder
           </h2>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14, color: '#7A5F3A', lineHeight: 1.6, margin: 0, maxWidth: 280 }}>
+          <p style={{ fontWeight: 300, fontSize: 14, color: '#7A5F3A', lineHeight: 1.6, margin: 0, maxWidth: 280 }}>
             Lower-body strength session using kettlebells and dumbbells.
           </p>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <p style={{ fontSize: 12, color: '#7D6340', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
             {MOCK_STEPS.length} exercises · ~{totalMin} min
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
               <Flame style={{ width: 12, height: 12, color: '#FF6B00' }} />
@@ -161,7 +161,7 @@ function PlanOverviewScreen() {
           display: 'flex', alignItems: 'center', gap: 8,
           padding: '14px 32px', borderRadius: 999, border: 'none',
           background: '#2C2018', color: '#F9F5EE',
-          fontFamily: "'Outfit', sans-serif", fontWeight: 500, fontSize: 15,
+          fontWeight: 500, fontSize: 15,
           boxShadow: '0 4px 22px rgba(44,32,24,0.22)',
         }}>
           <Play style={{ width: 20, height: 20, fill: '#F9F5EE' }} />
@@ -175,8 +175,8 @@ function PlanOverviewScreen() {
             return (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderBottom: i < MOCK_STEPS.length - 1 ? '1px solid #DDD0BA' : 'none' }}>
                 <CheckCircle2 style={{ width: 16, height: 16, flexShrink: 0, color: '#567348' }} />
-                <span style={{ flex: 1, fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#2C2018' }}>{name}</span>
-                <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap' }}>{detail}</span>
+                <span style={{ flex: 1, fontSize: 14, color: '#2C2018' }}>{name}</span>
+                <span style={{ fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap' }}>{detail}</span>
               </div>
             );
           })}
@@ -198,8 +198,8 @@ function PlayerScreen() {
       </header>
       <div style={{ flexShrink: 0, padding: '0 20px 12px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>0:14 elapsed</span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>~22:12 left</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>0:14 elapsed</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>~22:12 left</span>
         </div>
         <div style={{ height: 6, borderRadius: 99, background: '#DDD0BA', overflow: 'hidden' }}>
           <div style={{ width: '1%', height: '100%', borderRadius: 99, background: '#7A5F3A' }} />
@@ -214,10 +214,10 @@ function PlayerScreen() {
           {(muscles.length > 0 || tip) && (
             <>
               <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 80, background: 'linear-gradient(to top, rgba(249,245,238,0.88) 0%, transparent 100%)', pointerEvents: 'none', borderRadius: '0 0 24px 24px' }} />
-              {tip && <div style={{ position: 'absolute', bottom: 13, left: 14, maxWidth: 'calc(100% - 160px)' }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: 'italic', fontSize: 13, color: 'rgba(44,32,24,0.62)' }}>{tip}</span></div>}
+              {tip && <div style={{ position: 'absolute', bottom: 13, left: 14, maxWidth: 'calc(100% - 160px)' }}><span style={{ fontStyle: 'italic', fontSize: 13, color: 'rgba(44,32,24,0.62)' }}>{tip}</span></div>}
               {muscles.length > 0 && (
                 <div style={{ position: 'absolute', bottom: 12, right: 14, display: 'flex', gap: 5, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                  {muscles.slice(0, 3).map(m => <span key={m} style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 500, color: '#2C2018', background: 'rgba(253,250,245,0.72)', border: '1px solid rgba(221,208,186,0.55)', borderRadius: 99, padding: '3px 9px' }}>{m}</span>)}
+                  {muscles.slice(0, 3).map(m => <span key={m} style={{ fontSize: 10, fontWeight: 500, color: '#2C2018', background: 'rgba(253,250,245,0.72)', border: '1px solid rgba(221,208,186,0.55)', borderRadius: 99, padding: '3px 9px' }}>{m}</span>)}
                 </div>
               )}
             </>
@@ -237,10 +237,10 @@ function StepRow({ n, label, caption, stepLabel, flip, visual }: {
   return (
     <div className={`hiw-step-row${flip ? ' hiw-step-row--flip' : ''}`}>
       <div className={`hiw-step-text ${flip ? 'hiw-step-text--right' : 'hiw-step-text--left'}`}>
-        <div aria-hidden="true" className="hiw-ghost-num" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 80, fontWeight: 300, color: 'rgba(210,196,174,0.35)', lineHeight: 1, marginBottom: -20, userSelect: 'none' }}>{n}</div>
-        <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.2em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 14, fontWeight: 500 }}>{stepLabel}</div>
-        <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(26px, 3vw, 40px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.2, marginBottom: 16 }}>{label}</h2>
-        <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#6B5035', lineHeight: 1.85, maxWidth: 360 }}>{caption}</p>
+        <div aria-hidden="true" className="hiw-ghost-num" style={{ fontSize: 80, fontWeight: 300, color: 'rgba(210,196,174,0.35)', lineHeight: 1, marginBottom: -20, userSelect: 'none' }}>{n}</div>
+        <div style={{ fontSize: 10, letterSpacing: '0.2em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 14, fontWeight: 500 }}>{stepLabel}</div>
+        <h2 style={{ fontSize: 'clamp(26px, 3vw, 40px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.2, marginBottom: 16 }}>{label}</h2>
+        <p style={{ fontWeight: 300, fontSize: 16, color: '#6B5035', lineHeight: 1.85, maxWidth: 360 }}>{caption}</p>
       </div>
       <div className="hiw-step-visual" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {visual}

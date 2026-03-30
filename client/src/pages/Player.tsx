@@ -224,13 +224,13 @@ export default function Player() {
             <Dumbbell className="w-10 h-10" style={{ color: '#7A5F3A' }} />
           </div>
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-bold text-[#2C2018]" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 32 }}>{plan.title ?? 'Workout'}</h2>
+            <h2 className="text-2xl font-bold text-[#2C2018]" style={{ fontWeight: 400, fontSize: 32 }}>{plan.title ?? 'Workout'}</h2>
             {plan.description && (
-              <p className="text-sm leading-relaxed max-w-xs mx-auto" style={{ color: '#7A5F3A', fontFamily: "'Outfit', sans-serif", fontWeight: 300 }}>
+              <p className="text-sm leading-relaxed max-w-xs mx-auto" style={{ color: '#7A5F3A', fontWeight: 300 }}>
                 {plan.description}
               </p>
             )}
-            <p className="text-xs mt-1" style={{ color: '#7D6340', fontFamily: "'Outfit', sans-serif" }} data-testid="workout-duration-summary">
+            <p className="text-xs mt-1" style={{ color: '#7D6340' }} data-testid="workout-duration-summary">
               {totalSteps} exercise{totalSteps !== 1 ? 's' : ''} · ~{Math.round(state.workoutTotal / 60)} min
               {estimatedCalories > 0 && (
                 <span className="ml-2 inline-flex items-center gap-0.5">
@@ -248,7 +248,7 @@ export default function Player() {
             className="flex items-center gap-2 px-8 py-3.5 rounded-full active:scale-95 transition-all"
             style={{
               background: '#2C2018', color: '#F9F5EE',
-              fontFamily: "'Outfit', sans-serif", fontWeight: 500, fontSize: 15,
+              fontWeight: 500, fontSize: 15,
               border: 'none', boxShadow: '0 4px 22px rgba(44,32,24,0.22)',
             }}
           >
@@ -276,8 +276,8 @@ export default function Player() {
               return (
                 <div key={i} className="flex items-center gap-3 px-4 py-3" style={{ borderBottom: i < plan.steps.length - 1 ? '1px solid #DDD0BA' : 'none' }}>
                   <CheckCircle2 className="w-4 h-4 flex-none" style={{ color: '#567348' }} />
-                  <span className="text-sm flex-1" style={{ color: '#2C2018', fontFamily: "'Outfit', sans-serif", fontWeight: 400 }}>{displayName}</span>
-                  <span className="text-xs whitespace-nowrap" style={{ color: '#7D6340', fontFamily: "'Outfit', sans-serif" }}>{detail}</span>
+                  <span className="text-sm flex-1" style={{ color: '#2C2018', fontWeight: 400 }}>{displayName}</span>
+                  <span className="text-xs whitespace-nowrap" style={{ color: '#7D6340' }}>{detail}</span>
                 </div>
               );
             })}
@@ -341,7 +341,7 @@ export default function Player() {
             pointerEvents: isCountdown ? 'auto' : 'none',
           }}
         >
-          <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.22em' }}>Get Ready</p>
+          <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: 'rgba(249,245,238,0.4)', letterSpacing: '0.22em' }}>Get Ready</p>
           <span className="sr-only">{isCountdown ? `Starting in ${state.countdownRemaining} seconds` : ''}</span>
           <div className="relative flex items-center justify-center mb-6">
             <svg className="w-36 h-36 -rotate-90" viewBox="0 0 100 100">
@@ -355,16 +355,16 @@ export default function Player() {
               />
             </svg>
             <div className="absolute flex flex-col items-center">
-              <span className="text-5xl tabular-nums leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, color: '#F9F5EE' }}>
+              <span className="text-5xl tabular-nums leading-none" style={{ fontWeight: 300, color: '#F9F5EE' }}>
                 {isCountdown ? state.countdownRemaining : ''}
               </span>
-              <span className="text-xs mt-1" style={{ color: 'rgba(249,245,238,0.35)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.15em' }}>seconds</span>
+              <span className="text-xs mt-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.15em' }}>seconds</span>
             </div>
           </div>
           {isCountdown && state.nextStepName && (
             <div className="text-center mb-8">
-              <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', fontFamily: "'Outfit', sans-serif", letterSpacing: '0.2em' }}>First up</p>
-              <p className="text-lg" style={{ color: '#F9F5EE', fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 400 }}>{state.nextStepName}</p>
+              <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>First up</p>
+              <p className="text-lg" style={{ color: '#F9F5EE', fontSize: 22, fontWeight: 400 }}>{state.nextStepName}</p>
             </div>
           )}
           {isCountdown && (
@@ -376,7 +376,7 @@ export default function Player() {
                 border: '1px solid rgba(255,255,255,0.15)',
                 color: 'rgba(249,245,238,0.5)',
                 background: 'transparent',
-                fontFamily: "'Outfit', sans-serif", fontSize: 13,
+                fontSize: 13,
               }}
             >
               Skip
@@ -393,10 +393,10 @@ export default function Player() {
       {/* Workout-level progress bar */}
       <div className="flex-none px-5 pb-3">
         <div className="flex items-center justify-between mb-1">
-          <span data-testid="workout-elapsed" className="text-[11px]" style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340' }}>
+          <span data-testid="workout-elapsed" className="text-[11px]" style={{ color: '#7D6340' }}>
             {formatTime(workoutElapsed)} elapsed
           </span>
-          <span data-testid="workout-remaining" className="text-[11px]" style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340' }}>
+          <span data-testid="workout-remaining" className="text-[11px]" style={{ color: '#7D6340' }}>
             ~{formatTime(workoutRemaining)} left
           </span>
         </div>
@@ -430,9 +430,9 @@ export default function Player() {
                 className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
                 style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
               >
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>Rest.</span>
+                <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>Rest.</span>
                 {state.nextStepName && (
-                  <p className="mt-3 text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340' }}>
+                  <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
                     Next up: <span style={{ color: '#2C2018', fontWeight: 500 }}>{state.nextStepName}</span>
                   </p>
                 )}
@@ -463,7 +463,7 @@ export default function Player() {
                       {tip && (
                         <div style={{ position: 'absolute', bottom: 13, left: 14, maxWidth: 'calc(100% - 160px)' }}>
                           <span style={{
-                            fontFamily: "'Cormorant Garamond', serif", fontStyle: 'italic',
+                            fontStyle: 'italic',
                             fontSize: 13, fontWeight: 400, lineHeight: 1.3,
                             color: 'rgba(44,32,24,0.62)',
                             display: '-webkit-box', WebkitLineClamp: 2,
@@ -479,7 +479,7 @@ export default function Player() {
                         }}>
                           {muscles.slice(0, 3).map(m => (
                             <span key={m} style={{
-                              fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 500,
+                              fontSize: 10, fontWeight: 500,
                               color: '#2C2018', letterSpacing: '0.03em',
                               background: 'rgba(253,250,245,0.72)',
                               backdropFilter: 'blur(10px)',
@@ -537,7 +537,7 @@ function LoadingScreen() {
   return (
     <PlayerShell>
       <Loader2 className="w-9 h-9 animate-spin mb-4" style={{ color: '#7A5F3A' }} />
-      <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#7D6340' }}>Loading workout...</p>
+      <p style={{ fontSize: 14, color: '#7D6340' }}>Loading workout...</p>
     </PlayerShell>
   );
 }
@@ -552,17 +552,17 @@ function NoDataScreen() {
       }}>
         <Dumbbell style={{ width: 30, height: 30, color: '#7A5F3A' }} />
       </div>
-      <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: 28, color: '#2C2018', marginBottom: 8 }}>
+      <h1 style={{ fontWeight: 400, fontSize: 28, color: '#2C2018', marginBottom: 8 }}>
         No Workout Loaded
       </h1>
-      <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14, color: '#7A5F3A', marginBottom: 24, maxWidth: 280, lineHeight: 1.7 }}>
+      <p style={{ fontWeight: 300, fontSize: 14, color: '#7A5F3A', marginBottom: 24, maxWidth: 280, lineHeight: 1.7 }}>
         Start from ChatGPT or browse the exercise library to begin.
       </p>
       <Link href="/library">
         <button style={{
           background: '#2C2018', color: '#F9F5EE', border: 'none',
           borderRadius: 99, padding: '11px 28px',
-          fontFamily: "'Outfit', sans-serif", fontWeight: 500, fontSize: 14,
+          fontWeight: 500, fontSize: 14,
           boxShadow: '0 4px 16px rgba(44,32,24,0.22)', cursor: 'pointer',
         }}>
           Browse Exercises
@@ -585,10 +585,10 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
             <AlertCircle style={{ width: 18, height: 18, color: '#C04A35' }} />
           </div>
           <div>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: 18, color: '#2C2018' }}>
+            <h2 style={{ fontWeight: 500, fontSize: 18, color: '#2C2018' }}>
               {isNotFound ? 'Plan Not Found' : 'Invalid Workout Plan'}
             </h2>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>
+            <p style={{ fontSize: 11, color: '#7D6340' }}>
               {errors.length} error{errors.length !== 1 ? 's' : ''} found
             </p>
           </div>
@@ -597,7 +597,7 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
           {errors.map((err, i) => (
             <div key={i} style={{ background: 'rgba(192,74,53,0.06)', borderRadius: 10, padding: '10px 12px' }}>
               <p style={{ fontFamily: 'monospace', fontSize: 11, color: '#C04A35', marginBottom: 3 }}>{err.path}</p>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7A5F3A' }}>{err.message}</p>
+              <p style={{ fontSize: 12, color: '#7A5F3A' }}>{err.message}</p>
             </div>
           ))}
         </div>
@@ -606,7 +606,7 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
             <button style={{
               width: '100%', padding: '10px', borderRadius: 99,
               background: '#2C2018', color: '#F9F5EE', border: 'none',
-              fontFamily: "'Outfit', sans-serif", fontWeight: 500, fontSize: 14, cursor: 'pointer',
+              fontWeight: 500, fontSize: 14, cursor: 'pointer',
             }}>
               {isNotFound ? 'Generate New Workout' : 'Try Again'}
             </button>

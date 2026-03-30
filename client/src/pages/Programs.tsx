@@ -106,11 +106,11 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
       </div>
       <div style={{ padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
       <h3 style={{
-        fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 500,
+        fontSize: 18, fontWeight: 500,
         color: '#2C2018', margin: 0,
       }}>{displayTitle}</h3>
       <p style={{
-        fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7D6340',
+        fontSize: 13, color: '#7D6340',
         lineHeight: 1.6, margin: 0,
       }}>{displayDesc}</p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -121,7 +121,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
         ].map(({ icon: Icon, text }) => (
           <span key={text} style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
-            fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#8B6F47',
+            fontSize: 11, color: '#8B6F47',
           }}>
             <Icon style={{ width: 12, height: 12 }} />
             {text}
@@ -129,7 +129,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
         ))}
       </div>
       <div style={{
-        fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#B09878',
+        fontSize: 11, color: '#B09878',
         lineHeight: 1.5, minHeight: 34,
         display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
         overflow: 'hidden',
@@ -157,7 +157,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
           style={{
             width: '100%', background: '#2C2018', color: '#FDFAF5', border: 'none',
             borderRadius: 10, padding: '10px 20px', cursor: loading ? 'default' : 'pointer',
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 500,
+            fontSize: 13, fontWeight: 500,
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
             opacity: loading ? 0.7 : 1, transition: 'opacity .2s',
           }}
@@ -165,7 +165,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
           {loading
             ? <Loader2 style={{ width: 14, height: 14 }} className="animate-spin" />
             : <Play style={{ width: 14, height: 14, fill: '#FDFAF5' }} />}
-          {loading ? 'Loading…' : 'Start Workout'}
+          {loading ? tc('loading') : tc('startWorkout')}
         </button>
       </div>
       </div>
@@ -212,16 +212,15 @@ export default function Programs() {
       {/* Hero */}
       <div className="programs-hero">
         <p style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
+          fontSize: 10, letterSpacing: '0.24em',
           color: '#7D6340', textTransform: 'uppercase', marginBottom: 16,
         }}>{t('hero.count', { count: PRESET_WORKOUTS.length })}</p>
         <h1 style={{
-          fontFamily: "'Cormorant Garamond', serif",
           fontSize: 'clamp(32px, 5vw, 50px)', fontWeight: 400,
           color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
         }}>{t('hero.title')}</h1>
         <p style={{
-          fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
+          fontWeight: 300, fontSize: 16,
           color: '#7A5F3A', lineHeight: 1.8, maxWidth: 480, margin: '0 auto',
         }}>Coach-designed programs you can start in seconds. No account, no app, just go.</p>
       </div>
@@ -236,7 +235,7 @@ export default function Programs() {
               color: activeCategory === 'all' ? '#FDFAF5' : '#7D6340',
               border: `1px solid ${activeCategory === 'all' ? '#2C2018' : '#DDD0BA'}`,
               borderRadius: 8, padding: '10px 16px', minHeight: 44,
-              fontFamily: "'Outfit', sans-serif", fontSize: 13,
+              fontSize: 13,
               cursor: 'pointer', transition: 'all .15s',
             }}
           >{t('all')}</button>
@@ -249,20 +248,20 @@ export default function Programs() {
                 color: activeCategory === cat.key ? '#FDFAF5' : '#7D6340',
                 border: `1px solid ${activeCategory === cat.key ? '#2C2018' : '#DDD0BA'}`,
                 borderRadius: 8, padding: '10px 16px', minHeight: 44,
-                fontFamily: "'Outfit', sans-serif", fontSize: 13,
+                fontSize: 13,
                 cursor: 'pointer', transition: 'all .15s',
               }}
-            >{cat.label}</button>
+            >{t(`categories.${cat.key}.name`, { defaultValue: cat.label })}</button>
           ))}
         </div>
 
         {/* Category description */}
         {activeCategory !== 'all' && (
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#7A5F3A',
+            fontSize: 14, color: '#7A5F3A',
             textAlign: 'center', marginBottom: 32, lineHeight: 1.7,
           }}>
-            {PROGRAM_CATEGORIES.find(c => c.key === activeCategory)?.description}
+            {t(`categories.${activeCategory}.description`, { defaultValue: PROGRAM_CATEGORIES.find(c => c.key === activeCategory)?.description })}
           </p>
         )}
 
@@ -276,22 +275,22 @@ export default function Programs() {
       <div style={{ borderTop: '1px solid #DDD0BA', background: '#F3EDE3' }}>
         <div className="programs-gpt-cta">
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
+            fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 16,
           }}>Want something different?</p>
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(28px, 4vw, 42px)',
+            fontSize: 'clamp(28px, 4vw, 42px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
           }}>Build your own with your AI coach</h2>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 15,
+            fontWeight: 300, fontSize: 15,
             color: '#7A5F3A', lineHeight: 1.8, marginBottom: 24,
           }}>
             Tell your coach what you need — time, muscles, equipment, how you feel today — and get a workout designed just for you.
           </p>
           <div style={{
             display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 28,
-            fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#8B6F47', fontStyle: 'italic',
+            fontSize: 13, color: '#8B6F47', fontStyle: 'italic',
           }}>
             <p style={{ margin: 0 }}>"I have 10 minutes and a pair of dumbbells"</p>
             <p style={{ margin: 0 }}>"Help me train back — I have a bad knee"</p>
@@ -306,7 +305,7 @@ export default function Programs() {
               display: 'inline-flex', alignItems: 'center', gap: 6,
               padding: '14px 32px', borderRadius: 12,
               background: '#2C2018', color: '#FDFAF5',
-              fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
+              fontSize: 14, fontWeight: 500,
               textDecoration: 'none', transition: 'all .15s',
             }}
           ><ExternalLink style={{ width: 14, height: 14 }} />Talk to Your Coach</a>

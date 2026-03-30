@@ -19,10 +19,10 @@ export function StepProgressBar({ totalSteps, currentStep, className }: StepProg
     return (
       <div className={cn('w-full', className)}>
         <div className="flex items-center justify-between mb-1.5">
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>
             Step {currentStep + 1} of {totalSteps}
           </span>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: '#7D6340' }}>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>
             {Math.round(progress)}%
           </span>
         </div>

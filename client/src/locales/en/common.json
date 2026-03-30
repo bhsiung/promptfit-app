@@ -6,7 +6,7 @@
     "openInChatGPT": "Open in ChatGPT"
   },
   "footer": {
-    "copyright": "\u00a9 {{year}} PromptFit. All rights reserved.",
+    "copyright": "© {{year}} PromptFit. All rights reserved.",
     "about": "About",
     "privacy": "Privacy",
     "terms": "Terms"
@@ -81,7 +81,7 @@
   "actions": {
     "start": "Start",
     "skip": "Skip",
-    "back": "\u2190 Back",
+    "back": "← Back",
     "tryAgain": "Try Again",
     "browseExercises": "Browse Exercises",
     "browsePrograms": "Browse Programs",
@@ -107,8 +107,10 @@
   },
   "langSwitcher": {
     "en": "EN",
-    "zh-TW": "\u4e2d",
-    "zh-CN": "\u7b80",
-    "ja": "\u65e5"
-  }
+    "zh-TW": "中",
+    "zh-CN": "简",
+    "ja": "日"
+  },
+  "loading": "Loading…",
+  "startWorkout": "Start Workout"
 }

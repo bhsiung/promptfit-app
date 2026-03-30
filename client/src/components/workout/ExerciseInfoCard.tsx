@@ -81,7 +81,7 @@ export function ExerciseInfoCard({
         opacity: 0.4,
       }}>
         <span style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 10, fontWeight: 500,
+          fontSize: 10, fontWeight: 500,
           letterSpacing: '0.14em', textTransform: 'uppercase', color: '#7D6340',
         }}>
           {exercise?.category ? tCommon(`categories.${exercise.category}`, { defaultValue: exercise.category }) : 'exercise'}
@@ -90,7 +90,7 @@ export function ExerciseInfoCard({
           <span
             data-testid="set-badge"
             style={{
-              fontSize: 11, fontWeight: 500, fontFamily: "'Outfit', sans-serif",
+              fontSize: 11, fontWeight: 500,
               color: '#7A5F3A', background: 'rgba(139,111,71,0.1)',
               padding: '2px 8px', borderRadius: 99,
             }}
@@ -113,7 +113,7 @@ export function ExerciseInfoCard({
             <h2
               data-testid="exercise-name"
               style={{
-                fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 400,
+                fontSize: 28, fontWeight: 400,
                 color: '#2C2018', lineHeight: 1.1, margin: 0,
                 display: '-webkit-box',
                 WebkitLineClamp: 3,
@@ -127,7 +127,7 @@ export function ExerciseInfoCard({
               <p
                 data-testid="reps-label"
                 style={{
-                  fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
+                  fontSize: 12, fontWeight: 500,
                   color: '#B09878', margin: '6px 0 0',
                 }}
               >

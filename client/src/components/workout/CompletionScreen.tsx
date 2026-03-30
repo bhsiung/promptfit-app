@@ -89,14 +89,14 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
 
       {/* Coach snippet */}
       <div className="w-full max-w-xs mb-8">
-        <p className="text-xs text-[#8B6F47] mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+        <p className="text-xs text-[#8B6F47] mb-2" style={{  }}>
           Tell your coach how it went:
         </p>
         <div
           className="relative rounded-xl border border-[#DDD0BA] bg-[#FDFAF5] px-4 py-3 text-left cursor-pointer transition-colors hover:bg-[#F3EDE3]"
           onClick={handleCopy}
         >
-          <p className="text-sm text-[#2C2018] pr-8 leading-relaxed" style={{ fontFamily: "'Outfit', sans-serif" }}>
+          <p className="text-sm text-[#2C2018] pr-8 leading-relaxed" style={{  }}>
             {snippet}
           </p>
           <div className="absolute top-3 right-3">
@@ -107,7 +107,7 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
             )}
           </div>
         </div>
-        <p className="text-[10px] text-[#B09878] mt-1.5" style={{ fontFamily: "'Outfit', sans-serif" }}>
+        <p className="text-[10px] text-[#B09878] mt-1.5" style={{  }}>
           Paste in ChatGPT so your coach can adjust next time
         </p>
       </div>

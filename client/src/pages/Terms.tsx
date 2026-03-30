@@ -14,11 +14,11 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <div style={{ marginBottom: 32 }}>
       <h2 style={{
-        fontFamily: "'Cormorant Garamond', serif", fontSize: 19, fontWeight: 500,
+        fontSize: 19, fontWeight: 500,
         color: '#2C2018', marginBottom: 10,
       }}>{title}</h2>
       <div style={{
-        fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#2C2018',
+        fontSize: 13, color: '#2C2018',
         lineHeight: 1.75, display: 'flex', flexDirection: 'column', gap: 10,
       }}>{children}</div>
     </div>
@@ -43,7 +43,7 @@ export default function Terms() {
       }}>
         <SiteLogo />
         <a href={lp('/')} style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
+          fontSize: 13, color: '#7A5F3A',
           textDecoration: 'none', fontWeight: 500,
         }}>{t('back')}</a>
       </header>
@@ -51,10 +51,10 @@ export default function Terms() {
       <main id="main" style={{ flex: 1, maxWidth: 720, margin: '0 auto', width: '100%', padding: '48px 32px 64px' }}>
         <div style={{ marginBottom: 32 }}>
           <h1 style={{
-            fontFamily: "'Cormorant Garamond', serif", fontSize: 42, fontWeight: 400,
+            fontSize: 42, fontWeight: 400,
             color: '#2C2018', lineHeight: 1.1, marginBottom: 8,
           }}>{t('heading')}</h1>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340' }}>
+          <p style={{ fontSize: 12, color: '#7D6340' }}>
             {t('lastUpdated', { date: LAST_UPDATED })}
           </p>
         </div>

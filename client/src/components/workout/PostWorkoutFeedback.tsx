@@ -102,7 +102,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
       >
         <p
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
             fontSize: 20,
             fontWeight: 400,
             color: '#2C2018',
@@ -112,7 +111,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
         </p>
         <p
           style={{
-            fontFamily: "'Outfit', sans-serif",
             fontSize: 13,
             color: '#B09878',
             marginTop: 4,
@@ -157,7 +155,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
       {/* Heading */}
       <p
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
           fontSize: 18,
           fontWeight: 400,
           color: '#2C2018',
@@ -168,7 +165,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
       </p>
       <p
         style={{
-          fontFamily: "'Outfit', sans-serif",
           fontSize: 12,
           color: '#B09878',
           marginBottom: 16,
@@ -207,7 +203,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
               />
               <span
                 style={{
-                  fontFamily: "'Outfit', sans-serif",
                   fontSize: 11,
                   fontWeight: isSelected ? 500 : 400,
                   color: isSelected ? '#2C2018' : '#B09878',
@@ -234,7 +229,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
             borderRadius: 10,
             border: '1px solid #DDD0BA',
             background: '#F9F5EE',
-            fontFamily: "'Outfit', sans-serif",
             fontSize: 13,
             color: '#2C2018',
             resize: 'none',
@@ -262,7 +256,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
             border: 'none',
             background: '#2C2018',
             color: '#F9F5EE',
-            fontFamily: "'Outfit', sans-serif",
             fontWeight: 500,
             fontSize: 14,
             cursor: status === 'sending' ? 'default' : 'pointer',
@@ -280,7 +273,6 @@ export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFe
         <p
           data-testid="feedback-error"
           style={{
-            fontFamily: "'Outfit', sans-serif",
             fontSize: 12,
             color: '#C04A35',
             marginTop: 8,

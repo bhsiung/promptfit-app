@@ -71,11 +71,11 @@ export default function ValuePillars() {
             </div>
             <div>
               <h2 style={{
-                fontFamily: "'Cormorant Garamond', serif", fontSize: 20, fontWeight: 500,
+                fontSize: 20, fontWeight: 500,
                 color: '#2C2018', marginBottom: 6, lineHeight: 1.2,
               }}>{headline}</h2>
               <p style={{
-                fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
+                fontWeight: 300, fontSize: 14,
                 color: '#7A5F3A', lineHeight: 1.6, margin: 0,
               }}>{detail}</p>
             </div>

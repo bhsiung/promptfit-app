@@ -96,7 +96,7 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h, fontSize = 
               key={`exit-${exitingNum}`}
               style={{
                 position: 'absolute',
-                fontFamily: "'Cormorant Garamond', serif", fontSize, fontWeight, lineHeight: 1,
+                fontSize, fontWeight, lineHeight: 1,
                 color: isLastThree ? 'rgba(192,74,53,0.9)' : 'rgba(44,32,24,0.65)',
                 userSelect: 'none',
                 animation: 'lf-fade-out 0.3s ease-out forwards',
@@ -107,7 +107,7 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h, fontSize = 
             key={`enter-${remaining}`}
             style={{
               position: 'absolute',
-              fontFamily: "'Cormorant Garamond', serif", fontSize, fontWeight, lineHeight: 1,
+              fontSize, fontWeight, lineHeight: 1,
               color: isLastThree ? 'rgba(192,74,53,0.9)' : 'rgba(44,32,24,0.65)',
               transition: 'color .3s', userSelect: 'none',
               animation: 'lf-fade-in 0.3s ease-out',
@@ -115,7 +115,7 @@ export function LiquidFill({ progress, remaining, isLastThree, w, h, fontSize = 
           >{remaining}</span>
         </div>
         <span style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase',
           color: isLastThree ? 'rgba(192,74,53,0.55)' : 'rgba(44,32,24,0.3)',
           transition: 'color .3s',
           marginTop: 2,

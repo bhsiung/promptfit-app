@@ -65,11 +65,11 @@ export default function FAQSection() {
       <div className="faq-section">
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
+            fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
           }}>{t('faq.label')}</p>
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
+            fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1,
           }}>
             {t('faq.heading')}
@@ -80,7 +80,7 @@ export default function FAQSection() {
             <div key={i} className="faq-item">
               <button className="faq-trigger" onClick={() => toggle(i)}>
                 <span className="faq-q" style={{
-                  fontFamily: "'Cormorant Garamond', serif", fontSize: 20,
+                  fontSize: 20,
                   fontWeight: 500, color: '#2C2018', lineHeight: 1.3,
                   transition: 'color .15s',
                 }}>{faq.q}</span>
@@ -92,7 +92,7 @@ export default function FAQSection() {
               {openIndex === i && (
                 <div style={{ paddingBottom: 22 }}>
                   <p style={{
-                    fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 15,
+                    fontWeight: 300, fontSize: 15,
                     color: '#6B5035', lineHeight: 1.8, margin: 0,
                   }}>{faq.a}</p>
                 </div>

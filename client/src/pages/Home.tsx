@@ -137,21 +137,21 @@ export default function Home() {
         {/* Left — text */}
         <div className="home-hero-text">
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 10,
+            fontSize: 10,
             letterSpacing: '0.26em', color: '#7D6340',
             textTransform: 'uppercase', marginBottom: 24,
           }}>
             {t('hero.tagline')}
           </p>
           <h1 style={{
-            fontFamily: "'Cormorant Garamond', serif", fontWeight: 400,
+            fontWeight: 400,
             fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.1,
             color: '#2C2018', marginBottom: 24,
           }}>
 {t('hero.heading').split('\n').map((line, i) => i === 0 ? <span key={i}>{line}<br /></span> : <em key={i} style={{ fontStyle: 'italic', color: '#7A5F3A' }}>{line}</em>)}
           </h1>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
+            fontWeight: 300, fontSize: 16,
             color: '#6B5035', lineHeight: 1.8, maxWidth: 420, marginBottom: 44,
           }}>
             {t('hero.description')}
@@ -166,7 +166,7 @@ export default function Home() {
             onClick={() => track('cta_open_chatgpt_click', { location: 'hero' })}
             style={{
               background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
-              padding: '14px 32px', fontFamily: "'Outfit', sans-serif",
+              padding: '14px 32px',
               fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
               textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
               boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
@@ -182,7 +182,7 @@ export default function Home() {
             style={{
               background: 'transparent', color: '#7A5F3A',
               border: '1.5px solid #C4A882', borderRadius: 12, padding: '14px 28px',
-              fontFamily: "'Outfit', sans-serif", fontSize: 14,
+              fontSize: 14,
               textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
             }}
           >
@@ -229,11 +229,11 @@ export default function Home() {
         {/* How It Works */}
         <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA', }}>
           <div style={{ textAlign: 'center', marginBottom: 72 }}>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>{t('howItWorks.label')}</p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20, whiteSpace: 'pre-line' }}>
+            <p style={{ fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>{t('howItWorks.label')}</p>
+            <h2 style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 20, whiteSpace: 'pre-line' }}>
               {t('howItWorks.heading')}
             </h2>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16, color: '#7A5F3A', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
+            <p style={{ fontWeight: 300, fontSize: 16, color: '#7A5F3A', lineHeight: 1.8, maxWidth: 460, margin: '0 auto' }}>
               {t('howItWorks.subheading')}
             </p>
           </div>
@@ -254,11 +254,11 @@ export default function Home() {
       <div className="home-ready-cta" style={{ padding: '96px 64px', background: '#F9F5EE', borderTop: '1px solid #DDD0BA', }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.22em',
+            fontSize: 10, letterSpacing: '0.22em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
           }}>{t('cta.label')}</p>
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px,4vw,48px)',
+            fontSize: 'clamp(32px,4vw,48px)',
             fontWeight: 400, color: '#2C2018', marginBottom: 16,
           }}>
 {t('cta.heading').split('\n').map((line, i) => i === 0 ? <span key={i}>{line}<br /></span> : <em key={i} style={{ color: '#7A5F3A' }}>{line}</em>)}
@@ -275,11 +275,11 @@ export default function Home() {
           }}>
             <LayoutGrid style={{ width: 28, height: 28, color: '#8B6F47', marginBottom: 12 }} />
             <h3 style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
+              fontSize: 22, fontWeight: 500,
               color: '#2C2018', marginBottom: 8,
             }}>{t('cta.structured')}</h3>
             <p style={{
-              fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
+              fontWeight: 300, fontSize: 14,
               color: '#7A5F3A', lineHeight: 1.7, marginBottom: 24,
             }}>{t('cta.structuredDesc')}</p>
             <a
@@ -289,7 +289,7 @@ export default function Home() {
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '12px 28px', borderRadius: 10,
                 background: '#2C2018', color: '#FDFAF5',
-                fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
+                fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
             ><ArrowRight style={{ width: 14, height: 14 }} />{tc('actions.browsePrograms')}</a>
@@ -301,16 +301,16 @@ export default function Home() {
           }}>
             <Sparkles style={{ width: 28, height: 28, color: '#8B6F47', marginBottom: 12 }} />
             <h3 style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 500,
+              fontSize: 22, fontWeight: 500,
               color: '#2C2018', marginBottom: 8,
             }}>{t('cta.custom')}</h3>
             <p style={{
-              fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
+              fontWeight: 300, fontSize: 14,
               color: '#7A5F3A', lineHeight: 1.7, marginBottom: 12,
             }}>{t('cta.customDesc')}</p>
             <div style={{
               display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 20,
-              fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#8B6F47', fontStyle: 'italic',
+              fontSize: 12, color: '#8B6F47', fontStyle: 'italic',
             }}>
               <p style={{ margin: 0 }}>"{t('cta.example1')}"</p>
               <p style={{ margin: 0 }}>"{t('cta.example2')}"</p>
@@ -326,7 +326,7 @@ export default function Home() {
                 padding: '12px 28px', borderRadius: 10,
                 background: 'transparent', color: '#2C2018',
                 border: '1.5px solid #2C2018',
-                fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500,
+                fontSize: 14, fontWeight: 500,
                 textDecoration: 'none', transition: 'all .15s',
               }}
             ><ExternalLink style={{ width: 14, height: 14 }} />{tc('nav.openInChatGPT')}</a>

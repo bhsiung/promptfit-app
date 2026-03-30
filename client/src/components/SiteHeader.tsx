@@ -34,7 +34,7 @@ const CSS = `
     display: none;
   }
   .site-header-link {
-    font-family: 'Outfit', sans-serif;
+
     font-weight: 400;
     font-size: 13px;
     letter-spacing: 0.05em;
@@ -52,7 +52,7 @@ const CSS = `
     color: #F9F5EE;
     border-radius: 8px;
     padding: 8px 20px;
-    font-family: 'Outfit', sans-serif;
+
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.07em;

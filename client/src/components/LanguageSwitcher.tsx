@@ -19,7 +19,7 @@ const CSS = `
     display: flex;
     gap: 2px;
     align-items: center;
-    font-family: 'Outfit', sans-serif;
+
     font-size: 11px;
     letter-spacing: 0.03em;
   }

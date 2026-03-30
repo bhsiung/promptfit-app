@@ -42,7 +42,7 @@ function ItemList({ items, icon: Icon, color }: {
         <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
           <Icon style={{ width: 16, height: 16, color, flexShrink: 0, marginTop: 3 }} />
           <span style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 15,
+            fontWeight: 300, fontSize: 15,
             color: '#2C2018', lineHeight: 1.6,
           }}>{item}</span>
         </li>
@@ -73,11 +73,11 @@ export default function WhoItsForSection() {
       <div className="whofor-section">
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
+            fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
           }}>{t('whoItsFor.label')}</p>
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
+            fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1,
           }}>
             {t('whoItsFor.heading')}
@@ -86,7 +86,7 @@ export default function WhoItsForSection() {
         <div className="whofor-grid">
           <div className="whofor-card">
             <h3 style={{
-              fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
+              fontSize: 12, fontWeight: 500,
               letterSpacing: '0.12em', textTransform: 'uppercase',
               color: '#567348', marginBottom: 20,
             }}>{t('whoItsFor.bestForLabel')}</h3>
@@ -94,7 +94,7 @@ export default function WhoItsForSection() {
           </div>
           <div className="whofor-card">
             <h3 style={{
-              fontFamily: "'Outfit', sans-serif", fontSize: 12, fontWeight: 500,
+              fontSize: 12, fontWeight: 500,
               letterSpacing: '0.12em', textTransform: 'uppercase',
               color: '#7D6340', marginBottom: 20,
             }}>{t('whoItsFor.notForLabel')}</h3>

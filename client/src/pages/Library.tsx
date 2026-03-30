@@ -31,7 +31,7 @@ const LIBRARY_CSS = `
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 10px;
     padding: 10px 14px 10px 36px;
-    font-family: 'Outfit', sans-serif;
+    
     font-size: 14px;
     color: #FDFAF5;
     outline: none;
@@ -119,7 +119,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
             position: 'absolute', top: 7, right: 7,
             background: 'rgba(249,245,238,0.9)', borderRadius: 99, padding: '2px 7px',
           }}>
-            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#7D6340' }}>Preview</span>
+            <span style={{ fontSize: 9, color: '#7D6340' }}>Preview</span>
           </div>
         )}
       </div>
@@ -127,7 +127,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
       {/* Info */}
       <div style={{ padding: '12px 14px 14px' }}>
         <h3 style={{
-          fontFamily: "'Cormorant Garamond', serif", fontSize: 15, fontWeight: 500,
+          fontSize: 15, fontWeight: 500,
           color: '#2C2018', marginBottom: 5, lineHeight: 1.3,
           display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
         }}>
@@ -136,7 +136,7 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
           {exercise.primary_muscles.slice(0, 2).map(m => (
             <span key={m} style={{
-              fontFamily: "'Outfit', sans-serif", fontSize: 9, color: '#7A5F3A',
+              fontSize: 9, color: '#7A5F3A',
               background: '#F3EDE3', border: '1px solid #DDD0BA',
               borderRadius: 4, padding: '2px 7px',
             }}>{m}</span>
@@ -212,11 +212,11 @@ export default function Library() {
         }} />
         <div className="lib-hero-bottom">
           <div>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 11, color: 'rgba(253,250,245,0.6)', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: 6 }}>
+            <p style={{ fontSize: 11, color: 'rgba(253,250,245,0.6)', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: 6 }}>
               {t('count', { count: EXERCISES.length })}
             </p>
             <h1 className="lib-hero-title" style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 46,
+              fontSize: 46,
               fontWeight: 400, color: '#FDFAF5', lineHeight: 1.05, margin: 0,
               textShadow: '0 2px 14px rgba(0,0,0,0.3)',
             }}>Exercise Library</h1>
@@ -250,7 +250,7 @@ export default function Library() {
                     color: activeCategory === cat.key ? '#2C2018' : 'rgba(253,250,245,0.75)',
                     border: `1px solid ${activeCategory === cat.key ? 'transparent' : 'rgba(255,255,255,0.2)'}`,
                     borderRadius: 8, padding: '12px 16px', minHeight: 44,
-                    fontFamily: "'Outfit', sans-serif", fontSize: 12,
+                    fontSize: 12,
                     cursor: 'pointer', transition: 'all .15s', fontWeight: 400,
                     whiteSpace: 'nowrap',
                   }}
@@ -269,7 +269,7 @@ export default function Library() {
         <div>
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
-              <p style={{ fontFamily: "'Outfit', sans-serif", color: '#7D6340', fontSize: 14 }}>
+              <p style={{ color: '#7D6340', fontSize: 14 }}>
                 {t('noResults', { query: searchQuery })}
               </p>
               <button
@@ -277,7 +277,7 @@ export default function Library() {
                 style={{
                   marginTop: 12, background: 'none', border: '1px solid #DDD0BA',
                   borderRadius: 8, padding: '12px 16px', cursor: 'pointer', minHeight: 44,
-                  fontFamily: "'Outfit', sans-serif", fontSize: 13, color: '#7A5F3A',
+                  fontSize: 13, color: '#7A5F3A',
                 }}
               >
                 Clear search

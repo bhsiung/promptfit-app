@@ -49,11 +49,11 @@ export default function TrustSignals() {
           {STATS.map(({ number, label }) => (
             <div key={label} className="trust-card">
               <div className="trust-number" style={{
-                fontFamily: "'Cormorant Garamond', serif", fontSize: 52,
+                fontSize: 52,
                 fontWeight: 300, color: '#2C2018', lineHeight: 1, marginBottom: 8,
               }}>{number}</div>
               <p style={{
-                fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 14,
+                fontWeight: 300, fontSize: 14,
                 color: '#7A5F3A', lineHeight: 1.5, margin: 0,
               }}>{label}</p>
             </div>

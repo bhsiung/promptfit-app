@@ -201,6 +201,45 @@ app.post("/api/feedback", async (c) => {
 // Health check
 app.get("/api/health", (c) => c.json({ status: "ok" }));
 
+// ── Google Fonts proxy — edge-cached, same-origin ────────────────────────────
+app.get("/fonts/gf/*", async (c) => {
+  const url = new URL(c.req.url);
+  const subpath = url.pathname.replace("/fonts/gf/", "");
+
+  let targetUrl: string;
+  let isFontFile = false;
+  if (subpath.startsWith("s/") || subpath.endsWith(".woff2") || subpath.endsWith(".woff") || subpath.endsWith(".ttf")) {
+    targetUrl = `https://fonts.gstatic.com/${subpath}`;
+    isFontFile = true;
+  } else {
+    targetUrl = `https://fonts.googleapis.com/${subpath}${url.search}`;
+  }
+
+  const res = await fetch(targetUrl, {
+    headers: { "User-Agent": c.req.header("user-agent") || "Mozilla/5.0" },
+  });
+
+  if (!res.ok) return new Response(res.body, { status: res.status });
+
+  let body: ReadableStream | string | null = res.body;
+  const contentType = res.headers.get("content-type") || "";
+  const headers = new Headers(res.headers);
+
+  if (contentType.includes("text/css")) {
+    const css = await res.text();
+    body = css.replace(/https:\/\/fonts\.gstatic\.com\//g, "/fonts/gf/");
+  }
+
+  if (isFontFile) {
+    headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  } else {
+    headers.set("Cache-Control", "public, max-age=86400, s-maxage=86400");
+  }
+  headers.set("Access-Control-Allow-Origin", "*");
+
+  return new Response(body, { status: 200, headers });
+});
+
 // ── Redirect legacy /exercises/ (plural+hyphens) → /exercise/ (canonical) ────
 app.get("/exercises/:slug", (c) => {
   const slug = c.req.param("slug");

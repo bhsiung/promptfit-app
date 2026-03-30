@@ -27,7 +27,7 @@ export default function Footer() {
         justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
       }}>
         <p style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 12,
+          fontSize: 12,
           color: '#7D6340', fontWeight: 300,
         }}>
           {t('footer.copyright', { year })}
@@ -39,7 +39,7 @@ export default function Footer() {
               href={href}
               aria-current={location === href ? 'page' : undefined}
               style={{
-                fontFamily: "'Outfit', sans-serif", fontSize: 12,
+                fontSize: 12,
                 color: '#7D6340', textDecoration: 'none',
                 transition: 'color .2s',
               }}

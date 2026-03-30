@@ -47,7 +47,7 @@ const CSS = `
     border: 1px solid #DDD0BA;
     background: #F3EDE3;
     color: #7D6340;
-    font-family: 'Outfit', sans-serif;
+    
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -69,7 +69,7 @@ const CSS = `
     padding: 4px 10px;
     border-radius: 999px;
     background: #F3EDE3;
-    font-family: 'Outfit', sans-serif;
+    
     font-size: 12px;
     color: #7D6340;
   }
@@ -146,17 +146,17 @@ export default function SampleWorkoutSection() {
       <div className="sample-section">
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontSize: 10, letterSpacing: '0.24em',
+            fontSize: 10, letterSpacing: '0.24em',
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
           }}>{t('sample.label')}</p>
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(32px, 4vw, 48px)',
+            fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400, color: '#2C2018', lineHeight: 1.1, marginBottom: 16,
           }}>
             {t('sample.heading')}
           </h2>
           <p style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 16,
+            fontWeight: 300, fontSize: 16,
             color: '#7A5F3A', lineHeight: 1.7, maxWidth: 460, margin: '0 auto',
           }}>
             {t('sample.description')}
@@ -183,7 +183,7 @@ export default function SampleWorkoutSection() {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 4,
               padding: '8px 16px', borderRadius: 999,
-              fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 500,
+              fontSize: 13, fontWeight: 500,
               color: '#8B6F47', textDecoration: 'none',
               transition: 'color .2s',
             }}
@@ -198,11 +198,11 @@ export default function SampleWorkoutSection() {
               borderRadius: 20, padding: 28,
             }}>
               <h3 style={{
-                fontFamily: "'Cormorant Garamond', serif", fontSize: 22,
+                fontSize: 22,
                 fontWeight: 400, color: '#2C2018', marginBottom: 8, marginTop: 0,
               }}>{presetTitle}</h3>
               <p style={{
-                fontFamily: "'Outfit', sans-serif", fontSize: 14,
+                fontSize: 14,
                 fontWeight: 300, color: '#7D6340', lineHeight: 1.6,
                 marginBottom: 18, marginTop: 0,
               }}>{presetDesc}</p>
@@ -222,7 +222,7 @@ export default function SampleWorkoutSection() {
               </div>
             </div>
             <p style={{
-              fontFamily: "'Outfit', sans-serif", fontWeight: 300, fontSize: 12,
+              fontWeight: 300, fontSize: 12,
               color: '#7D6340', marginTop: 14, lineHeight: 1.6,
             }}>
               {t('sample.disclaimer')}
@@ -256,11 +256,11 @@ export default function SampleWorkoutSection() {
             })()}
             <div style={{ padding: '24px 24px 16px' }}>
               <h3 style={{
-                fontFamily: "'Cormorant Garamond', serif", fontSize: 20,
+                fontSize: 20,
                 fontWeight: 400, color: '#2C2018', marginBottom: 4,
               }}>{presetTitle}</h3>
               <p style={{
-                fontFamily: "'Outfit', sans-serif", fontSize: 12,
+                fontSize: 12,
                 color: '#7D6340', margin: 0,
               }}>
                 {selected.steps.length} exercises · ~{totalMin} min
@@ -281,10 +281,10 @@ export default function SampleWorkoutSection() {
                   }}>
                     <CheckCircle2 style={{ width: 15, height: 15, flexShrink: 0, color: '#567348' }} />
                     <span style={{
-                      flex: 1, fontFamily: "'Outfit', sans-serif", fontSize: 14, color: '#2C2018',
+                      flex: 1, fontSize: 14, color: '#2C2018',
                     }}>{name}</span>
                     <span style={{
-                      fontFamily: "'Outfit', sans-serif", fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap',
+                      fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap',
                     }}>{detail}</span>
                   </div>
                 );
@@ -298,7 +298,7 @@ export default function SampleWorkoutSection() {
                   width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
                   gap: 8, padding: '13px 24px', borderRadius: 12, border: 'none',
                   background: '#2C2018', color: '#F9F5EE',
-                  fontFamily: "'Outfit', sans-serif", fontWeight: 500, fontSize: 14,
+                  fontWeight: 500, fontSize: 14,
                   boxShadow: '0 4px 22px rgba(44,32,24,0.22)',
                   cursor: loading ? 'default' : 'pointer',
                   opacity: loading ? 0.7 : 1, transition: 'opacity .2s',

@@ -6,7 +6,7 @@
     "openInChatGPT": "ChatGPTで開く"
   },
   "footer": {
-    "copyright": "\u00a9 {{year}} PromptFit. All rights reserved.",
+    "copyright": "© {{year}} PromptFit. All rights reserved.",
     "about": "概要",
     "privacy": "プライバシー",
     "terms": "利用規約"
@@ -110,5 +110,7 @@
     "zh-TW": "中",
     "zh-CN": "简",
     "ja": "日"
-  }
+  },
+  "loading": "読み込み中…",
+  "startWorkout": "ワークアウト開始"
 }
