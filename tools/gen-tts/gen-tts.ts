@@ -109,6 +109,9 @@ const ENCOURAGING_PHRASES: Record<Lang, EncouragingPhrases> = {
 // ─── Translated static phrases ───────────────────────────────────────────────
 
 interface TranslatedStaticPhrases {
+  countdown_1: string;
+  countdown_2: string;
+  countdown_3: string;
   get_ready: string;
   rest: string;
   left: string;
@@ -120,6 +123,9 @@ interface TranslatedStaticPhrases {
 
 const TRANSLATED_STATIC: Record<Exclude<Lang, 'en'>, TranslatedStaticPhrases> = {
   'zh-TW': {
+    countdown_1: '一',
+    countdown_2: '二',
+    countdown_3: '三',
     get_ready: '準備！',
     rest: '休息。',
     left: '左邊。',
@@ -129,6 +135,9 @@ const TRANSLATED_STATIC: Record<Exclude<Lang, 'en'>, TranslatedStaticPhrases> = 
     complete: '太厲害了！練完了！做得好！',
   },
   'zh-CN': {
+    countdown_1: '一',
+    countdown_2: '二',
+    countdown_3: '三',
     get_ready: '准备！',
     rest: '休息。',
     left: '左边。',
@@ -138,6 +147,9 @@ const TRANSLATED_STATIC: Record<Exclude<Lang, 'en'>, TranslatedStaticPhrases> = 
     complete: '太厉害了！练完了！做得好！',
   },
   'ja': {
+    countdown_1: 'いち',
+    countdown_2: 'に',
+    countdown_3: 'さん',
     get_ready: '準備して！',
     rest: '休憩。',
     left: '左。',
@@ -415,13 +427,15 @@ function buildStaticPhrases(lang: Lang): Array<{ id: string; text: string }> {
     return [...STATIC_PHRASES];
   }
 
-  // For non-English: skip countdown numbers (same audio works for all),
-  // translate static phrases + encouraging phrases
+  // For non-English: translate all static phrases + encouraging phrases
   const suffix = langSuffix(lang);
   const t = TRANSLATED_STATIC[lang];
   const phrases: Array<{ id: string; text: string }> = [];
 
-  // Translated static phrases (no countdown numbers for non-en)
+  // Translated static phrases including countdown numbers
+  phrases.push({ id: `phrase_1${suffix}`, text: t.countdown_1 });
+  phrases.push({ id: `phrase_2${suffix}`, text: t.countdown_2 });
+  phrases.push({ id: `phrase_3${suffix}`, text: t.countdown_3 });
   phrases.push({ id: `phrase_get_ready${suffix}`,   text: t.get_ready });
   phrases.push({ id: `phrase_rest${suffix}`,        text: t.rest });
   phrases.push({ id: `phrase_left${suffix}`,        text: t.left });

@@ -377,8 +377,7 @@ export function announceExercise(
 export function announceCountdown(count: number): void {
   const text = buildCountdownText(count);
   if (!text) return;
-  // Countdown numbers (1, 2, 3) are universal — no lang suffix
-  playClip(`/audio/tts/phrase_${count}.mp3`);
+  playClip(`/audio/tts/phrase_${count}${langSuffix()}.mp3`);
 }
 
 export function announceCongrats(): void {

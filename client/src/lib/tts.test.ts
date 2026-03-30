@@ -810,21 +810,28 @@ describe('announceDescDuringRest', () => {
   });
 });
 
-describe('Countdown numbers — no lang suffix', () => {
+describe('Countdown numbers — lang-aware', () => {
   afterEach(() => setTTSLang('en'));
 
-  it('countdown uses phrase_3.mp3 even when lang is zh-TW', () => {
+  it('EN: countdown uses phrase_3.mp3 (no suffix)', () => {
     mockVoiceMode = 'default';
-    setTTSLang('zh-TW');
+    setTTSLang('en');
     announceCountdown(3);
     expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/phrase_3.mp3');
   });
 
-  it('countdown uses phrase_1.mp3 for ja', () => {
+  it('zh-TW: countdown uses phrase_3_zh-TW.mp3', () => {
+    mockVoiceMode = 'default';
+    setTTSLang('zh-TW');
+    announceCountdown(3);
+    expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/phrase_3_zh-TW.mp3');
+  });
+
+  it('ja: countdown uses phrase_1_ja.mp3', () => {
     mockVoiceMode = 'default';
     setTTSLang('ja');
     announceCountdown(1);
-    expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/phrase_1.mp3');
+    expect((globalThis.Audio as any)).toHaveBeenCalledWith('/audio/tts/phrase_1_ja.mp3');
   });
 });
 

@@ -113,8 +113,9 @@ describe('TTS Completeness — Static phrases', () => {
     const s = suffix(lang);
 
     describe(`[${lang}] static phrases`, () => {
-      // Non-EN gets translated versions of these phrases (except countdown numbers)
+      // Non-EN gets translated versions of all phrases including countdown numbers
       const phrases = [
+        'phrase_1', 'phrase_2', 'phrase_3',
         'phrase_get_ready', 'phrase_rest',
         'phrase_the_left_side', 'phrase_the_right_side',
         'phrase_complete',
