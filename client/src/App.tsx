@@ -38,6 +38,7 @@ const WorkoutDetailProto = lazy(() => import('./pages/WorkoutDetailProto'));
 const LibraryHeroProto = lazy(() => import('./pages/LibraryHeroProto'));
 const SvgProto = lazy(() => import('./pages/SvgProto'));
 const PlayPageDistanceProto = lazy(() => import('./pages/PlayPageDistanceProto'));
+const RestProto = lazy(() => import('./pages/RestProto'));
 
 // Shared instances — created once at module scope
 const queryClient = new QueryClient();
@@ -68,6 +69,7 @@ function AppRouter() {
       <Route path="/proto/demo2">{() => <Suspense fallback={null}><LibraryHeroProto /></Suspense>}</Route>
       <Route path="/proto/demo3">{() => <Suspense fallback={null}><SvgProto /></Suspense>}</Route>
       <Route path="/proto/demo4">{() => <Suspense fallback={null}><PlayPageDistanceProto /></Suspense>}</Route>
+      <Route path="/proto/demo5">{() => <Suspense fallback={null}><RestProto /></Suspense>}</Route>
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
