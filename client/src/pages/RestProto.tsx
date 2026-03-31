@@ -632,9 +632,9 @@ function VariantE() {
 
       {/* Main area — flex column, 40% timer + 60% next exercise */}
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: '16px 20px', gap: 12 }}>
-        {/* Section 1: Timer (40%) */}
+        {/* Section 1: Timer (60%) */}
         <div style={{
-          flex: '0 0 40%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+          flex: '0 0 60%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           borderRadius: 20, background: isLastThree ? '#F3EDE3' : '#FDFAF5',
           border: `1px solid ${isLastThree ? '#C04A35' : '#DDD0BA'}`,
           padding: '20px', position: 'relative',
@@ -661,85 +661,94 @@ function VariantE() {
 
           {/* Huge countdown timer with LiquidFill */}
           <div style={{
-            position: 'relative', width: LQ_W, height: LQ_H, marginTop: 8,
+            position: 'relative', width: LQ_W, height: LQ_H, marginTop: 8, overflow: 'hidden', borderRadius: 12,
           }}>
             <LiquidFill progress={1 - progress} remaining={remaining} isLastThree={isLastThree}
               w={LQ_W} h={LQ_H} fontSize={80} fontWeight={300} />
           </div>
         </div>
 
-        {/* Section 2: Next exercise card (60%) */}
+        {/* Section 2: Next exercise card (40%) */}
         <div style={{
-          flex: '0 0 60%', display: 'flex', flexDirection: 'column', minHeight: 0,
+          flex: '0 0 40%', display: 'flex', flexDirection: 'column', minHeight: 0,
           borderRadius: 20, background: '#FDFAF5', border: '1px solid #DDD0BA',
           overflow: 'hidden',
         }}>
           {/* Header */}
-          <div style={{ padding: '12px 16px 0' }}>
-            <span style={{ fontSize: 10, color: '#B09878', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 600 }}>
-              下一個動作
+          <div style={{ padding: '8px 14px 0' }}>
+            <span style={{ fontSize: 9, color: '#B09878', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600 }}>
+              下一個
             </span>
           </div>
 
-          {/* Content area */}
-          <div style={{ flex: 1, minHeight: 0, padding: '12px 16px 16px', display: 'flex', flexDirection: 'column' }}>
+          {/* Clean vertical info — no animation, just details */}
+          <div style={{ flex: 1, minHeight: 0, padding: '10px 14px 10px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             {/* Exercise name & side */}
-            <h3 style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: 24, fontWeight: 400,
-              color: '#2C2018', margin: '0 0 2px', lineHeight: 1.1,
-            }}>
-              {MOCK_NEXT.name}，{MOCK_NEXT.side}
-            </h3>
+            <div>
+              <h3 style={{
+                fontFamily: "'Cormorant Garamond', serif", fontSize: 20, fontWeight: 400,
+                color: '#2C2018', margin: '0 0 2px', lineHeight: 1.1,
+              }}>
+                {MOCK_NEXT.name}
+              </h3>
+              <p style={{
+                fontSize: 11, color: '#7D6340', margin: '0 0 6px',
+                fontWeight: 500,
+              }}>
+                {MOCK_NEXT.side}
+              </p>
+            </div>
 
-            {/* Duration, sets, equipment */}
+            {/* Duration, sets, equipment — compact */}
             <div style={{
-              display: 'flex', gap: 8, fontSize: 11, color: '#7D6340', marginBottom: 8, flexWrap: 'wrap',
+              display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 6,
             }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-                <Clock style={{ width: 11, height: 11 }} />{MOCK_NEXT.duration}秒
-              </span>
-              <span>•</span>
-              <span>{MOCK_NEXT.sets}組</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#2C2018' }}>
+                <Clock style={{ width: 12, height: 12, color: '#8B6F47' }} />
+                <span>{MOCK_NEXT.duration}秒</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#2C2018' }}>
+                <span style={{ fontWeight: 600, color: '#7A9070' }}>●</span>
+                <span>{MOCK_NEXT.sets}組</span>
+              </div>
               {MOCK_NEXT.equipment !== '徒手' && (
-                <>
-                  <span>•</span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-                    <Dumbbell style={{ width: 11, height: 11 }} />{MOCK_NEXT.equipment}
-                  </span>
-                </>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#2C2018' }}>
+                  <Dumbbell style={{ width: 12, height: 12, color: '#8B6F47' }} />
+                  <span>{MOCK_NEXT.equipment}</span>
+                </div>
               )}
             </div>
 
-            {/* Muscles */}
-            <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
+            {/* Muscles — subtle and compact */}
+            <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
               {MOCK_NEXT.muscles.map(m => (
                 <span key={m} style={{
                   fontSize: 9, color: '#7A5F3A', background: '#F3EDE3',
-                  border: '1px solid #DDD0BA', borderRadius: 4, padding: '2px 6px',
+                  border: '1px solid #DDD0BA', borderRadius: 4, padding: '2px 6px', fontWeight: 500,
                 }}>●{m}</span>
               ))}
             </div>
+          </div>
 
-            {/* Spacer */}
-            <div style={{ flex: 1 }} />
-
-            {/* Action buttons */}
-            <div style={{ display: 'flex', gap: 12, justifyContent: 'space-between', paddingTop: 8, borderTop: '1px solid #EDE4D4' }}>
-              <button style={{
-                flex: 1, background: 'transparent', border: '1px solid #DDD0BA', borderRadius: 10,
-                padding: '10px 12px', fontSize: 12, fontWeight: 500, color: '#8B6F47',
-                cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-              }}>
-                <ChevronLeft style={{ width: 14, height: 14 }} /> 上一個
-              </button>
-              <button style={{
-                flex: 1, background: '#2C2018', color: '#FDFAF5', border: 'none', borderRadius: 10,
-                padding: '10px 12px', fontSize: 12, fontWeight: 500, cursor: 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-              }}>
-                跳過休息 <SkipForward style={{ width: 14, height: 14 }} />
-              </button>
-            </div>
+          {/* Action buttons — compact */}
+          <div style={{
+            display: 'flex', gap: 8, justifyContent: 'space-between', paddingTop: 8,
+            borderTop: '1px solid #EDE4D4', gridColumn: '1 / -1',
+          }}>
+            <button style={{
+              flex: 1, background: 'transparent', border: '1px solid #DDD0BA', borderRadius: 8,
+              padding: '8px 10px', fontSize: 11, fontWeight: 500, color: '#8B6F47',
+              cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3,
+            }}>
+              <ChevronLeft style={{ width: 12, height: 12 }} /> 上一個
+            </button>
+            <button style={{
+              flex: 1, background: '#2C2018', color: '#FDFAF5', border: 'none', borderRadius: 8,
+              padding: '8px 10px', fontSize: 11, fontWeight: 500, cursor: 'pointer',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3,
+            }}>
+              跳過休息 <SkipForward style={{ width: 12, height: 12 }} />
+            </button>
           </div>
         </div>
       </div>
