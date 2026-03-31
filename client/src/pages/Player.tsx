@@ -443,27 +443,35 @@ export default function Player() {
       <div className="flex-1 min-h-0 flex flex-col px-5 pt-3 pb-5">
         {currentStep && (
           <div className="flex flex-col gap-3 w-full flex-1 min-h-0 mx-auto" style={{ maxWidth: 640 }}>
-            {/* Animation card — during rest, show large "Rest" text instead of exercise image */}
+            {/* Animation card — during rest, show next exercise animation with rest label overlay */}
             {isResting ? (
-              <div
-                data-testid="rest-label"
-                className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
-                style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
-              >
-                <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
-                {state.nextStepName && (() => {
-                  // Use nextStepExerciseId from state (derived from expanded internal steps)
-                  // NOT plan.steps[index] which is the unexpanded plan and mismatches for unilateral exercises
-                  const nextExId = state.nextStepExerciseId;
-                  const translatedName = nextExId ? te(`${nextExId}.name`, { defaultValue: state.nextStepName }) : state.nextStepName;
-                  const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';
-                  return (
-                    <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
-                      {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{translatedName}{sideLabel}</span>
-                    </p>
-                  );
-                })()}
-              </div>
+              state.nextStepExerciseId ? (
+                <div data-testid="rest-animation-container" style={{ position: 'relative', width: '100%', flex: '1 1 0', minHeight: 0, borderRadius: 24, border: '1px solid #DDD0BA', overflow: 'hidden', ...(isMobile ? {} : { maxHeight: 512, margin: '0 auto', alignSelf: 'center' as const }) }}>
+                  <ExerciseAnimation
+                    exerciseId={state.nextStepExerciseId}
+                    frameIndex={frameIndex}
+                    isPlaying={true}
+                    side={state.nextStepSide}
+                    size={animSize}
+                    style={{ width: '100%', height: '100%' }}
+                  />
+                  {/* Centered "Rest" label */}
+                  <div style={{
+                    position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: 'rgba(44,32,24,0.15)',
+                  }}>
+                    <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em', textShadow: '0 0 8px rgba(249,245,238,0.5)' }}>{tp('rest.label')}</span>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  data-testid="rest-label"
+                  className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
+                  style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
+                >
+                  <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
+                </div>
+              )
             ) : (() => {
               const exInfo = getExercise(currentStep.exercise_id);
               const muscles = exInfo?.primary_muscles ?? [];
@@ -541,6 +549,9 @@ export default function Player() {
               onPlay={resume}
               onNext={isResting ? skipRest : next}
               onPrev={previous}
+              nextStepName={isResting ? state.nextStepName : undefined}
+              nextStepSide={isResting ? state.nextStepSide : undefined}
+              nextStepCategory={isResting && state.nextStepExerciseId ? getExercise(state.nextStepExerciseId)?.category : undefined}
             />
           </div>
         )}

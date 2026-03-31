@@ -33,6 +33,10 @@ interface ExerciseInfoCardProps {
   onPause?: () => void;
   onPrev?: () => void;
   onNext?: () => void;
+  /* During rest, display next step info instead of current */
+  nextStepName?: string;
+  nextStepSide?: ExerciseSide;
+  nextStepCategory?: string;
 }
 
 export function ExerciseInfoCard({
@@ -48,6 +52,9 @@ export function ExerciseInfoCard({
   canGoPrev = false,
   canGoNext = false,
   isResting = false,
+  nextStepName,
+  nextStepSide,
+  nextStepCategory,
   onPlay,
   onPause,
   onPrev,
@@ -79,8 +86,8 @@ export function ExerciseInfoCard({
         boxShadow: '0 1px 8px rgba(44,32,24,0.06)',
       }}
     >
-      {/* Header: category + set badge — hidden during rest */}
-      {!isResting && <div style={{
+      {/* Header: category + set badge */}
+      {(!isResting || (isResting && nextStepCategory)) && <div style={{
         padding: '12px 16px 10px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         borderBottom: '1px solid #EDE4D4',
@@ -90,9 +97,13 @@ export function ExerciseInfoCard({
           fontSize: 10, fontWeight: 500,
           letterSpacing: '0.14em', textTransform: 'uppercase', color: '#7D6340',
         }}>
-          {exercise?.category ? tCommon(`categories.${exercise.category}`, { defaultValue: exercise.category }) : 'exercise'}
+          {isResting && nextStepCategory
+            ? tCommon(`categories.${nextStepCategory}`, { defaultValue: nextStepCategory })
+            : exercise?.category
+            ? tCommon(`categories.${exercise.category}`, { defaultValue: exercise.category })
+            : 'exercise'}
         </span>
-        {setLabel && (
+        {!isResting && setLabel && (
           <span
             data-testid="set-badge"
             style={{
@@ -107,9 +118,9 @@ export function ExerciseInfoCard({
       </div>}
 
       {/* Editorial split: name left | liquid timer right */}
-      <div style={{ display: 'grid', gridTemplateColumns: hasTimer && !isResting ? `1fr ${LQ_W}px` : '1fr' }}>
-        {/* Left: exercise name — hidden during rest */}
-        {!isResting && (
+      <div style={{ display: 'grid', gridTemplateColumns: hasTimer && (!isResting || (isResting && nextStepName)) ? `1fr ${LQ_W}px` : '1fr' }}>
+        {/* Left: exercise name — show next step during rest if available */}
+        {(!isResting || (isResting && nextStepName)) && (
           <div style={{
             padding: '16px 12px 14px 16px',
             borderRight: hasTimer ? '1px solid #EDE4D4' : 'none',
@@ -117,6 +128,15 @@ export function ExerciseInfoCard({
             minHeight: LQ_H, overflow: 'hidden',
           }}>
             <div>
+              {isResting && nextStepName && (
+                <p style={{
+                  fontSize: 11, fontWeight: 500,
+                  color: '#B09878', margin: '0 0 6px 0',
+                  letterSpacing: '0.05em', textTransform: 'uppercase',
+                }}>
+                  {t('rest.nextUp', { defaultValue: 'Next up' })}
+                </p>
+              )}
               <h2
                 data-testid="exercise-name"
                 style={{
@@ -128,9 +148,13 @@ export function ExerciseInfoCard({
                   overflow: 'hidden',
                 } as React.CSSProperties}
               >
-                {displayName}
+                {isResting && nextStepName
+                  ? nextStepSide
+                    ? `${nextStepName}，${nextStepSide === 'left' ? t('rest.sideLeft', { defaultValue: 'Left' }) : t('rest.sideRight', { defaultValue: 'Right' })}`
+                    : nextStepName
+                  : displayName}
               </h2>
-              {step.reps && (
+              {!isResting && step.reps && (
                 <p
                   data-testid="reps-label"
                   style={{
