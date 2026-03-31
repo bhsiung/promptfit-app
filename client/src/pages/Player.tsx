@@ -19,10 +19,11 @@ import { track } from '@/lib/analytics';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
 import { ExerciseInfoCard } from '@/components/workout/ExerciseInfoCard';
+import { LiquidFill } from '@/components/workout/LiquidFill';
 import { CompletionScreen } from '@/components/workout/CompletionScreen';
 import { PostWorkoutFeedback } from '@/components/workout/PostWorkoutFeedback';
 import { VoicePicker, MuteButton } from '@/components/workout/VoicePicker';
-import { AlertCircle, CheckCircle2, Dumbbell, Flame, Loader2, Play } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Dumbbell, Flame, Loader2, Play, ChevronLeft, SkipForward } from 'lucide-react';
 import { getExercise } from '@/lib/exercises';
 import { estimateCalories, formatCalories } from '@/lib/calories';
 import { Link } from 'wouter';
@@ -443,105 +444,229 @@ export default function Player() {
       <div className="flex-1 min-h-0 flex flex-col px-5 pt-3 pb-5">
         {currentStep && (
           <div className="flex flex-col gap-3 w-full flex-1 min-h-0 mx-auto" style={{ maxWidth: 640 }}>
-            {/* Animation card — during rest, show large "Rest" text instead of exercise image */}
             {isResting ? (
-              <div
-                data-testid="rest-label"
-                className="rounded-3xl w-full flex flex-col items-center justify-center flex-1 min-h-0"
-                style={{ background: '#F3EDE3', border: '1px solid #DDD0BA', ...(isMobile ? {} : { maxHeight: 512, alignSelf: 'center' }) }}
-              >
-                <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em' }}>{tp('rest.label')}</span>
+              <>
+                {/* REST SCREEN — Variant E: Clean "休息。" + control card */}
+
+                {/* Main area — just the rest state */}
+                <div
+                  data-testid="rest-label"
+                  className="flex flex-col items-center justify-center flex-1 min-h-0"
+                >
+                  <h1 style={{
+                    fontFamily: "'Cormorant Garamond', serif", fontSize: 96, fontWeight: 300,
+                    color: '#2C2018', margin: 0, lineHeight: 1,
+                  }}>
+                    {tp('rest.label')}
+                  </h1>
+                </div>
+
+                {/* Control card — [thumbnail + exercise] | [timer] + controls */}
                 {state.nextStepName && (() => {
-                  // Use nextStepExerciseId from state (derived from expanded internal steps)
-                  // NOT plan.steps[index] which is the unexpanded plan and mismatches for unilateral exercises
                   const nextExId = state.nextStepExerciseId;
                   const translatedName = nextExId ? te(`${nextExId}.name`, { defaultValue: state.nextStepName }) : state.nextStepName;
                   const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';
+                  const progress = timeRemaining / totalTime;
+                  const isLastThree = timeRemaining <= 3;
+                  const LQ_W = 110;
+                  const LQ_H = 110;
+
                   return (
-                    <p className="mt-3 text-sm" style={{ color: '#7D6340' }}>
-                      {tp('rest.nextUpLabel')} <span style={{ color: '#2C2018', fontWeight: 500 }}>{translatedName}{sideLabel}</span>
-                    </p>
+                    <div style={{
+                      display: 'flex', flexDirection: 'column', borderRadius: 20, background: '#FDFAF5', border: '1px solid #DDD0BA',
+                      overflow: 'hidden', flexShrink: 0,
+                    }}>
+                      {/* Grid: [thumbnail + exercise] | [timer] */}
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 140px', gap: 0 }}>
+                        {/* Left: thumbnail + next exercise info */}
+                        <div style={{
+                          display: 'flex', alignItems: 'center', gap: 12, padding: '16px',
+                          borderRight: '1px solid #EDE4D4',
+                        }}>
+                          {/* Thumbnail */}
+                          <div style={{
+                            borderRadius: 12, overflow: 'hidden', border: '1px solid #EDE4D4', background: '#F9F5EE',
+                            width: 80, height: 80, flexShrink: 0,
+                          }}>
+                            {nextExId && (
+                              <ExerciseAnimation
+                                exerciseId={nextExId}
+                                frameIndex={0}
+                                isPlaying={false}
+                                size={300}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                              />
+                            )}
+                          </div>
+                          {/* Info */}
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ fontSize: 9, color: '#B09878', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>
+                              {tp('rest.nextUpLabel')}
+                            </div>
+                            <h3 style={{
+                              fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 400,
+                              color: '#2C2018', margin: 0, lineHeight: 1.2,
+                            }}>
+                              {translatedName}
+                            </h3>
+                            {sideLabel && (
+                              <p style={{ fontSize: 11, color: '#7D6340', margin: '2px 0 0', fontWeight: 500 }}>
+                                {sideLabel}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Right: Timer */}
+                        <div style={{
+                          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                          padding: '16px', position: 'relative',
+                        }}>
+                          <div style={{
+                            position: 'relative', width: LQ_W, height: LQ_H, overflow: 'hidden', borderRadius: 8,
+                          }}>
+                            <LiquidFill
+                              progress={1 - progress}
+                              remaining={timeRemaining}
+                              isLastThree={isLastThree}
+                              w={LQ_W}
+                              h={LQ_H}
+                              fontSize={64}
+                              fontWeight={300}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Bottom: Controls */}
+                      <div style={{
+                        display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'center', padding: '12px 16px',
+                        borderTop: '1px solid #EDE4D4',
+                      }}>
+                        <button
+                          onClick={previous}
+                          disabled={!canGoPrev}
+                          style={{
+                            width: 40, height: 40, borderRadius: '50%',
+                            background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            cursor: canGoPrev ? 'pointer' : 'not-allowed', transition: 'all 0.2s',
+                            opacity: canGoPrev ? 1 : 0.45,
+                          }}
+                        >
+                          <ChevronLeft style={{ width: 14, height: 14 }} />
+                        </button>
+                        <button
+                          onClick={resume}
+                          style={{
+                            width: 56, height: 56, borderRadius: '50%',
+                            background: '#2C2018', border: 'none', color: '#FDFAF5',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            cursor: 'pointer', boxShadow: '0 4px 14px rgba(44,32,24,0.28)',
+                            transition: 'all 0.3s',
+                          }}
+                        >
+                          <Play style={{ width: 18, height: 18, fill: '#FDFAF5', marginLeft: 1 }} />
+                        </button>
+                        <button
+                          onClick={skipRest}
+                          style={{
+                            width: 40, height: 40, borderRadius: '50%',
+                            background: '#F3EDE3', border: '1px solid #DDD0BA', color: '#2C2018',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            cursor: 'pointer', transition: 'all 0.2s',
+                          }}
+                        >
+                          <SkipForward style={{ width: 14, height: 14 }} />
+                        </button>
+                      </div>
+                    </div>
                   );
                 })()}
-              </div>
-            ) : (() => {
-              const exInfo = getExercise(currentStep.exercise_id);
-              const muscles = exInfo?.primary_muscles ?? [];
-              const rawTip = exInfo?.pro_tips?.[0];
-              const tip = rawTip ? te(`${currentStep.exercise_id}.pro_tips.0`, { defaultValue: rawTip }) : undefined;
-              return (
-                <div data-testid="animation-container" style={{ position: 'relative', width: '100%', flex: '1 1 0', minHeight: 0, borderRadius: 24, border: '1px solid #DDD0BA', overflow: 'hidden', ...(isMobile ? {} : { maxHeight: 512, margin: '0 auto', alignSelf: 'center' as const }) }}>
-                  <ExerciseAnimation
-                    exerciseId={currentStep.exercise_id}
-                    frameIndex={frameIndex}
-                    isPlaying={isPlaying}
-                    side={side}
-                    size={animSize}
-                    style={{ width: '100%', height: '100%' }}
-                  />
-                  {(muscles.length > 0 || tip) && (
-                    <>
-                      {/* Gradient scrim */}
-                      <div style={{
-                        position: 'absolute', bottom: 0, left: 0, right: 0, height: 80,
-                        background: 'linear-gradient(to top, rgba(249,245,238,0.88) 0%, transparent 100%)',
-                        pointerEvents: 'none', borderRadius: '0 0 24px 24px',
-                      }} />
-                      {/* Pro tip — bottom left */}
-                      {tip && (
-                        <div style={{ position: 'absolute', bottom: 13, left: 14, maxWidth: 'calc(100% - 160px)' }}>
-                          <span style={{
-                            fontStyle: 'italic',
-                            fontSize: 13, fontWeight: 400, lineHeight: 1.3,
-                            color: 'rgba(44,32,24,0.62)',
-                            display: '-webkit-box', WebkitLineClamp: 2,
-                            WebkitBoxOrient: 'vertical', overflow: 'hidden',
-                          } as React.CSSProperties}>{tip}</span>
-                        </div>
+              </>
+            ) : (
+              <>
+                {/* EXERCISE SCREEN — animation + info card */}
+                {(() => {
+                  const exInfo = getExercise(currentStep.exercise_id);
+                  const muscles = exInfo?.primary_muscles ?? [];
+                  const rawTip = exInfo?.pro_tips?.[0];
+                  const tip = rawTip ? te(`${currentStep.exercise_id}.pro_tips.0`, { defaultValue: rawTip }) : undefined;
+                  return (
+                    <div data-testid="animation-container" style={{ position: 'relative', width: '100%', flex: '1 1 0', minHeight: 0, borderRadius: 24, border: '1px solid #DDD0BA', overflow: 'hidden', ...(isMobile ? {} : { maxHeight: 512, margin: '0 auto', alignSelf: 'center' as const }) }}>
+                      <ExerciseAnimation
+                        exerciseId={currentStep.exercise_id}
+                        frameIndex={frameIndex}
+                        isPlaying={isPlaying}
+                        side={side}
+                        size={animSize}
+                        style={{ width: '100%', height: '100%' }}
+                      />
+                      {(muscles.length > 0 || tip) && (
+                        <>
+                          {/* Gradient scrim */}
+                          <div style={{
+                            position: 'absolute', bottom: 0, left: 0, right: 0, height: 80,
+                            background: 'linear-gradient(to top, rgba(249,245,238,0.88) 0%, transparent 100%)',
+                            pointerEvents: 'none', borderRadius: '0 0 24px 24px',
+                          }} />
+                          {/* Pro tip — bottom left */}
+                          {tip && (
+                            <div style={{ position: 'absolute', bottom: 13, left: 14, maxWidth: 'calc(100% - 160px)' }}>
+                              <span style={{
+                                fontStyle: 'italic',
+                                fontSize: 13, fontWeight: 400, lineHeight: 1.3,
+                                color: 'rgba(44,32,24,0.62)',
+                                display: '-webkit-box', WebkitLineClamp: 2,
+                                WebkitBoxOrient: 'vertical', overflow: 'hidden',
+                              } as React.CSSProperties}>{tip}</span>
+                            </div>
+                          )}
+                          {/* Frosted muscle tags — bottom right */}
+                          {muscles.length > 0 && (
+                            <div style={{
+                              position: 'absolute', bottom: 12, right: 14,
+                              display: 'flex', gap: 5, flexWrap: 'wrap', justifyContent: 'flex-end',
+                            }}>
+                              {muscles.slice(0, 3).map(m => (
+                                <span key={m} style={{
+                                  fontSize: 10, fontWeight: 500,
+                                  color: '#2C2018', letterSpacing: '0.03em',
+                                  background: 'rgba(253,250,245,0.72)',
+                                  backdropFilter: 'blur(10px)',
+                                  WebkitBackdropFilter: 'blur(10px)',
+                                  border: '1px solid rgba(221,208,186,0.55)',
+                                  borderRadius: 99, padding: '3px 9px',
+                                }}>{tc('muscles.' + muscleKey(m), { defaultValue: m })}</span>
+                              ))}
+                            </div>
+                          )}
+                        </>
                       )}
-                      {/* Frosted muscle tags — bottom right */}
-                      {muscles.length > 0 && (
-                        <div style={{
-                          position: 'absolute', bottom: 12, right: 14,
-                          display: 'flex', gap: 5, flexWrap: 'wrap', justifyContent: 'flex-end',
-                        }}>
-                          {muscles.slice(0, 3).map(m => (
-                            <span key={m} style={{
-                              fontSize: 10, fontWeight: 500,
-                              color: '#2C2018', letterSpacing: '0.03em',
-                              background: 'rgba(253,250,245,0.72)',
-                              backdropFilter: 'blur(10px)',
-                              WebkitBackdropFilter: 'blur(10px)',
-                              border: '1px solid rgba(221,208,186,0.55)',
-                              borderRadius: 99, padding: '3px 9px',
-                            }}>{tc('muscles.' + muscleKey(m), { defaultValue: m })}</span>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              );
-            })()}
+                    </div>
+                  );
+                })()}
 
-            {/* Info card — during rest, onNext triggers skipRest */}
-            <ExerciseInfoCard
-              step={currentStep}
-              side={side}
-              currentSet={currentSet}
-              totalSets={totalSets}
-              timeRemaining={timeRemaining}
-              totalTime={totalTime}
-              isPlaying={isPlaying}
-              isResting={isResting}
-              isLastThree={isLastThreeSeconds}
-              canGoPrev={canGoPrev}
-              canGoNext={canGoNext}
-              onPause={pause}
-              onPlay={resume}
-              onNext={isResting ? skipRest : next}
-              onPrev={previous}
-            />
+                {/* Info card — during exercise */}
+                <ExerciseInfoCard
+                  step={currentStep}
+                  side={side}
+                  currentSet={currentSet}
+                  totalSets={totalSets}
+                  timeRemaining={timeRemaining}
+                  totalTime={totalTime}
+                  isPlaying={isPlaying}
+                  isResting={false}
+                  isLastThree={isLastThreeSeconds}
+                  canGoPrev={canGoPrev}
+                  canGoNext={canGoNext}
+                  onPause={pause}
+                  onPlay={resume}
+                  onNext={next}
+                  onPrev={previous}
+                />
+              </>
+            )}
           </div>
         )}
       </div>
