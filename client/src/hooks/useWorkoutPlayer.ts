@@ -24,7 +24,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, announceDescDuringRest, announceEncouragingComplete, announceEncouragingRest, announceEncouragingPhrase, cancelSpeech, getClipDuration, shouldPlayRestCountdown, shouldPlayDescDuringRest, loadManifest, scheduleEncouragingCues } from '@/lib/tts';
+import { announceCountdown, announceCongrats, announceExercise, announceGetReady, announceRest, announceRestCountdown, announceProTip, announceDescDuringRest, announceEncouragingComplete, announceEncouragingRest, announceEncouragingPhrase, cancelSpeech, getClipDuration, shouldPlayRestCountdown, shouldPlayDescDuringRest, loadManifest, scheduleEncouragingCues, resolveAnnouncementDuration } from '@/lib/tts';
 import type { WorkoutPlan, WorkoutStep } from '@/lib/workoutSchema';
 import { getExercise } from '@/lib/exercises';
 import { getActiveFrames } from '@/lib/imageAssets';
@@ -323,8 +323,14 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
         const elapsed = totalDuration - newTime;
 
         if (mode === 'encouraging' && prev.currentStep) {
-          // Schedule cues based on actual announcement duration (unilateral = longer)
-          const cues = scheduleEncouragingCues(totalDuration, !!prev.side);
+          // Schedule cues based on actual announcement duration (language-aware via manifest)
+          const actualDuration = resolveAnnouncementDuration(
+            prev.currentStep.exercise_id,
+            totalDuration,
+            prev.currentStep.reps,
+            !!prev.side,
+          );
+          const cues = scheduleEncouragingCues(totalDuration, !!prev.side, actualDuration);
 
           // Pro tip — after announcement finishes
           if (

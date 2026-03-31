@@ -19,6 +19,7 @@ import {
   resolveRestCountdownClip,
   shouldPlayRestCountdown,
   scheduleEncouragingCues,
+  resolveAnnouncementDuration,
   loadManifest,
   getClipDuration,
   cancelSpeech,
@@ -319,7 +320,47 @@ describe('resolveProTipClip', () => {
   });
 });
 
-// ─── scheduleEncouragingCues ──────────────────────────────────────────────────
+// ─── resolveAnnouncementDuration ──────────────────────────────────────────────
+
+describe('resolveAnnouncementDuration', () => {
+  beforeEach(() => {
+    setTTSLang('en');
+    _resetManifest();
+  });
+
+  it('resolves duration for a timer-based exercise', () => {
+    // Assumes manifest has: push_up_30s: 2.5
+    const dur = resolveAnnouncementDuration('push_up', 30);
+    expect(dur).toBeGreaterThan(0);
+  });
+
+  it('resolves duration for reps-based exercise', () => {
+    // Assumes manifest has: push_up_12r: ~2.5
+    const dur = resolveAnnouncementDuration('push_up', 0, 12);
+    expect(dur).toBeGreaterThan(0);
+  });
+
+  it('adds side duration for unilateral exercises', () => {
+    const bilateral = resolveAnnouncementDuration('bulgarian_split_squat', 30, undefined, false);
+    const unilateral = resolveAnnouncementDuration('bulgarian_split_squat', 30, undefined, true);
+    // Unilateral includes "the left side" clip, so should be longer
+    expect(unilateral).toBeGreaterThan(bilateral);
+  });
+
+  it('falls back to base exercise clip if reps out of range', () => {
+    // 100 reps is way outside COMMON_REPS — should fall back to base
+    const dur = resolveAnnouncementDuration('push_up', 0, 100);
+    expect(dur).toBeGreaterThan(0);
+  });
+
+  it('uses base exercise clip if duration out of range', () => {
+    // 5s is below min (10s)
+    const dur = resolveAnnouncementDuration('push_up', 5);
+    expect(dur).toBeGreaterThan(0);
+  });
+});
+
+// ─── scheduleEncouragingCues ──────────────────────────────────────────────
 
 describe('scheduleEncouragingCues', () => {
   it('schedules pro tip, halfway, and finish for a long bilateral exercise', () => {
@@ -398,6 +439,22 @@ describe('scheduleEncouragingCues', () => {
     // skipHalfway: midpoint(6) <= proTipElapsed(4) + 0 = false AND midpoint(6) >= finishElapsed(7) - 3 + 1 = 5 → true
     expect(cues.skipHalfway).toBe(true);
     expect(cues.halfwayAt).toBeNull();
+  });
+
+  it('accepts actual announcement duration (e.g., from manifest for Chinese)', () => {
+    // Chinese announcements are ~8-9s, not 2.5s
+    const cues = scheduleEncouragingCues(30, false, 8.5);
+    // With 8.5s announcement: proTipElapsed = ceil(8.5) + 1 = 10
+    expect(cues.proTipAt).toBe(10);
+    expect(cues.skipProTip).toBe(false);
+  });
+
+  it('skips pro tip when announcement duration + gap > midpoint', () => {
+    // Chinese announcement (9s) on a 20s exercise: midpoint=10, proTipElapsed = 10+1=11
+    // 11 + 3 > 10 → skipProTip = true
+    const cues = scheduleEncouragingCues(20, false, 9);
+    expect(cues.skipProTip).toBe(true);
+    expect(cues.proTipAt).toBeNull();
   });
 });
 

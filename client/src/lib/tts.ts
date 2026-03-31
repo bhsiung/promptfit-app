@@ -170,9 +170,9 @@ export function shouldPlayDescDuringRest(
 
 // ─── Encouraging cue scheduler (pure, testable) ─────────────────────────────
 
-/** Estimated announcement durations (seconds) */
-const ANNOUNCE_DURATION_BILATERAL = 2.5; // single clip: "Push-Up. 30 seconds."
-const ANNOUNCE_DURATION_UNILATERAL = 5;  // two clips: "The left side." + "Bulgarian Split Squat. 15 seconds."
+/** Estimated announcement durations (seconds) — fallback for when manifest unavailable */
+const ANNOUNCE_DURATION_BILATERAL = 2.5; // single clip: "Push-Up. 30 seconds." (English)
+const ANNOUNCE_DURATION_UNILATERAL = 5;  // two clips: "The left side." + "Bulgarian Split Squat. 15 seconds." (English)
 const MIN_CUE_GAP = 3; // minimum seconds between any two audio cues
 
 export interface EncouragingCueSchedule {
@@ -185,16 +185,60 @@ export interface EncouragingCueSchedule {
 }
 
 /**
+ * Resolve the actual announcement clip duration from manifest.
+ * Handles: {exerciseId}_{duration}s_{lang}.mp3 or {exerciseId}_{reps}r_{lang}.mp3
+ * Falls back to estimated duration if manifest unavailable.
+ */
+export function resolveAnnouncementDuration(
+  exerciseId: string,
+  durationSec: number,
+  reps?: number,
+  isUnilateral?: boolean,
+): number {
+  // Try to find the exact clip in manifest
+  let clipKey: string | null = null;
+
+  if (reps !== undefined) {
+    const nearestRep = nearestIn(reps, COMMON_REPS);
+    if (nearestRep !== null) {
+      clipKey = `${exerciseId}_${nearestRep}r${langSuffix()}`;
+    }
+  } else {
+    const nearestDur = nearestIn(durationSec, COMMON_DURATIONS);
+    if (nearestDur !== null) {
+      clipKey = `${exerciseId}_${nearestDur}s${langSuffix()}`;
+    }
+  }
+
+  if (!clipKey) clipKey = `${exerciseId}${langSuffix()}`;
+
+  const clipDuration = getClipDuration(clipKey);
+
+  // If unilateral, add the "the left/right side" clip duration
+  if (isUnilateral) {
+    const sideDuration = getClipDuration(`phrase_the_left_side${langSuffix()}`);
+    return clipDuration + sideDuration;
+  }
+
+  return clipDuration;
+}
+
+/**
  * Determine which encouraging cues to play and when, given exercise duration
  * and whether it's unilateral (longer announcement).
  *
  * Guarantees no cue overlaps with the announcement or with other cues.
+ *
+ * @param totalDurationSec total exercise duration in seconds
+ * @param isUnilateral whether the exercise is unilateral (left/right sides)
+ * @param announcementDuration optional actual announcement duration (from manifest). If not provided, uses estimate.
  */
 export function scheduleEncouragingCues(
   totalDurationSec: number,
   isUnilateral: boolean,
+  announcementDuration?: number,
 ): EncouragingCueSchedule {
-  const announceDur = isUnilateral ? ANNOUNCE_DURATION_UNILATERAL : ANNOUNCE_DURATION_BILATERAL;
+  const announceDur = announcementDuration ?? (isUnilateral ? ANNOUNCE_DURATION_UNILATERAL : ANNOUNCE_DURATION_BILATERAL);
 
   // Skip everything for short exercises
   if (totalDurationSec <= 10) {
