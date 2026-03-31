@@ -44,7 +44,7 @@ The `/proto` route hosts long-lived design prototype pages for component explora
 | `/proto/demo2` | `client/src/pages/LibraryHeroProto.tsx` | Library page hero variants — A: slim banner, B: full overlay with search, C: asymmetric split |
 | `/proto/demo3` | `client/src/pages/SvgProto.tsx` | SVG vs PNG — vtracer raster→vector comparison for 2 exercises |
 | `/proto/demo4` | `client/src/pages/PlayPageDistanceProto.tsx` | Play page distance-readability redesign — A: dark mode, B: split layout, C: minimal card stack |
-| `/proto/demo5` | `client/src/pages/RestProto.tsx` | Rest screen redesign — A: centered timer + bottom preview, B: split layout, C: full-screen preview + floating timer |
+| `/proto/demo5` | `client/src/pages/RestProto.tsx` | Rest screen redesign — A: centered timer + bottom preview, B: split layout, C: full-screen preview + floating timer, D: matches Player, E: A+D hybrid (recommended) |
 | *(next)* | — | Use `/proto/demo6` for the next new proto |
 
 ### Adding a new proto page
