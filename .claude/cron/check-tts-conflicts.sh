@@ -21,12 +21,24 @@ echo "[TTS Monitor] $(date -u +%Y-%m-%dT%H:%M:%SZ) — Checking LogFlare for con
 QUERY_PARAMS="type:tts_conflict AND (lang:zh-TW OR lang:zh-CN)"
 API_ENDPOINT="https://api.logflare.app/api/v1/sources/$LOGFLARE_SOURCE_ID/logs"
 
-# Attempt to query — will gracefully fall back to manual check if API unavailable
-CONFLICTS=$(curl -s -X GET "$API_ENDPOINT" \
+# Attempt to query — capture HTTP status to detect errors
+TEMP_RESPONSE=$(mktemp)
+HTTP_STATUS=$(curl -s -w "%{http_code}" -o "$TEMP_RESPONSE" -X GET "$API_ENDPOINT" \
   -H "X-API-Key: $LOGFLARE_API_KEY" \
   -H "Content-Type: application/json" \
-  -G --data-urlencode "q=$QUERY_PARAMS" \
-  2>/dev/null || echo '{"data": []}')
+  -G --data-urlencode "q=$QUERY_PARAMS")
+
+if [ "$HTTP_STATUS" != "200" ]; then
+  echo "[TTS Monitor] ❌ ERROR: LogFlare API HTTP $HTTP_STATUS"
+  echo "[TTS Monitor] Endpoint: $API_ENDPOINT"
+  echo "[TTS Monitor] Cannot query TTS conflicts. Check manually:"
+  echo "[TTS Monitor] $DASHBOARD_URL"
+  rm -f "$TEMP_RESPONSE"
+  exit 1
+fi
+
+CONFLICTS=$(cat "$TEMP_RESPONSE")
+rm -f "$TEMP_RESPONSE"
 
 # Parse conflict counts
 # Filter by: type=cancel (actual conflicts) vs type=error (missing clips)
