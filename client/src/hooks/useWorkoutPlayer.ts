@@ -564,6 +564,9 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     if (state.status === 'playing' && state.currentStep) {
       startCountdown();
       startFrameAnimation();
+    } else if (state.status === 'rest') {
+      // During rest, keep animation running (show next exercise) but no countdown
+      startFrameAnimation();
     } else if (state.status === 'paused') {
       clearAllTimers();
     }

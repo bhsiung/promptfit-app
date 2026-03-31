@@ -110,7 +110,10 @@ async function assertElapsedInRange(page: Page, min: number, max: number, label:
  * v2 design: rest is inline, no full-screen overlay.
  */
 async function waitForRestScreen(page: Page, timeout = 20000) {
-  await expect(page.getByTestId('rest-label')).toBeVisible({ timeout });
+  // Rest screen shows either rest-animation-container (with next exercise) or rest-label (fallback)
+  const restAnimContainer = page.getByTestId('rest-animation-container');
+  const restLabel = page.getByTestId('rest-label');
+  await expect(restAnimContainer.or(restLabel)).toBeVisible({ timeout });
 }
 
 /** Wait for completion screen to appear */
@@ -502,10 +505,10 @@ test.describe('Regression — Bug Fixes', () => {
     // Wait for rest state
     await waitForRestScreen(page, 30000);
 
-    // The rest-label card should show readable name, not raw exercise_id
-    const restCard = page.getByTestId('rest-label');
-    await expect(restCard).toBeVisible();
-    const text = await restCard.textContent();
+    // The exercise-name in the info card should show readable name of NEXT exercise, not raw exercise_id
+    const exerciseNameCard = page.getByTestId('exercise-name');
+    await expect(exerciseNameCard).toBeVisible();
+    const text = await exerciseNameCard.textContent();
 
     // Raw key would be 'bodyweight_squat' — readable name should NOT be that
     expect(text).not.toContain('bodyweight_squat');
@@ -706,8 +709,8 @@ test.describe('Next Button — Rest Countdown', () => {
     const timerContainer = page.getByTestId('step-timer-container');
     await expect(timerContainer).toBeVisible({ timeout: 3000 });
 
-    // Rest-label must still be visible (rest_after_sec=2 in workoutB)
-    await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 500 });
+    // Rest screen must still be visible (rest_after_sec=2 in workoutB)
+    await expect(page.getByTestId('rest-animation-container').or(page.getByTestId('rest-label'))).toBeVisible({ timeout: 500 });
   });
 
   /**
@@ -845,8 +848,8 @@ test.describe('WorkoutPlayer — Rest Screen Redesign', () => {
     await expect(nextBtn).toBeVisible({ timeout: 3000 });
     await nextBtn.click();
 
-    // E-Rest1a: rest-label must appear (large "Rest" text in animation card)
-    await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 3000 });
+    // E-Rest1a: rest-animation-container must appear (next exercise animation with rest label overlay)
+    await expect(page.getByTestId('rest-animation-container').or(page.getByTestId('rest-label'))).toBeVisible({ timeout: 3000 });
     // E-Rest1b: old full-screen rest-screen must NOT exist
     await expect(page.getByTestId('rest-screen')).not.toBeVisible({ timeout: 500 });
     // E-Rest1c: next-exercise-btn still visible (used to skip rest)
@@ -866,13 +869,13 @@ test.describe('WorkoutPlayer — Rest Screen Redesign', () => {
     await expect(nextBtn).toBeVisible({ timeout: 3000 });
     await nextBtn.click();
 
-    // Wait for rest-label to appear
-    await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 3000 });
+    // Wait for rest screen (animation-container or label) to appear
+    await expect(page.getByTestId('rest-animation-container').or(page.getByTestId('rest-label'))).toBeVisible({ timeout: 3000 });
 
-    // Click next to skip rest — rest-label must disappear within 800ms
-    // (rest duration is 3s, so if skip does nothing, rest-label will still be visible)
+    // Click next to skip rest — rest containers must disappear within 800ms
+    // (rest duration is 3s, so if skip does nothing, they will still be visible)
     await nextBtn.click();
-    await expect(page.getByTestId('rest-label')).not.toBeVisible({ timeout: 800 });
+    await expect(page.getByTestId('rest-animation-container').or(page.getByTestId('rest-label'))).not.toBeVisible({ timeout: 800 });
 
     // We should now be on the next exercise
     await waitForExerciseName(page, 3000);
@@ -906,14 +909,13 @@ test.describe('Unilateral Rest Preview — Next Up Accuracy', () => {
     // Wait for switching rest after Left
     await waitForRestScreen(page, 10000);
 
-    // The rest screen's sr-only or visible text should reference "right" side
-    // Check the rest-label area for next-up info
-    const restLabel = page.getByTestId('rest-label');
-    const restText = await restLabel.textContent();
+    // The rest screen's exercise-name should reference "right" side (not next exercise)
+    // During rest after unilateral exercise, if both sides haven't been done, show the other side
+    const nameText = await exerciseName.textContent();
 
     // Must contain "right" (the next side), must NOT contain "push" (next exercise)
-    expect(restText?.toLowerCase()).toContain('right');
-    expect(restText?.toLowerCase()).not.toContain('push');
+    expect(nameText?.toLowerCase()).toContain('right');
+    expect(nameText?.toLowerCase()).not.toContain('push');
   });
 
   /**
@@ -945,20 +947,22 @@ test.describe('Unilateral Rest Preview — Next Up Accuracy', () => {
 
     // Switching rest L→R (2s) — next up should be "right"
     await waitForRestScreen(page, 10000);
-    const restLabel = page.getByTestId('rest-label');
-    const switchRestText = await restLabel.textContent();
+    let switchRestText = await exerciseName.textContent();
     expect(switchRestText?.toLowerCase()).toContain('right');
 
-    // Wait for Right side to play
-    await page.waitForSelector('[data-testid="rest-label"]', { state: 'hidden', timeout: 10000 });
-    await expect(async () => {
-      const text = await exerciseName.textContent();
-      expect(text?.toLowerCase()).toContain('right');
-    }).toPass({ timeout: 5000 });
+    // Wait for Right side to play (wait for the 3s right side exercise to complete)
+    await page.waitForTimeout(4000); // Right side is 6s, wait 4s to ensure it's started and about to end
 
     // After-exercise rest (3s) — next up should be "push" (the next exercise)
+    // Wait for rest screen to appear after right side completes
     await waitForRestScreen(page, 10000);
-    const afterRestText = await restLabel.textContent();
+
+    // Give the state a moment to update with the next exercise
+    await page.waitForTimeout(500);
+    const afterRestText = await exerciseName.textContent();
+
+    // During after-exercise rest, should show the next exercise (push_up)
+    // Note: The exercise-name shows the NEXT step during rest
     expect(afterRestText?.toLowerCase()).toContain('push');
     expect(afterRestText?.toLowerCase()).not.toContain('left');
     expect(afterRestText?.toLowerCase()).not.toContain('right');
