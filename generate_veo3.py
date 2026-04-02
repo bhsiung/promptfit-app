@@ -5,7 +5,7 @@ import requests
 import json
 import time
 
-# Read .env directly
+# Read .env
 api_token = None
 with open('.env', 'r') as f:
     for line in f:
@@ -14,12 +14,11 @@ with open('.env', 'r') as f:
             break
 
 if not api_token:
-    print("Error: REPLICATE_API_TOKEN not found in .env")
+    print("Error: REPLICATE_API_TOKEN not found")
     exit(1)
 
-print("✅ API Token loaded")
+print("✅ API Token loaded\n")
 
-# Master prompt
 master_avatar = """A man with B+ body shape (realistic, not overly muscular, everyday fit) 
 wearing a dark charcoal t-shirt and dark shorts, barefoot, standing in a 
 warm home gym with cream/beige walls, hardwood floor, and soft natural 
@@ -30,88 +29,73 @@ warm cinematic tones, soft natural light, 16:9 landscape format, photorealistic.
 
 prompt = f"""{master_avatar}
 
-SCENE PROGRESSION (0-90s, one continuous video):
+SCENE 1 (0-30s): Speaking directly to camera with growing frustrated expression. Describing YouTube workout problem - random videos, no real progress, no goals. Hands gesture with exasperation.
 
-0-30s: Speaking directly to camera with growing frustrated expression. Describing YouTube workout problem - random videos, no progress, no goals. Hands gesture with slight exasperation. Authentic frustration.
+SCENE 2 (30-60s): Leaning forward, more engaged but frustrated. ChatGPT is smart but terrible execution - screenshotting, manual timers, spreadsheet feeling. Thoughtful gestures.
 
-30-60s: Leaning forward, more engaged but visibly frustrated. Explaining ChatGPT contrast - intelligent but bad execution (screenshotting, manual timers, spreadsheet chaos). Thoughtful gestures, tension between appreciation and annoyance.
+SCENE 3 (60-90s): Calm and confident. Standing grounded, resolved. Speaking with conviction about PromptFit. Natural, at ease. Soft warm light.
 
-60-90s: Shifts to calm and confident. Standing grounded, resolved. Speaking with quiet conviction about PromptFit vision. Natural, authentic, at ease. Soft warm light, editorial style.
-
-One continuous 90-second take. Same person throughout. Smooth natural transitions. Consistent warm lighting."""
+One continuous 90-second video. Same person. Smooth transitions. Consistent lighting."""
 
 headers = {
     "Authorization": f"Token {api_token}",
     "Content-Type": "application/json"
 }
 
+# Try with model URI instead of version
 payload = {
-    "version": "ed0a9ba81acd7b7b1cb01ff60b8ef06783eeaf9d4a7986f1f1db7c11e6de7872",
+    "model": "google/veo",
     "input": {
         "prompt": prompt,
         "duration": 90
     }
 }
 
-print("\n🎬 Calling Replicate Veo 3 API...")
+print("🎬 Calling Replicate Veo API...")
 response = requests.post(
     "https://api.replicate.com/v1/predictions",
     headers=headers,
     json=payload
 )
 
-print(f"Response status: {response.status_code}")
+print(f"Status: {response.status_code}")
 
-if response.status_code != 201:
-    print("❌ Error response:")
+if response.status_code not in [201, 200]:
+    print("Response:")
     print(response.text)
     exit(1)
 
 result = response.json()
 prediction_id = result.get("id")
-print(f"✅ Prediction created: {prediction_id}")
+print(f"✅ Prediction: {prediction_id}\n")
 
-# Poll for completion
-print("\n⏳ Waiting for generation (this may take 5-15 minutes)...")
-max_polls = 180  # 15 minutes
-poll_interval = 5
-
-for i in range(max_polls):
-    status_response = requests.get(
+# Poll
+print("⏳ Generating... (check back in 10-15 min)")
+for i in range(180):
+    resp = requests.get(
         f"https://api.replicate.com/v1/predictions/{prediction_id}",
         headers=headers
-    )
+    ).json()
     
-    status_data = status_response.json()
-    status = status_data.get("status")
-    
-    elapsed = (i + 1) * poll_interval
-    print(f"[{elapsed}s] Status: {status}", end="\r")
+    status = resp.get("status")
+    print(f"[{(i+1)*5}s] {status}", end="\r")
     
     if status == "succeeded":
         print(f"\n✅ DONE!")
-        output = status_data.get("output")
-        if output and len(output) > 0:
-            video_url = output[0]
-            print(f"\n🎥 Video URL: {video_url}")
-            
-            # Download video
-            print("📥 Downloading video...")
+        output = resp.get("output", [])
+        if output:
+            video_url = output[0] if isinstance(output, list) else output
+            print(f"Video: {video_url}")
             os.makedirs(".video-output", exist_ok=True)
-            video_response = requests.get(video_url)
-            
+            video = requests.get(video_url).content
             with open(".video-output/promptfit_commercial_90s.mp4", "wb") as f:
-                f.write(video_response.content)
-            
-            print("✅ Video saved to: .video-output/promptfit_commercial_90s.mp4")
+                f.write(video)
+            print("✅ Saved to .video-output/promptfit_commercial_90s.mp4")
         exit(0)
-    
     elif status == "failed":
-        print(f"\n❌ Generation failed")
-        print(json.dumps(status_data, indent=2))
+        print(f"\n❌ Failed")
+        print(json.dumps(resp, indent=2))
         exit(1)
     
-    time.sleep(poll_interval)
-
-print(f"\n⏱️ Still processing... Check back with ID: {prediction_id}")
+    time.sleep(5)
 

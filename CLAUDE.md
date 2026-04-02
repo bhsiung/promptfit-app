@@ -97,6 +97,24 @@ All new logic must follow Test-Driven Development. No exceptions.
 
 ---
 
+## Pre-Commit Review Gate
+
+**Before creating any git commit, you MUST run `/review`.** No exceptions.
+
+This is a blocking requirement — do not `git commit` until the review is complete. The review catches issues that tests miss: naming, architecture, unnecessary changes, security concerns.
+
+**When test files are modified:** After `/review`, also spawn `/bear-helper:qa` to independently verify the test changes pass in a clean environment. Never self-verify your own test updates.
+
+**Flow:**
+1. Make code changes
+2. Run tests (`npm test`, `pnpm build`)
+3. **Run `/review`** ← mandatory
+4. If tests were modified → spawn QA agent for independent verification
+5. Fix any issues found
+6. Only then: `git commit`
+
+---
+
 ## Design System — Morning Linen
 
 | Token | Value | Usage |
