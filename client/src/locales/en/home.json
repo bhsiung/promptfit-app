@@ -20,12 +20,12 @@
     "step4Desc": "Tell your coach how it felt. Your next session adjusts — harder, easier, different focus.",
     "visual1Label": "Ask ChatGPT",
     "visual1Caption": "Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That's expected — we only receive your workout description, nothing personal.",
-    "visual2Label": "GPT builds the plan",
+    "visual2Label": "ChatGPT builds the plan",
     "visual2Caption": "ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.",
     "visual3Label": "Review the workout",
     "visual3Caption": "See every exercise, set, and duration at a glance. Then hit Start Workout when you're ready.",
     "visual4Label": "Move",
-    "visual4Caption": "Animated exercise demos, precise timers, automatic rest breaks. No login, no app install.",
+    "visual4Caption": "Animated exercise demos, precise timers, automatic rest breaks. Done? Go back to the same ChatGPT conversation — 'incline push-ups were too easy.' Your coach remembers and adjusts your next workout.",
     "stepLabel": "Step {{n}}"
   },
   "valuePillars": {
@@ -104,6 +104,14 @@
       {
         "q": "How are workouts generated?",
         "a": "ChatGPT builds a structured workout plan based on your description and sends it to PromptFit's API. PromptFit validates the exercises against a curated library of movements, then renders the workout with animated demos, countdown timers, and voice cues."
+      },
+      {
+        "q": "How does the coach know my fitness level?",
+        "a": "When you first chat, the coach asks about your goals and experience. If your level isn't clear, it may suggest a quick fitness check — like how many push-ups you can do or how long you can hold a plank. From there, every workout is built for where you actually are."
+      },
+      {
+        "q": "Can the coach remember me and improve over time?",
+        "a": "Yes. Keep using the same ChatGPT conversation — it's your training log. After each workout, tell your coach how it felt: 'incline push-ups were too easy' or 'my knee hurt during lunges.' Your coach remembers and calibrates your next session. It can even tell you to skip a workout and sleep instead."
       }
     ]
   },
