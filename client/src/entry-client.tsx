@@ -9,6 +9,45 @@ import { LangContext } from "@/contexts/LangContext";
 import App from "./App";
 import "./index.css";
 
+// ── Global JS error logging → LogFlare via /api/client-error ────────────────
+const _errorQueue: Record<string, unknown>[] = [];
+let _errorTimer: ReturnType<typeof setTimeout> | null = null;
+
+function queueClientError(payload: Record<string, unknown>) {
+  _errorQueue.push(payload);
+  if (_errorTimer) return;
+  _errorTimer = setTimeout(() => {
+    const batch = _errorQueue.splice(0);
+    _errorTimer = null;
+    for (const entry of batch) {
+      fetch('/api/client-error', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry),
+      }).catch(() => {});
+    }
+  }, 1000);
+}
+
+window.addEventListener('error', (e) => {
+  queueClientError({
+    message: e.message,
+    stack: e.error?.stack,
+    source: 'window.onerror',
+    url: e.filename || window.location.href,
+  });
+});
+
+window.addEventListener('unhandledrejection', (e) => {
+  const reason = e.reason;
+  queueClientError({
+    message: reason?.message || String(reason),
+    stack: reason?.stack,
+    source: 'unhandledrejection',
+    url: window.location.href,
+  });
+});
+
 const trpcClient = trpc.createClient({
   links: [
     httpBatchLink({

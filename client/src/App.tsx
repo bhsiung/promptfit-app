@@ -28,6 +28,9 @@ import Programs from './pages/Programs';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 
+// Client-only components
+const ChatWidget = lazy(() => import('./components/ChatWidget'));
+
 // Client-only routes — lazy loaded (excluded from SSR bundle)
 const Player = lazy(() => import('./pages/Player'));
 const Compiler = lazy(() => import('./pages/Compiler'));
@@ -97,6 +100,7 @@ export default function App({ trpcClient }: { trpcClient: ReturnType<typeof trpc
               <a href="#main" className="skip-link">{tc('a11y.skipToContent')}</a>
               {mounted && <Toaster />}
               <AppRouter />
+              {mounted && <Suspense fallback={null}><ChatWidget /></Suspense>}
             </TooltipProvider>
           </ThemeProvider>
         </ErrorBoundary>

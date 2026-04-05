@@ -3,6 +3,7 @@ import { cors } from "hono/cors";
 import { validateWorkoutPlan } from "../client/src/lib/workoutSchema";
 import { validateFeedback, FEEDBACK_SOURCES, type FeedbackPayload } from "../client/src/lib/feedback";
 import { storePlan, fetchPlan } from "./planService";
+import { sendMessage, getSession } from "./chatService";
 import { getMetaForRoute } from "../client/src/lib/meta";
 import { renderMetaTagsHtml } from "../client/src/lib/renderMetaTags";
 import { render } from "../dist/server/entry-server.js";
@@ -21,30 +22,34 @@ type Bindings = {
   GITHUB_PAT?: string;
   LOGFLARE_SOURCE_ID?: string;
   LOGFLARE_API_KEY?: string;
+  GOOGLE_API_KEY?: string;
   ASSETS: Fetcher;
 };
 
-// ── Simple in-memory rate limiter (max 10 req/IP/hour) ─────────────────────
-const RATE_LIMIT_MAX = 10;
+// ── Simple in-memory rate limiter ────────────────────────────────────────────
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-  if (!entry || now > entry.resetAt) {
-    // Clean up expired entries periodically (every 100 checks)
-    if (rateLimitMap.size > 100) {
-      for (const [key, val] of rateLimitMap) {
-        if (now > val.resetAt) rateLimitMap.delete(key);
+function createRateLimiter(max: number) {
+  const map = new Map<string, { count: number; resetAt: number }>();
+  return (ip: string): boolean => {
+    const now = Date.now();
+    const entry = map.get(ip);
+    if (!entry || now > entry.resetAt) {
+      if (map.size > 100) {
+        for (const [key, val] of map) {
+          if (now > val.resetAt) map.delete(key);
+        }
       }
+      map.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+      return false;
     }
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-  entry.count++;
-  return entry.count > RATE_LIMIT_MAX;
+    entry.count++;
+    return entry.count > max;
+  };
 }
+
+const isRateLimited = createRateLimiter(10);       // feedback: 10/hr
+const isChatRateLimited = createRateLimiter(30);   // chat: 30/hr
 
 const GITHUB_REPO = "bhsiung/promptfit-app";
 
@@ -242,8 +247,102 @@ app.post("/api/feedback", async (c) => {
   }
 });
 
+// ── POST /api/client-error — Universal client-side JS error logging ──────────
+app.post("/api/client-error", async (c) => {
+  const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
+  try {
+    const body = await c.req.json() as {
+      message?: string;
+      stack?: string;
+      source?: string;
+      url?: string;
+      userAgent?: string;
+    };
+    log?.error('client_js_error', {
+      message: body.message?.slice(0, 500),
+      stack: body.stack?.slice(0, 2000),
+      source: body.source,
+      pageUrl: body.url,
+    });
+    return c.json({ ok: true });
+  } catch {
+    return c.json({ ok: true }); // never fail on error ingestion
+  }
+});
+
 // Health check
 app.get("/api/health", (c) => c.json({ status: "ok" }));
+
+// ── POST /api/chat — Send a message to the embedded coach ───────────────────
+app.post("/api/chat", async (c) => {
+  const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
+  const ip = c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "unknown";
+
+  if (isChatRateLimited(ip)) {
+    return c.json({ error: "Rate limit exceeded. Max 30 messages per hour." }, 429);
+  }
+
+  if (!c.env.GOOGLE_API_KEY) {
+    log?.warn('chat_no_api_key');
+    return c.json({ error: "Chat service is not configured. GOOGLE_API_KEY is missing." }, 503);
+  }
+
+  let body: { sessionId?: string; message?: string };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: "Invalid JSON body" }, 400);
+  }
+
+  const message = body.message?.trim();
+  if (!message) {
+    return c.json({ error: "Message is required" }, 400);
+  }
+  if (message.length > 2000) {
+    return c.json({ error: "Message too long (max 2000 characters)" }, 400);
+  }
+
+  const sessionId = body.sessionId || null;
+  if (sessionId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sessionId)) {
+    return c.json({ error: "Invalid session ID format" }, 400);
+  }
+
+  try {
+    const reqOrigin = c.req.header("origin") || `${c.req.header("x-forwarded-proto") || "https"}://${c.req.header("host") || "promptfit.coach"}`;
+    const result = await sendMessage(
+      sessionId,
+      message,
+      c.env.REDIS_URL,
+      c.env.REDIS_TOKEN,
+      c.env.GOOGLE_API_KEY,
+      reqOrigin.replace(/\/$/, "")
+    );
+    log?.info('chat_message', { sessionId: result.sessionId, messageLength: message.length });
+    return c.json(result);
+  } catch (err) {
+    log?.error('chat_error', { error: (err as Error).message, sessionId: sessionId || undefined });
+    return c.json({ error: "Sorry, I'm having trouble connecting right now. Please try again in a moment." }, 502);
+  }
+});
+
+// ── GET /api/chat/:sessionId — Restore conversation history ─────────────────
+app.get("/api/chat/:sessionId", async (c) => {
+  const { sessionId } = c.req.param();
+
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sessionId)) {
+    return c.json({ error: "Invalid session ID format" }, 400);
+  }
+
+  try {
+    const messages = await getSession(sessionId, c.env.REDIS_URL, c.env.REDIS_TOKEN);
+    // Filter out system messages — client doesn't need them
+    const visible = messages.filter((m) => m.role !== "system");
+    return c.json({ sessionId, messages: visible });
+  } catch (err) {
+    console.error(`chat_fetch_error [${sessionId}]:`, err);
+    return c.json({ error: "Internal server error" }, 500);
+  }
+});
 
 // ── Google Fonts proxy — edge-cached, same-origin ────────────────────────────
 app.get("/fonts/gf/*", async (c) => {
