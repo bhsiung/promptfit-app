@@ -118,3 +118,6 @@ client/public/images/exercises/*.webp
 playwright-report/
 test-results/
 .claude/worktrees/
+.telegram-bot-token
+.google-api-key
+gsc-credentials.json

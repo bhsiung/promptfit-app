@@ -21,6 +21,11 @@
 | **Playwright** | E2E testing | `e2e/`, `playwright.config.ts` |
 | **Vitest** | Unit testing | `client/src/lib/*.test.ts` |
 | **i18next** | Internationalization | `client/src/lib/i18n.ts`, translation JSONs |
+| **Google Cloud** | API platform (project: `promptfit-491209`) | [Console](https://console.cloud.google.com/?project=promptfit-491209), Service Account: `promptfit-coach@promptfit-491209.iam.gserviceaccount.com` |
+| **Google Gemini API** | Embedded AI coach chat (free tier, `gemini-2.0-flash`) | `worker/chatService.ts`, `.dev.vars` GOOGLE_API_KEY |
+| **Google Search Console** | Search performance, indexing, SEO monitoring | [GSC Dashboard](https://search.google.com/search-console?resource_id=sc-domain%3Apromptfit.coach), API via `.google-api-key` |
+| **PageSpeed Insights API** | Lighthouse scores, Core Web Vitals monitoring | API via `.google-api-key` |
+| **Telegram Bot** | Automated alerts, daily SEO reports | Chat ID: `6815525204`, token in `.telegram-bot-token` |
 
 ---
 
@@ -103,7 +108,7 @@ All new logic must follow Test-Driven Development. No exceptions.
 
 This is a blocking requirement — do not `git commit` until the review is complete. The review catches issues that tests miss: naming, architecture, unnecessary changes, security concerns.
 
-**When test files are modified:** After `/review`, also spawn `/bear-helper:qa` to independently verify the test changes pass in a clean environment. Never self-verify your own test updates.
+**When test files are modified:** After `/review`, also spawn `/alex` to independently verify the test changes pass in a clean environment. Never self-verify your own test updates.
 
 **Flow:**
 1. Make code changes
@@ -226,7 +231,7 @@ All of the above applies — treat as remove old + add new. Ensure no preset wor
 
 After completing any non-trivial task (code changes, new features, bug fixes), **spawn the QA agent** to independently verify the work. Do not self-report "done" without QA verification.
 
-**How to spawn QA:** Use the Agent tool with the `/qa` skill prompt, and **prepend the original requirements** so the agent knows what to verify. Format:
+**How to spawn QA:** Use the Agent tool with the `/alex` skill prompt, and **prepend the original requirements** so the agent knows what to verify. Format:
 
 ```
 ## Original Requirements
