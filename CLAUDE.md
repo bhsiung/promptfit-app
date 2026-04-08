@@ -21,6 +21,7 @@
 | **Playwright** | E2E testing | `e2e/`, `playwright.config.ts` |
 | **Vitest** | Unit testing | `client/src/lib/*.test.ts` |
 | **i18next** | Internationalization | `client/src/lib/i18n.ts`, translation JSONs |
+| **Perplexity** | AI coach integration (Spaces + Agent API) | `perplexity-integration/` |
 
 ---
 
