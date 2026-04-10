@@ -132,8 +132,8 @@ paths:
                   example: During a 20-min upper body workout
                 source:
                   type: string
-                  enum: [gpt, site, perplexity]
-                  description: Where the feedback originated — use "gpt" for GPT conversations, "perplexity" for Perplexity
+                  enum: [gpt, site]
+                  description: Where the feedback originated — use "gpt" for GPT conversations
                   example: gpt
       responses:
         "201":

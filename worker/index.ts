@@ -198,12 +198,7 @@ app.post("/api/feedback", async (c) => {
     : payload.message;
   const title = `[Feedback/${payload.category}] ${titleMessage}`;
 
-  const sourceLabelMap: Record<string, string> = {
-    gpt: "from-gpt",
-    perplexity: "from-perplexity",
-    site: "from-site",
-  };
-  const sourceLabel = sourceLabelMap[payload.source] ?? "from-site";
+  const sourceLabel = payload.source === "gpt" ? "from-gpt" : "from-site";
   const bodyParts = [
     `**Category:** ${payload.category}`,
     `**Source:** ${payload.source}`,
@@ -214,13 +209,7 @@ app.post("/api/feedback", async (c) => {
   if (payload.context) {
     bodyParts.push("", "## Context", payload.context);
   }
-  const sourceDisplayMap: Record<string, string> = {
-    gpt: "GPT Action",
-    perplexity: "Perplexity Space",
-    site: "site feedback form",
-  };
-  const sourceDisplay = sourceDisplayMap[payload.source] ?? payload.source;
-  bodyParts.push("", `---`, `_Submitted via ${sourceDisplay}_`);
+  bodyParts.push("", `---`, `_Submitted via ${payload.source === "gpt" ? "GPT Action" : "site feedback form"}_`);
 
   try {
     const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/issues`, {

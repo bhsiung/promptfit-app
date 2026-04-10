@@ -7,7 +7,7 @@
 export const FEEDBACK_CATEGORIES = ['bug', 'feature', 'ux'] as const;
 export type FeedbackCategory = (typeof FEEDBACK_CATEGORIES)[number];
 
-export const FEEDBACK_SOURCES = ['gpt', 'site', 'perplexity'] as const;
+export const FEEDBACK_SOURCES = ['gpt', 'site'] as const;
 export type FeedbackSource = (typeof FEEDBACK_SOURCES)[number];
 
 export const MESSAGE_MIN_LENGTH = 10;
