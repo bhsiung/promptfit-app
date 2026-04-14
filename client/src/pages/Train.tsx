@@ -549,7 +549,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
                     position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
                     background: 'rgba(44,32,24,0.15)',
                   }}>
-                    <span style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em', textShadow: '0 0 8px rgba(249,245,238,0.5)' }}>{tp('rest.label')}</span>
+                    <span data-testid="rest-label" style={{ fontSize: 72, fontWeight: 300, color: '#2C2018', letterSpacing: '-0.02em', textShadow: '0 0 8px rgba(249,245,238,0.5)' }}>{tp('rest.label')}</span>
                   </div>
                 </div>
               ) : (
