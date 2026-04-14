@@ -60,7 +60,7 @@ export function ExerciseInfoCard({
   onPrev,
   onNext,
 }: ExerciseInfoCardProps) {
-  const { t } = useTranslation('player');
+  const { t } = useTranslation('train');
   const { t: tCommon } = useTranslation('common');
   const { t: tExercises } = useTranslation('exercises');
   const exercise = getExercise(step.exercise_id);

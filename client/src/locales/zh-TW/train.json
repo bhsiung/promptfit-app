@@ -47,7 +47,8 @@
     "snippetKcal": "，約 {{kcal}} 大卡",
     "snippetTemplate": "剛完成「{{name}}」— {{duration}}、{{count}} 個動作{{kcal}}。100% 完成。",
     "restart": "再來一次",
-    "browseMore": "看更多課表"
+    "browseMore": "看更多課表",
+    "talkToCoach": "問問教練"
   },
   "error": {
     "planNotFound": "找不到訓練計畫",
@@ -75,5 +76,23 @@
     "set": "第 {{current}} 組 / 共 {{total}} 組",
     "reps": "{{count}} 下",
     "preview": "預覽"
+  },
+  "chat": {
+    "headerTitle": "AI 教練",
+    "welcomeTitle": "今天想練什麼？",
+    "welcomeDescription": "告訴我你的目標，我幫你安排課表。或從下面選一個開始。",
+    "inputPlaceholder": "問教練任何問題..."
+  },
+  "debrief": {
+    "planNew": "安排下一組",
+    "loading": "教練正在看你今天的紀錄…"
+  },
+  "chatInput": {
+    "send": "送出",
+    "hint": "Enter 送出 · Shift+Enter 換行",
+    "chips": {
+      "lobby": ["就這樣", "再短一點", "換一個動作"],
+      "debrief": ["很棒", "太輕鬆", "太難了", "有點痠"]
+    }
   }
 }

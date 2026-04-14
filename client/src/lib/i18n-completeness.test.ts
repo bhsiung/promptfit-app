@@ -4,7 +4,7 @@ import path from 'path';
 
 const LOCALES_DIR = path.resolve(__dirname, '../locales');
 const LANGUAGES = ['en', 'zh-TW', 'zh-CN', 'ja'];
-const NAMESPACES = ['common', 'home', 'player', 'library', 'programs', 'exercises', 'detail', 'about', 'privacy', 'terms'];
+const NAMESPACES = ['common', 'home', 'train', 'library', 'programs', 'exercises', 'detail', 'about', 'privacy', 'terms', 'auth'];
 
 /** Recursively extract all leaf key paths from a nested object */
 function getKeyPaths(obj: Record<string, unknown>, prefix = ''): string[] {

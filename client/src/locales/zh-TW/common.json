@@ -3,7 +3,8 @@
     "programs": "訓練計畫",
     "library": "動作庫",
     "talkToCoach": "找教練聊聊",
-    "openInChatGPT": "在 ChatGPT 開啟"
+    "openInChatGPT": "在 ChatGPT 開啟",
+    "train": "開始訓練"
   },
   "footer": {
     "copyright": "© {{year}} PromptFit. All rights reserved.",
@@ -85,6 +86,7 @@
     "skip": "跳過",
     "back": "← 返回",
     "tryAgain": "再試一次",
+    "backToCoach": "回教練那邊",
     "browseExercises": "瀏覽動作",
     "browsePrograms": "瀏覽計畫",
     "goHome": "回首頁",

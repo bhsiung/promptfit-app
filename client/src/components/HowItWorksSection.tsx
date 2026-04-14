@@ -134,7 +134,7 @@ const MOCK_STEPS = SAMPLE_PLAN_STEPS;
 
 function PlanOverviewScreen() {
   const { t: tProg } = useTranslation('programs');
-  const { t: tp } = useTranslation('player');
+  const { t: tp } = useTranslation('train');
   const { t: tc } = useTranslation('common');
   const { t: te } = useTranslation('exercises');
   const totalMin = Math.round(MOCK_STEPS.reduce((acc, s) => acc + s.duration_sec * s.sets + s.set_rest_sec * (s.sets - 1) + s.rest_after_sec, 0) / 60);
@@ -193,7 +193,7 @@ function PlanOverviewScreen() {
 }
 
 function PlayerScreen() {
-  const { t: tp } = useTranslation('player');
+  const { t: tp } = useTranslation('train');
   const { t: te } = useTranslation('exercises');
   const { t: tc } = useTranslation('common');
   const step = MOCK_STEPS[0];

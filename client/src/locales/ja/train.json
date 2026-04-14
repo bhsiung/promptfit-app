@@ -47,7 +47,8 @@
     "snippetKcal": "、約 {{kcal}} kcal",
     "snippetTemplate": "「{{name}}」完了 — {{duration}}、{{count}} エクササイズ{{kcal}}。100% 完了。",
     "restart": "もう一度やる",
-    "browseMore": "もっとワークアウトを探す"
+    "browseMore": "もっとワークアウトを探す",
+    "talkToCoach": "コーチに相談"
   },
   "error": {
     "planNotFound": "プランが見つかりません",
@@ -75,5 +76,23 @@
     "set": "セット {{current}} / {{total}}",
     "reps": "{{count}} レップ",
     "preview": "プレビュー"
+  },
+  "chat": {
+    "headerTitle": "AIコーチ",
+    "welcomeTitle": "今日は、どこを鍛えましょうか？",
+    "welcomeDescription": "目標を聞かせてください。あなたにぴったりのワークアウトを組み立てます。下の提案から選んでもOKです。",
+    "inputPlaceholder": "コーチに、なんでも聞いてみて"
+  },
+  "debrief": {
+    "planNew": "次のトレーニングを決める",
+    "loading": "コーチが今日のセッションを見ています…"
+  },
+  "chatInput": {
+    "send": "送信",
+    "hint": "Enter で送信 · Shift+Enter で改行",
+    "chips": {
+      "lobby": ["これでOK", "もう少し短く", "別の種目に"],
+      "debrief": ["よかった", "簡単すぎた", "きつかった", "筋肉痛があった"]
+    }
   }
 }

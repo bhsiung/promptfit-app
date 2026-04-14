@@ -3,11 +3,12 @@
  * Design: Morning Linen — frosted glass, logo + nav
  */
 
-import { LayoutGrid, BookOpen, ExternalLink } from 'lucide-react';
+import { LayoutGrid, BookOpen, ExternalLink, LogIn, LogOut, Dumbbell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SiteLogo from './SiteLogo';
 import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
+import { useAuth } from '@/contexts/AuthContext';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
@@ -61,6 +62,24 @@ const CSS = `
     gap: 6px;
     white-space: nowrap;
   }
+  .site-header-auth-link {
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: #7D6340;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+  }
+  .site-header-auth-link:hover {
+    color: #2C2018;
+  }
   .site-header-icon-link {
     display: none;
   }
@@ -97,26 +116,58 @@ const CSS = `
 
 export default function SiteHeader() {
   const { t } = useTranslation('common');
+  const { t: ta } = useTranslation('auth');
   const lp = useLocalePath();
+  const { isAuthenticated, isLoading, logout } = useAuth();
 
   return (
     <>
       <style>{CSS}</style>
       <header className="site-header">
         <SiteLogo />
-        {/* Desktop nav */}
+        {/* Desktop nav — order is intentional:
+         *    Programs → Library → [auth links] → primary CTA
+         *  Auth sits second-from-last so the primary CTA stays the rightmost
+         *  visual anchor (highest contrast = most discoverable click target). */}
         <nav className="site-header-nav">
           <a href={lp('/programs')} className="site-header-link"><LayoutGrid style={{ width: 14, height: 14 }} />{t('nav.programs')}</a>
           <a href={lp('/library')} className="site-header-link"><BookOpen style={{ width: 14, height: 14 }} />{t('nav.library')}</a>
-          <a
-            href={GPT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
-            className="site-header-cta"
-          ><ExternalLink style={{ width: 12, height: 12 }} />{t('nav.openInChatGPT')}</a>
+          {!isLoading && (
+            isAuthenticated ? (
+              <button onClick={logout} className="site-header-auth-link">
+                <LogOut style={{ width: 14, height: 14 }} />{ta('logout')}
+              </button>
+            ) : (
+              <>
+                <a href={lp('/signup')} className="site-header-auth-link">
+                  {ta('signup')}
+                </a>
+                <a href={lp('/login')} className="site-header-auth-link">
+                  <LogIn style={{ width: 14, height: 14 }} />{ta('login')}
+                </a>
+              </>
+            )
+          )}
+          {/* Primary CTA — last item, highest visual weight. Logged-in users
+           *  get the Train shortcut; logged-out users get the ChatGPT path. */}
+          {isAuthenticated ? (
+            <a
+              href={lp('/train')}
+              onClick={() => track('cta_open_chatgpt_click', { location: 'header_train' })}
+              className="site-header-cta"
+            ><Dumbbell style={{ width: 12, height: 12 }} />{t('nav.train')}</a>
+          ) : (
+            <a
+              href={GPT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
+              className="site-header-cta"
+            ><ExternalLink style={{ width: 12, height: 12 }} />{t('nav.openInChatGPT')}</a>
+          )}
         </nav>
-        {/* Mobile nav — icon-only to avoid logo overflow */}
+        {/* Mobile nav — icon-only to avoid logo overflow. Same ordering rule:
+         *  auth icon sits second-from-last, CTA stays rightmost. */}
         <nav className="site-header-nav-mobile" aria-label={t('nav.mainNav')}>
           <a href={lp('/programs')} className="site-header-icon-link" aria-label={t('nav.programs')}>
             <LayoutGrid style={{ width: 20, height: 20 }} />
@@ -124,16 +175,38 @@ export default function SiteHeader() {
           <a href={lp('/library')} className="site-header-icon-link" aria-label={t('nav.library')}>
             <BookOpen style={{ width: 20, height: 20 }} />
           </a>
-          <a
-            href={GPT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track('cta_open_chatgpt_click', { location: 'header_mobile' })}
-            className="site-header-icon-link"
-            aria-label={t('nav.openInChatGPT')}
-          >
-            <ExternalLink style={{ width: 20, height: 20 }} />
-          </a>
+          {!isLoading && (
+            isAuthenticated ? (
+              <button onClick={logout} className="site-header-icon-link" aria-label={ta('logout')} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+                <LogOut style={{ width: 20, height: 20 }} />
+              </button>
+            ) : (
+              <a href={lp('/login')} className="site-header-icon-link" aria-label={ta('login')}>
+                <LogIn style={{ width: 20, height: 20 }} />
+              </a>
+            )
+          )}
+          {isAuthenticated ? (
+            <a
+              href={lp('/train')}
+              onClick={() => track('cta_open_chatgpt_click', { location: 'header_mobile_train' })}
+              className="site-header-icon-link"
+              aria-label={t('nav.train')}
+            >
+              <Dumbbell style={{ width: 20, height: 20 }} />
+            </a>
+          ) : (
+            <a
+              href={GPT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('cta_open_chatgpt_click', { location: 'header_mobile' })}
+              className="site-header-icon-link"
+              aria-label={t('nav.openInChatGPT')}
+            >
+              <ExternalLink style={{ width: 20, height: 20 }} />
+            </a>
+          )}
         </nav>
       </header>
     </>

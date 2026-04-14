@@ -55,7 +55,7 @@ describe('extractLangFromPath', () => {
     expect(extractLangFromPath('/ja/exercise/push_up')).toEqual({ lang: 'ja', strippedPath: '/exercise/push_up' });
   });
   it('preserves query-like path segments', () => {
-    expect(extractLangFromPath('/zh-CN/play')).toEqual({ lang: 'zh-CN', strippedPath: '/play' });
+    expect(extractLangFromPath('/zh-CN/train')).toEqual({ lang: 'zh-CN', strippedPath: '/train' });
   });
 });
 

@@ -4,7 +4,8 @@
  *   /            → Home     (public landing page)
  *   /library     → Library  (exercise browser)
  *   /exercise/:id → Detail  (exercise detail + SEO)
- *   /play        → Player   (workout playback)
+ *   /train       → Train    (workout playback + embedded coach chat)
+ *   /play        → Train    (legacy alias, 301-redirected at worker level)
  *   /compile     → Compiler (JSON compiler / developer tool)
  *   /about, /privacy, /terms → static pages
  */
@@ -14,10 +15,11 @@ import { trpc } from '@/lib/trpc';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/NotFound';
-import { Route, Switch } from 'wouter';
+import { Route, Switch, useSearch } from 'wouter';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 
 // SSR routes — static imports (included in SSR bundle)
 import Home from './pages/Home';
@@ -29,10 +31,13 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 
 // Client-only components
-const ChatWidget = lazy(() => import('./components/ChatWidget'));
+const TrainChat = lazy(() => import('./components/TrainChat'));
+const TrainDebrief = lazy(() => import('./components/TrainDebrief'));
+const Login = lazy(() => import('./pages/Login'));
+const Signup = lazy(() => import('./pages/Signup'));
 
 // Client-only routes — lazy loaded (excluded from SSR bundle)
-const Player = lazy(() => import('./pages/Player'));
+const Train = lazy(() => import('./pages/Train'));
 const Compiler = lazy(() => import('./pages/Compiler'));
 const PlayerProto = lazy(() => import('./pages/PlayerProto'));
 const HeroProto = lazy(() => import('./pages/HeroProto'));
@@ -42,6 +47,40 @@ const LibraryHeroProto = lazy(() => import('./pages/LibraryHeroProto'));
 const SvgProto = lazy(() => import('./pages/SvgProto'));
 const PlayPageDistanceProto = lazy(() => import('./pages/PlayPageDistanceProto'));
 const RestProto = lazy(() => import('./pages/RestProto'));
+
+/** TrainRoute — three-state flow per .claude/janice/train-flow-spec.md:
+ *    A. Lobby  — /train              → TrainChat (authed) / Train no-data screen (guest)
+ *    B. Player — /train?id=xxx       → Train (workout player)
+ *    C. Debrief — /train?id=xxx&done=1 (authed only) → TrainDebrief (full-screen chat + pinned summary)
+ *  Guests with ?id= always land in B regardless of any done flag.
+ *
+ *  Uses wouter's useSearch so the route re-renders when only the query string
+ *  changes — wouter's useLocation watches the pathname only, which would miss
+ *  the B→C transition (Train.tsx appends `?done=1` without changing path). */
+function TrainRoute() {
+  const { isAuthenticated, isLoading } = useAuth();
+  const searchStr = useSearch();
+  const search = typeof window !== 'undefined' ? new URLSearchParams(searchStr) : null;
+  const hasPlanData = !!search && (
+    search.has('id') ||
+    search.has('data') ||
+    (typeof window !== 'undefined' && new URLSearchParams(window.location.hash.slice(1)).has('data'))
+  );
+  const isDebrief = !!search && search.get('done') === '1' && search.has('id');
+
+  // C: authed post-workout debrief chat (full screen + pinned summary).
+  if (isDebrief && isAuthenticated) {
+    return <Suspense fallback={null}><TrainDebrief /></Suspense>;
+  }
+  // B: workout player — guest or authed with a plan id. done=1 on a guest
+  //    falls through here, giving them the legacy CompletionScreen.
+  if (hasPlanData) return <Train />;
+  if (isLoading) return null;
+  // A: authed lobby — full-screen coach chat.
+  if (isAuthenticated) return <Suspense fallback={null}><TrainChat /></Suspense>;
+  // A for guests: the no-data/NoDataScreen of the workout player.
+  return <Train />;
+}
 
 // Shared instances — created once at module scope
 const queryClient = new QueryClient();
@@ -58,13 +97,20 @@ function AppRouter() {
       <Route path="/" component={Home} />
       <Route path="/library" component={Library} />
       <Route path="/exercise/:exercise_id" component={Detail} />
-      <Route path="/play">{() => <Suspense fallback={null}><Player /></Suspense>}</Route>
-      <Route path="/workout">{() => <Suspense fallback={null}><Player /></Suspense>}</Route>
-      <Route path="/compile">{() => <Suspense fallback={null}>{hasData ? <Player /> : <Compiler />}</Suspense>}</Route>
+      <Route path="/train">{() => <Suspense fallback={null}><TrainRoute /></Suspense>}</Route>
+      {/* Legacy /play and /workout — kept as aliases so existing ChatGPT-generated
+       *  links and GPT Store action callbacks still work. Worker handles SEO-level
+       *  301 redirect for bare /play to /train; these client-side routes catch
+       *  anything that reaches the SPA directly (e.g. hash-based plans). */}
+      <Route path="/play">{() => <Suspense fallback={null}><TrainRoute /></Suspense>}</Route>
+      <Route path="/workout">{() => <Suspense fallback={null}><TrainRoute /></Suspense>}</Route>
+      <Route path="/compile">{() => <Suspense fallback={null}>{hasData ? <Train /> : <Compiler />}</Suspense>}</Route>
       <Route path="/programs" component={Programs} />
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/login">{() => <Suspense fallback={null}><Login /></Suspense>}</Route>
+      <Route path="/signup">{() => <Suspense fallback={null}><Signup /></Suspense>}</Route>
       <Route path="/proto">{() => <Suspense fallback={null}><PlayerProto /></Suspense>}</Route>
       <Route path="/proto/hero">{() => <Suspense fallback={null}><HeroProto /></Suspense>}</Route>
       <Route path="/proto/how-it-works">{() => <Suspense fallback={null}><HowItWorksProto /></Suspense>}</Route>
@@ -96,12 +142,13 @@ export default function App({ trpcClient }: { trpcClient: ReturnType<typeof trpc
       <QueryClientProvider client={queryClient}>
         <ErrorBoundary>
           <ThemeProvider defaultTheme="light">
-            <TooltipProvider>
-              <a href="#main" className="skip-link">{tc('a11y.skipToContent')}</a>
-              {mounted && <Toaster />}
-              <AppRouter />
-              {mounted && <Suspense fallback={null}><ChatWidget /></Suspense>}
-            </TooltipProvider>
+            <AuthProvider>
+              <TooltipProvider>
+                <a href="#main" className="skip-link">{tc('a11y.skipToContent')}</a>
+                {mounted && <Toaster />}
+                <AppRouter />
+              </TooltipProvider>
+            </AuthProvider>
           </ThemeProvider>
         </ErrorBoundary>
       </QueryClientProvider>

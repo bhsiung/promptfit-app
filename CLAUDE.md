@@ -9,7 +9,9 @@
 | Service | Purpose | Where |
 |---------|---------|-------|
 | **Cloudflare Workers** | Hosting, deployment, static assets | `wrangler.toml`, `npm run deploy` |
-| **Upstash Redis** | Plan caching, session storage | `server/redis.ts`, `@upstash/redis` |
+| **Cloudflare D1** | Persistent database (users, workouts, subscriptions) | `drizzle/schema.ts`, `worker/db.ts` |
+| **Drizzle ORM** | Type-safe DB access (SQLite dialect, D1 driver) | `drizzle/`, `drizzle.config.ts` |
+| **Upstash Redis** | Plan caching, session storage (ephemeral) | `server/redis.ts`, `@upstash/redis` |
 | **LogFlare** | Error tracking, structured logs (5M events/month free) | `worker/`, `.dev.vars` |
 | **Umami** | Web analytics (privacy-friendly) | `client/src/lib/analytics.ts` |
 | **GitHub** | Source control, CI/CD (Actions), issue tracking | `.github/workflows/deploy.yml` |

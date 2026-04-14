@@ -47,7 +47,8 @@
     "snippetKcal": ", ~{{kcal}} kcal",
     "snippetTemplate": "Just finished \"{{name}}\" — {{duration}}, {{count}} exercises{{kcal}}. Completed 100%.",
     "restart": "Restart Workout",
-    "browseMore": "Browse More Workouts"
+    "browseMore": "Browse More Workouts",
+    "talkToCoach": "Talk to Coach"
   },
   "error": {
     "planNotFound": "Plan Not Found",
@@ -75,5 +76,23 @@
     "set": "Set {{current}} / {{total}}",
     "reps": "{{count}} reps",
     "preview": "Preview"
+  },
+  "chat": {
+    "headerTitle": "AI Coach",
+    "welcomeTitle": "What do you want to train?",
+    "welcomeDescription": "Tell me your goals and I'll build you a workout. Or pick a suggestion below.",
+    "inputPlaceholder": "Ask your coach anything..."
+  },
+  "debrief": {
+    "planNew": "Plan something new",
+    "loading": "Your coach is reviewing your session…"
+  },
+  "chatInput": {
+    "send": "Send",
+    "hint": "Enter to send · Shift+Enter for newline",
+    "chips": {
+      "lobby": ["Sounds good", "Make it shorter", "Swap an exercise"],
+      "debrief": ["Felt great", "Too easy", "Too hard", "Was sore"]
+    }
   }
 }

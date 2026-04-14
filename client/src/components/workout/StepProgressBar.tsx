@@ -13,7 +13,7 @@ interface StepProgressBarProps {
 }
 
 export function StepProgressBar({ totalSteps, currentStep, className }: StepProgressBarProps) {
-  const { t: tp } = useTranslation('player');
+  const { t: tp } = useTranslation('train');
   if (totalSteps <= 1) return null;
 
   if (totalSteps > 12) {

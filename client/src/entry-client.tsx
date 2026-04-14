@@ -1,6 +1,6 @@
 import { trpc } from "@/lib/trpc";
 import { httpBatchLink } from "@trpc/client";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateRoot, createRoot } from "react-dom/client";
 import { Router } from "wouter";
 import { I18nextProvider } from 'react-i18next';
 import superjson from "superjson";
@@ -30,6 +30,8 @@ function queueClientError(payload: Record<string, unknown>) {
 }
 
 window.addEventListener('error', (e) => {
+  // Hydration mismatches (#418, #423) are expected on SPA-fallback routes — don't log them
+  if (e.message && /error #41[89]|error #42[35]/.test(e.message)) return;
   queueClientError({
     message: e.message,
     stack: e.error?.stack,
@@ -70,8 +72,8 @@ const i18nInstance = createI18nInstance(lang);
 // Use lang prefix as wouter Router base so routes match without the prefix
 const routerBase = lang === 'en' ? '' : `/${lang}`;
 
-hydrateRoot(
-  document.getElementById("root")!,
+const rootEl = document.getElementById("root")!;
+const app = (
   <Router base={routerBase}>
     <I18nextProvider i18n={i18nInstance}>
       <LangContext.Provider value={lang}>
@@ -80,3 +82,13 @@ hydrateRoot(
     </I18nextProvider>
   </Router>
 );
+
+// If root has real SSR content (not just comments/whitespace), hydrate.
+// SPA fallback routes have only <!--ssr-outlet--> — use createRoot to avoid hydration errors.
+const hasSSRContent = rootEl.querySelector('*') !== null;
+if (hasSSRContent) {
+  hydrateRoot(rootEl, app);
+} else {
+  rootEl.innerHTML = '';
+  createRoot(rootEl).render(app);
+}

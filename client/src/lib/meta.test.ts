@@ -75,8 +75,8 @@ describe('getMetaForRoute', () => {
     expect(meta!.ogImage).toBe('https://promptfit.coach/social-card.png');
   });
 
-  it('returns null for /play (non-SSR)', () => {
-    expect(getMetaForRoute('/play', ORIGIN)).toBeNull();
+  it('returns null for /train (non-SSR)', () => {
+    expect(getMetaForRoute('/train', ORIGIN)).toBeNull();
   });
 
   it('returns null for /workout (non-SSR)', () => {

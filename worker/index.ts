@@ -3,7 +3,9 @@ import { cors } from "hono/cors";
 import { validateWorkoutPlan } from "../client/src/lib/workoutSchema";
 import { validateFeedback, FEEDBACK_SOURCES, type FeedbackPayload } from "../client/src/lib/feedback";
 import { storePlan, fetchPlan } from "./planService";
-import { sendMessage, getSession } from "./chatService";
+import { sendMessage, getSession, initiateChat, type InitiateTrigger } from "./chatService";
+import { login, validateSession, destroySession, buildSessionCookie, buildClearSessionCookie, getSessionUser, SessionStoreUnavailableError } from "./authService";
+import { parseSessionCookie } from "../client/src/lib/auth";
 import { getMetaForRoute } from "../client/src/lib/meta";
 import { renderMetaTagsHtml } from "../client/src/lib/renderMetaTags";
 import { render } from "../dist/server/entry-server.js";
@@ -24,6 +26,7 @@ type Bindings = {
   LOGFLARE_API_KEY?: string;
   GOOGLE_API_KEY?: string;
   ASSETS: Fetcher;
+  DB: D1Database;
 };
 
 // ── Simple in-memory rate limiter ────────────────────────────────────────────
@@ -48,8 +51,9 @@ function createRateLimiter(max: number) {
   };
 }
 
-const isRateLimited = createRateLimiter(10);       // feedback: 10/hr
-const isChatRateLimited = createRateLimiter(30);   // chat: 30/hr
+const isRateLimited = createRateLimiter(10);            // feedback: 10/hr
+const isChatRateLimited = createRateLimiter(30);        // chat user-message: 30/hr
+const isChatInitiateRateLimited = createRateLimiter(10); // chat app-initiated: 10/hr — lower cap because PDP fires on mount + post-workout, and we don't want re-mount loops to eat the user-message budget
 
 const GITHUB_REPO = "bhsiung/promptfit-app";
 
@@ -109,7 +113,9 @@ app.post("/api/get-plan-id", async (c) => {
       baseUrl = "http://localhost:3000";
     }
 
-    const playUrl = `${baseUrl}/play?id=${planId}`;
+    // New canonical URL is /train?id=. Legacy /play?id= is kept as a 301
+    // redirect at the edge so old GPT Store action callbacks still resolve.
+    const playUrl = `${baseUrl}/train?id=${planId}`;
     log?.info('plan_created', { requestId, planId, exerciseCount: (body as any)?.steps?.length });
 
     return c.json({ id: planId, play_url: playUrl }, 201, {
@@ -273,8 +279,90 @@ app.post("/api/client-error", async (c) => {
 // Health check
 app.get("/api/health", (c) => c.json({ status: "ok" }));
 
+// ── POST /api/auth/login ────────────────────────────────────────────────────
+app.post("/api/auth/login", async (c) => {
+  const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
+  let body: { email?: string; password?: string };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: "Invalid JSON body" }, 400);
+  }
+
+  const email = body.email?.trim();
+  const password = body.password;
+
+  if (!email || !password) {
+    return c.json({ error: "Email and password are required" }, 400);
+  }
+
+  const token = await login(email, password, c.env.DB, c.env.REDIS_URL, c.env.REDIS_TOKEN);
+  if (!token) {
+    log?.warn('auth_login_failed', { email });
+    return c.json({ error: "Invalid credentials" }, 401);
+  }
+
+  log?.info('auth_login_success', { email });
+  return new Response(JSON.stringify({ authenticated: true }), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json",
+      "Set-Cookie": buildSessionCookie(token),
+    },
+  });
+});
+
+// ── POST /api/auth/logout ───────────────────────────────────────────────────
+app.post("/api/auth/logout", async (c) => {
+  const cookieHeader = c.req.header("cookie");
+  const token = parseSessionCookie(cookieHeader ?? null);
+
+  if (token) {
+    await destroySession(token, c.env.REDIS_URL, c.env.REDIS_TOKEN);
+  }
+
+  return new Response(JSON.stringify({ authenticated: false }), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json",
+      "Set-Cookie": buildClearSessionCookie(),
+    },
+  });
+});
+
+// ── GET /api/auth/me ────────────────────────────────────────────────────────
+app.get("/api/auth/me", async (c) => {
+  const cookieHeader = c.req.header("cookie");
+  const token = parseSessionCookie(cookieHeader ?? null);
+
+  if (!token) {
+    return c.json({ authenticated: false });
+  }
+
+  const valid = await validateSession(token, c.env.REDIS_URL, c.env.REDIS_TOKEN);
+  return c.json({ authenticated: valid });
+});
+
 // ── POST /api/chat — Send a message to the embedded coach ───────────────────
 app.post("/api/chat", async (c) => {
+  // Auth gate: require valid session + resolve userId
+  const chatCookie = c.req.header("cookie");
+  const chatToken = parseSessionCookie(chatCookie ?? null);
+  let sessionUser: { userId: string; email: string } | null = null;
+  try {
+    sessionUser = chatToken
+      ? await getSessionUser(chatToken, c.env.REDIS_URL, c.env.REDIS_TOKEN)
+      : null;
+  } catch (err) {
+    if (err instanceof SessionStoreUnavailableError) {
+      return c.json({ error: "Session store temporarily unavailable, please retry" }, 503);
+    }
+    throw err;
+  }
+  if (!sessionUser) {
+    return c.json({ error: "Authentication required" }, 401);
+  }
+
   const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
   const ip = c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "unknown";
 
@@ -309,14 +397,16 @@ app.post("/api/chat", async (c) => {
 
   try {
     const reqOrigin = c.req.header("origin") || `${c.req.header("x-forwarded-proto") || "https"}://${c.req.header("host") || "promptfit.coach"}`;
-    const result = await sendMessage(
+    const result = await sendMessage({
       sessionId,
-      message,
-      c.env.REDIS_URL,
-      c.env.REDIS_TOKEN,
-      c.env.GOOGLE_API_KEY,
-      reqOrigin.replace(/\/$/, "")
-    );
+      userMessage: message,
+      userId: sessionUser.userId,
+      db: c.env.DB,
+      redisUrl: c.env.REDIS_URL,
+      redisToken: c.env.REDIS_TOKEN,
+      googleApiKey: c.env.GOOGLE_API_KEY,
+      origin: reqOrigin.replace(/\/$/, ""),
+    });
     log?.info('chat_message', { sessionId: result.sessionId, messageLength: message.length });
     return c.json(result);
   } catch (err) {
@@ -325,8 +415,104 @@ app.post("/api/chat", async (c) => {
   }
 });
 
+// ── POST /api/chat/initiate — Coach-initiated opening (PDP trigger) ──────────
+// The user has NOT typed anything. The app is telling the coach: "someone just
+// opened the coach" (first_open / returning_open) or "someone just finished a
+// workout" (post_workout). The backend builds a stage-direction PDP, Gemini
+// absorbs it, and returns a natural opening message.
+app.post("/api/chat/initiate", async (c) => {
+  const cookie = c.req.header("cookie");
+  const token = parseSessionCookie(cookie ?? null);
+  let sessionUser: { userId: string; email: string } | null = null;
+  try {
+    sessionUser = token
+      ? await getSessionUser(token, c.env.REDIS_URL, c.env.REDIS_TOKEN)
+      : null;
+  } catch (err) {
+    if (err instanceof SessionStoreUnavailableError) {
+      return c.json({ error: "Session store temporarily unavailable, please retry" }, 503);
+    }
+    throw err;
+  }
+  if (!sessionUser) {
+    return c.json({ error: "Authentication required" }, 401);
+  }
+
+  const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
+  const ip = c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "unknown";
+  if (isChatInitiateRateLimited(ip)) {
+    return c.json({ error: "Rate limit exceeded. Too many coach-open requests." }, 429);
+  }
+
+  if (!c.env.GOOGLE_API_KEY) {
+    log?.warn('chat_no_api_key');
+    return c.json({ error: "Chat service is not configured. GOOGLE_API_KEY is missing." }, 503);
+  }
+
+  let body: {
+    sessionId?: string;
+    trigger?: InitiateTrigger;
+    timezone?: string;
+    localIsoTime?: string;
+    justCompleted?: { title: string; durationMin: number; exerciseCount: number; kcal?: number };
+  };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: "Invalid JSON body" }, 400);
+  }
+
+  const trigger = body.trigger;
+  if (trigger !== "first_open" && trigger !== "returning_open" && trigger !== "post_workout") {
+    return c.json({ error: "Invalid trigger" }, 400);
+  }
+
+  const timezone = body.timezone || "UTC";
+  const localIsoTime = body.localIsoTime || new Date().toISOString().slice(0, 16);
+  // Reject garbage time input up front — otherwise formatLocalTimeLabel
+  // silently falls back to "Unknown time (tz)" and the coach literally says
+  // "Current time: Unknown time..." in its greeting.
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(localIsoTime)) {
+    return c.json({ error: "Invalid localIsoTime format (expect YYYY-MM-DDTHH:mm)" }, 400);
+  }
+
+  const sessionId = body.sessionId || null;
+  if (sessionId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sessionId)) {
+    return c.json({ error: "Invalid session ID format" }, 400);
+  }
+
+  try {
+    const reqOrigin = c.req.header("origin") || `${c.req.header("x-forwarded-proto") || "https"}://${c.req.header("host") || "promptfit.coach"}`;
+    const result = await initiateChat({
+      sessionId,
+      userId: sessionUser.userId,
+      db: c.env.DB,
+      redisUrl: c.env.REDIS_URL,
+      redisToken: c.env.REDIS_TOKEN,
+      googleApiKey: c.env.GOOGLE_API_KEY,
+      origin: reqOrigin.replace(/\/$/, ""),
+      timezone,
+      localIsoTime,
+      trigger,
+      justCompleted: body.justCompleted ?? null,
+    });
+    log?.info('chat_initiate', { sessionId: result.sessionId, trigger });
+    return c.json(result);
+  } catch (err) {
+    log?.error('chat_initiate_error', { error: (err as Error).message });
+    return c.json({ error: "Sorry, the coach is having trouble right now. Please try again." }, 502);
+  }
+});
+
 // ── GET /api/chat/:sessionId — Restore conversation history ─────────────────
 app.get("/api/chat/:sessionId", async (c) => {
+  // Auth gate: require valid session
+  const chatHistCookie = c.req.header("cookie");
+  const chatHistToken = parseSessionCookie(chatHistCookie ?? null);
+  if (!chatHistToken || !(await validateSession(chatHistToken, c.env.REDIS_URL, c.env.REDIS_TOKEN))) {
+    return c.json({ error: "Authentication required" }, 401);
+  }
+
   const { sessionId } = c.req.param();
 
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sessionId)) {
@@ -335,8 +521,9 @@ app.get("/api/chat/:sessionId", async (c) => {
 
   try {
     const messages = await getSession(sessionId, c.env.REDIS_URL, c.env.REDIS_TOKEN);
-    // Filter out system messages — client doesn't need them
-    const visible = messages.filter((m) => m.role !== "system");
+    // Filter out system messages AND hidden app_note stage directions —
+    // the client UI should never see either.
+    const visible = messages.filter((m) => m.role !== "system" && m.kind !== "app_note");
     return c.json({ sessionId, messages: visible });
   } catch (err) {
     console.error(`chat_fetch_error [${sessionId}]:`, err);
@@ -395,6 +582,16 @@ app.get("/exercises/:slug", (c) => {
 // ── SSR + SPA fallback ───────────────────────────────────────────────────────
 app.get("*", async (c) => {
   const url = new URL(c.req.url);
+
+  // ── Legacy /play → /train 301 redirect ──────────────────────────────────
+  // The workout runner route was renamed from /play to /train (issue #71).
+  // Preserve all existing ChatGPT-generated links and GPT Store action
+  // callbacks by permanently redirecting /play and /play/* at the edge.
+  // Query string and hash are preserved automatically by Location header.
+  if (url.pathname === '/play' || url.pathname.startsWith('/play/')) {
+    const newPath = url.pathname.replace(/^\/play/, '/train');
+    return c.redirect(`${url.origin}${newPath}${url.search}${url.hash}`, 301);
+  }
 
   // ── Language detection from URL prefix ──────────────────────────────────
   const { lang, strippedPath } = extractLangFromPath(url.pathname);

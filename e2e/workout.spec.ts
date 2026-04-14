@@ -538,8 +538,8 @@ test.describe('Regression — Bug Fixes', () => {
     expect(planId).toBeTruthy();
     expect(planId.length).toBe(22);
 
-    // Navigate to workout via /play?id= URL (the canonical route)
-    await page.goto(`/play?id=${planId}`);
+    // Navigate to workout via /train?id= URL (the canonical route)
+    await page.goto(`/train?id=${planId}`);
 
     // Should load and show idle screen (not error)
     await expect(page.getByRole('button', { name: /start workout/i })).toBeVisible({ timeout: 10000 });

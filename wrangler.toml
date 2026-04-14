@@ -14,3 +14,9 @@ html_handling = "none"
 
 # For local dev, secrets are read from .dev.vars file
 # For production, set via: wrangler secret put REDIS_URL / REDIS_TOKEN
+
+[[d1_databases]]
+binding = "DB"
+database_name = "promptfit-db"
+database_id = "2c09e95b-3917-4754-a0d5-31a155cc57b0"
+migrations_dir = "drizzle/migrations"

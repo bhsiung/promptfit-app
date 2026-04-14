@@ -1,9 +1,8 @@
 /**
- * WorkoutPlayer — Main workout playback page
- * Design: Luminous Minimal — Apple Fitness+ inspired
- * Layout: h-dvh overflow-hidden — everything fits in one viewport, no scroll
- * Uses dvh (dynamic viewport height) so the layout tracks the address bar on mobile
- *   Header (fixed height) → WorkoutProgressBar → Animation → InfoCard
+ * Train — workout playback page + embedded coach chat panel (Pro).
+ * Design: Luminous Minimal — Apple Fitness+ inspired.
+ * Layout: h-dvh overflow-hidden — the workout surface stays in one viewport;
+ * a TrainCoachPanel drawer slides in from the right for authenticated users.
  *
  * Data sources (priority order):
  *   1. ?id=<planId>  → fetch from /api/get-plan/:id (Redis)
@@ -11,7 +10,7 @@
  *   3. ?data=<b64>   → legacy query param fallback
  */
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { parseWorkoutFromUrl, validateWorkoutPlan, WorkoutPlan } from '@/lib/workoutSchema';
 import { useWorkoutPlayer, START_COUNTDOWN_SEC } from '@/hooks/useWorkoutPlayer';
@@ -33,6 +32,24 @@ import type { VoiceMode } from '@/lib/voiceMode';
 import { getVoiceMode } from '@/lib/voiceMode';
 import { setTTSLang } from '@/lib/tts';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '@/contexts/AuthContext';
+import { JUST_COMPLETED_KEY, type JustCompletedMeta } from '@/components/TrainDebrief';
+
+const TrainCoachPanel = lazy(() => import('@/components/TrainCoachPanel'));
+
+export default function Train() {
+  const { isAuthenticated } = useAuth();
+  return (
+    <>
+      <TrainInner isAuthenticated={isAuthenticated} />
+      {isAuthenticated && (
+        <Suspense fallback={null}>
+          <TrainCoachPanel />
+        </Suspense>
+      )}
+    </>
+  );
+}
 
 type LoadState =
   | { status: 'loading' }
@@ -47,15 +64,15 @@ function formatTime(sec: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-export default function Player() {
-  const { t: tp, i18n } = useTranslation('player');
+function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } = {}) {
+  const { t: tp, i18n } = useTranslation('train');
   const { t: tc } = useTranslation('common');
   const { t: te } = useTranslation('exercises');
 
   // Set TTS language to match UI language — must be before any TTS playback
   useEffect(() => { setTTSLang(i18n.language); }, [i18n.language]);
 
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' });
   const [showFeedback, setShowFeedback] = useState(true);
   const [voiceMode, setVoiceMode] = useState<VoiceMode>(() => getVoiceMode());
@@ -152,6 +169,38 @@ export default function Player() {
     }
   }, [state.status, state.currentStepIndex, state.currentStep, totalSteps]);
 
+  // Pause/resume bridge for the embedded coach drawer. When the drawer opens
+  // mid-workout we pause so the user doesn't lose reps to a question; close
+  // resumes — but only if WE were the ones that paused (we don't want to
+  // resume a workout the user manually paused before opening the drawer).
+  const pausedByCoachRef = useRef(false);
+  // Hold the latest player state in a ref so the event listener doesn't need
+  // to re-subscribe on every state.status change.
+  const playerStateRef = useRef(state.status);
+  useEffect(() => {
+    playerStateRef.current = state.status;
+  }, [state.status]);
+  useEffect(() => {
+    const onCoachOpen = () => {
+      if (playerStateRef.current === 'playing' || playerStateRef.current === 'rest') {
+        pausedByCoachRef.current = true;
+        pause();
+      }
+    };
+    const onCoachClose = () => {
+      if (pausedByCoachRef.current) {
+        pausedByCoachRef.current = false;
+        resume();
+      }
+    };
+    window.addEventListener('promptfit:coach-panel-open', onCoachOpen);
+    window.addEventListener('promptfit:coach-panel-close', onCoachClose);
+    return () => {
+      window.removeEventListener('promptfit:coach-panel-open', onCoachOpen);
+      window.removeEventListener('promptfit:coach-panel-close', onCoachClose);
+    };
+  }, [pause, resume]);
+
   // Track workout completion
   useEffect(() => {
     if (state.status === 'completed') {
@@ -161,6 +210,31 @@ export default function Player() {
       });
     }
   }, [state.status, totalSteps, state.workoutElapsed]);
+
+  // Authed users: on completion, stash workout metadata so the Debrief screen
+  // can render the pinned summary card when the user later opts to talk to
+  // the coach. This effect ONLY writes sessionStorage — it does NOT auto-
+  // navigate. Per user feedback, the congrats screen needs a beat for the
+  // celebration moment; one explicit "Talk to Coach" click bridges into the
+  // Debrief (?done=1). Guests don't get a Debrief at all.
+  useEffect(() => {
+    if (state.status !== 'completed') return;
+    if (!isAuthenticated) return;
+    const params = new URLSearchParams(window.location.search);
+    const planIdParam = params.get('id');
+    if (!planIdParam) return;
+    if (params.get('done') === '1') return;
+
+    const estCal = plan ? estimateCalories(plan.steps, 70) : 0;
+    const meta: JustCompletedMeta = {
+      planId: planIdParam,
+      title: plan?.title ?? 'Untitled',
+      durationMin: Math.round(state.workoutElapsed / 60),
+      exerciseCount: totalSteps,
+      kcal: estCal > 0 ? Math.round(estCal) : undefined,
+    };
+    sessionStorage.setItem(JUST_COMPLETED_KEY, JSON.stringify(meta));
+  }, [state.status, isAuthenticated, plan, totalSteps, state.workoutElapsed]);
 
   // Wake lock must be called here (before any early returns) to satisfy Rules of Hooks
   // Keep wake lock active during rest too, so screen doesn't dim between sets
@@ -181,8 +255,9 @@ export default function Player() {
 
   if (loadState.status === 'loading') return <LoadingScreen />;
   if (loadState.status === 'no_data') return <NoDataScreen />;
+
   if (loadState.status === 'error') return (
-    <ErrorScreen errors={loadState.errors} isNotFound={loadState.isNotFound} />
+    <ErrorScreen errors={loadState.errors} isNotFound={loadState.isNotFound} isAuthenticated={isAuthenticated} />
   );
 
   const estimatedCalories = plan ? estimateCalories(plan.steps, 70) : 0;
@@ -196,6 +271,19 @@ export default function Player() {
       estimatedCalories > 0 ? `Estimated calories: ~${Math.round(estimatedCalories)} kcal` : '',
     ].filter(Boolean).join('\n');
 
+    // CompletionScreen renders for both guests and authed users. For authed
+    // users, the "Talk to Coach" button bridges into the Debrief screen
+    // (/train?id=xxx&done=1). Guests get the existing copy-snippet retention
+    // loop (paste into ChatGPT), no Debrief.
+    const onTalkToCoach = isAuthenticated
+      ? () => {
+          const params = new URLSearchParams(window.location.search);
+          const planIdParam = params.get('id');
+          if (!planIdParam) return;
+          navigate(`/train?id=${encodeURIComponent(planIdParam)}&done=1`);
+        }
+      : undefined;
+
     return (
       <div id="main" data-testid="complete-screen" className="min-h-dvh bg-[#F9F5EE] flex items-center justify-center overflow-y-auto">
         {/* Hidden elapsed element so E2E tests can read final elapsed value */}
@@ -207,6 +295,7 @@ export default function Player() {
             workoutTitle={plan?.title}
             durationMin={Math.round(state.workoutElapsed / 60)}
             onRestart={() => { reset(); setTimeout(() => start(), 100); }}
+            onTalkToCoach={onTalkToCoach}
           />
           {showFeedback && (
             <div className="mt-4">
@@ -404,7 +493,7 @@ export default function Player() {
           )}
         </div>
       )}
-      {/* Header */}
+      {/* Header — minimal logo + voice picker (no stepper) */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
         <SiteLogo size={40} />
         <VoicePicker voiceMode={voiceMode} onVoiceModeChange={setVoiceMode} />
@@ -560,7 +649,7 @@ export default function Player() {
   );
 }
 
-function PlayerShell({ children }: { children: ReactNode }) {
+function TrainShell({ children }: { children: ReactNode }) {
   return (
     <div className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
       <header className="flex-none flex items-center px-5 pt-4 pb-3" style={{ borderBottom: '1px solid rgba(210,196,174,0.3)' }}>
@@ -574,20 +663,20 @@ function PlayerShell({ children }: { children: ReactNode }) {
 }
 
 function LoadingScreen() {
-  const { t } = useTranslation('player');
+  const { t } = useTranslation('train');
   return (
-    <PlayerShell>
+    <TrainShell>
       <Loader2 className="w-9 h-9 animate-spin mb-4" style={{ color: '#7A5F3A' }} />
       <p style={{ fontSize: 14, color: '#7D6340' }}>{t('loading')}</p>
-    </PlayerShell>
+    </TrainShell>
   );
 }
 
 function NoDataScreen() {
-  const { t } = useTranslation('player');
+  const { t } = useTranslation('train');
   const { t: tc } = useTranslation('common');
   return (
-    <PlayerShell>
+    <TrainShell>
       <div style={{
         width: 64, height: 64, borderRadius: '50%', marginBottom: 20,
         background: 'rgba(139,111,71,0.1)',
@@ -611,15 +700,15 @@ function NoDataScreen() {
           {tc('actions.browseExercises')}
         </button>
       </Link>
-    </PlayerShell>
+    </TrainShell>
   );
 }
 
-function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; message: string }>; isNotFound?: boolean }) {
-  const { t } = useTranslation('player');
+function ErrorScreen({ errors, isNotFound, isAuthenticated }: { errors: Array<{ path: string; message: string }>; isNotFound?: boolean; isAuthenticated?: boolean }) {
+  const { t } = useTranslation('train');
   const { t: tc } = useTranslation('common');
   return (
-    <PlayerShell>
+    <TrainShell>
       <div className="w-full max-w-md rounded-2xl p-6 text-left" style={{ background: '#FDFAF5', border: '1px solid #DDD0BA' }}>
         <div className="flex items-center gap-3 mb-4">
           <div style={{
@@ -646,18 +735,22 @@ function ErrorScreen({ errors, isNotFound }: { errors: Array<{ path: string; mes
             </div>
           ))}
         </div>
+        {/* Authed users get bounced straight back to the lobby coach so they
+         *  can ask for a tweak. Guests keep the original home CTA. */}
         <div style={{ marginTop: 16 }}>
-          <Link href="/">
+          <Link href={isAuthenticated ? '/train' : '/'}>
             <button style={{
               width: '100%', padding: '10px', borderRadius: 99,
               background: '#2C2018', color: '#F9F5EE', border: 'none',
               fontWeight: 500, fontSize: 14, cursor: 'pointer',
             }}>
-              {isNotFound ? tc('actions.generateNew') : tc('actions.tryAgain')}
+              {isAuthenticated
+                ? tc('actions.backToCoach', { defaultValue: 'Back to Coach' })
+                : (isNotFound ? tc('actions.generateNew') : tc('actions.tryAgain'))}
             </button>
           </Link>
         </div>
       </div>
-    </PlayerShell>
+    </TrainShell>
   );
 }
