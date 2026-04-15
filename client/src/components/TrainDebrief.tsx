@@ -295,12 +295,9 @@ export default function TrainDebrief() {
         </div>
       </div>
 
-      {/* Composer — shared TrainChatInput; debrief mode shows reaction chips
-       *  ("Felt great" / "Too easy" / etc.) above the textarea. */}
       <TrainChatInput
         onSend={handleSend}
         isLoading={isLoading}
-        mode="debrief"
         isEmpty={messages.length === 0}
       />
 

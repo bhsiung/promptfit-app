@@ -89,10 +89,6 @@
   },
   "chatInput": {
     "send": "Send",
-    "hint": "Enter to send · Shift+Enter for newline",
-    "chips": {
-      "lobby": ["Sounds good", "Make it shorter", "Swap an exercise"],
-      "debrief": ["Felt great", "Too easy", "Too hard", "Was sore"]
-    }
+    "hint": "Enter to send · Shift+Enter for newline"
   }
 }

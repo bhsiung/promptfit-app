@@ -21,15 +21,11 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Send, ArrowUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-export type ChatInputMode = 'lobby' | 'debrief';
-
 interface TrainChatInputProps {
   /** Send a message — caller is responsible for clearing state if it wants. */
   onSend: (text: string) => void;
   /** Disabled while a response is in flight. */
   isLoading: boolean;
-  /** Which surface this composer is on — drives the mid-chat chip set. */
-  mode: ChatInputMode;
   /** Show the empty-state chip set (true when conversation has zero turns). */
   isEmpty: boolean;
   /** Empty-state suggestions from buildSuggestedPrompts — passed in to keep
@@ -56,7 +52,6 @@ const COLOR = {
 export default function TrainChatInput({
   onSend,
   isLoading,
-  mode,
   isEmpty,
   emptyChips,
   placeholder,
@@ -67,17 +62,7 @@ export default function TrainChatInput({
   const [isFocused, setIsFocused] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Mid-chat reaction chips — static per-step v1 (dynamic generation from
-  // last assistant message is a deferred follow-up).
-  const midChatChipsRaw = t(`chatInput.chips.${mode}`, {
-    returnObjects: true,
-    defaultValue: [],
-  });
-  const midChatChips: string[] = Array.isArray(midChatChipsRaw)
-    ? (midChatChipsRaw as string[])
-    : [];
-
-  const chips = isEmpty ? emptyChips ?? [] : midChatChips;
+  const chips = isEmpty ? emptyChips ?? [] : [];
   const showChips = chips.length > 0 && !isLoading;
 
   const trimmed = value.trim();

@@ -89,10 +89,6 @@
   },
   "chatInput": {
     "send": "送信",
-    "hint": "Enter で送信 · Shift+Enter で改行",
-    "chips": {
-      "lobby": ["これでOK", "もう少し短く", "別の種目に"],
-      "debrief": ["よかった", "簡単すぎた", "きつかった", "筋肉痛があった"]
-    }
+    "hint": "Enter で送信 · Shift+Enter で改行"
   }
 }

@@ -89,10 +89,6 @@
   },
   "chatInput": {
     "send": "送出",
-    "hint": "Enter 送出 · Shift+Enter 換行",
-    "chips": {
-      "lobby": ["就這樣", "再短一點", "換一個動作"],
-      "debrief": ["很棒", "太輕鬆", "太難了", "有點痠"]
-    }
+    "hint": "Enter 送出 · Shift+Enter 換行"
   }
 }

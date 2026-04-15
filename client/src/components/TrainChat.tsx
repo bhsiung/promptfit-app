@@ -185,7 +185,6 @@ export default function TrainChat() {
       <TrainChatInput
         onSend={handleSend}
         isLoading={isLoading}
-        mode="lobby"
         isEmpty={messages.length === 0}
         emptyChips={suggestedPrompts}
       />
