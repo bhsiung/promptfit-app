@@ -15,6 +15,7 @@ import { describe, it, expect } from "vitest";
 import {
   formatLocalTimeLabel,
   buildPDP,
+  buildSystemPrompt,
   wrapAppNote,
   stripAppNotes,
   normalizeExerciseId,
@@ -422,5 +423,47 @@ User state: first-timer.
 
   it("handles empty input without throwing", () => {
     expect(stripAppNotes("")).toBe("");
+  });
+});
+
+describe("buildSystemPrompt", () => {
+  it("returns the base prompt unchanged for English", () => {
+    const en = buildSystemPrompt("en");
+    expect(en).toContain("PromptFit Coach");
+    expect(en).not.toContain("## Language");
+  });
+
+  it("falls back to the base prompt for unknown locales", () => {
+    const unknown = buildSystemPrompt("xx");
+    expect(unknown).not.toContain("## Language");
+  });
+
+  it("appends a Traditional Chinese language directive for zh-TW", () => {
+    const p = buildSystemPrompt("zh-TW");
+    expect(p).toContain("## Language");
+    expect(p).toContain("Traditional Chinese");
+    expect(p).toContain("繁體中文");
+    // Guard against prompt injection: the trailing language block must
+    // follow the base prompt, not replace it.
+    expect(p).toContain("PromptFit Coach");
+  });
+
+  it("appends a Simplified Chinese directive for zh-CN", () => {
+    const p = buildSystemPrompt("zh-CN");
+    expect(p).toContain("Simplified Chinese");
+    expect(p).toContain("简体中文");
+  });
+
+  it("appends a Japanese directive for ja", () => {
+    const p = buildSystemPrompt("ja");
+    expect(p).toContain("Japanese");
+    expect(p).toContain("日本語");
+  });
+
+  it("tells Gemini to follow the user's lead if they switch language", () => {
+    // Defensive: make sure we don't lock the coach into one language when
+    // the user writes back in another.
+    const p = buildSystemPrompt("ja");
+    expect(p.toLowerCase()).toContain("follow their lead");
   });
 });

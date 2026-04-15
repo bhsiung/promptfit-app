@@ -352,6 +352,70 @@ test.describe('/train state machine — authed path (lobby → player → debrie
   });
 });
 
+test.describe('Chat API follows site locale', () => {
+  // Stub /api/chat so we can inspect the outbound body without waiting on
+  // Gemini (fast + deterministic). We still need /api/chat/initiate to not
+  // 500 the auto-initiate call — let it 204 through.
+  async function stubChatAndCaptureLocale(page: import('@playwright/test').Page) {
+    const chatBodies: Array<{ locale?: string; message?: string }> = [];
+    await page.route('**/api/chat', async (route) => {
+      const req = route.request();
+      try {
+        chatBodies.push(JSON.parse(req.postData() ?? '{}'));
+      } catch {
+        chatBodies.push({});
+      }
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ sessionId: '00000000-0000-4000-8000-000000000001', reply: 'ok' }),
+      });
+    });
+    await page.route('**/api/chat/initiate', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ sessionId: '00000000-0000-4000-8000-000000000001', reply: 'hi' }),
+      });
+    });
+    return chatBodies;
+  }
+
+  async function sendMessageFromLobby(page: import('@playwright/test').Page, text: string) {
+    const textarea = page.locator('[data-testid="train-chat-input"] textarea').first();
+    await expect(textarea).toBeVisible({ timeout: 5000 });
+    await textarea.fill(text);
+    await textarea.press('Enter');
+  }
+
+  test('en /train sends locale=en in chat body', async ({ page }) => {
+    const bodies = await stubChatAndCaptureLocale(page);
+    await login(page);
+    await page.goto('/train');
+    await sendMessageFromLobby(page, 'build me a workout');
+    await expect.poll(() => bodies.length, { timeout: 5000 }).toBeGreaterThan(0);
+    expect(bodies[0].locale).toBe('en');
+  });
+
+  test('zh-TW /train sends locale=zh-TW in chat body', async ({ page }) => {
+    const bodies = await stubChatAndCaptureLocale(page);
+    await login(page);
+    await page.goto('/zh-TW/train');
+    await sendMessageFromLobby(page, '幫我排一組');
+    await expect.poll(() => bodies.length, { timeout: 5000 }).toBeGreaterThan(0);
+    expect(bodies[0].locale).toBe('zh-TW');
+  });
+
+  test('ja /train sends locale=ja in chat body', async ({ page }) => {
+    const bodies = await stubChatAndCaptureLocale(page);
+    await login(page);
+    await page.goto('/ja/train');
+    await sendMessageFromLobby(page, 'ワークアウトを作って');
+    await expect.poll(() => bodies.length, { timeout: 5000 }).toBeGreaterThan(0);
+    expect(bodies[0].locale).toBe('ja');
+  });
+});
+
 test.describe('Header CTA swap', () => {
   test('unauthenticated header shows "Open in ChatGPT" CTA', async ({ page }) => {
     await page.goto('/');

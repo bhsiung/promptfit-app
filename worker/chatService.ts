@@ -388,20 +388,25 @@ function getRedis(url: string, token: string): Redis {
   return new Redis({ url, token });
 }
 
-const redisKey = (sessionId: string) => `chat:${sessionId}`;
+// Redis key is scoped by userId so stealing another user's sessionId
+// alone is not enough to read their history. Both sides of the tuple
+// must match.
+const redisKey = (userId: string, sessionId: string) =>
+  `chat:${userId}:${sessionId}`;
 
 // ─── Session management ─────────────────────────────────────────────────────
 
 export async function getSession(
+  userId: string,
   sessionId: string,
   redisUrl: string,
   redisToken: string,
 ): Promise<ChatMessage[]> {
   const redis = getRedis(redisUrl, redisToken);
-  const raw = await redis.get<string>(redisKey(sessionId));
+  const raw = await redis.get<string>(redisKey(userId, sessionId));
   if (!raw) return [];
 
-  await redis.expire(redisKey(sessionId), TTL_SECONDS);
+  await redis.expire(redisKey(userId, sessionId), TTL_SECONDS);
 
   try {
     const messages = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -412,6 +417,7 @@ export async function getSession(
 }
 
 async function saveSession(
+  userId: string,
   sessionId: string,
   messages: ChatMessage[],
   redisUrl: string,
@@ -426,7 +432,7 @@ async function saveSession(
     toStore = [...system, ...nonSystem.slice(-(MAX_MESSAGES - system.length))];
   }
 
-  await redis.set(redisKey(sessionId), JSON.stringify(toStore), {
+  await redis.set(redisKey(userId, sessionId), JSON.stringify(toStore), {
     ex: TTL_SECONDS,
   });
 }
@@ -858,7 +864,7 @@ async function runConversation(
       kind: "app_note",
     });
     try {
-      await saveSession(sessionId, messages, ctx.redisUrl, ctx.redisToken);
+      await saveSession(ctx.userId, sessionId, messages, ctx.redisUrl, ctx.redisToken);
     } catch {
       // Redis hiccup: log path will catch it upstream; don't block the user
     }
@@ -971,7 +977,7 @@ export async function initiateChat(
   const db = getDb(input.db);
 
   let messages = input.sessionId
-    ? await getSession(id, input.redisUrl, input.redisToken)
+    ? await getSession(input.userId, id, input.redisUrl, input.redisToken)
     : [];
 
   const systemPrompt = buildSystemPrompt(input.locale ?? "en");
@@ -988,6 +994,15 @@ export async function initiateChat(
   if (input.trigger !== "post_workout" && hasRealTurns) {
     // Session already started — just return the latest assistant turn so the UI
     // stays consistent. No Gemini call, no tool loop, no extra PDP write.
+    // Still persist the refreshed system prompt so a language switch at
+    // mount time takes effect on the next real message.
+    if (input.sessionId) {
+      try {
+        await saveSession(input.userId, id, messages, input.redisUrl, input.redisToken);
+      } catch {
+        // Best-effort; the next sendMessage will re-persist anyway.
+      }
+    }
     const lastAssistant = [...messages]
       .reverse()
       .find((m) => m.role === "assistant");
@@ -1027,7 +1042,7 @@ export async function initiateChat(
   const reply = await runConversation(id, messages, toolCtx);
 
   messages.push({ role: "assistant", content: reply });
-  await saveSession(id, messages, input.redisUrl, input.redisToken);
+  await saveSession(input.userId, id, messages, input.redisUrl, input.redisToken);
 
   return { sessionId: id, reply };
 }
@@ -1051,7 +1066,7 @@ export async function sendMessage(
   const db = getDb(input.db);
 
   let messages = input.sessionId
-    ? await getSession(id, input.redisUrl, input.redisToken)
+    ? await getSession(input.userId, id, input.redisUrl, input.redisToken)
     : [];
 
   const systemPrompt = buildSystemPrompt(input.locale ?? "en");
@@ -1072,7 +1087,7 @@ export async function sendMessage(
   const reply = await runConversation(id, messages, toolCtx);
 
   messages.push({ role: "assistant", content: reply });
-  await saveSession(id, messages, input.redisUrl, input.redisToken);
+  await saveSession(input.userId, id, messages, input.redisUrl, input.redisToken);
 
   return { sessionId: id, reply };
 }

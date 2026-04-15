@@ -517,10 +517,22 @@ app.post("/api/chat/initiate", async (c) => {
 
 // ── GET /api/chat/:sessionId — Restore conversation history ─────────────────
 app.get("/api/chat/:sessionId", async (c) => {
-  // Auth gate: require valid session
+  // Auth gate: require valid session AND resolve userId — Redis keys are
+  // scoped by userId so one user's UUID is useless to another.
   const chatHistCookie = c.req.header("cookie");
   const chatHistToken = parseSessionCookie(chatHistCookie ?? null);
-  if (!chatHistToken || !(await validateSession(chatHistToken, c.env.REDIS_URL, c.env.REDIS_TOKEN))) {
+  let chatHistUser: { userId: string; email: string } | null = null;
+  try {
+    chatHistUser = chatHistToken
+      ? await getSessionUser(chatHistToken, c.env.REDIS_URL, c.env.REDIS_TOKEN)
+      : null;
+  } catch (err) {
+    if (err instanceof SessionStoreUnavailableError) {
+      return c.json({ error: "Session store temporarily unavailable, please retry" }, 503);
+    }
+    throw err;
+  }
+  if (!chatHistUser) {
     return c.json({ error: "Authentication required" }, 401);
   }
 
@@ -531,7 +543,7 @@ app.get("/api/chat/:sessionId", async (c) => {
   }
 
   try {
-    const messages = await getSession(sessionId, c.env.REDIS_URL, c.env.REDIS_TOKEN);
+    const messages = await getSession(chatHistUser.userId, sessionId, c.env.REDIS_URL, c.env.REDIS_TOKEN);
     // Filter out system messages AND hidden app_note stage directions —
     // the client UI should never see either.
     const visible = messages.filter((m) => m.role !== "system" && m.kind !== "app_note");
