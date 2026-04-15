@@ -33,7 +33,6 @@ export default function WhatItIsSection() {
             color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
           }}>{t('whatItIs.label')}</p>
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif",
             fontSize: 'clamp(32px, 4.5vw, 56px)',
             fontWeight: 400, color: '#2C2018',
             lineHeight: 1.15, marginBottom: 28, whiteSpace: 'pre-line',

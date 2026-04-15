@@ -94,7 +94,6 @@ export default function ProSection() {
               color: '#7D6340', textTransform: 'uppercase', marginBottom: 18,
             }}>{t('proSection.label')}</p>
             <h2 style={{
-              fontFamily: "'Cormorant Garamond', serif",
               fontSize: 'clamp(32px, 4.5vw, 56px)',
               fontWeight: 400, color: '#2C2018',
               lineHeight: 1.1, marginBottom: 0, whiteSpace: 'pre-line',

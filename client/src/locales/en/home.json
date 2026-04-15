@@ -75,8 +75,7 @@
     "story5": "I start strong every January but lose momentum by February.",
     "answer5": "Pro tracks your weekly plan and notices when you miss a day. Your coach checks in, adjusts the schedule, and keeps you on track — like having someone who actually cares whether you showed up.",
     "notFor1": "Long-term periodized programming",
-    "notFor2": "Real-time form correction",
-    "notFor3": "Users without a ChatGPT account (though sample workouts work without one)"
+    "notFor2": "Real-time form correction"
   },
   "sample": {
     "label": "Try it now",

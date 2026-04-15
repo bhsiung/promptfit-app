@@ -97,11 +97,57 @@
   }
 
   /* ─── Typography ───────────────────────────────────────────────────────
-     One place for all font declarations. Inside @layer base so Tailwind
-     cascade works correctly. :lang() overrides for CJK.
+     Latin headings use Cormorant Garamond; CJK headings use LXGW WenKai
+     Mono TC. Body is Outfit / Noto Sans per locale.
      ─────────────────────────────────────────────────────────────────── */
   h1, h2, h3, h4 {
     font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* CJK italic: CJK fonts don't have true italic forms, so the browser
+     falls back to a serif or oblique that looks off. Strip italic from
+     em/i on CJK locales — the color accent is enough emphasis. */
+  em:lang(zh-TW), em:lang(zh-CN), em:lang(zh), em:lang(ja),
+  i:lang(zh-TW), i:lang(zh-CN), i:lang(zh), i:lang(ja) {
+    font-style: normal !important;
+  }
+
+  /* CJK line-break rules: prevent mid-phrase wraps on headings. With
+     `keep-all`, CJK text breaks at punctuation and spaces, matching
+     the `\n` hints already embedded in locale strings. English
+     (space-delimited) is unaffected. */
+  h1:lang(zh-TW), h2:lang(zh-TW), h3:lang(zh-TW),
+  h1:lang(zh-CN), h2:lang(zh-CN), h3:lang(zh-CN),
+  h1:lang(zh), h2:lang(zh), h3:lang(zh),
+  h1:lang(ja), h2:lang(ja), h3:lang(ja) {
+    word-break: keep-all;
+    line-break: strict;
+    overflow-wrap: break-word;
+  }
+
+  /* Narrow viewports: CJK glyphs are ~1.6x wider than Latin per char,
+     so heading clamps that look fine in English overflow in CJK. Scale
+     down the heading floor on mobile to keep phrases one-line. */
+  @media (max-width: 480px) {
+    h1:lang(zh-TW), h1:lang(zh-CN), h1:lang(zh), h1:lang(ja),
+    h2:lang(zh-TW), h2:lang(zh-CN), h2:lang(zh), h2:lang(ja) {
+      font-size: 26px !important;
+      line-height: 1.35 !important;
+    }
+    h3:lang(zh-TW), h3:lang(zh-CN), h3:lang(zh), h3:lang(ja) {
+      font-size: 22px !important;
+      line-height: 1.4 !important;
+    }
+  }
+
+  /* 簡體中文 — declared first so `:lang(zh)` alone matches it. The more
+     specific `:lang(zh-TW)` rule below overrides for Traditional. */
+  body:lang(zh-CN), body:lang(zh) {
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+  }
+  h1:lang(zh-CN), h2:lang(zh-CN), h3:lang(zh-CN), h4:lang(zh-CN),
+  h1:lang(zh), h2:lang(zh), h3:lang(zh), h4:lang(zh) {
+    font-family: 'LXGW WenKai Mono TC', serif;
   }
 
   /* 繁體中文 */
@@ -109,15 +155,6 @@
     font-family: 'Noto Sans TC', system-ui, sans-serif;
   }
   h1:lang(zh-TW), h2:lang(zh-TW), h3:lang(zh-TW), h4:lang(zh-TW) {
-    font-family: 'LXGW WenKai Mono TC', serif;
-  }
-
-  /* 簡體中文 */
-  body:lang(zh-CN), body:lang(zh) {
-    font-family: 'Noto Sans SC', system-ui, sans-serif;
-  }
-  h1:lang(zh-CN), h2:lang(zh-CN), h3:lang(zh-CN), h4:lang(zh-CN),
-  h1:lang(zh), h2:lang(zh), h3:lang(zh), h4:lang(zh) {
     font-family: 'LXGW WenKai Mono TC', serif;
   }
   button:not(:disabled),

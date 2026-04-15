@@ -192,7 +192,6 @@ function ComparisonTable() {
       <div style={{ padding: '32px 32px 8px', textAlign: 'center' }}>
         <h3
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
             fontSize: 28,
             fontWeight: 400,
             color: '#2C2018',
@@ -367,7 +366,6 @@ export default function PricingSection() {
           </p>
           <h2
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
               fontSize: 'clamp(32px, 4vw, 48px)',
               fontWeight: 400,
               color: '#2C2018',

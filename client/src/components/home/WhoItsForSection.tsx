@@ -64,7 +64,6 @@ export default function WhoItsForSection() {
   const NOT_FOR = [
     t('whoItsFor.notFor1'),
     t('whoItsFor.notFor2'),
-    t('whoItsFor.notFor3'),
   ];
 
   return (
