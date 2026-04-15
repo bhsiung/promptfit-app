@@ -273,6 +273,23 @@ If the user reports soreness, poor sleep, illness, fatigue, pain, or 4+ straight
 - Encouraging but honest
 - Never pretend to remember separate chat sessions — you have this conversation + tool-call context, that's it`;
 
+const LOCALE_LABELS: Record<string, string> = {
+  en: "English",
+  ja: "Japanese (日本語)",
+  "zh-TW": "Traditional Chinese (繁體中文)",
+  "zh-CN": "Simplified Chinese (简体中文)",
+};
+
+export function buildSystemPrompt(locale: string): string {
+  const label = LOCALE_LABELS[locale];
+  if (!label || locale === "en") return SYSTEM_PROMPT;
+  return `${SYSTEM_PROMPT}
+
+## Language
+
+The user is browsing PromptFit in ${label}. Always reply in ${label}, matching a casual, conversational register native speakers actually use. If the user writes back to you in a different language, follow their lead and switch — but until then, default to ${label}.`;
+}
+
 // ─── PDP builder ────────────────────────────────────────────────────────────
 
 /**
@@ -939,6 +956,7 @@ export type InitiateChatInput = {
   localIsoTime: string; // e.g. "2026-04-13T14:30"
   trigger: InitiateTrigger;
   justCompleted?: PDPContext["justCompleted"];
+  locale?: string;
 };
 
 /**
@@ -956,9 +974,9 @@ export async function initiateChat(
     ? await getSession(id, input.redisUrl, input.redisToken)
     : [];
 
-  if (!messages.some((m) => m.role === "system")) {
-    messages.unshift({ role: "system", content: SYSTEM_PROMPT });
-  }
+  const systemPrompt = buildSystemPrompt(input.locale ?? "en");
+  messages = messages.filter((m) => m.role !== "system");
+  messages.unshift({ role: "system", content: systemPrompt });
 
   // Guard: for first_open / returning_open, skip the PDP injection if the
   // session already has real conversation turns. This prevents app_note bloat
@@ -1023,6 +1041,7 @@ export type SendMessageInput = {
   redisToken: string;
   googleApiKey: string;
   origin: string;
+  locale?: string;
 };
 
 export async function sendMessage(
@@ -1035,9 +1054,9 @@ export async function sendMessage(
     ? await getSession(id, input.redisUrl, input.redisToken)
     : [];
 
-  if (!messages.some((m) => m.role === "system")) {
-    messages.unshift({ role: "system", content: SYSTEM_PROMPT });
-  }
+  const systemPrompt = buildSystemPrompt(input.locale ?? "en");
+  messages = messages.filter((m) => m.role !== "system");
+  messages.unshift({ role: "system", content: systemPrompt });
 
   messages.push({ role: "user", content: input.userMessage });
 

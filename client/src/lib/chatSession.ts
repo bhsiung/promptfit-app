@@ -78,12 +78,13 @@ export function buildSuggestedPrompts(
 export async function sendChatMessage(
   sessionId: string | null,
   message: string,
+  locale?: string,
 ): Promise<{ sessionId: string; reply: string }> {
   const res = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
-    body: JSON.stringify({ sessionId, message }),
+    body: JSON.stringify({ sessionId, message, locale }),
   });
 
   if (!res.ok) {
@@ -124,6 +125,7 @@ export async function initiateChat(input: {
   sessionId: string | null;
   trigger: InitiateTrigger;
   justCompleted?: JustCompletedPayload;
+  locale?: string;
 }): Promise<{ sessionId: string; reply: string }> {
   const { timezone, localIsoTime } = getLocalTimeInputs();
   const res = await fetch('/api/chat/initiate', {
@@ -136,6 +138,7 @@ export async function initiateChat(input: {
       timezone,
       localIsoTime,
       justCompleted: input.justCompleted ?? undefined,
+      locale: input.locale,
     }),
   });
 

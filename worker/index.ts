@@ -375,7 +375,7 @@ app.post("/api/chat", async (c) => {
     return c.json({ error: "Chat service is not configured. GOOGLE_API_KEY is missing." }, 503);
   }
 
-  let body: { sessionId?: string; message?: string };
+  let body: { sessionId?: string; message?: string; locale?: string };
   try {
     body = await c.req.json();
   } catch {
@@ -395,6 +395,10 @@ app.post("/api/chat", async (c) => {
     return c.json({ error: "Invalid session ID format" }, 400);
   }
 
+  const locale = ["en", "ja", "zh-TW", "zh-CN"].includes(body.locale ?? "")
+    ? body.locale
+    : undefined;
+
   try {
     const reqOrigin = c.req.header("origin") || `${c.req.header("x-forwarded-proto") || "https"}://${c.req.header("host") || "promptfit.coach"}`;
     const result = await sendMessage({
@@ -406,6 +410,7 @@ app.post("/api/chat", async (c) => {
       redisToken: c.env.REDIS_TOKEN,
       googleApiKey: c.env.GOOGLE_API_KEY,
       origin: reqOrigin.replace(/\/$/, ""),
+      locale,
     });
     log?.info('chat_message', { sessionId: result.sessionId, messageLength: message.length });
     return c.json(result);
@@ -455,6 +460,7 @@ app.post("/api/chat/initiate", async (c) => {
     timezone?: string;
     localIsoTime?: string;
     justCompleted?: { title: string; durationMin: number; exerciseCount: number; kcal?: number };
+    locale?: string;
   };
   try {
     body = await c.req.json();
@@ -481,6 +487,10 @@ app.post("/api/chat/initiate", async (c) => {
     return c.json({ error: "Invalid session ID format" }, 400);
   }
 
+  const initiateLocale = ["en", "ja", "zh-TW", "zh-CN"].includes(body.locale ?? "")
+    ? body.locale
+    : undefined;
+
   try {
     const reqOrigin = c.req.header("origin") || `${c.req.header("x-forwarded-proto") || "https"}://${c.req.header("host") || "promptfit.coach"}`;
     const result = await initiateChat({
@@ -495,6 +505,7 @@ app.post("/api/chat/initiate", async (c) => {
       localIsoTime,
       trigger,
       justCompleted: body.justCompleted ?? null,
+      locale: initiateLocale,
     });
     log?.info('chat_initiate', { sessionId: result.sessionId, trigger });
     return c.json(result);

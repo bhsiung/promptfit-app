@@ -3,6 +3,7 @@
  * Used by TrainChat (lobby), TrainDebrief (post-workout), and TrainCoachPanel.
  */
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   CHAT_STORAGE_KEY,
   type ChatMessage,
@@ -26,6 +27,8 @@ interface UseChatSessionOpts {
 }
 
 export function useChatSession(opts: UseChatSessionOpts = {}) {
+  const { i18n } = useTranslation();
+  const locale = i18n.language || 'en';
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(() =>
@@ -42,6 +45,7 @@ export function useChatSession(opts: UseChatSessionOpts = {}) {
           sessionId: existingSessionId,
           trigger,
           justCompleted,
+          locale,
         });
         if (data.sessionId) {
           setSessionId(data.sessionId);
@@ -57,7 +61,7 @@ export function useChatSession(opts: UseChatSessionOpts = {}) {
         setIsLoading(false);
       }
     },
-    [],
+    [locale],
   );
 
   // Restore history OR auto-initiate if there's no history and autoInitiate is set.
@@ -122,7 +126,7 @@ export function useChatSession(opts: UseChatSessionOpts = {}) {
       setIsLoading(true);
 
       try {
-        const data = await sendChatMessage(sessionId, msg);
+        const data = await sendChatMessage(sessionId, msg, locale);
         if (data.sessionId) {
           setSessionId(data.sessionId);
           localStorage.setItem(CHAT_STORAGE_KEY, data.sessionId);
@@ -135,7 +139,7 @@ export function useChatSession(opts: UseChatSessionOpts = {}) {
         setIsLoading(false);
       }
     },
-    [sessionId, isLoading],
+    [sessionId, isLoading, locale],
   );
 
   return { messages, isLoading, sessionId, send, restore, initiate };
