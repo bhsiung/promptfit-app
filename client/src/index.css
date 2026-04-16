@@ -1,6 +1,33 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Exclude unused UI components and proto pages from Tailwind scanning (#76) */
+@source not "../src/pages/ComponentShowcase.tsx";
+@source not "../src/components/DashboardLayout.tsx";
+@source not "../src/components/DashboardLayoutSkeleton.tsx";
+@source not "../src/components/ui/sidebar.tsx";
+@source not "../src/components/ui/calendar.tsx";
+@source not "../src/components/ui/command.tsx";
+@source not "../src/components/ui/menubar.tsx";
+@source not "../src/components/ui/context-menu.tsx";
+@source not "../src/components/ui/hover-card.tsx";
+@source not "../src/components/ui/input-otp.tsx";
+@source not "../src/components/ui/pagination.tsx";
+@source not "../src/components/ui/radio-group.tsx";
+@source not "../src/components/ui/resizable.tsx";
+@source not "../src/components/ui/slider.tsx";
+@source not "../src/components/ui/switch.tsx";
+@source not "../src/components/ui/table.tsx";
+@source not "../src/components/ui/toggle-group.tsx";
+@source not "../src/components/ui/breadcrumb.tsx";
+@source not "../src/components/ui/carousel.tsx";
+@source not "../src/components/ui/checkbox.tsx";
+@source not "../src/components/ui/collapsible.tsx";
+@source not "../src/components/ui/accordion.tsx";
+@source not "../src/components/ui/alert.tsx";
+@source not "../src/components/ui/aspect-ratio.tsx";
+@source not "../src/components/ui/avatar.tsx";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
