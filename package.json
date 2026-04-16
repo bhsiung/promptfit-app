@@ -13,7 +13,10 @@
     "dev:legacy": "NODE_ENV=development tsx watch server/_core/index.ts",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "health-check": "python3 tools/health-check.py --mode daily --dry-run",
+    "health-check:daily": "python3 tools/health-check.py --mode daily",
+    "health-check:weekly": "python3 tools/health-check.py --mode weekly"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
