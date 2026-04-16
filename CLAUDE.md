@@ -32,7 +32,7 @@
 ## Architecture Philosophy
 
 - **Pure player.** The app is a workout player only. GPT is the brain — no accounts, no login, no workout builder in-app.
-- **Router:** wouter. **Build:** Vite → Cloudflare Workers. **Deploy:** `npm run deploy`. **Dev:** `wrangler dev` (needs `pnpm build` first).
+- **Router:** wouter. **Build:** Vite → Cloudflare Workers. **Deploy:** `npm run deploy`. **Dev:** `pnpm build && pnpm dev` (binds `0.0.0.0` for LAN access from mobile devices).
 - **Design system:** Morning Linen — grep Tailwind config for tokens.
 - **i18n:** 4 languages, 10 JSON files each in `client/src/locales/{lang}/`. Tests enforce completeness.
 
