@@ -20,6 +20,14 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      testIgnore: ['**/workout*.spec.ts'],
+    },
+    {
+      name: 'workout',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: '**/workout*.spec.ts',
+      fullyParallel: false,
+      dependencies: ['chromium'],
     },
   ],
   // In CI or pre-push hook, auto-start wrangler dev

@@ -65,7 +65,7 @@ test.describe('Get Ready Screen Checklist', () => {
 });
 
 test.describe('Prev Button — Elapsed Non-Decreasing', () => {
-  test.fixme('E-Prev1: prev mid-exercise → back to previous exercise, elapsed does not decrease', async ({ page }) => {
+  test('E-Prev1: prev mid-exercise → back to previous exercise, elapsed does not decrease', async ({ page }) => {
     // Use workout B: plank(3s) → rest(2s) → mountain_climber(2s)
     const encoded = encodeWorkout(workoutB);
     await page.goto(`${BASE_URL}/workout#data=${encoded}`);

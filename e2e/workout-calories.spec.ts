@@ -47,7 +47,7 @@ test.describe('Calorie Display', () => {
     await expect(kcalText.first()).toBeVisible({ timeout: 5000 });
   });
 
-  test.fixme('E-Cal2: Complete screen shows kcal burned badge', async ({ page }) => {
+  test('E-Cal2: Complete screen shows kcal burned badge', async ({ page }) => {
     const encoded = encodeWorkout(workoutC);
     await page.goto(`${BASE_URL}/workout#data=${encoded}`);
 
