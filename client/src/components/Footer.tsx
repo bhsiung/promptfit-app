@@ -27,7 +27,7 @@ export default function Footer() {
         display: 'flex', flexDirection: 'row', alignItems: 'center',
         justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
       }}>
-        <p style={{
+        <p suppressHydrationWarning style={{
           fontSize: 12,
           color: '#7D6340', fontWeight: 300,
         }}>

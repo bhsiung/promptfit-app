@@ -42,8 +42,12 @@ window.addEventListener('error', (e) => {
 
 window.addEventListener('unhandledrejection', (e) => {
   const reason = e.reason;
+  const msg = reason?.message || String(reason);
+  // Hydration mismatches (#418, #423) can surface as unhandled rejections in
+  // React 19's concurrent renderer — suppress them like the error handler above.
+  if (msg && /error #41[89]|error #42[35]/.test(msg)) return;
   queueClientError({
-    message: reason?.message || String(reason),
+    message: msg,
     stack: reason?.stack,
     source: 'unhandledrejection',
     url: window.location.href,

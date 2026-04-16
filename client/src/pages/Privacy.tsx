@@ -8,7 +8,9 @@ import { useLocalePath } from '@/contexts/LangContext';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 
-const LAST_UPDATED = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date('2026-03-08'));
+// Use explicit 'en-US' locale to ensure SSR and client produce identical output
+// (Cloudflare Workers default locale may differ from the user's browser locale).
+const LAST_UPDATED = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(new Date('2026-03-08'));
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
