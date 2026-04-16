@@ -55,6 +55,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { ok: true };
       }
 
+      // Distinguish rate limiting from bad credentials so the UI can show
+      // a more helpful message (#84)
+      if (res.status === 429) {
+        return { ok: false, error: 'rate_limited' };
+      }
+
       const data = await res.json().catch(() => ({ error: 'Login failed' }));
       return { ok: false, error: (data as { error: string }).error };
     } catch {

@@ -29,31 +29,13 @@ type Bindings = {
   DB: D1Database;
 };
 
-// ── Simple in-memory rate limiter ────────────────────────────────────────────
-const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
-
-function createRateLimiter(max: number) {
-  const map = new Map<string, { count: number; resetAt: number }>();
-  return (ip: string): boolean => {
-    const now = Date.now();
-    const entry = map.get(ip);
-    if (!entry || now > entry.resetAt) {
-      if (map.size > 100) {
-        for (const [key, val] of map) {
-          if (now > val.resetAt) map.delete(key);
-        }
-      }
-      map.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-      return false;
-    }
-    entry.count++;
-    return entry.count > max;
-  };
-}
+// ── In-memory rate limiters ──────────────────────────────────────────────────
+import { createRateLimiter } from './rateLimit';
 
 const isRateLimited = createRateLimiter(10);            // feedback: 10/hr
 const isChatRateLimited = createRateLimiter(30);        // chat user-message: 30/hr
 const isChatInitiateRateLimited = createRateLimiter(10); // chat app-initiated: 10/hr — lower cap because PDP fires on mount + post-workout, and we don't want re-mount loops to eat the user-message budget
+const isLoginRateLimited = createRateLimiter(5);         // auth login: 5/hr — brute-force protection (#84)
 
 const GITHUB_REPO = "bhsiung/promptfit-app";
 
@@ -282,6 +264,14 @@ app.get("/api/health", (c) => c.json({ status: "ok" }));
 // ── POST /api/auth/login ────────────────────────────────────────────────────
 app.post("/api/auth/login", async (c) => {
   const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
+  const ip = c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "unknown";
+
+  // Brute-force protection: 5 attempts/hr per IP (#84)
+  if (isLoginRateLimited(ip)) {
+    log?.warn('auth_login_rate_limited', { ip });
+    return c.json({ error: "Too many login attempts. Please try again later." }, 429);
+  }
+
   let body: { email?: string; password?: string };
   try {
     body = await c.req.json();
@@ -298,8 +288,8 @@ app.post("/api/auth/login", async (c) => {
 
   const token = await login(email, password, c.env.DB, c.env.REDIS_URL, c.env.REDIS_TOKEN);
   if (!token) {
-    log?.warn('auth_login_failed', { email });
-    return c.json({ error: "Invalid credentials" }, 401);
+    log?.warn('auth_login_failed', { email, ip });
+    return c.json({ error: "Invalid email or password. Please check your credentials and try again." }, 401);
   }
 
   log?.info('auth_login_success', { email });

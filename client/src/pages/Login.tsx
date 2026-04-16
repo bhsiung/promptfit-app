@@ -124,6 +124,8 @@ export default function Login() {
     const result = await login(email, password);
     if (result.ok) {
       navigate('/');
+    } else if (result.error === 'rate_limited') {
+      setError(t('errorRateLimited'));
     } else {
       setError(t('error'));
     }
