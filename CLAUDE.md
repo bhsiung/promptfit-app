@@ -26,6 +26,7 @@
 | **Google Search Console** | SEO monitoring | API via `.google-api-key` |
 | **PageSpeed Insights** | Lighthouse monitoring | API via `.google-api-key` |
 | **Telegram Bot** | Automated alerts | Chat ID: `6815525204`, token in `.telegram-bot-token` |
+| **Perplexity** | AI coach integration (Space with URL-encoded workout links) | `perplexity-integration/` |
 
 ---
 
