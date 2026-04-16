@@ -25,14 +25,13 @@
       @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/outfit-latin.woff2) format('woff2'); }
       @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/outfit-latin.woff2) format('woff2'); }
     </style>
-    <!-- CJK fonts via proxy (/fonts/gf/*) with edge cache, fallback to Google Fonts -->
+    <!-- CJK fonts — non-blocking load to avoid render-blocking on LCP -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
+    <link rel="preload" as="style" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
 
-    <!-- Preload hero images (LCP) -->
-    <link rel="preload" href="/hero-opt19.webp" as="image" type="image/webp" />
-    <link rel="preload" href="/library-hero-tall.webp" as="image" type="image/webp" />
+    <!-- Hero preloads injected by SSR per-route (worker/index.ts) -->
 
     <!--ssr-head-->
   </head>

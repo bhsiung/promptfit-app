@@ -748,9 +748,14 @@ app.get("*", async (c) => {
 
         const preloadHtml = preloadLinks.join('\n');
 
-        // Inject hero image preload for exercise detail pages (LCP optimisation)
+        // Inject hero image preload for LCP optimisation
         let heroPreloadHtml = '';
-        if (meta.ogImage && routePath.startsWith('/exercise/')) {
+        if (routePath === '/' || routePath === '') {
+          // Homepage hero — responsive, mobile-first
+          heroPreloadHtml = `<link rel="preload" as="image" href="/hero-opt19-640w.webp" type="image/webp" imagesrcset="/hero-opt19-640w.webp 640w, /hero-opt19-1024w.webp 1024w, /hero-opt19.webp 2048w" imagesizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high">`;
+        } else if (routePath === '/library') {
+          heroPreloadHtml = `<link rel="preload" as="image" href="/library-hero-tall.webp" type="image/webp">`;
+        } else if (meta.ogImage && routePath.startsWith('/exercise/')) {
           const heroPath = meta.ogImage.replace(origin, '');
           heroPreloadHtml = `<link rel="preload" as="image" href="${heroPath}">`;
         }

@@ -215,9 +215,15 @@ export default function Home() {
         {/* Right — hero photo */}
         <div className="home-hero-img">
           <picture>
-            <source type="image/webp" srcSet="/hero-opt19.webp" />
+            <source
+              type="image/webp"
+              srcSet="/hero-opt19-640w.webp 640w, /hero-opt19-1024w.webp 1024w, /hero-opt19.webp 2048w"
+              sizes="(max-width: 760px) 100vw, 50vw"
+            />
             <img
-              src="/hero-opt19.jpg"
+              src="/hero-opt19-640w.jpg"
+              srcSet="/hero-opt19-640w.jpg 640w, /hero-opt19-1024w.jpg 1024w, /hero-opt19.jpg 2048w"
+              sizes="(max-width: 760px) 100vw, 50vw"
               alt="Morning workout with matcha and dumbbells on linen"
               width={2048}
               height={2048}
