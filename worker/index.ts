@@ -270,7 +270,8 @@ app.post("/api/auth/login", async (c) => {
   const ip = c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "unknown";
 
   // Brute-force protection: 5 attempts/hr per IP (#84)
-  if (isLoginRateLimited(ip)) {
+  // Skip for localhost — e2e tests run many logins from ::1
+  if (ip !== '::1' && ip !== '127.0.0.1' && isLoginRateLimited(ip)) {
     log?.warn('auth_login_rate_limited', { ip });
     return c.json({ error: "Too many login attempts. Please try again later." }, 429);
   }
