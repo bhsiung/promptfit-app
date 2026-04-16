@@ -1,21 +1,29 @@
 /**
- * SampleWorkoutSection — Multi-workout picker with 4 preset workouts
- * On-site conversion path: try a workout without ChatGPT
+ * SampleWorkoutSection — two preset workouts shown side by side.
+ *
+ * Previous design (3 pills → one detailed card, split into left meta + right
+ * hero/list) felt redundant because both columns described the same workout.
+ * New design: two full, equal-weight cards — hero image + title + exercise
+ * list + Try button — so the user immediately sees variety. Cards stack on
+ * mobile.
  */
 
-import { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useLocation } from 'wouter';
-import { CheckCircle2, Loader2, Play, Dumbbell, Clock, Gauge, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Loader2, Play, ArrowRight } from 'lucide-react';
 import { PRESET_WORKOUTS, getProgramCardImage, type PresetWorkout } from '@/lib/presetWorkouts';
 import { useTranslation } from 'react-i18next';
 import { useLocalePath } from '@/contexts/LangContext';
-
-// Show only the original 3 presets on homepage
-const HOME_PRESETS = PRESET_WORKOUTS.filter(w =>
-  ['15-Min Bodyweight Burn', '20-Min Core Blaster', '30-Min Kettlebell + Dumbbell Leg Builder'].includes(w.title!)
-);
 import { getExercise } from '@/lib/exercises';
 import { track } from '@/lib/analytics';
+
+// Two hand-picked sample workouts — one bodyweight quick-hit, one core focus.
+// The first one matches the top of the Programs page so we're promoting the
+// same hero workout the user would encounter if they browsed.
+const SAMPLE_TITLES = ['15-Min Bodyweight Burn', '20-Min Core Blaster'];
+const HOME_PRESETS = SAMPLE_TITLES.map((title) =>
+  PRESET_WORKOUTS.find((w) => w.title === title),
+).filter((w): w is PresetWorkout => !!w);
 
 const CSS = `
   .sample-section {
@@ -26,65 +34,27 @@ const CSS = `
   .sample-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    gap: 32px;
     max-width: 960px;
     margin: 0 auto;
-    align-items: start;
+    align-items: stretch;
   }
-  .preset-pills {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
-  }
-  .preset-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    border-radius: 999px;
+  .sample-card {
+    background: #FDFAF5;
     border: 1px solid #DDD0BA;
-    background: #F3EDE3;
-    color: #7D6340;
-    
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background .2s, color .2s, border-color .2s;
-    white-space: nowrap;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
-  .preset-pill:hover {
-    background: #EDE4D4;
-  }
-  .preset-pill[data-active="true"] {
-    background: #2C2018;
-    color: #F9F5EE;
-    border-color: #2C2018;
-  }
-  .info-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #F3EDE3;
-    
-    font-size: 12px;
-    color: #7D6340;
+  .sample-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
   @media (max-width: 760px) {
     .sample-section { padding: 64px 24px; }
-    .sample-grid { grid-template-columns: 1fr; gap: 32px; }
-    .preset-pills {
-      justify-content: flex-start;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-    }
-    .preset-pills::-webkit-scrollbar { display: none; }
+    .sample-grid { grid-template-columns: 1fr; gap: 24px; }
   }
 `;
 
@@ -98,27 +68,101 @@ function computeTotalMin(steps: PresetWorkout['steps']): number {
   );
 }
 
-/** Map raw equipment strings from preset data to common.json translation keys */
-function equipmentKey(raw: string): string {
-  const map: Record<string, string> = {
-    'None': 'none',
-    'Dumbbells': 'dumbbell',
-    'Kettlebell + Dumbbell': 'kettlebellDumbbell',
-  };
-  return map[raw] ?? raw.toLowerCase();
-}
+type SampleCardProps = {
+  preset: PresetWorkout;
+  onTry: (preset: PresetWorkout) => void;
+  loadingTitle: string | null;
+  t: (key: string) => string;
+  tExercises: (key: string, opts?: { defaultValue?: string }) => string;
+  tPrograms: (key: string, opts?: { defaultValue?: string }) => string;
+  tc: (key: string, opts?: Record<string, unknown>) => string;
+};
 
-/** Map raw duration strings from preset data to programs.json translation keys */
-function durationKey(raw: string): string {
-  const map: Record<string, string> = {
-    '10 min': 'duration.10min',
-    '12 min': 'duration.12min',
-    '15 min': 'duration.15min',
-    '20 min': 'duration.20min',
-    '25 min': 'duration.25min',
-    '30 min': 'duration.30min',
-  };
-  return map[raw] ?? raw;
+function SampleCard({ preset, onTry, loadingTitle, t, tExercises, tPrograms, tc }: SampleCardProps) {
+  const totalMin = computeTotalMin(preset.steps);
+  const title = preset.title
+    ? tPrograms(`presets.${preset.title}.title`, { defaultValue: preset.title })
+    : '';
+  const img = getProgramCardImage(preset);
+  const isLoading = loadingTitle === preset.title;
+
+  return (
+    <article className="sample-card">
+      {/* Hero image */}
+      <div style={{ aspectRatio: '16/9', overflow: 'hidden', position: 'relative' }}>
+        <img
+          src={img.src1x}
+          srcSet={`${img.src1x} 1x, ${img.src2x} 2x`}
+          alt={title}
+          width={456}
+          height={257}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+        />
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(to bottom, transparent 40%, rgba(44,32,24,0.4) 100%)',
+        }} />
+      </div>
+
+      <div className="sample-card-body">
+        {/* Title + meta */}
+        <div style={{ padding: '24px 24px 16px' }}>
+          <h3 style={{
+            fontSize: 20, fontWeight: 400, color: '#2C2018', margin: '0 0 4px',
+          }}>{title}</h3>
+          <p style={{ fontSize: 12, color: '#7D6340', margin: 0 }}>
+            {tc('sample.exerciseSummary', { count: preset.steps.length, min: totalMin })}
+          </p>
+        </div>
+
+        {/* Exercise list */}
+        <div style={{ borderTop: '1px solid #EDE4D4', flex: 1 }}>
+          {preset.steps.map((step, i) => {
+            const info = getExercise(step.exercise_id);
+            const name = tExercises(`${step.exercise_id}.name`, {
+              defaultValue: info?.name ?? step.exercise_id.replace(/_/g, ' '),
+            });
+            const detail = step.sets > 1
+              ? `${step.sets} sets · ${step.duration_sec}s`
+              : `${step.duration_sec}s`;
+            return (
+              <div key={`${preset.tag}-${i}`} style={{
+                display: 'flex', alignItems: 'center', gap: 12,
+                padding: '11px 24px',
+                borderBottom: i < preset.steps.length - 1 ? '1px solid #EDE4D4' : 'none',
+              }}>
+                <CheckCircle2 style={{ width: 15, height: 15, flexShrink: 0, color: '#567348' }} />
+                <span style={{ flex: 1, fontSize: 14, color: '#2C2018' }}>{name}</span>
+                <span style={{ fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap' }}>{detail}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* CTA */}
+        <div style={{ padding: '16px 24px 20px' }}>
+          <button
+            onClick={() => onTry(preset)}
+            disabled={isLoading}
+            style={{
+              width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              gap: 8, padding: '13px 24px', borderRadius: 12, border: 'none',
+              background: '#2C2018', color: '#F9F5EE',
+              fontWeight: 500, fontSize: 14,
+              boxShadow: '0 4px 22px rgba(44,32,24,0.22)',
+              cursor: isLoading ? 'default' : 'pointer',
+              opacity: isLoading ? 0.7 : 1, transition: 'opacity .2s',
+            }}
+          >
+            {isLoading
+              ? <Loader2 style={{ width: 16, height: 16 }} className="animate-spin" />
+              : <Play style={{ width: 16, height: 16, fill: '#F9F5EE' }} />}
+            {isLoading ? t('sample.loading') : t('sample.cta')}
+          </button>
+        </div>
+      </div>
+    </article>
+  );
 }
 
 export default function SampleWorkoutSection() {
@@ -128,41 +172,30 @@ export default function SampleWorkoutSection() {
   const { t: tPrograms } = useTranslation('programs');
   const lp = useLocalePath();
   const [, navigate] = useLocation();
-  const [loading, setLoading] = useState(false);
-  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [loadingTitle, setLoadingTitle] = useState<string | null>(null);
 
-  const selected = HOME_PRESETS[selectedIdx];
-  const totalMin = computeTotalMin(selected.steps);
-  const presetTitle = selected.title ? tPrograms(`presets.${selected.title}.title`, { defaultValue: selected.title }) : '';
-  const presetDesc = selected.title ? tPrograms(`presets.${selected.title}.description`, { defaultValue: selected.description ?? '' }) : (selected.description ?? '');
-
-  const handleTabSwitch = useCallback((idx: number) => {
-    setSelectedIdx(idx);
-    track('preset_tab_switch', { tag: HOME_PRESETS[idx].tag });
-  }, []);
-
-  const handleTry = useCallback(async () => {
-    if (loading) return;
-    track('cta_preset_workout_click', { title: selected.title ?? '' });
-    setLoading(true);
+  const handleTry = useCallback(async (preset: PresetWorkout) => {
+    if (loadingTitle) return;
+    track('cta_preset_workout_click', { title: preset.title ?? '' });
+    setLoadingTitle(preset.title ?? '');
     try {
       const res = await fetch('/api/get-plan-id', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title: selected.title,
-          description: selected.description,
-          steps: selected.steps,
+          title: preset.title,
+          description: preset.description,
+          steps: preset.steps,
         }),
       });
       if (res.ok) {
         const { id } = await res.json();
-        navigate(`/play?id=${encodeURIComponent(id)}`);
+        navigate(`/train?id=${encodeURIComponent(id)}`);
       }
     } finally {
-      setLoading(false);
+      setLoadingTitle(null);
     }
-  }, [loading, navigate, selected]);
+  }, [loadingTitle, navigate]);
 
   return (
     <>
@@ -181,161 +214,47 @@ export default function SampleWorkoutSection() {
           </h2>
           <p style={{
             fontWeight: 300, fontSize: 16,
-            color: '#7A5F3A', lineHeight: 1.7, maxWidth: 460, margin: '0 auto',
+            color: '#7A5F3A', lineHeight: 1.7, maxWidth: 460, margin: '0 auto 20px',
           }}>
             {t('sample.description')}
           </p>
-        </div>
-
-        {/* Preset pills + See all link */}
-        <div className="preset-pills">
-          {HOME_PRESETS.map((w, i) => (
-            <button
-              key={w.tag}
-              className="preset-pill"
-              data-active={i === selectedIdx}
-              onClick={() => handleTabSwitch(i)}
-            >
-              <span>{w.tag}</span>
-              <span style={{ opacity: 0.7 }}>·</span>
-              <span>{tPrograms(durationKey(w.duration), { defaultValue: w.duration })}</span>
-            </button>
-          ))}
           <a
             href={lp('/programs')}
             onClick={() => track('preset_see_all_click')}
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: 4,
+              display: 'inline-flex', alignItems: 'center', gap: 6,
               padding: '8px 16px', borderRadius: 999,
               fontSize: 13, fontWeight: 500,
               color: '#8B6F47', textDecoration: 'none',
-              transition: 'color .2s',
             }}
-          ><ArrowRight style={{ width: 14, height: 14 }} />{t('sample.seeAll')}</a>
+          >
+            {t('sample.seeAll')}<ArrowRight style={{ width: 14, height: 14 }} />
+          </a>
         </div>
 
         <div className="sample-grid">
-          {/* Left — workout info */}
-          <div>
-            <div style={{
-              background: '#FDFAF5', border: '1px solid #DDD0BA',
-              borderRadius: 20, padding: 28,
-            }}>
-              <h3 style={{
-                fontSize: 22,
-                fontWeight: 400, color: '#2C2018', marginBottom: 8, marginTop: 0,
-              }}>{presetTitle}</h3>
-              <p style={{
-                fontSize: 14,
-                fontWeight: 300, color: '#7D6340', lineHeight: 1.6,
-                marginBottom: 18, marginTop: 0,
-              }}>{presetDesc}</p>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <span className="info-chip">
-                  <Clock style={{ width: 12, height: 12 }} />
-                  {tPrograms(durationKey(selected.duration), { defaultValue: selected.duration })}
-                </span>
-                <span className="info-chip">
-                  <Dumbbell style={{ width: 12, height: 12 }} />
-                  {tc('equipment.' + equipmentKey(selected.equipment), { defaultValue: selected.equipment })}
-                </span>
-                <span className="info-chip">
-                  <Gauge style={{ width: 12, height: 12 }} />
-                  {tc('difficulty.' + selected.difficulty.toLowerCase(), { defaultValue: selected.difficulty })}
-                </span>
-              </div>
-            </div>
-            <p style={{
-              fontWeight: 300, fontSize: 12,
-              color: '#7D6340', marginTop: 14, lineHeight: 1.6,
-            }}>
-              {t('sample.disclaimer')}
-            </p>
-          </div>
-
-          {/* Right — workout preview card */}
-          <div style={{
-            background: '#FDFAF5', border: '1px solid #DDD0BA',
-            borderRadius: 20, overflow: 'hidden',
-          }}>
-            {/* Hero image */}
-            {(() => {
-              const img = getProgramCardImage(selected);
-              return (
-                <div style={{ aspectRatio: '16/9', overflow: 'hidden', position: 'relative' }}>
-                  <img
-                    src={img.src1x}
-                    srcSet={`${img.src1x} 1x, ${img.src2x} 2x`}
-                    alt={presetTitle}
-                    width={456}
-                    height={257}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                  />
-                  <div style={{
-                    position: 'absolute', inset: 0,
-                    background: 'linear-gradient(to bottom, transparent 40%, rgba(44,32,24,0.4) 100%)',
-                  }} />
-                </div>
-              );
-            })()}
-            <div style={{ padding: '24px 24px 16px' }}>
-              <h3 style={{
-                fontSize: 20,
-                fontWeight: 400, color: '#2C2018', marginBottom: 4,
-              }}>{presetTitle}</h3>
-              <p style={{
-                fontSize: 12,
-                color: '#7D6340', margin: 0,
-              }}>
-                {tc('sample.exerciseSummary', { count: selected.steps.length, min: totalMin })}
-              </p>
-            </div>
-            <div style={{ borderTop: '1px solid #EDE4D4' }}>
-              {selected.steps.map((step, i) => {
-                const info = getExercise(step.exercise_id);
-                const name = tExercises(`${step.exercise_id}.name`, { defaultValue: info?.name ?? step.exercise_id.replace(/_/g, ' ') });
-                const detail = step.sets > 1
-                  ? `${step.sets} sets · ${step.duration_sec}s`
-                  : `${step.duration_sec}s`;
-                return (
-                  <div key={`${selected.tag}-${i}`} style={{
-                    display: 'flex', alignItems: 'center', gap: 12,
-                    padding: '11px 24px',
-                    borderBottom: i < selected.steps.length - 1 ? '1px solid #EDE4D4' : 'none',
-                  }}>
-                    <CheckCircle2 style={{ width: 15, height: 15, flexShrink: 0, color: '#567348' }} />
-                    <span style={{
-                      flex: 1, fontSize: 14, color: '#2C2018',
-                    }}>{name}</span>
-                    <span style={{
-                      fontSize: 12, color: '#7D6340', whiteSpace: 'nowrap',
-                    }}>{detail}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <div style={{ padding: '16px 24px 20px' }}>
-              <button
-                onClick={handleTry}
-                disabled={loading}
-                style={{
-                  width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  gap: 8, padding: '13px 24px', borderRadius: 12, border: 'none',
-                  background: '#2C2018', color: '#F9F5EE',
-                  fontWeight: 500, fontSize: 14,
-                  boxShadow: '0 4px 22px rgba(44,32,24,0.22)',
-                  cursor: loading ? 'default' : 'pointer',
-                  opacity: loading ? 0.7 : 1, transition: 'opacity .2s',
-                }}
-              >
-                {loading
-                  ? <Loader2 style={{ width: 16, height: 16 }} className="animate-spin" />
-                  : <Play style={{ width: 16, height: 16, fill: '#F9F5EE' }} />}
-                {loading ? t('sample.loading') : t('sample.cta')}
-              </button>
-            </div>
-          </div>
+          {HOME_PRESETS.map((preset) => (
+            <SampleCard
+              key={preset.tag}
+              preset={preset}
+              onTry={handleTry}
+              loadingTitle={loadingTitle}
+              t={t}
+              tExercises={tExercises}
+              tPrograms={tPrograms}
+              tc={tc}
+            />
+          ))}
         </div>
+
+        <p style={{
+          textAlign: 'center',
+          fontWeight: 300, fontSize: 12,
+          color: '#7D6340', marginTop: 24, lineHeight: 1.6,
+          maxWidth: 520, marginLeft: 'auto', marginRight: 'auto',
+        }}>
+          {t('sample.disclaimer')}
+        </p>
       </div>
     </>
   );

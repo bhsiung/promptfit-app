@@ -9,15 +9,18 @@ import { useTranslation } from 'react-i18next';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
 import { useLocalePath } from '@/contexts/LangContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
 import { EXERCISES } from '@/lib/exercises';
 
 // Below-fold sections — lazy loaded to reduce initial JS parse time
+const WhatItIsSection = lazy(() => import('@/components/home/WhatItIsSection'));
 const HowItWorksSection = lazy(() => import('@/components/HowItWorksSection'));
-const ValuePillars = lazy(() => import('@/components/home/ValuePillars'));
+const ProSection = lazy(() => import('@/components/home/ProSection'));
 const SampleWorkoutSection = lazy(() => import('@/components/home/SampleWorkoutSection'));
 const WhoItsForSection = lazy(() => import('@/components/home/WhoItsForSection'));
 const TrustSignals = lazy(() => import('@/components/home/TrustSignals'));
+const PricingSection = lazy(() => import('@/components/home/PricingSection'));
 const FAQSection = lazy(() => import('@/components/home/FAQSection'));
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
@@ -122,6 +125,7 @@ export default function Home() {
   const { t } = useTranslation('home');
   const tc = useTranslation('common').t;
   const lp = useLocalePath();
+  const { isAuthenticated } = useAuth();
   useEffect(() => { track('landing_page_view'); }, []);
 
   return (
@@ -160,21 +164,38 @@ export default function Home() {
 
         {/* CTA buttons — below hero on mobile, inside text col on desktop */}
         <div className="home-cta-btns">
-          <a
-            href={GPT_URL}
-            target="_blank" rel="noopener noreferrer"
-            onClick={() => track('cta_open_chatgpt_click', { location: 'hero' })}
-            style={{
-              background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
-              padding: '14px 32px',
-              fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
-              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
-              boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
-            }}
-          >
-            <ExternalLink style={{ width: 14, height: 14 }} />
-            {t('hero.ctaTalk')}
-          </a>
+          {isAuthenticated ? (
+            <a
+              href={lp('/train')}
+              onClick={() => track('cta_coach_click', { location: 'hero' })}
+              style={{
+                background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
+                padding: '14px 32px',
+                fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
+                textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
+                boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
+              }}
+            >
+              <Sparkles style={{ width: 14, height: 14 }} />
+              {t('hero.ctaCoach')}
+            </a>
+          ) : (
+            <a
+              href={GPT_URL}
+              target="_blank" rel="noopener noreferrer"
+              onClick={() => track('cta_open_chatgpt_click', { location: 'hero' })}
+              style={{
+                background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
+                padding: '14px 32px',
+                fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
+                textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
+                boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
+              }}
+            >
+              <ExternalLink style={{ width: 14, height: 14 }} />
+              {t('hero.ctaTalk')}
+            </a>
+          )}
           <a
             href={lp("/programs")}
             className="home-browse-btn"
@@ -220,13 +241,15 @@ export default function Home() {
       </div>
 
       {/* Below-fold sections — lazy loaded for faster FCP/LCP */}
+      {/* Linear narrative: WhatItIs -> Sample (proof) -> How Free works -> What Pro adds -> Who -> Pricing -> FAQ -> Trust */}
       <Suspense fallback={null}>
-        {/* Sample Workout — first thing after hero for zero-friction start */}
+        {/* 1. What it is — frames the whole product before pricing tiers */}
+        <div><WhatItIsSection /></div>
+
+        {/* 2. Sample workout — try-now proof, no commitment */}
         <div><SampleWorkoutSection /></div>
 
-        <div><ValuePillars /></div>
-
-        {/* How It Works */}
+        {/* 3. How Free works — ChatGPT-centric flow */}
         <div className="home-how-section" style={{ padding: '96px 64px', background: '#F3EDE3', borderTop: '1px solid #DDD0BA', }}>
           <div style={{ textAlign: 'center', marginBottom: 72 }}>
             <p style={{ fontSize: 10, letterSpacing: '0.24em', color: '#7D6340', textTransform: 'uppercase', marginBottom: 18 }}>{t('howItWorks.label')}</p>
@@ -240,14 +263,20 @@ export default function Home() {
           <HowItWorksSection />
         </div>
 
-        {/* Who It's For */}
+        {/* 4. What Pro adds — embedded coach + value pillars */}
+        <div><ProSection /></div>
+
+        {/* 5. Who it's for */}
         <div><WhoItsForSection /></div>
 
-        {/* Trust Signals */}
-        <div><TrustSignals /></div>
+        {/* 6. Pricing comparison */}
+        <div><PricingSection /></div>
 
-        {/* FAQ */}
+        {/* 7. FAQ */}
         <div><FAQSection /></div>
+
+        {/* 8. Trust signals — final reassurance before CTA */}
+        <div><TrustSignals /></div>
       </Suspense>
 
       {/* Ready for more? — Programs + GPT dual CTA */}
@@ -316,20 +345,34 @@ export default function Home() {
               <p style={{ margin: 0 }}>"{t('cta.example2')}"</p>
               <p style={{ margin: 0 }}>"{t('cta.example3')}"</p>
             </div>
-            <a
-              href={GPT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('cta_open_chatgpt_click', { location: 'bottom_cta' })}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                padding: '12px 28px', borderRadius: 10,
-                background: 'transparent', color: '#2C2018',
-                border: '1.5px solid #2C2018',
-                fontSize: 14, fontWeight: 500,
-                textDecoration: 'none', transition: 'all .15s',
-              }}
-            ><ExternalLink style={{ width: 14, height: 14 }} />{tc('nav.openInChatGPT')}</a>
+            {isAuthenticated ? (
+              <a
+                href={lp('/train')}
+                onClick={() => track('cta_coach_click', { location: 'bottom_cta' })}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  padding: '12px 28px', borderRadius: 10,
+                  background: '#2C2018', color: '#F9F5EE',
+                  fontSize: 14, fontWeight: 500,
+                  textDecoration: 'none', transition: 'all .15s',
+                }}
+              ><Sparkles style={{ width: 14, height: 14 }} />{t('hero.ctaCoach')}</a>
+            ) : (
+              <a
+                href={GPT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('cta_open_chatgpt_click', { location: 'bottom_cta' })}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  padding: '12px 28px', borderRadius: 10,
+                  background: 'transparent', color: '#2C2018',
+                  border: '1.5px solid #2C2018',
+                  fontSize: 14, fontWeight: 500,
+                  textDecoration: 'none', transition: 'all .15s',
+                }}
+              ><ExternalLink style={{ width: 14, height: 14 }} />{tc('nav.openInChatGPT')}</a>
+            )}
           </div>
         </div>
       </div>

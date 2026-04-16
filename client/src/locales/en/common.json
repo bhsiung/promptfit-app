@@ -3,7 +3,8 @@
     "programs": "Programs",
     "library": "Library",
     "talkToCoach": "Talk to Your Coach",
-    "openInChatGPT": "Open in ChatGPT"
+    "openInChatGPT": "Open in ChatGPT",
+    "train": "Train"
   },
   "footer": {
     "copyright": "© {{year}} PromptFit. All rights reserved.",
@@ -85,6 +86,7 @@
     "skip": "Skip",
     "back": "← Back",
     "tryAgain": "Try Again",
+    "backToCoach": "Back to Coach",
     "browseExercises": "Browse Exercises",
     "browsePrograms": "Browse Programs",
     "goHome": "Go Home",

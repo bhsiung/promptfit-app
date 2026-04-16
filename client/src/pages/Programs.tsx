@@ -101,7 +101,7 @@ function WorkoutCard({ workout }: { workout: PresetWorkout }) {
       });
       if (res.ok) {
         const { id } = await res.json();
-        navigate(`/play?id=${encodeURIComponent(id)}`);
+        navigate(`/train?id=${encodeURIComponent(id)}`);
       }
     } finally {
       setLoading(false);

@@ -35,6 +35,7 @@ function getT(lang: SupportedLanguage, ns: string) {
 export function getMetaForRoute(pathname: string, origin: string, lang: SupportedLanguage = 'en'): PageMeta | null {
   // Non-SSR routes
   if (
+    pathname.startsWith('/train') ||
     pathname.startsWith('/play') ||
     pathname.startsWith('/workout') ||
     pathname.startsWith('/compile') ||

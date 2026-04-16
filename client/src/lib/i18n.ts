@@ -13,46 +13,50 @@ import { initReactI18next } from 'react-i18next';
 // English
 import enCommon from '../locales/en/common.json';
 import enHome from '../locales/en/home.json';
-import enPlayer from '../locales/en/player.json';
+import enTrain from '../locales/en/train.json';
 import enLibrary from '../locales/en/library.json';
 import enPrograms from '../locales/en/programs.json';
 import enExercises from '../locales/en/exercises.json';
 import enAbout from '../locales/en/about.json';
 import enPrivacy from '../locales/en/privacy.json';
 import enTerms from '../locales/en/terms.json';
+import enAuth from '../locales/en/auth.json';
 
 // 繁體中文
 import zhTWCommon from '../locales/zh-TW/common.json';
 import zhTWHome from '../locales/zh-TW/home.json';
-import zhTWPlayer from '../locales/zh-TW/player.json';
+import zhTWTrain from '../locales/zh-TW/train.json';
 import zhTWLibrary from '../locales/zh-TW/library.json';
 import zhTWPrograms from '../locales/zh-TW/programs.json';
 import zhTWExercises from '../locales/zh-TW/exercises.json';
 import zhTWAbout from '../locales/zh-TW/about.json';
 import zhTWPrivacy from '../locales/zh-TW/privacy.json';
 import zhTWTerms from '../locales/zh-TW/terms.json';
+import zhTWAuth from '../locales/zh-TW/auth.json';
 
 // 簡體中文
 import zhCNCommon from '../locales/zh-CN/common.json';
 import zhCNHome from '../locales/zh-CN/home.json';
-import zhCNPlayer from '../locales/zh-CN/player.json';
+import zhCNTrain from '../locales/zh-CN/train.json';
 import zhCNLibrary from '../locales/zh-CN/library.json';
 import zhCNPrograms from '../locales/zh-CN/programs.json';
 import zhCNExercises from '../locales/zh-CN/exercises.json';
 import zhCNAbout from '../locales/zh-CN/about.json';
 import zhCNPrivacy from '../locales/zh-CN/privacy.json';
 import zhCNTerms from '../locales/zh-CN/terms.json';
+import zhCNAuth from '../locales/zh-CN/auth.json';
 
 // 日本語
 import jaCommon from '../locales/ja/common.json';
 import jaHome from '../locales/ja/home.json';
-import jaPlayer from '../locales/ja/player.json';
+import jaTrain from '../locales/ja/train.json';
 import jaLibrary from '../locales/ja/library.json';
 import jaPrograms from '../locales/ja/programs.json';
 import jaExercises from '../locales/ja/exercises.json';
 import jaAbout from '../locales/ja/about.json';
 import jaPrivacy from '../locales/ja/privacy.json';
 import jaTerms from '../locales/ja/terms.json';
+import jaAuth from '../locales/ja/auth.json';
 
 // ─── Types ──────────────────────────────────────────────────────────────────────
 
@@ -101,46 +105,50 @@ const resources = {
   en: {
     common: enCommon,
     home: enHome,
-    player: enPlayer,
+    train: enTrain,
     library: enLibrary,
     programs: enPrograms,
     exercises: enExercises,
     about: enAbout,
     privacy: enPrivacy,
     terms: enTerms,
+    auth: enAuth,
   },
   'zh-TW': {
     common: zhTWCommon,
     home: zhTWHome,
-    player: zhTWPlayer,
+    train: zhTWTrain,
     library: zhTWLibrary,
     programs: zhTWPrograms,
     exercises: zhTWExercises,
     about: zhTWAbout,
     privacy: zhTWPrivacy,
     terms: zhTWTerms,
+    auth: zhTWAuth,
   },
   'zh-CN': {
     common: zhCNCommon,
     home: zhCNHome,
-    player: zhCNPlayer,
+    train: zhCNTrain,
     library: zhCNLibrary,
     programs: zhCNPrograms,
     exercises: zhCNExercises,
     about: zhCNAbout,
     privacy: zhCNPrivacy,
     terms: zhCNTerms,
+    auth: zhCNAuth,
   },
   ja: {
     common: jaCommon,
     home: jaHome,
-    player: jaPlayer,
+    train: jaTrain,
     library: jaLibrary,
     programs: jaPrograms,
     exercises: jaExercises,
     about: jaAbout,
     privacy: jaPrivacy,
     terms: jaTerms,
+    auth: jaAuth,
   },
 };
 
@@ -156,7 +164,7 @@ export function createI18nInstance(lang: SupportedLanguage = 'en') {
     lng: lang,
     fallbackLng: 'en',
     defaultNS: 'common',
-    ns: ['common', 'home', 'player', 'library', 'programs', 'exercises', 'about', 'privacy', 'terms'],
+    ns: ['common', 'home', 'train', 'library', 'programs', 'exercises', 'about', 'privacy', 'terms', 'auth'],
     resources,
     interpolation: { escapeValue: false },
     react: { useSuspense: false }, // Important for SSR

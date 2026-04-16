@@ -47,7 +47,8 @@
     "snippetKcal": "，约 {{kcal}} 大卡",
     "snippetTemplate": "刚完成\u201c{{name}}\u201d— {{duration}}、{{count}} 个动作{{kcal}}。100% 完成。",
     "restart": "再来一次",
-    "browseMore": "看更多课表"
+    "browseMore": "看更多课表",
+    "talkToCoach": "问问私教"
   },
   "error": {
     "planNotFound": "课表找不到了",
@@ -75,5 +76,19 @@
     "set": "第 {{current}} 组 / 共 {{total}} 组",
     "reps": "{{count}} 次",
     "preview": "预览"
+  },
+  "chat": {
+    "headerTitle": "AI 私教",
+    "welcomeTitle": "今天想练什么？",
+    "welcomeDescription": "告诉我你的目标，我帮你排一套。或者从下面挑一个开始。",
+    "inputPlaceholder": "有什么想问私教的？"
+  },
+  "debrief": {
+    "planNew": "安排下一组",
+    "loading": "私教正在看你今天的记录…"
+  },
+  "chatInput": {
+    "send": "发送",
+    "hint": "Enter 发送 · Shift+Enter 换行"
   }
 }

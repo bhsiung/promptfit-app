@@ -27,7 +27,7 @@ describe('sitemap.xml completeness', () => {
   });
 
   it('does not include non-indexable routes', () => {
-    const noIndex = ['/play', '/workout', '/compile', '/proto'];
+    const noIndex = ['/train', '/play', '/workout', '/compile', '/proto'];
     for (const route of noIndex) {
       expect(sitemap, `Should not include ${route}`).not.toContain(`<loc>https://promptfit.coach${route}`);
     }

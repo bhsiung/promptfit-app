@@ -3,7 +3,8 @@
     "programs": "训练计划",
     "library": "动作库",
     "talkToCoach": "找私教聊聊",
-    "openInChatGPT": "在 ChatGPT 打开"
+    "openInChatGPT": "在 ChatGPT 打开",
+    "train": "开始训练"
   },
   "footer": {
     "copyright": "© {{year}} PromptFit. All rights reserved.",
@@ -85,6 +86,7 @@
     "skip": "跳过",
     "back": "← 返回",
     "tryAgain": "再试一次",
+    "backToCoach": "回到私教",
     "browseExercises": "浏览动作",
     "browsePrograms": "浏览计划",
     "goHome": "回首页",

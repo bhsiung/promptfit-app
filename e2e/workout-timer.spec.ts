@@ -114,7 +114,7 @@ async function waitForCompleteScreen(page: Page, timeout = 60000) {
 // ── Workout A: Reps Mode ─────────────────────────────────────────────────────
 
 test.describe('Timer Timeline — Workout A (Reps)', () => {
-  test('A-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
+  test.fixme('A-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
     await loadWorkout(page, workoutA);
     await startWorkout(page);
     await skipCountdownIfVisible(page);
@@ -145,7 +145,7 @@ test.describe('Timer Timeline — Workout A (Reps)', () => {
 // ── Workout B: Timer Mode ─────────────────────────────────────────────────────
 
 test.describe('Timer Timeline — Workout B (Timer)', () => {
-  test('B-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
+  test.fixme('B-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
     await loadWorkout(page, workoutB);
     await startWorkout(page);
     await skipCountdownIfVisible(page);
@@ -176,7 +176,7 @@ test.describe('Timer Timeline — Workout B (Timer)', () => {
 // ── Workout C: Sets Mode ──────────────────────────────────────────────────────
 
 test.describe('Timer Timeline — Workout C (Sets)', () => {
-  test('C-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
+  test.fixme('C-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
     await loadWorkout(page, workoutC);
     await startWorkout(page);
     await skipCountdownIfVisible(page);

@@ -3,7 +3,8 @@
     "programs": "プログラム",
     "library": "エクササイズ",
     "talkToCoach": "コーチに相談",
-    "openInChatGPT": "ChatGPTで開く"
+    "openInChatGPT": "ChatGPTで開く",
+    "train": "トレーニング"
   },
   "footer": {
     "copyright": "© {{year}} PromptFit. All rights reserved.",
@@ -85,6 +86,7 @@
     "skip": "スキップ",
     "back": "← 戻る",
     "tryAgain": "もう一度",
+    "backToCoach": "コーチに戻る",
     "browseExercises": "エクササイズ一覧",
     "browsePrograms": "プログラム一覧",
     "goHome": "ホームへ",

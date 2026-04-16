@@ -29,7 +29,7 @@ function ratingToCategory(rating: Rating): FeedbackCategory | null {
 }
 
 export function PostWorkoutFeedback({ workoutContext, onDismiss }: PostWorkoutFeedbackProps) {
-  const { t } = useTranslation('player');
+  const { t } = useTranslation('train');
   const { t: tc } = useTranslation('common');
   const [rating, setRating] = useState<Rating | null>(null);
   const [message, setMessage] = useState('');

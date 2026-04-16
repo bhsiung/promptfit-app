@@ -2,14 +2,20 @@
   "hero": {
     "tagline": "Your AI personal trainer",
     "heading": "A personal trainer\nthat fits your life.",
-    "description": "Tell your AI coach your goal, schedule, and equipment — get a structured workout you can start immediately. It remembers your history, adapts to how you feel, and helps you actually progress. Free. No app. No account.",
+    "description": "Tell your AI coach your goal, schedule, and equipment — get a structured workout you can start immediately. It remembers your history, adapts to how you feel, and helps you actually progress. Free player. Pro coaching. No app needed.",
     "ctaTalk": "Talk to Your Coach in ChatGPT",
+    "ctaCoach": "Talk to Your Coach",
     "ctaPrograms": "Browse Workout Programs"
   },
+  "whatItIs": {
+    "label": "What it is",
+    "heading": "An AI coach\nand a workout player\nthat actually talk to each other.",
+    "body": "Most fitness apps give you a library and call it a day. PromptFit is two things stitched together: an AI coach who plans your training, and a player that runs the workout — animated demos, voice cues, automatic timers. The coach knows what you did. The player knows what comes next. You just move."
+  },
   "howItWorks": {
-    "label": "How it works",
-    "heading": "Describe it. Follow along.\nGet better over time.",
-    "subheading": "Your coach plans. PromptFit plays. After each session, your next one gets smarter.",
+    "label": "How Free works",
+    "heading": "Bring your own ChatGPT.\nWe'll handle the workout.",
+    "subheading": "Free forever, no account needed. ChatGPT plans, PromptFit plays — you swap between the two each session.",
     "step1Title": "Tell your coach what you need",
     "step1Desc": "\"30 min full body, dumbbells only, bad knee\" — your coach knows your history and builds around it.",
     "step2Title": "Get a structured plan",
@@ -28,13 +34,26 @@
     "visual4Caption": "Animated exercise demos, precise timers, automatic rest breaks. Done? Go back to the same ChatGPT conversation — 'incline push-ups were too easy.' Your coach remembers and adjusts your next workout.",
     "stepLabel": "Step {{n}}"
   },
+  "proSection": {
+    "label": "What Pro adds",
+    "heading": "One app.\nA coach who actually remembers.",
+    "intro": "Honest take: you can get similar context-aware coaching with ChatGPT plus the Free player. It works. But you'll be tab-switching every set — copy the plan, jump to PromptFit, finish, jump back, re-explain where you left off. Pro lives in one place. The coach is one tap away from the workout, and the workout is one tap away from the coach. Same context, no copy-paste tax.",
+    "pillarKnowsBody": "Knows your body",
+    "pillarKnowsBodyDesc": "Goals, equipment, injuries, training history — your coach holds all of it across every session. No more re-introducing yourself every Monday.",
+    "pillarAdapts": "Adapts every session",
+    "pillarAdaptsDesc": "Sore from yesterday? Crushed for time? Tell your coach in a sentence — your next workout shifts to match. The plan bends around your week, not the other way around.",
+    "pillarOneTap": "One tap from chat to workout",
+    "pillarOneTapDesc": "The PDP context glue means the coach builds a workout and the player launches it instantly. No copying URLs, no switching apps mid-set.",
+    "pillarMemory": "Real memory between sessions",
+    "pillarMemoryDesc": "Last week's soreness, this week's energy, next week's deload — your coach connects the dots so progress isn't an accident."
+  },
   "valuePillars": {
     "knowsBody": "Knows your body",
     "knowsBodyDesc": "Your coach learns your goals, equipment, limitations, and training history.",
     "adapts": "Adapts every session",
     "adaptsDesc": "Sore from yesterday? Short on time? Tell your coach — your next workout adjusts.",
-    "free": "Free, forever",
-    "freeDesc": "No subscription, no app install, no account. Just open and go."
+    "free": "Free to play",
+    "freeDesc": "The workout player is free forever. Use it with ChatGPT, Claude, or any AI. Pro unlocks coaching."
   },
   "whoItsFor": {
     "label": "Sound familiar?",
@@ -53,9 +72,10 @@
     "bestFor2": "Home or hotel gym users who want variety without subscriptions",
     "bestFor3": "ChatGPT users looking for action-connected tools",
     "bestFor4": "Anyone who wants to start working out in 60 seconds",
+    "story5": "I start strong every January but lose momentum by February.",
+    "answer5": "Pro tracks your weekly plan and notices when you miss a day. Your coach checks in, adjusts the schedule, and keeps you on track — like having someone who actually cares whether you showed up.",
     "notFor1": "Long-term periodized programming",
-    "notFor2": "Real-time form correction",
-    "notFor3": "Users without a ChatGPT account (though sample workouts work without one)"
+    "notFor2": "Real-time form correction"
   },
   "sample": {
     "label": "Try it now",
@@ -98,8 +118,8 @@
         "a": "Yes. PromptFit runs entirely in your browser — phone, tablet, or desktop. No app install needed."
       },
       {
-        "q": "Is it free?",
-        "a": "Yes, completely free. No subscription, no hidden costs, no premium tier."
+        "q": "Is there a free version?",
+        "a": "Yes. The workout player, exercise library, and preset programs are free forever — no account needed. Generate custom workouts via ChatGPT, Claude, or any MCP-compatible AI. Pro adds an embedded AI coach with personalized plans and progress tracking for $10/month."
       },
       {
         "q": "How are workouts generated?",
@@ -112,12 +132,80 @@
       {
         "q": "Can the coach remember me and improve over time?",
         "a": "Yes. Keep using the same ChatGPT conversation — it's your training log. After each workout, tell your coach how it felt: 'incline push-ups were too easy' or 'my knee hurt during lunges.' Your coach remembers and calibrates your next session. It can even tell you to skip a workout and sleep instead."
+      },
+      {
+        "q": "What's the difference between Free and Pro?",
+        "a": "Free lets you generate workouts via ChatGPT and play them here with animated demos and timers. Pro adds an AI coach built directly into the site — no switching apps. Your Pro coach does a fitness assessment, builds weekly plans, tracks your progress, and adapts every session based on your feedback."
+      },
+      {
+        "q": "Can I try Pro before paying?",
+        "a": "Yes. Sign up and get a few free messages to try the coach. If you like it, subscribe to unlock full access. Cancel anytime — no commitments."
       }
     ]
   },
+  "pricing": {
+    "label": "Pricing",
+    "heading": "Pick your way to train.",
+    "subheading": "Free gets you moving. Pro gets you a coach who lives next to your workout.",
+    "freeTier": {
+      "name": "Free",
+      "price": "$0",
+      "period": "forever",
+      "description": "Generate workouts via ChatGPT. Play them here with animated demos and timers.",
+      "features": [
+        "100+ exercises with animated demos",
+        "Voice cues and automatic timers",
+        "ChatGPT generates custom workouts",
+        "Preset workout programs",
+        "No account needed"
+      ],
+      "cta": "Open in ChatGPT",
+      "ctaNote": "No account required"
+    },
+    "proTier": {
+      "name": "Pro",
+      "price": "$10",
+      "period": "/month",
+      "description": "Your AI coach lives here. It knows your body, builds your plan, and gets better every session.",
+      "features": [
+        "Everything in Free",
+        "AI coach built into the site",
+        "Fitness assessment on day one",
+        "Weekly training plans that adapt",
+        "Post-workout feedback loop",
+        "Workout history tracked",
+        "One-tap workout generation"
+      ],
+      "cta": "Start Pro",
+      "ctaNote": "Cancel anytime"
+    },
+    "compare": {
+      "heading": "Side by side",
+      "subheading": "For the scan-readers.",
+      "featureLabel": "Feature",
+      "freeLabel": "Free",
+      "proLabel": "Pro",
+      "yes": "Yes",
+      "no": "—",
+      "rows": [
+        { "feature": "Animated exercise demos", "free": "Yes", "pro": "Yes" },
+        { "feature": "Voice cues + auto timers", "free": "Yes", "pro": "Yes" },
+        { "feature": "Preset workout programs", "free": "Yes", "pro": "Yes" },
+        { "feature": "100+ exercise library", "free": "Yes", "pro": "Yes" },
+        { "feature": "Custom workouts via ChatGPT", "free": "Yes", "pro": "Yes" },
+        { "feature": "AI coach embedded in app", "free": "—", "pro": "Yes" },
+        { "feature": "Remembers your training history", "free": "DIY (same chat)", "pro": "Automatic" },
+        { "feature": "Weekly plan that adapts", "free": "—", "pro": "Yes" },
+        { "feature": "Fitness assessment on day one", "free": "—", "pro": "Yes" },
+        { "feature": "Post-workout feedback loop", "free": "—", "pro": "Yes" },
+        { "feature": "One tap from chat to workout", "free": "Copy + paste", "pro": "One tap" },
+        { "feature": "App switching during a session", "free": "Yes", "pro": "Never" }
+      ]
+    }
+  },
   "trustSignals": {
     "exercises": "{{count}} exercises",
-    "freeForever": "Free forever",
+    "freeForever": "Free player, always",
     "noAccount": "No account needed",
     "worksEverywhere": "Works on any device"
   }

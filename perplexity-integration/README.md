@@ -1,6 +1,6 @@
 # PromptFit — Perplexity Integration
 
-Run PromptFit inside a Perplexity Space. No backend changes, no MCP server — the Space builds a URL that encodes the workout JSON inline, and the existing player (`/play?data=...`) decodes it.
+Run PromptFit inside a Perplexity Space. No backend changes, no MCP server — the Space builds a URL that encodes the workout JSON inline, and the existing `/train` route decodes it for both guests and authed users.
 
 ## Setup (Perplexity Space)
 
@@ -12,11 +12,17 @@ Run PromptFit inside a Perplexity Space. No backend changes, no MCP server — t
 ## How it works
 
 1. User chats with the Space and asks for a workout
-2. Model builds a workout JSON matching the schema in the system prompt
-3. Model percent-encodes the JSON and emits `https://promptfit.coach/play?data=<encoded>`
-4. User clicks the link; the player parses the URL and runs the workout
+2. Model generates a workout JSON matching the schema in the system prompt
+3. Model percent-encodes the JSON and emits `https://promptfit.coach/train?data=<encoded>`
+4. User clicks the link; `TrainRoute` sees `?data=`, renders the `Train` player, and `parseWorkoutFromUrl` decodes the JSON
 
-The URL-decoding logic already exists in `client/src/lib/workoutSchema.ts` → `parseWorkoutFromUrl` (covered by `workoutSchema.test.ts`), and handles base64url, standard base64, and raw percent-encoded JSON.
+Guest access works: `TrainRoute` in `client/src/App.tsx` checks for `?id=`, `?data=`, or `#data=` in the URL and short-circuits straight into the workout player without requiring login.
+
+Supporting code and tests (no changes needed for this integration):
+
+- `client/src/lib/workoutSchema.ts` → `parseWorkoutFromUrl` — decodes base64url, standard base64, and raw percent-encoded JSON
+- `client/src/lib/workoutSchema.test.ts` — `parseWorkoutFromUrl` test suite covers all three URL formats
+- `client/src/pages/Train.tsx` — reads `window.location.search` / `.hash` and feeds it to `parseWorkoutFromUrl`
 
 ## Why this pattern scales to other AI platforms
 

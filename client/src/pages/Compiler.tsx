@@ -96,7 +96,7 @@ export default function Compiler() {
       });
       if (res.ok) {
         const { id } = await res.json();
-        navigate(`/play?id=${encodeURIComponent(id)}`);
+        navigate(`/train?id=${encodeURIComponent(id)}`);
       } else {
         const err = await res.json().catch(() => ({}));
         setLaunchError(err.error ?? t('errors.serverError', { status: res.status }));
@@ -256,7 +256,7 @@ export default function Compiler() {
             <code className="bg-[#F5F5F7] px-1 rounded">POST /api/get-plan-id</code>
           </p>
           <code className="block text-[10px] font-mono bg-[#F5F5F7] rounded-lg px-3 py-2 text-[#3C3C43] break-all">
-            {window.location.origin}/play?id=&lt;planId&gt;
+            {window.location.origin}/train?id=&lt;planId&gt;
           </code>
           <p className="text-[10px] text-[#8E8E93] mt-2 leading-relaxed">
             {t('compiler.integrationNote')}

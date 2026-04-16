@@ -53,7 +53,7 @@ export function ExerciseAnimation({
   className,
   style,
 }: ExerciseAnimationProps) {
-  const { t: tp } = useTranslation('player');
+  const { t: tp } = useTranslation('train');
   const frames = getActiveFrames(exerciseId, side);
   const meta = getExerciseFrames(exerciseId, side);
 

@@ -28,7 +28,7 @@ interface LiquidFillProps {
 }
 
 export function LiquidFill({ progress, remaining, isLastThree, w, h, fontSize = 38, fontWeight = 300 }: LiquidFillProps) {
-  const { t: tp } = useTranslation('player');
+  const { t: tp } = useTranslation('train');
   const [exitingNum, setExitingNum] = useState<number | null>(null);
   const prevRemaining = useRef(remaining);
 

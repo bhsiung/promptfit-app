@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { Trophy, Flame, RotateCcw, LayoutGrid, Copy, Check } from 'lucide-react';
+import { Trophy, Flame, RotateCcw, LayoutGrid, Copy, Check, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { useLocalePath } from '@/contexts/LangContext';
@@ -16,6 +16,7 @@ interface CompletionScreenProps {
   workoutTitle?: string;
   durationMin?: number;
   onRestart: () => void;
+  onTalkToCoach?: () => void;
   className?: string;
 }
 
@@ -34,8 +35,8 @@ function buildCoachSnippet(
   return t('completion.snippetTemplate', { name, duration: dur, count: totalSteps, kcal: cal });
 }
 
-export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, durationMin, onRestart, className }: CompletionScreenProps) {
-  const { t } = useTranslation('player');
+export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, durationMin, onRestart, onTalkToCoach, className }: CompletionScreenProps) {
+  const { t } = useTranslation('train');
   const lp = useLocalePath();
   const [copied, setCopied] = useState(false);
   const snippet = buildCoachSnippet(workoutTitle, durationMin, totalSteps, caloriesBurned, t);
@@ -147,6 +148,24 @@ export function CompletionScreen({ totalSteps, caloriesBurned, workoutTitle, dur
           <LayoutGrid className="w-3.5 h-3.5" />
           {t('completion.browseMore')}
         </a>
+        {onTalkToCoach && (
+          <button
+            onClick={() => {
+              track('completion_talk_to_coach');
+              onTalkToCoach();
+            }}
+            data-testid="talk-to-coach-btn"
+            className={cn(
+              'w-full px-8 py-3 rounded-full flex items-center justify-center gap-2',
+              'bg-transparent text-[#8B6F47] font-medium text-sm',
+              'border border-[#DDD0BA]',
+              'transition-all duration-150 hover:bg-[#F3EDE3] hover:scale-105 active:scale-95',
+            )}
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            {t('completion.talkToCoach')}
+          </button>
+        )}
       </div>
 
     </div>

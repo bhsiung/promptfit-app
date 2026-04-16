@@ -19,6 +19,10 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   static getDerivedStateFromError(error: Error): State {
+    // Hydration mismatches (#418, #423, #425) on SPA fallback routes are cosmetic
+    if (error.message && /error #41[89]|error #42[35]/.test(error.message)) {
+      return { hasError: false, error: null };
+    }
     return { hasError: true, error };
   }
 

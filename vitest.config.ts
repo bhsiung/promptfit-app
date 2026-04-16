@@ -20,7 +20,12 @@ export default defineConfig({
         test: {
           name: "server",
           environment: "node",
-          include: ["server/**/*.test.ts", "server/**/*.spec.ts"],
+          include: [
+            "server/**/*.test.ts",
+            "server/**/*.spec.ts",
+            "worker/**/*.test.ts",
+            "worker/**/*.spec.ts",
+          ],
         },
       },
       {
