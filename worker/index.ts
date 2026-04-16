@@ -110,21 +110,24 @@ app.post("/api/get-plan-id", async (c) => {
   }
 });
 
-// ── POST /api/tts-alert — Client-side TTS conflict/error alerts ──────────────
+// ── POST /api/tts-alert — Client-side TTS session summary (#83: reduced from per-clip to per-session)
 app.post("/api/tts-alert", async (c) => {
   const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
   try {
     const { alerts } = await c.req.json();
     if (Array.isArray(alerts)) {
       for (const alert of alerts) {
-        log?.warn('tts_conflict', {
-          type: alert.type,
-          src: alert.src,
-          reason: alert.reason,
-          voiceMode: alert.voiceMode,
-          lang: alert.lang,
-          clientTimestamp: alert.timestamp,
-        });
+        // Only log session summaries with actual conflicts (cancel or error count > 0)
+        if (alert.type === 'session_summary' && (alert.cancelCount > 0 || alert.errorCount > 0)) {
+          log?.warn('tts_conflict', {
+            type: 'session_summary',
+            cancelCount: alert.cancelCount,
+            errorCount: alert.errorCount,
+            totalEvents: alert.totalEvents,
+            lang: alert.lang,
+            clientTimestamp: alert.timestamp,
+          });
+        }
       }
     }
     return c.json({ ok: true });

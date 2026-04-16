@@ -33,30 +33,47 @@ function ttsDebug(entry: Omit<TTSLogEntry, 'timestamp'>): void {
   if (entry.type === 'error') {
     console.warn(`[TTS] ${entry.reason} — ${entry.src}`);
   }
-  // Send conflict alerts (cancel = clip cutoff, error = missing/failed clip) to server
-  if ((entry.type === 'cancel' || entry.type === 'error') && typeof window !== 'undefined') {
-    _sendTTSAlert(fullEntry);
+  // Track conflict counts for session summary (sent once on page unload)
+  if (entry.type === 'cancel' || entry.type === 'error') {
+    _sessionConflictCount++;
   }
 }
 
-/** Batch and send TTS alerts to /api/tts-alert (non-blocking) */
-const _alertQueue: TTSLogEntry[] = [];
-let _alertTimer: ReturnType<typeof setTimeout> | null = null;
+/** Session-level conflict summary — sent once on page unload instead of per-clip.
+ *  Reduces LogFlare volume from ~500 events/day to ~1 per session. (#83) */
+let _sessionConflictCount = 0;
 
-/* v8 ignore start -- fire-and-forget alert pipeline, tested via e2e */
-function _sendTTSAlert(entry: TTSLogEntry): void {
-  _alertQueue.push(entry);
-  if (_alertTimer) return;
-  _alertTimer = setTimeout(() => {
-    const batch = _alertQueue.splice(0);
-    _alertTimer = null;
-    if (batch.length === 0) return;
-    fetch('/api/tts-alert', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ alerts: batch }),
-    }).catch(() => {});
-  }, 2000);
+/** Reset session conflict count — test helper only */
+export function _resetSessionConflicts(): void { _sessionConflictCount = 0; }
+
+/** Get session conflict count — for testing */
+export function _getSessionConflictCount(): number { return _sessionConflictCount; }
+
+/* v8 ignore start -- fire-and-forget session summary, tested via e2e */
+function _sendSessionSummary(): void {
+  if (_sessionConflictCount === 0) return;
+  const cancels = _ttsLog.filter(e => e.type === 'cancel').length;
+  const errors = _ttsLog.filter(e => e.type === 'error').length;
+  fetch('/api/tts-alert', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      alerts: [{
+        type: 'session_summary',
+        cancelCount: cancels,
+        errorCount: errors,
+        totalEvents: _ttsLog.length,
+        lang: _currentLang,
+        timestamp: Date.now(),
+      }],
+    }),
+  }).catch(() => {});
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') _sendSessionSummary();
+  });
 }
 /* v8 ignore stop */
 

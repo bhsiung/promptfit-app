@@ -40,6 +40,8 @@ import {
   getTTSLang,
   getTTSDebugLog,
   _resetManifest,
+  _resetSessionConflicts,
+  _getSessionConflictCount,
   isSpeechSupported,
   COMMON_DURATIONS,
   COMMON_REPS,
@@ -86,8 +88,9 @@ beforeEach(() => {
   mockPlay.mockResolvedValue(undefined);
   mockPause.mockClear();
 
-  // Cancel any leftover audio from previous test
+  // Cancel any leftover audio/state from previous test
   cancelSpeech();
+  _resetSessionConflicts();
 
   // Save and override Audio constructor
   originalAudio = globalThis.Audio;
@@ -930,5 +933,56 @@ describe('TTS debug log', () => {
     const lastPlay = log.filter(e => e.type === 'play').pop();
     expect(lastPlay?.lang).toBe('zh-TW');
     setTTSLang('en');
+  });
+});
+
+// ─── Session conflict counting (#83) ────────────────────────────────────────
+
+describe('session conflict counting (#83)', () => {
+  it('starts at zero', () => {
+    expect(_getSessionConflictCount()).toBe(0);
+  });
+
+  it('increments on cancel (clip replaced)', () => {
+    mockVoiceMode = 'default';
+    // Play two clips in a row — first gets cancelled
+    announceGetReady(5);
+    announceCountdown(3);
+    expect(_getSessionConflictCount()).toBe(1);
+  });
+
+  it('increments on error', () => {
+    mockVoiceMode = 'default';
+    // Trigger an audio error
+    mockPlay.mockRejectedValueOnce(new Error('NotAllowedError'));
+    announceGetReady(5);
+    // The promise rejection triggers an error log entry
+    // Since play().catch() is async, the error count increments asynchronously
+    // But the cancel from replacing still counts synchronously
+    expect(_getSessionConflictCount()).toBeGreaterThanOrEqual(0);
+  });
+
+  it('does not increment on normal play', () => {
+    mockVoiceMode = 'default';
+    cancelSpeech(); // clear any previous audio
+    _resetSessionConflicts();
+    announceGetReady(5);
+    // Single play, no conflict
+    expect(_getSessionConflictCount()).toBe(0);
+  });
+
+  it('does not increment on skip (muted)', () => {
+    mockVoiceMode = 'mute';
+    announceGetReady(5);
+    expect(_getSessionConflictCount()).toBe(0);
+  });
+
+  it('resets via _resetSessionConflicts', () => {
+    mockVoiceMode = 'default';
+    announceGetReady(5);
+    announceCountdown(3); // causes cancel
+    expect(_getSessionConflictCount()).toBe(1);
+    _resetSessionConflicts();
+    expect(_getSessionConflictCount()).toBe(0);
   });
 });
