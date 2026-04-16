@@ -26,6 +26,7 @@
 | **Google Search Console** | SEO monitoring | API via `.google-api-key` |
 | **PageSpeed Insights** | Lighthouse monitoring | API via `.google-api-key` |
 | **Telegram Bot** | Automated alerts | Chat ID: `6815525204`, token in `.telegram-bot-token` |
+| **Lucide React** | Icon library (tree-shakeable SVG icons) | `client/src/` (52 files) |
 
 ---
 
