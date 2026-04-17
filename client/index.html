@@ -25,7 +25,11 @@
       @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/outfit-latin.woff2) format('woff2'); }
       @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/outfit-latin.woff2) format('woff2'); }
     </style>
-    <!-- CJK fonts injected by SSR only for zh-TW/zh-CN/ja routes (worker/index.ts) -->
+    <!-- CJK fonts — low-priority on all pages (footer has CJK text), SSR upgrades to preload for CJK routes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
 
     <!-- Hero preloads injected by SSR per-route (worker/index.ts) -->
 
