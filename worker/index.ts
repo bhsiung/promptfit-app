@@ -780,11 +780,25 @@ app.get("*", async (c) => {
       }
     })();
 
+    // Build Link headers for 103 Early Hints (Cloudflare caches these)
+    // Priority: CSS (render-blocking) > fonts > hero image
+    const cssMatch = template.match(/\/assets\/index-[^"]+\.css/);
+    const linkHeaders: string[] = [];
+    if (cssMatch) linkHeaders.push(`<${cssMatch[0]}>; rel=preload; as=style`);
+    linkHeaders.push('</fonts/cormorant-garamond-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
+    linkHeaders.push('</fonts/outfit-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
+    if (heroPreloadHtml) {
+      // Extract href from the hero preload tag
+      const heroHref = heroPreloadHtml.match(/href="([^"]+)"/)?.[1];
+      if (heroHref) linkHeaders.push(`<${heroHref}>; rel=preload; as=image`);
+    }
+
     return new Response(readable, {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "public, max-age=3600, s-maxage=86400",
+        "Link": linkHeaders.join(', '),
       },
     });
   } catch (err) {
