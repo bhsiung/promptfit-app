@@ -760,9 +760,14 @@ app.get("*", async (c) => {
           heroPreloadHtml = `<link rel="preload" as="image" href="${heroPath}">`;
         }
 
+        // CJK fonts — only inject for zh-TW, zh-CN, ja routes (saves 65kB for en)
+        const cjkFontHtml = (lang === 'zh-TW' || lang === 'zh-CN' || lang === 'ja')
+          ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>`
+          : '';
+
         // Write head with injected meta + hreflang + preload hints
         await writer.write(
-          encoder.encode(beforeHead + metaHtml + "\n" + hreflangTags + "\n" + xDefaultTag + "\n" + heroPreloadHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
+          encoder.encode(beforeHead + metaHtml + "\n" + hreflangTags + "\n" + xDefaultTag + "\n" + cjkFontHtml + "\n" + heroPreloadHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
         );
 
         // Write React body (preload links removed)
