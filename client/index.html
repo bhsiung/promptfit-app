@@ -12,7 +12,9 @@
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="dns-prefetch" href="https://cloud.umami.is" />
 
-    <!-- Self-hosted fonts — font-display:swap handles FOUT, no preload needed (saves bandwidth for LCP image) -->
+    <!-- Self-hosted fonts — preload critical fonts so they load in parallel with CSS -->
+    <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap; src: url(/fonts/cormorant-garamond-latin.woff2) format('woff2'); }
       @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/cormorant-garamond-latin.woff2) format('woff2'); }
