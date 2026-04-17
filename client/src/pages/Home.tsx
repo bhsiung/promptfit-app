@@ -210,20 +210,25 @@ export default function Home() {
         {/* Right — hero photo */}
         <div className="home-hero-img">
           <picture>
+            {/* Desktop only — mobile hides hero via CSS, media attr prevents download */}
             <source
+              media="(min-width: 761px)"
               type="image/webp"
-              srcSet="/hero-opt19-640w.webp 640w, /hero-opt19-1024w.webp 1024w, /hero-opt19.webp 2048w"
-              sizes="(max-width: 760px) 100vw, 50vw"
+              srcSet="/hero-opt19-1024w.webp 1024w, /hero-opt19.webp 2048w"
+              sizes="50vw"
             />
+            <source
+              media="(min-width: 761px)"
+              srcSet="/hero-opt19-1024w.jpg 1024w, /hero-opt19.jpg 2048w"
+              sizes="50vw"
+            />
+            {/* Mobile: 1x1 transparent placeholder — no download */}
             <img
-              src="/hero-opt19-640w.jpg"
-              srcSet="/hero-opt19-640w.jpg 640w, /hero-opt19-1024w.jpg 1024w, /hero-opt19.jpg 2048w"
-              sizes="(max-width: 760px) 100vw, 50vw"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               alt="Morning workout with matcha and dumbbells on linen"
               width={2048}
               height={2048}
               style={{ objectPosition: 'center 33%' }}
-              fetchPriority="high"
             />
           </picture>
           {/* Left fade to cream (desktop only) */}
