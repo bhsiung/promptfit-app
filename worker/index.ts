@@ -787,10 +787,13 @@ app.get("*", async (c) => {
     if (cssMatch) linkHeaders.push(`<${cssMatch[0]}>; rel=preload; as=style`);
     linkHeaders.push('</fonts/cormorant-garamond-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
     linkHeaders.push('</fonts/outfit-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
-    if (heroPreloadHtml) {
-      // Extract href from the hero preload tag
-      const heroHref = heroPreloadHtml.match(/href="([^"]+)"/)?.[1];
-      if (heroHref) linkHeaders.push(`<${heroHref}>; rel=preload; as=image`);
+    // Hero image hint (computed from route, same logic as inside the stream)
+    if (routePath === '/' || routePath === '') {
+      linkHeaders.push('</hero-opt19-640w.webp>; rel=preload; as=image');
+    } else if (routePath === '/library') {
+      linkHeaders.push('</library-hero-tall.webp>; rel=preload; as=image');
+    } else if (meta.ogImage && routePath.startsWith('/exercise/')) {
+      linkHeaders.push(`<${meta.ogImage.replace(origin, '')}>; rel=preload; as=image`);
     }
 
     return new Response(readable, {
