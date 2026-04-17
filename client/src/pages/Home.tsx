@@ -84,6 +84,54 @@ const CSS = `
     .home-hero-fade-left {
       display: none;
     }
+
+    /* ── Variant A: prompt watermark + warm radial glow ── */
+    .home-hero.variant-a .home-hero-text::before {
+      content: '>_';
+      position: absolute;
+      right: -20px; top: 50%; transform: translateY(-55%);
+      font-family: 'Outfit', monospace;
+      font-size: 220px; font-weight: 700; line-height: 1;
+      color: rgba(196, 168, 130, 0.08);
+      pointer-events: none; user-select: none;
+    }
+    .home-hero.variant-a .home-hero-text::after {
+      content: '';
+      position: absolute;
+      top: 30%; right: -30%; width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(210,160,100,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* ── Variant B: geometric circles + accent line ── */
+    .home-hero.variant-b .home-hero-text::before {
+      content: '';
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 140px; height: 140px;
+      border: 2px solid rgba(196,168,130,0.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .home-hero.variant-b .home-hero-text::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 60px;
+      width: 80px; height: 80px;
+      background: rgba(210,160,100,0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .home-hero.variant-b h1 {
+      border-left: 3px solid #C4A882;
+      padding-left: 20px;
+    }
     .home-cta-btns {
       order: 3;
       padding: 24px 24px 48px;
@@ -123,6 +171,11 @@ export default function Home() {
   const { isAuthenticated } = useAuth();
   useEffect(() => { track('landing_page_view'); }, []);
 
+  // ?v=a or ?v=b to preview mobile hero variants
+  const variant = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('v') || 'a'
+    : 'a';
+
   return (
     <main id="main" style={{
       background: '#F9F5EE', minHeight: '100vh',
@@ -132,7 +185,7 @@ export default function Home() {
       <SiteHeader />
 
       {/* Hero */}
-      <div className="home-hero">
+      <div className={`home-hero variant-${variant}`}>
         {/* Left — text */}
         <div className="home-hero-text">
           <p style={{
