@@ -79,12 +79,7 @@ const CSS = `
       z-index: 1;
     }
     .home-hero-img {
-      order: 2;
-      max-height: 360px;
-      grid-row: auto; grid-column: auto;
-    }
-    .home-hero-img img {
-      border-radius: 0;
+      display: none;
     }
     .home-hero-fade-left {
       display: none;

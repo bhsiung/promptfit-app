@@ -749,11 +749,9 @@ app.get("*", async (c) => {
         const preloadHtml = preloadLinks.join('\n');
 
         // Inject hero image preload for LCP optimisation
+        // Skip homepage — hero hidden on mobile (60% of traffic), desktop discovers from HTML
         let heroPreloadHtml = '';
-        if (routePath === '/' || routePath === '') {
-          // Homepage hero — responsive, mobile-first
-          heroPreloadHtml = `<link rel="preload" as="image" href="/hero-opt19-640w.webp" type="image/webp" imagesrcset="/hero-opt19-640w.webp 640w, /hero-opt19-1024w.webp 1024w, /hero-opt19.webp 2048w" imagesizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high">`;
-        } else if (routePath === '/library') {
+        if (routePath === '/library') {
           heroPreloadHtml = `<link rel="preload" as="image" href="/library-hero-tall.webp" type="image/webp">`;
         } else if (meta.ogImage && routePath.startsWith('/exercise/')) {
           const heroPath = meta.ogImage.replace(origin, '');
@@ -787,10 +785,8 @@ app.get("*", async (c) => {
     if (cssMatch) linkHeaders.push(`<${cssMatch[0]}>; rel=preload; as=style`);
     linkHeaders.push('</fonts/cormorant-garamond-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
     linkHeaders.push('</fonts/outfit-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
-    // Hero image hint (computed from route, same logic as inside the stream)
-    if (routePath === '/' || routePath === '') {
-      linkHeaders.push('</hero-opt19-640w.webp>; rel=preload; as=image');
-    } else if (routePath === '/library') {
+    // Hero image hint — skip homepage (hero hidden on mobile, 60% of traffic)
+    if (routePath === '/library') {
       linkHeaders.push('</library-hero-tall.webp>; rel=preload; as=image');
     } else if (meta.ogImage && routePath.startsWith('/exercise/')) {
       linkHeaders.push(`<${meta.ogImage.replace(origin, '')}>; rel=preload; as=image`);
