@@ -760,7 +760,7 @@ app.get("*", async (c) => {
 
         // CJK fonts — only inject for zh-TW, zh-CN, ja routes (saves 65kB for en)
         const cjkFontHtml = (lang === 'zh-TW' || lang === 'zh-CN' || lang === 'ja')
-          ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/fonts/gf/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>`
+          ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="/fonts/gf/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/fonts/gf/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"></noscript>`
           : '';
 
         // Write head with injected meta + hreflang + preload hints
