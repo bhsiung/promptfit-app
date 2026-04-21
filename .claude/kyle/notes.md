@@ -22,3 +22,23 @@
 - ~~SHOULD FIX: DB binding~~ — binding = "DB" matches Bindings type. ✓
 - SHOULD FIX (open): log_workout_feedback UPDATE filters only by userId, ignoring planId in WHERE clause (chatService.ts:669–675). Comment says narrowed but code doesn't. Risk: feedback attaches to wrong row if user has multiple workouts.
 - NIT (open): useChatSession.ts:3 and chatSession.ts:2 reference deleted "ChatWidget and PlayerChat".
+
+## Bug-fix branches review (2026-04-16)
+
+### fix/issue-84-auth-rate-limit
+- WARN: `import { createRateLimiter }` placed after `type Bindings` declaration at worker/index.ts:33 — import hoisted by runtime but violates ESM convention. All other imports are at file top.
+- WARN: No `Retry-After` header on 429 response — inconsistent with HTTP spec best practices. Other rate-limited endpoints (chat, feedback) also omit it — pre-existing.
+- NIT: `AuthContext.tsx` 429 check detects by HTTP status (correct). client-side error key 'rate_limited' is a local constant, not matched to server body — correct approach.
+- Extraction of `createRateLimiter` to `worker/rateLimit.ts` is a net positive — good refactor, good test coverage.
+
+### fix/issue-83-tts-log-flooding
+- WARN: `visibilitychange` only — iOS Safari often kills tabs without firing it. `pagehide` event is more reliable for iOS. Should add `pagehide` listener alongside.
+- Session summary approach is correct; counter clears properly in tests.
+- `_getSessionConflictCount` is `_sessionConflictCount` derived from counter, but `_sendSessionSummary` re-derives cancels/errors by filtering `_ttsLog` — dual source. Minor inconsistency, not a bug.
+
+### fix/issue-82-hydration-mismatch
+- BLOCKER: Branch has NO commits — all changes are unstaged. Cannot merge without committing.
+- `suppressHydrationWarning` on Footer `<p>` is correct (year changes SSR→client on year boundary).
+- Pinning `Intl.DateTimeFormat('en-US')` in Terms/Privacy is correct fix.
+- `unhandledrejection` filter regex `/error #41[89]|error #42[35]/` mirrors existing `window.onerror` filter — consistent.
+- No unit tests added — acceptable (pure correctness fix, no new logic).

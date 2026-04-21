@@ -38,7 +38,11 @@ async function hashPassword(password: string): Promise<string> {
 async function main() {
   const isRemote = process.argv.includes("--remote");
   const email = "admin@promptfit.coach";
-  const password = "12345678";
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) {
+    console.error("ADMIN_PASSWORD env var is required. Set it in .dev.vars or pass inline.");
+    process.exit(1);
+  }
   const id = crypto.randomUUID();
   const passwordHash = await hashPassword(password);
 

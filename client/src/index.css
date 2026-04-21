@@ -139,6 +139,13 @@
     font-style: normal !important;
   }
 
+  /* CJK letter-spacing: Latin tracking (e.g. 0.32em on uppercase taglines)
+     creates visible gaps between already-wide CJK glyphs. Zero it out on
+     CJK locales so "AI 帮你搞定" renders as "AI帮你搞定". */
+  *:lang(zh-TW), *:lang(zh-CN), *:lang(zh), *:lang(ja) {
+    letter-spacing: 0 !important;
+  }
+
   /* CJK line-break rules: prevent mid-phrase wraps on headings. With
      `keep-all`, CJK text breaks at punctuation and spaces, matching
      the `\n` hints already embedded in locale strings. English

@@ -34,29 +34,14 @@ const CSS = `
     border-bottom: 1px solid rgba(210,196,174,0.3);
   }
   .home-hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto;
-    min-height: calc(100vh - 65px);
-    overflow: hidden;
-  }
-  .home-hero-text {
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 80px 60px 20px 64px;
-  }
-  .home-hero-img {
-    position: relative; overflow: hidden;
-    grid-row: 1 / 3; grid-column: 2;
+    text-align: center;
+    padding: 120px 40px 96px;
+    max-width: 900px;
+    margin: 0 auto;
   }
   .home-cta-btns {
-    padding: 0 60px 80px 64px;
-    align-self: start;
-  }
-  .home-hero-img img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center;
-  }
-.home-cta-btns {
     display: flex; gap: 12px; flex-wrap: wrap;
+    justify-content: center;
   }
 
   @media (max-width: 760px) {
@@ -67,86 +52,19 @@ const CSS = `
       display: none;
     }
     .home-hero {
-      grid-template-columns: 1fr;
-      min-height: unset;
-    }
-    .home-hero-text {
-      padding: 48px 24px 32px;
-      position: relative;
-    }
-    .home-hero-text > * {
-      position: relative;
-      z-index: 1;
-    }
-    .home-hero-img {
-      display: none;
-    }
-    .home-hero-fade-left {
-      display: none;
-    }
-
-    /* ── Variant A: prompt watermark + warm radial glow ── */
-    .home-hero.variant-a .home-hero-text::before {
-      content: '>_';
-      position: absolute;
-      right: -20px; top: 50%; transform: translateY(-55%);
-      font-family: 'Outfit', monospace;
-      font-size: 220px; font-weight: 700; line-height: 1;
-      color: rgba(196, 168, 130, 0.08);
-      pointer-events: none; user-select: none;
-    }
-    .home-hero.variant-a .home-hero-text::after {
-      content: '';
-      position: absolute;
-      top: 30%; right: -30%; width: 320px; height: 320px;
-      background: radial-gradient(circle, rgba(210,160,100,0.12) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      animation: glowPulse 6s ease-in-out infinite;
-    }
-    @keyframes glowPulse {
-      0%, 100% { opacity: 0.6; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.1); }
-    }
-
-    /* ── Variant B: geometric circles + accent line ── */
-    .home-hero.variant-b .home-hero-text::before {
-      content: '';
-      position: absolute;
-      top: 20px; right: 20px;
-      width: 140px; height: 140px;
-      border: 2px solid rgba(196,168,130,0.15);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .home-hero.variant-b .home-hero-text::after {
-      content: '';
-      position: absolute;
-      bottom: 0; right: 60px;
-      width: 80px; height: 80px;
-      background: rgba(210,160,100,0.08);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .home-hero.variant-b h1 {
-      border-left: 3px solid #C4A882;
-      padding-left: 20px;
-    }
-    .home-cta-btns {
-      order: 3;
-      padding: 24px 24px 48px;
-    }
-    .home-how-section {
-      padding: 64px 24px !important;
-    }
-    .home-library-cta {
-      padding: 64px 24px !important;
+      padding: 72px 24px 56px;
     }
     .home-cta-btns {
       flex-direction: column;
     }
     .home-cta-btns a {
       text-align: center; justify-content: center;
+    }
+    .home-how-section {
+      padding: 64px 24px !important;
+    }
+    .home-library-cta {
+      padding: 64px 24px !important;
     }
     .home-browse-btn {
       color: #2C2018 !important;
@@ -158,8 +76,8 @@ const CSS = `
     .home-header {
       padding: 16px 32px;
     }
-    .home-hero-text {
-      padding: 60px 40px 60px 48px;
+    .home-hero {
+      padding: 96px 32px 80px;
     }
   }
 `;
@@ -171,11 +89,6 @@ export default function Home() {
   const { isAuthenticated } = useAuth();
   useEffect(() => { track('landing_page_view'); }, []);
 
-  // ?v=a or ?v=b to preview mobile hero variants
-  const variant = typeof window !== 'undefined'
-    ? new URLSearchParams(window.location.search).get('v') || 'a'
-    : 'a';
-
   return (
     <main id="main" style={{
       background: '#F9F5EE', minHeight: '100vh',
@@ -184,33 +97,31 @@ export default function Home() {
 
       <SiteHeader />
 
-      {/* Hero */}
-      <div className={`home-hero variant-${variant}`}>
-        {/* Left — text */}
-        <div className="home-hero-text">
-          <p style={{
-            fontSize: 10,
-            letterSpacing: '0.26em', color: '#7D6340',
-            textTransform: 'uppercase', marginBottom: 24,
-          }}>
-            {t('hero.tagline')}
-          </p>
-          <h1 style={{
-            fontWeight: 400,
-            fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.1,
-            color: '#2C2018', marginBottom: 24,
-          }}>
+      {/* Hero — pure typography, centered, no imagery */}
+      <div className="home-hero">
+        <p className="home-hero-tagline" style={{
+          fontSize: 11,
+          letterSpacing: '0.32em', color: '#7D6340',
+          textTransform: 'uppercase', marginBottom: 48, fontWeight: 400,
+        }}>
+          {t('hero.tagline')}
+        </p>
+        <h1 style={{
+          fontWeight: 300,
+          fontSize: 'clamp(40px, 6vw, 84px)', lineHeight: 1.05,
+          color: '#2C2018', margin: '0 auto 48px', maxWidth: 820,
+        }}>
 {t('hero.heading').split('\n').map((line, i) => i === 0 ? <span key={i}>{line}<br /></span> : <em key={i} style={{ fontStyle: 'italic', color: '#7A5F3A' }}>{line}</em>)}
-          </h1>
-          <p style={{
-            fontWeight: 300, fontSize: 16,
-            color: '#6B5035', lineHeight: 1.8, maxWidth: 420, marginBottom: 44,
-          }}>
-            {t('hero.description')}
-          </p>
-        </div>
+        </h1>
+        <p style={{
+          fontWeight: 300, fontSize: 15,
+          color: '#6B5035', lineHeight: 1.8, maxWidth: 500,
+          margin: '0 auto 40px',
+        }}>
+          {t('hero.description')}
+        </p>
 
-        {/* CTA buttons — below hero on mobile, inside text col on desktop */}
+        {/* CTA buttons — kept identical logic; just centered */}
         <div className="home-cta-btns">
           {isAuthenticated ? (
             <a
@@ -260,43 +171,6 @@ export default function Home() {
           </a>
         </div>
 
-        {/* Right — hero photo */}
-        <div className="home-hero-img">
-          <picture>
-            {/* Desktop only — mobile hides hero via CSS, media attr prevents download */}
-            <source
-              media="(min-width: 761px)"
-              type="image/webp"
-              srcSet="/hero-opt19-1024w.webp 1024w, /hero-opt19.webp 2048w"
-              sizes="50vw"
-            />
-            <source
-              media="(min-width: 761px)"
-              srcSet="/hero-opt19-1024w.jpg 1024w, /hero-opt19.jpg 2048w"
-              sizes="50vw"
-            />
-            {/* Mobile: 1x1 transparent placeholder — no download */}
-            <img
-              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-              alt="Morning workout with matcha and dumbbells on linen"
-              width={2048}
-              height={2048}
-              style={{ objectPosition: 'center 33%' }}
-            />
-          </picture>
-          {/* Left fade to cream (desktop only) */}
-          <div className="home-hero-fade-left" style={{
-            position: 'absolute', left: 0, top: 0, bottom: 0, width: 100,
-            background: 'linear-gradient(to right, #F9F5EE, transparent)',
-            pointerEvents: 'none',
-          }} />
-          {/* Bottom fade */}
-          <div style={{
-            position: 'absolute', bottom: 0, left: 0, right: 0, height: 80,
-            background: 'linear-gradient(to top, rgba(249,245,238,0.4), transparent)',
-            pointerEvents: 'none',
-          }} />
-        </div>
       </div>
 
       {/* Below-fold sections — lazy loaded for faster FCP/LCP */}

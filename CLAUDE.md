@@ -107,3 +107,10 @@ Never remove proto pages. They're permanent design artifacts at `/proto/demo{x}`
 | Xenia | `/xenia` | Crew coordinator |
 
 For complex multi-agent goals: `/harness "goal description"`
+
+### Utility skills
+
+| Skill | Purpose |
+|-------|---------|
+| `/synth` | Synthesize multi-source feedback (GPT coach, wife test, Telegram, analytics) into scored, deduped issue drafts |
+| `/bear-helper:lighthouse` | One-off PSI check for any URL (regression detection lives in `/health-check`) |
