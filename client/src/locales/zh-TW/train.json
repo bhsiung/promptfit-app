@@ -2,7 +2,7 @@
   "loading": "課表載入中...",
   "noData": {
     "title": "還沒有課表",
-    "description": "從 ChatGPT 產生一組，或去動作庫逛逛。"
+    "description": "從ChatGPT產生一組，或去動作庫逛逛。"
   },
   "countdown": {
     "getReady": "準備！",
@@ -37,10 +37,10 @@
     "crushed": "你搞定了 {{count}} 個動作！",
     "crushed_plural": "你搞定了 {{count}} 個動作！",
     "kcalBurned": "消耗約 {{kcal}} 大卡",
-    "basisNote": "（以 70 公斤為基準）",
+    "basisNote": "（以70公斤為基準）",
     "encouragement": "今天有練就是贏，繼續保持！",
     "coachPrompt": "告訴教練這次練得怎樣：",
-    "coachPasteHint": "複製貼到 ChatGPT，讓教練幫你調下次課表",
+    "coachPasteHint": "複製貼到ChatGPT，讓教練幫你調下次課表",
     "snippetDefaultTitle": "我的訓練",
     "snippetDuration": "{{min}} 分鐘",
     "snippetQuickSession": "快速訓練",
@@ -78,7 +78,7 @@
     "preview": "預覽"
   },
   "chat": {
-    "headerTitle": "AI 教練",
+    "headerTitle": "AI教練",
     "welcomeTitle": "今天想練什麼？",
     "welcomeDescription": "告訴我你的目標，我幫你安排課表。或從下面選一個開始。",
     "inputPlaceholder": "問教練任何問題..."
@@ -89,6 +89,6 @@
   },
   "chatInput": {
     "send": "送出",
-    "hint": "Enter 送出 · Shift+Enter 換行"
+    "hint": "Enter送出 · Shift+Enter換行"
   }
 }

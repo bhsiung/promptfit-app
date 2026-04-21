@@ -3,7 +3,7 @@
     "programs": "訓練計畫",
     "library": "動作庫",
     "talkToCoach": "找教練聊聊",
-    "openInChatGPT": "在 ChatGPT 開啟",
+    "openInChatGPT": "在ChatGPT開啟",
     "train": "開始訓練"
   },
   "footer": {
@@ -93,8 +93,8 @@
     "clearSearch": "清除搜尋",
     "restart": "重新開始",
     "generateNew": "再出一組課表",
-    "manusLogin": "使用 Manus 登入",
-    "manusLoginDesc": "請使用 Manus 登入以繼續"
+    "manusLogin": "使用Manus登入",
+    "manusLoginDesc": "請使用Manus登入以繼續"
   },
   "voice": {
     "mute": "靜音",
@@ -121,16 +121,16 @@
   "startWorkout": "開始訓練",
   "compiler": {
     "title": "貼上你的訓練計畫",
-    "description": "貼上 JSON 訓練計畫，啟動你的訓練。GPT 可以產生計畫並直接連結到這裡。",
+    "description": "貼上JSON訓練計畫，啟動你的訓練。GPT可以產生計畫並直接連結到這裡。",
     "valid": "有效",
     "errorCount": "{{count}} 個錯誤",
     "sample": "範例",
     "loadSampleHint": "載入範例訓練來試試看：",
-    "loadSampleCta": "快速上肢訓練 (4 個動作) →",
+    "loadSampleCta": "快速上肢訓練 (4個動作) →",
     "generating": "產生連結中...",
-    "integrationTitle": "GPT 整合",
-    "integrationDesc": "GPT 送出計畫 JSON，取得穩定的內容定址 ID，然後直接連結：",
-    "integrationNote": "同樣的計畫 JSON 永遠產生相同的 ID（SHA-256 Base62）。快取 30 天，滑動過期。"
+    "integrationTitle": "GPT整合",
+    "integrationDesc": "GPT送出計畫JSON，取得穩定的內容定址ID，然後直接連結：",
+    "integrationNote": "同樣的計畫JSON永遠產生相同的ID（SHA-256 Base62）。快取30天，滑動過期。"
   },
   "errorBoundary": {
     "title": "發生了意外的錯誤。",

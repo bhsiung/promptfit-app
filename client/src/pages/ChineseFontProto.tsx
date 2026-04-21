@@ -11,7 +11,7 @@ const FONTS = [
     name: 'Noto Sans TC',
     family: '"Noto Sans TC", sans-serif',
     url: 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap',
-    note: '乾淨現代、Google 標準黑體',
+    note: '乾淨現代、Google標準黑體',
   },
   {
     name: 'Noto Serif TC',
@@ -23,20 +23,20 @@ const FONTS = [
 
 const COPIES = [
   {
-    title: 'Video 1 — 同樣的 3 套訓練',
+    title: 'Video 1 — 同樣的3套訓練',
     lines: [
-      '我做同樣的 3 套訓練',
+      '我做同樣的3套訓練',
       '已經好幾個月了。',
       '',
       '同樣的動作。',
       '同樣的順序。',
       '同樣的效果。',
       '',
-      '所以我跟我的 AI 教練說：',
+      '所以我跟我的AI教練說：',
       '「給我來點不一樣的。」',
       '',
       '它組了一套我從沒做過的訓練。',
-      '花了 10 秒。',
+      '花了10秒。',
       '',
       '每次都是新的。',
     ],
@@ -46,7 +46,7 @@ const COPIES = [
     lines: [
       '私人教練一小時 $60。',
       '',
-      'YouTube 給你的是',
+      'YouTube給你的是',
       '陌生人的隨機影片。',
       '',
       '如果你有一個教練：',
@@ -67,12 +67,12 @@ const COPIES = [
       '',
       '所以你沒做。',
       '',
-      '你的 AI 教練不會放過這件事。',
+      '你的AI教練不會放過這件事。',
       '',
       '「我一直跳過腿日。」',
       '「我知道。我一直在算。」',
       '',
-      '15 分鐘後',
+      '15分鐘後',
       '我走不到冰箱。',
       '',
       '我從沒感覺這麼活著過。',
@@ -232,7 +232,7 @@ export default function ChineseFontProto() {
                           letterSpacing: 1,
                         }}
                       >
-                        你的免費 AI 私人教練
+                        你的免費AI私人教練
                       </div>
                     </div>
                   </div>

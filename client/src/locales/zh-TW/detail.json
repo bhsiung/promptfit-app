@@ -1,10 +1,10 @@
 {
-  "tryDemo": "試做 30 秒",
+  "tryDemo": "試做30秒",
   "livePreview": "↻ 即時預覽",
   "equipment": "器材",
   "primary": "主要",
   "secondary": "輔助",
   "category": "分類",
   "proTips": "教練提醒",
-  "exerciseIdLabel": "AI 教練用的動作代碼："
+  "exerciseIdLabel": "AI教練用的動作代碼："
 }

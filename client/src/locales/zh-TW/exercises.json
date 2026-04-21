@@ -112,7 +112,7 @@
   "push_up": {
     "name": "伏地挺身",
     "description": "雙手跟肩膀一樣寬，胸口碰地板，全身繃緊再推上去。",
-    "pro_tips": ["手肘大概 45 度角，全程身體保持一直線。"]
+    "pro_tips": ["手肘大概45度角，全程身體保持一直線。"]
   },
   "incline_push_up": {
     "name": "上斜伏地挺身",
@@ -142,7 +142,7 @@
   "incline_db_press": {
     "name": "上斜啞鈴臥推",
     "description": "椅子調成斜的，重點練上面的胸。",
-    "pro_tips": ["椅子大概 45 度角，手肘不要張太開。"]
+    "pro_tips": ["椅子大概45度角，手肘不要張太開。"]
   },
   "db_shoulder_press": {
     "name": "啞鈴肩推",
@@ -166,7 +166,7 @@
   },
   "pike_push_up": {
     "name": "派克伏地挺身",
-    "description": "屁股翹高變成倒 V 字，頭往地板的方向壓下去，再推回來。",
+    "description": "屁股翹高變成倒V字，頭往地板的方向壓下去，再推回來。",
     "pro_tips": ["全程屁股保持高高的，頭在兩隻手的中間。"]
   },
   "tricep_dip": {
@@ -176,7 +176,7 @@
   },
   "dip": {
     "name": "雙槓撐體",
-    "description": "握住雙槓，身體往下沉到手肘大概 90 度，再推回去。",
+    "description": "握住雙槓，身體往下沉到手肘大概90度，再推回去。",
     "pro_tips": ["身體往前傾多練胸，挺直多練手臂後面。"]
   },
   "overhead_tricep_extension": {

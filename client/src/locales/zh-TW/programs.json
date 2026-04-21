@@ -2,7 +2,7 @@
   "hero": {
     "count": "{{count}} 套現成訓練",
     "title": "訓練計畫",
-    "description": "教練設計的計畫，幾秒就能開始。不用帳號、不用 App，直接練。"
+    "description": "教練設計的計畫，幾秒就能開始。不用帳號、不用App，直接練。"
   },
   "all": "全部",
   "categories": {
@@ -15,9 +15,9 @@
   },
   "custom": {
     "label": "這些不夠？",
-    "heading": "讓 AI 教練幫你量身打造",
+    "heading": "讓AI教練幫你量身打造",
     "description": "告訴教練你的時間、目標肌群、器材、今天的狀態，拿到專屬訓練。",
-    "example1": "我有 10 分鐘和一對啞鈴",
+    "example1": "我有10分鐘和一對啞鈴",
     "example2": "幫我練背，但我膝蓋不太好",
     "example3": "上班前快速燃脂，不要跳的"
   },
@@ -27,26 +27,26 @@
     "duration": "{{duration}}"
   },
   "duration": {
-    "10min": "10 分鐘",
-    "12min": "12 分鐘",
-    "15min": "15 分鐘",
-    "20min": "20 分鐘",
-    "25min": "25 分鐘",
-    "30min": "30 分鐘"
+    "10min": "10分鐘",
+    "12min": "12分鐘",
+    "15min": "15分鐘",
+    "20min": "20分鐘",
+    "25min": "25分鐘",
+    "30min": "30分鐘"
   },
   "presets": {
-    "15-Min Bodyweight Burn": { "title": "15 分鐘徒手燃脂", "description": "不需要器材，只要你和 15 分鐘。" },
-    "10-Min Express Full Body": { "title": "10 分鐘快速全身", "description": "最大努力，最短時間。忙碌日子的最佳選擇。" },
-    "15-Min Low-Impact Burn": { "title": "15 分鐘低衝擊燃脂", "description": "公寓友善 — 不跳、不吵、但一樣有效。" },
-    "20-Min Core Blaster": { "title": "20 分鐘核心爆破", "description": "全核心全火力，只需要徒手。" },
-    "12-Min Core Foundations": { "title": "12 分鐘核心基礎", "description": "從零開始建立核心穩定性，適合初學者。" },
-    "30-Min Kettlebell + Dumbbell Leg Builder": { "title": "30 分鐘壺鈴 + 啞鈴腿部訓練", "description": "壺鈴 + 啞鈴，好好練腿。" },
-    "15-Min Bodyweight Legs & Glutes": { "title": "15 分鐘徒手腿臀訓練", "description": "不需器材的下肢訓練 — 深蹲、弓步和橋式。" },
-    "25-Min Dumbbell Upper Body": { "title": "25 分鐘啞鈴上肢", "description": "推、拉、肩推。拿起你的啞鈴。" },
-    "15-Min Bodyweight Push & Pull": { "title": "15 分鐘徒手推拉", "description": "不需要啞鈴 — 伏地挺身、臂屈伸和撐體。" },
-    "15-Min HIIT Cardio Blast": { "title": "15 分鐘 HIIT 有氧爆發", "description": "高強度短爆發，快速提升心率。" },
-    "20-Min Steady-State Cardio": { "title": "20 分鐘穩定有氧", "description": "持續移動、持續呼吸。初學者友善的體能訓練。" },
-    "10-Min Morning Wake-Up": { "title": "10 分鐘晨間喚醒", "description": "溫和的晨間活動，低強度高回報。" },
-    "12-Min Stretch & Strengthen": { "title": "12 分鐘伸展 + 強化", "description": "活動度遇上穩定性，恢復日的完美選擇。" }
+    "15-Min Bodyweight Burn": { "title": "15分鐘徒手燃脂", "description": "不需要器材，只要你和15分鐘。" },
+    "10-Min Express Full Body": { "title": "10分鐘快速全身", "description": "最大努力，最短時間。忙碌日子的最佳選擇。" },
+    "15-Min Low-Impact Burn": { "title": "15分鐘低衝擊燃脂", "description": "公寓友善 — 不跳、不吵、但一樣有效。" },
+    "20-Min Core Blaster": { "title": "20分鐘核心爆破", "description": "全核心全火力，只需要徒手。" },
+    "12-Min Core Foundations": { "title": "12分鐘核心基礎", "description": "從零開始建立核心穩定性，適合初學者。" },
+    "30-Min Kettlebell + Dumbbell Leg Builder": { "title": "30分鐘壺鈴 + 啞鈴腿部訓練", "description": "壺鈴 + 啞鈴，好好練腿。" },
+    "15-Min Bodyweight Legs & Glutes": { "title": "15分鐘徒手腿臀訓練", "description": "不需器材的下肢訓練 — 深蹲、弓步和橋式。" },
+    "25-Min Dumbbell Upper Body": { "title": "25分鐘啞鈴上肢", "description": "推、拉、肩推。拿起你的啞鈴。" },
+    "15-Min Bodyweight Push & Pull": { "title": "15分鐘徒手推拉", "description": "不需要啞鈴 — 伏地挺身、臂屈伸和撐體。" },
+    "15-Min HIIT Cardio Blast": { "title": "15分鐘HIIT有氧爆發", "description": "高強度短爆發，快速提升心率。" },
+    "20-Min Steady-State Cardio": { "title": "20分鐘穩定有氧", "description": "持續移動、持續呼吸。初學者友善的體能訓練。" },
+    "10-Min Morning Wake-Up": { "title": "10分鐘晨間喚醒", "description": "溫和的晨間活動，低強度高回報。" },
+    "12-Min Stretch & Strengthen": { "title": "12分鐘伸展 + 強化", "description": "活動度遇上穩定性，恢復日的完美選擇。" }
   }
 }

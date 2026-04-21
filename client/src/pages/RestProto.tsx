@@ -420,8 +420,8 @@ function VariantD() {
       {/* Workout progress bar — matches Player */}
       <div style={{ flexShrink: 0, padding: '0 20px 10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-          <span style={{ fontSize: 11, color: '#7D6340' }}>已過 1:03</span>
-          <span style={{ fontSize: 11, color: '#7D6340' }}>還剩約 10:32</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>已過1:03</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>還剩約10:32</span>
         </div>
         <div style={{ height: 5, borderRadius: 99, background: '#DDD0BA', overflow: 'hidden' }}>
           <div style={{ height: '100%', borderRadius: 99, background: '#7A5F3A', width: '28%' }} />
@@ -622,8 +622,8 @@ function VariantE() {
       {/* Workout progress bar */}
       <div style={{ flexShrink: 0, padding: '0 20px 10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-          <span style={{ fontSize: 11, color: '#7D6340' }}>已過 1:03</span>
-          <span style={{ fontSize: 11, color: '#7D6340' }}>還剩約 10:32</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>已過1:03</span>
+          <span style={{ fontSize: 11, color: '#7D6340' }}>還剩約10:32</span>
         </div>
         <div style={{ height: 5, borderRadius: 99, background: '#DDD0BA', overflow: 'hidden' }}>
           <div style={{ height: '100%', borderRadius: 99, background: '#7A5F3A', width: '28%' }} />
@@ -785,8 +785,8 @@ export default function RestProto() {
           {variant === 'A' && 'A: 計時器置中 + 底部預覽卡片 — 最簡潔'}
           {variant === 'B' && 'B: 上下分區 — 計時器卡片 + 大動畫預覽'}
           {variant === 'C' && 'C: 全螢幕預覽 + 浮動計時器 — 最沈浸'}
-          {variant === 'D' && 'D: 與現有 Player 一致 — 動畫預覽 + info card + 浮動休息 chip'}
-          {variant === 'E' && 'E: A+D 混合（推薦）— 清晰的豎直堆疊，巨大計時器 (40%) + 靜態下一個動作卡片 (60%)'}
+          {variant === 'D' && 'D: 與現有Player一致 — 動畫預覽 + info card + 浮動休息chip'}
+          {variant === 'E' && 'E: A+D混合（推薦）— 清晰的豎直堆疊，巨大計時器 (40%) + 靜態下一個動作卡片 (60%)'}
         </p>
       </div>
 

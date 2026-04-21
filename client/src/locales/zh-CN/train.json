@@ -2,7 +2,7 @@
   "loading": "课表加载中...",
   "noData": {
     "title": "还没有课表",
-    "description": "从 ChatGPT 出一套，或去动作库逛逛。"
+    "description": "从ChatGPT出一套，或去动作库逛逛。"
   },
   "countdown": {
     "getReady": "准备！",
@@ -37,10 +37,10 @@
     "crushed": "你搞定了 {{count}} 个动作！",
     "crushed_plural": "你搞定了 {{count}} 个动作！",
     "kcalBurned": "消耗约 {{kcal}} 大卡",
-    "basisNote": "（以 70 公斤为基准）",
+    "basisNote": "（以70公斤为基准）",
     "encouragement": "今天练了就是赢，继续保持！",
     "coachPrompt": "告诉私教这次练得怎样：",
-    "coachPasteHint": "粘贴到 ChatGPT 让私教帮你调整下次训练",
+    "coachPasteHint": "粘贴到ChatGPT让私教帮你调整下次训练",
     "snippetDefaultTitle": "我的训练",
     "snippetDuration": "{{min}} 分钟",
     "snippetQuickSession": "快速训练",
@@ -78,7 +78,7 @@
     "preview": "预览"
   },
   "chat": {
-    "headerTitle": "AI 私教",
+    "headerTitle": "AI私教",
     "welcomeTitle": "今天想练什么？",
     "welcomeDescription": "告诉我你的目标，我帮你排一套。或者从下面挑一个开始。",
     "inputPlaceholder": "有什么想问私教的？"
@@ -89,6 +89,6 @@
   },
   "chatInput": {
     "send": "发送",
-    "hint": "Enter 发送 · Shift+Enter 换行"
+    "hint": "Enter发送 · Shift+Enter换行"
   }
 }
