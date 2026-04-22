@@ -3,7 +3,7 @@
  * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
  */
 
-import { useEffect, lazy, Suspense } from 'react';
+import { useEffect } from 'react';
 import { LayoutGrid, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Footer from '@/components/Footer';
@@ -13,15 +13,17 @@ import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
 import { EXERCISES } from '@/lib/exercises';
 
-// Below-fold sections — lazy loaded to reduce initial JS parse time
-const WhatItIsSection = lazy(() => import('@/components/home/WhatItIsSection'));
-const HowItWorksSection = lazy(() => import('@/components/HowItWorksSection'));
-const ProSection = lazy(() => import('@/components/home/ProSection'));
-const SampleWorkoutSection = lazy(() => import('@/components/home/SampleWorkoutSection'));
-const WhoItsForSection = lazy(() => import('@/components/home/WhoItsForSection'));
-const TrustSignals = lazy(() => import('@/components/home/TrustSignals'));
-const PricingSection = lazy(() => import('@/components/home/PricingSection'));
-const FAQSection = lazy(() => import('@/components/home/FAQSection'));
+// Below-fold sections — imported statically so SSR renders the full page in one
+// stream (no Suspense streaming gap between hero and bottom CTA, no CLS).
+// Bundle size delta ~30KB min+gzip; acceptable for the UX/CLS win.
+import WhatItIsSection from '@/components/home/WhatItIsSection';
+import HowItWorksSection from '@/components/HowItWorksSection';
+import ProSection from '@/components/home/ProSection';
+import SampleWorkoutSection from '@/components/home/SampleWorkoutSection';
+import WhoItsForSection from '@/components/home/WhoItsForSection';
+import TrustSignals from '@/components/home/TrustSignals';
+import PricingSection from '@/components/home/PricingSection';
+import FAQSection from '@/components/home/FAQSection';
 
 const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
@@ -173,9 +175,9 @@ export default function Home() {
 
       </div>
 
-      {/* Below-fold sections — lazy loaded for faster FCP/LCP */}
-      {/* Linear narrative: WhatItIs -> Sample (proof) -> How Free works -> What Pro adds -> Who -> Pricing -> FAQ -> Trust */}
-      <Suspense fallback={null}>
+      {/* Below-fold sections — static imports, no Suspense.
+          Linear narrative: WhatItIs -> Sample -> How Free works -> What Pro adds -> Who -> Pricing -> FAQ -> Trust */}
+      <>
         {/* 1. What it is — frames the whole product before pricing tiers */}
         <div><WhatItIsSection /></div>
 
@@ -210,7 +212,7 @@ export default function Home() {
 
         {/* 8. Trust signals — final reassurance before CTA */}
         <div><TrustSignals /></div>
-      </Suspense>
+      </>
 
       {/* Ready for more? — Programs + GPT dual CTA */}
       <div className="home-ready-cta" style={{ padding: '96px 64px', background: '#F9F5EE', borderTop: '1px solid #DDD0BA', }}>
