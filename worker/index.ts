@@ -758,14 +758,13 @@ app.get("*", async (c) => {
           heroPreloadHtml = `<link rel="preload" as="image" href="${heroPath}">`;
         }
 
-        // CJK fonts — only inject for zh-TW, zh-CN, ja routes (saves 65kB for en)
-        const cjkFontHtml = (lang === 'zh-TW' || lang === 'zh-CN' || lang === 'ja')
-          ? `<link rel="stylesheet" href="/fonts/gf/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/gf/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>`
-          : '';
+        // CJK fonts — use system stack (PingFang / Noto CJK / JhengHei) via
+        // CSS :lang() rules in index.css. No Google Fonts download needed.
+        // Previously this fetched 1.5 MB of font subsets on every CJK route.
 
         // Write head with injected meta + hreflang + preload hints
         await writer.write(
-          encoder.encode(beforeHead + metaHtml + "\n" + hreflangTags + "\n" + xDefaultTag + "\n" + cjkFontHtml + "\n" + heroPreloadHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
+          encoder.encode(beforeHead + metaHtml + "\n" + hreflangTags + "\n" + xDefaultTag + "\n" + heroPreloadHtml + "\n" + preloadHtml + "\n" + beforeOutlet)
         );
 
         // Write React body (preload links removed)

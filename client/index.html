@@ -25,11 +25,9 @@
       @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/outfit-latin.woff2) format('woff2'); }
       @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/outfit-latin.woff2) format('woff2'); }
     </style>
-    <!-- CJK fonts — injected only on CJK routes by worker/index.ts SSR.
-         Non-CJK pages skip entirely; LanguageSwitcher uses system CJK fallback
-         for "繁體中文" / "简体中文" / "日本語" labels. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- CJK fonts — entirely system stack (PingFang / Noto CJK / JhengHei)
+         via :lang() rules in index.css. No Google Fonts download. -->
+
 
     <!-- Hero preloads injected by SSR per-route (worker/index.ts) -->
 
