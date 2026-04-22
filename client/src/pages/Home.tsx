@@ -111,7 +111,7 @@ export default function Home() {
           fontSize: 'clamp(40px, 6vw, 84px)', lineHeight: 1.05,
           color: '#2C2018', margin: '0 auto 48px', maxWidth: 820,
         }}>
-{t('hero.heading').split('\n').map((line, i) => i === 0 ? <span key={i}>{line}<br /></span> : <em key={i} style={{ fontStyle: 'italic', color: '#7A5F3A' }}>{line}</em>)}
+{t('hero.heading').split('\n').map((line, i) => i === 0 ? <span key={i}>{line}<br /></span> : <span key={i} style={{ color: '#7A5F3A' }}>{line}</span>)}
         </h1>
         <p style={{
           fontWeight: 300, fontSize: 15,

@@ -32,7 +32,7 @@ const CSS = `
     gap: 28px;
   }
   .login-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
     font-size: 24px;
     font-weight: 500;
     color: #2C2018;

@@ -50,6 +50,8 @@ const RestProto = lazy(() => import('./pages/RestProto'));
 const DoodleHeroProto = lazy(() => import('./pages/DoodleHeroProto'));
 const PureTypeHeroProto = lazy(() => import('./pages/PureTypeHeroProto'));
 const FontComparisonProto = lazy(() => import('./pages/FontComparisonProto'));
+const SerifComparisonProto = lazy(() => import('./pages/SerifComparisonProto'));
+const SystemSerifProto = lazy(() => import('./pages/SystemSerifProto'));
 
 /** TrainRoute — three-state flow per .claude/janice/train-flow-spec.md:
  *    A. Lobby  — /train              → TrainChat (authed) / Train no-data screen (guest)
@@ -125,6 +127,8 @@ function AppRouter() {
       <Route path="/proto/demo6">{() => <Suspense fallback={null}><DoodleHeroProto /></Suspense>}</Route>
       <Route path="/proto/demo7">{() => <Suspense fallback={null}><PureTypeHeroProto /></Suspense>}</Route>
       <Route path="/proto/demo8">{() => <Suspense fallback={null}><FontComparisonProto /></Suspense>}</Route>
+      <Route path="/proto/demo9">{() => <Suspense fallback={null}><SerifComparisonProto /></Suspense>}</Route>
+      <Route path="/proto/demo10">{() => <Suspense fallback={null}><SystemSerifProto /></Suspense>}</Route>
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

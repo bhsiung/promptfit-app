@@ -67,7 +67,7 @@ function TierCard({
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
           <span
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-serif)",
               fontSize: 48,
               fontWeight: 400,
               lineHeight: 1,

@@ -782,7 +782,6 @@ app.get("*", async (c) => {
     const cssMatch = template.match(/\/assets\/index-[^"]+\.css/);
     const linkHeaders: string[] = [];
     if (cssMatch) linkHeaders.push(`<${cssMatch[0]}>; rel=preload; as=style`);
-    linkHeaders.push('</fonts/cormorant-garamond-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
     linkHeaders.push('</fonts/outfit-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
     // Hero image hint — skip homepage (hero hidden on mobile, 60% of traffic)
     if (routePath === '/library') {

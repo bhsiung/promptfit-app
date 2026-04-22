@@ -30,7 +30,7 @@ const CSS = `
     text-align: center;
   }
   .signup-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
     font-size: 28px;
     font-weight: 500;
     color: #2C2018;

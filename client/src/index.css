@@ -77,6 +77,11 @@
 :root {
   --radius: 0.75rem;
 
+  /* Typography — system serif stack (0 KB download).
+     Apple: Baskerville; Windows: Georgia; Android/Linux: system serif. */
+  --font-serif: Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, serif;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+
   /* Morning Linen palette */
   --primary: oklch(0.22 0.04 50);           /* #2C2018 dark espresso */
   --primary-foreground: oklch(0.98 0.01 80);
@@ -128,7 +133,7 @@
      Mono TC. Body is Outfit / Noto Sans per locale.
      ─────────────────────────────────────────────────────────────────── */
   h1, h2, h3, h4 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
   }
 
   /* CJK italic: CJK fonts don't have true italic forms, so the browser
