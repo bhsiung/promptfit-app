@@ -187,6 +187,39 @@ describe('Still image support — length=1 means no cycling', () => {
   it('bird_dog right returns 1 frame', () => {
     expect(getActiveFrames('bird_dog', 'right')).toHaveLength(1);
   });
+
+  // Hash-identical-frame exercises (disk f1 == f2 byte-for-byte) — must be still
+  // to avoid pointless 600ms cycle of the same image.
+  it('plank is still (length=1) — disk f1==f2', () => {
+    expect(getActiveFrames('plank')).toHaveLength(1);
+  });
+
+  it('wall_sit is still — disk f1==f2', () => {
+    expect(getActiveFrames('wall_sit')).toHaveLength(1);
+  });
+
+  it('hollow_hold is still — disk f1==f2', () => {
+    expect(getActiveFrames('hollow_hold')).toHaveLength(1);
+  });
+
+  it('sled_push / sled_pull are still — disk f1==f2', () => {
+    expect(getActiveFrames('sled_push')).toHaveLength(1);
+    expect(getActiveFrames('sled_pull')).toHaveLength(1);
+  });
+
+  it('farmer_carry is still — disk f1==f2', () => {
+    expect(getActiveFrames('farmer_carry')).toHaveLength(1);
+  });
+
+  it('bulgarian_split_squat is still on both sides — disk f1==f2', () => {
+    expect(getActiveFrames('bulgarian_split_squat', 'left')).toHaveLength(1);
+    expect(getActiveFrames('bulgarian_split_squat', 'right')).toHaveLength(1);
+  });
+
+  it('suitcase_carry is still on both sides — disk f1==f2', () => {
+    expect(getActiveFrames('suitcase_carry', 'left')).toHaveLength(1);
+    expect(getActiveFrames('suitcase_carry', 'right')).toHaveLength(1);
+  });
 });
 
 // ─── isPlaceholder contract ───────────────────────────────────────────────────

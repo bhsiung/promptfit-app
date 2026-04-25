@@ -93,7 +93,7 @@ const BILATERAL_REAL: Record<string, FrameList> = {
   decline_push_up:             frames('decline_push_up', 'bilateral', 2),
   diamond_push_up:             frames('diamond_push_up', 'bilateral', 2),
   dip:                         frames('dips', 'bilateral', 2),
-  farmer_carry:                frames('farmer_carry', 'bilateral', 2),
+  farmer_carry:                frames('farmer_carry', 'bilateral', [1]), // still (f1==f2 on disk)
   flutter_kick:                frames('flutter_kick', 'bilateral', 4),
   front_raise:                 frames('front_raise', 'bilateral', 2),
   goblet_squat:                frames('goblet_squat', 'bilateral', 2),
@@ -103,7 +103,7 @@ const BILATERAL_REAL: Record<string, FrameList> = {
   dead_hang:                   frames('hanging_leg_raise', 'bilateral', [1]), // still, piggyback
   high_knees:                  frames('high_knees', 'bilateral', 2),
   hip_thrust:                  frames('hip_thrust', 'bilateral', 2),
-  hollow_hold:                 frames('hollow_hold', 'bilateral', 2),
+  hollow_hold:                 frames('hollow_hold', 'bilateral', [1]), // still (f1==f2 on disk)
   incline_db_press:            frames('incline_db_press', 'bilateral', 2),
   incline_push_up:             frames('incline_push_up', 'bilateral', 2),
   jump_rope:                   frames('jump_rope', 'bilateral', 2),
@@ -117,21 +117,21 @@ const BILATERAL_REAL: Record<string, FrameList> = {
   pike_push_up:                frames('pike_push_up', 'bilateral', 2),
   pull_up:                     frames('pull_up', 'bilateral', 2),
   reverse_crunch:              frames('reverse_crunch', 'bilateral', 2),
-  rowing_machine:              frames('rowing_machine', 'bilateral', 2),
+  rowing_machine:              frames('rowing_machine', 'bilateral', [1]), // still (f1==f2 on disk)
   russian_twist:               frames('russian_twist', 'bilateral', 2),
   skater_jump:                 frames('skater_jump', 'bilateral', 4),
-  sled_pull:                   frames('sled_pull', 'bilateral', 2),
-  sled_push:                   frames('sled_push', 'bilateral', 2),
+  sled_pull:                   frames('sled_pull', 'bilateral', [1]), // still (f1==f2 on disk)
+  sled_push:                   frames('sled_push', 'bilateral', [1]), // still (f1==f2 on disk)
   squat_jump:                  frames('squat_jump', 'bilateral', 2),
   sumo_deadlift:               frames('sumo_deadlift', 'bilateral', 2),
   sumo_squat:                  frames('sumo_squat', 'bilateral', 2),
   superman_hold:               frames('superman_hold', 'bilateral', 2),
   toe_touch_crunch:            frames('toe_touch_crunch', 'bilateral', 2),
   v_up:                        frames('v_up', 'bilateral', 2),
-  wall_sit:                    frames('wall_sit', 'bilateral', 2),
+  wall_sit:                    frames('wall_sit', 'bilateral', [1]), // still (f1==f2 on disk)
   upright_row:                 frames('upright_row', 'bilateral', 2),
   hammer_curl:                 frames('hammer_curl', 'bilateral', 2),
-  plank:                       frames('plank', 'bilateral', 2),
+  plank:                       frames('plank', 'bilateral', [1]), // still (f1==f2 on disk)
   toes_to_bar:                 frames('toes_to_bar', 'bilateral', 2),
   rear_delt_raise:             frames('rear_delt_raise', 'bilateral', 2),
   neutral_grip_pull_up:        frames('neutral_grip_pull_up', 'bilateral', 2),
@@ -149,6 +149,8 @@ const BILATERAL_REAL: Record<string, FrameList> = {
   super_slow_jog:              frames('super_slow_jog', 'bilateral', 2),
   jumping_jack:                frames('jumping_jack', 'bilateral', 4),
   half_burpee:                 frames('half_burpee', 'bilateral', 4),
+  standing_forward_fold:       frames('standing_forward_fold', 'bilateral', [1]), // still
+  butterfly_stretch:           frames('butterfly_stretch', 'bilateral', [1]),     // still
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
@@ -163,8 +165,8 @@ const UNILATERAL_REAL: Record<string, { left: FrameList; right: FrameList }> = {
     right: frames('bird_dog', 'bilateral', [1]),  // still, piggyback
   },
   bulgarian_split_squat: {
-    left:  frames('bulgarian_split_squat', 'left', 2),
-    right: frames('bulgarian_split_squat', 'right', 2),
+    left:  frames('bulgarian_split_squat', 'left',  [1]), // still (f1==f2 on disk)
+    right: frames('bulgarian_split_squat', 'right', [1]), // still (f1==f2 on disk)
   },
   curtsy_lunge: {
     left:  frames('curtsy_lunge', 'left', 8),
@@ -211,8 +213,8 @@ const UNILATERAL_REAL: Record<string, { left: FrameList; right: FrameList }> = {
     right: frames('step_up', 'right', 2),
   },
   suitcase_carry: {
-    left:  frames('suitcase_carry', 'left', 2),
-    right: frames('suitcase_carry', 'right', 2),
+    left:  frames('suitcase_carry', 'left',  [1]), // still (f1==f2 on disk)
+    right: frames('suitcase_carry', 'right', [1]), // still (f1==f2 on disk)
   },
   walking_lunge: {
     left:  frames('walking_lunge', 'left', 3),
@@ -233,6 +235,30 @@ const UNILATERAL_REAL: Record<string, { left: FrameList; right: FrameList }> = {
   concentration_curl: {
     left:  frames('concentration_curl', 'left', 2),
     right: frames('concentration_curl', 'right', 2),
+  },
+  standing_quad_stretch: {
+    left:  frames('standing_quad_stretch', 'left',  [1]), // still
+    right: frames('standing_quad_stretch', 'right', [1]),
+  },
+  pigeon_pose: {
+    left:  frames('pigeon_pose', 'left',  [1]), // still
+    right: frames('pigeon_pose', 'right', [1]),
+  },
+  figure_4_stretch: {
+    left:  frames('figure_4_stretch', 'left',  [1]), // still
+    right: frames('figure_4_stretch', 'right', [1]),
+  },
+  low_lunge_stretch: {
+    left:  frames('low_lunge_stretch', 'left',  [1]), // still
+    right: frames('low_lunge_stretch', 'right', [1]),
+  },
+  wall_calf_stretch: {
+    left:  frames('wall_calf_stretch', 'left',  [1]), // still
+    right: frames('wall_calf_stretch', 'right', [1]),
+  },
+  seated_hamstring_stretch: {
+    left:  frames('seated_hamstring_stretch', 'left',  [1]), // still
+    right: frames('seated_hamstring_stretch', 'right', [1]),
   },
   // ─── UNILATERAL_DEPLOY_ANCHOR ──────────────────────────────────────────────
 };
