@@ -324,9 +324,10 @@ export function buildExerciseAnnouncement(
   mode: 'reps' | 'timer',
   reps?: number,
   durationSec?: number,
+  secPerRep: number = 3,
 ): string {
   if (mode === 'reps' && reps !== undefined) {
-    const estSec = reps * 3;
+    const estSec = reps * secPerRep;
     return `${name}. ${reps} rep${reps !== 1 ? 's' : ''}, ${estSec} seconds.`;
   }
   if (mode === 'timer' && durationSec !== undefined) {

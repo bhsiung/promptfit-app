@@ -215,11 +215,15 @@ describe("sanitizeWorkoutStep — defaults + id normalization", () => {
     expect(out.rest_after_sec).toBe(0);
   });
 
-  it("auto-calculates duration_sec from reps when missing", () => {
+  it("auto-calculates duration_sec from reps when missing (push_up sec_per_rep=2)", () => {
     const out = sanitizeWorkoutStep({ type: "work", exercise_id: "push_up", reps: 10 });
-    // reps × 3, floored at 5
-    expect(out.duration_sec).toBe(30);
+    expect(out.duration_sec).toBe(20);
     expect(out.reps).toBe(10);
+  });
+
+  it("auto-calc respects per-exercise sec_per_rep (burpee=5, 6 reps → 30s)", () => {
+    const out = sanitizeWorkoutStep({ type: "work", exercise_id: "burpee", reps: 6 });
+    expect(out.duration_sec).toBe(30);
   });
 
   it("floors auto-calculated duration at 5 seconds", () => {
@@ -382,7 +386,8 @@ describe("preparePlanForStorage — Gemini hallucination tool-loop bounce", () =
     }>;
     expect(steps[0].sets).toBe(1);
     expect(steps[0].set_rest_sec).toBe(0);
-    expect(steps[1].duration_sec).toBe(60); // reps × 3
+    // bicycle_crunch sec_per_rep=2 → 20 * 2 = 40
+    expect(steps[1].duration_sec).toBe(40);
   });
 });
 

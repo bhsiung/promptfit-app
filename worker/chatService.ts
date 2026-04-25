@@ -27,6 +27,7 @@ import {
   findClosestExerciseId,
   validateWorkoutPlan,
 } from "../client/src/lib/workoutSchema";
+import { getSecPerRep } from "../client/src/lib/exercises";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 export type ChatMessage = {
@@ -556,13 +557,14 @@ export function normalizeExerciseId(raw: unknown): string | null {
 export function sanitizeWorkoutStep(raw: unknown): Record<string, unknown> {
   const s = (raw ?? {}) as Record<string, unknown>;
   const reps = typeof s.reps === "number" ? s.reps : undefined;
+  const resolved = normalizeExerciseId(s.exercise_id);
+  const idForLookup = resolved ?? (typeof s.exercise_id === "string" ? s.exercise_id : "");
   const duration_sec =
     typeof s.duration_sec === "number"
       ? s.duration_sec
       : reps !== undefined
-      ? Math.max(5, reps * 3)
+      ? Math.max(5, reps * getSecPerRep(idForLookup))
       : 30;
-  const resolved = normalizeExerciseId(s.exercise_id);
   return {
     type: typeof s.type === "string" ? s.type : "work",
     exercise_id: resolved ?? s.exercise_id,

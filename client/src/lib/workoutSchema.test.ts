@@ -189,23 +189,31 @@ describe('Fuzzy match in validation errors', () => {
   });
 });
 
-// ─── Feature 3: Auto-calc duration_sec from reps ──────────────────────────────
+// ─── Feature 3: Auto-calc duration_sec from reps (per-exercise sec_per_rep) ───
 
 describe('Auto-calc duration_sec from reps', () => {
-  it('calculates duration_sec = reps × 3 when duration_sec is omitted', () => {
+  it('uses push_up sec_per_rep (2s): 10 reps → 20s', () => {
     const result = validateWorkoutPlan({
-      steps: [validStep({ reps: 10, duration_sec: undefined })],
+      steps: [validStep({ exercise_id: 'push_up', reps: 10, duration_sec: undefined })],
     });
     expect(result.valid).toBe(true);
-    expect(result.plan!.steps[0].duration_sec).toBe(30);
+    expect(result.plan!.steps[0].duration_sec).toBe(20);
   });
 
-  it('calculates duration_sec = reps × 3 when duration_sec is null', () => {
+  it('uses bodyweight_squat sec_per_rep (3s): 12 reps → 36s', () => {
     const result = validateWorkoutPlan({
-      steps: [validStep({ reps: 12, duration_sec: null })],
+      steps: [validStep({ exercise_id: 'bodyweight_squat', reps: 12, duration_sec: null })],
     });
     expect(result.valid).toBe(true);
     expect(result.plan!.steps[0].duration_sec).toBe(36);
+  });
+
+  it('uses burpee sec_per_rep (5s): 6 reps → 30s', () => {
+    const result = validateWorkoutPlan({
+      steps: [validStep({ exercise_id: 'burpee', reps: 6, duration_sec: undefined })],
+    });
+    expect(result.valid).toBe(true);
+    expect(result.plan!.steps[0].duration_sec).toBe(30);
   });
 
   it('does NOT override explicit duration_sec when reps is also present', () => {
@@ -224,9 +232,9 @@ describe('Auto-calc duration_sec from reps', () => {
     expect(result.errors.some(e => e.message.includes('duration_sec'))).toBe(true);
   });
 
-  it('enforces minimum of 5s for auto-calculated duration', () => {
+  it('enforces minimum of 5s for auto-calculated duration (push_up 1 rep → 5s, not 2s)', () => {
     const result = validateWorkoutPlan({
-      steps: [validStep({ reps: 1, duration_sec: undefined })],
+      steps: [validStep({ exercise_id: 'push_up', reps: 1, duration_sec: undefined })],
     });
     expect(result.valid).toBe(true);
     expect(result.plan!.steps[0].duration_sec).toBe(5);

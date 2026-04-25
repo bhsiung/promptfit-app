@@ -7,6 +7,8 @@
  * No hidden defaults. What you write is exactly what the player executes.
  */
 
+import { getSecPerRep } from './exercises';
+
 export const ALLOWED_EXERCISE_IDS = [
   // Lower Body (21)
   'bodyweight_squat', 'goblet_squat', 'kb_front_squat',
@@ -294,10 +296,10 @@ export function validateWorkoutPlan(data: unknown): ValidationResult {
       }
     }
 
-    // duration_sec — auto-calc from reps if missing
+    // duration_sec — auto-calc from reps if missing, using per-exercise sec_per_rep
     if ((s.duration_sec === undefined || s.duration_sec === null) &&
         typeof s.reps === 'number' && s.reps > 0) {
-      s.duration_sec = Math.max(5, (s.reps as number) * 3);
+      s.duration_sec = Math.max(5, (s.reps as number) * getSecPerRep(s.exercise_id as string));
     }
 
     // duration_sec — required for all steps
