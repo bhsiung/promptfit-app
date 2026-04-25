@@ -1,16 +1,13 @@
 /**
  * imageAssets — unit tests
  *
- * TDD: Tests written FIRST (RED before code change), then implementation
- * updated to GREEN. These tests specifically guard the N-frame contract so
- * any page that drives animation (Detail, Player, etc.) stays in sync with
- * getActiveFrames() and never regresses to a hardcoded 2-frame toggle.
+ * Guards the N-frame contract: each exercise maps to a FrameList of
+ * length 1..N. length=1 means still image (no animation cycling).
  */
 
 import { describe, expect, it } from 'vitest';
 import {
   getActiveFrames,
-  getActiveFramePair,
   getExerciseFrames,
   hasRealImage,
   isUnilateralExercise,
@@ -98,109 +95,124 @@ describe('Frame URLs contain correct size suffixes', () => {
   });
 });
 
-// ─── getActiveFrames — core N-frame contract ──────────────────────────────────
+// ─── getActiveFrames — N-frame contract ──────────────────────────────────────
 
-describe('getActiveFrames', () => {
+describe('getActiveFrames — frame count by exercise', () => {
   it('returns 2 frames for a standard bilateral exercise', () => {
-    const frames = getActiveFrames('incline_push_up');
-    expect(frames).toHaveLength(2);
+    expect(getActiveFrames('incline_push_up')).toHaveLength(2);
+    expect(getActiveFrames('push_up')).toHaveLength(2);
   });
 
-  it('returns 4 frames for dead_bug (bilateral, 4-frame exercise)', () => {
-    const frames = getActiveFrames('dead_bug');
-    expect(frames).toHaveLength(4);
+  it('returns 4 frames for dead_bug', () => {
+    expect(getActiveFrames('dead_bug')).toHaveLength(4);
   });
 
-  it('returns 4 frames for reverse_lunge left side', () => {
-    const frames = getActiveFrames('reverse_lunge', 'left');
-    expect(frames).toHaveLength(4);
+  it('returns 4 frames for reverse_lunge left/right', () => {
+    expect(getActiveFrames('reverse_lunge', 'left')).toHaveLength(4);
+    expect(getActiveFrames('reverse_lunge', 'right')).toHaveLength(4);
   });
 
-  it('returns 4 frames for reverse_lunge right side', () => {
-    const frames = getActiveFrames('reverse_lunge', 'right');
-    expect(frames).toHaveLength(4);
+  it('returns 5 frames for burpee', () => {
+    expect(getActiveFrames('burpee')).toHaveLength(5);
+  });
+
+  it('returns 5 frames for clean_and_press', () => {
+    expect(getActiveFrames('clean_and_press')).toHaveLength(5);
+  });
+
+  it('returns 8 frames for band_lateral_walk', () => {
+    expect(getActiveFrames('band_lateral_walk')).toHaveLength(8);
+  });
+
+  it('returns 8 frames for curtsy_lunge left/right', () => {
+    expect(getActiveFrames('curtsy_lunge', 'left')).toHaveLength(8);
+    expect(getActiveFrames('curtsy_lunge', 'right')).toHaveLength(8);
+  });
+
+  it('returns 3 frames for walking_lunge', () => {
+    expect(getActiveFrames('walking_lunge', 'left')).toHaveLength(3);
+    expect(getActiveFrames('walking_lunge', 'right')).toHaveLength(3);
   });
 
   it('returns frames in order (f1 first, fN last)', () => {
     const frames = getActiveFrames('dead_bug');
-    expect(frames[0].md_1x).not.toBe(frames[3].md_1x);
+    expect(frames[0].md_1x).toContain('_f1_');
+    expect(frames[3].md_1x).toContain('_f4_');
   });
 
   it('falls back gracefully for unknown exercise — returns 2 placeholder frames', () => {
-    const frames = getActiveFrames('nonexistent_exercise');
-    expect(frames).toHaveLength(2);
+    expect(getActiveFrames('nonexistent_exercise')).toHaveLength(2);
   });
 
-  it('falls back to neutral extras when side-specific extras are missing', () => {
-    // dead_bug has neutral extras but no left/right extras
-    // Passing side='left' should fall back to neutral extras
-    const frames = getActiveFrames('dead_bug', 'left');
-    expect(frames).toHaveLength(4); // 2 base + 2 neutral extras
-  });
-
-  it('falls back from neutral to left extras when no side and no neutral', () => {
-    // walking_lunge has left/right extras but no neutral
-    // Calling without side should fall back neutral → left → right
-    const frames = getActiveFrames('walking_lunge');
-    expect(frames.length).toBeGreaterThan(2);
-  });
-
-  it('returns 4 frames for reverse_lunge with NO side specified (Detail page scenario)', () => {
+  it('reverse_lunge with NO side defaults to left (Detail page scenario)', () => {
     const frames = getActiveFrames('reverse_lunge');
     expect(frames).toHaveLength(4);
   });
 });
 
-// ─── getActiveFramePair — backward-compat shim ───────────────────────────────
+// ─── Still images (length=1, no cycling) ─────────────────────────────────────
 
-describe('getActiveFramePair', () => {
-  it('still returns frame1 and frame2 for 2-frame exercises', () => {
-    const pair = getActiveFramePair('incline_push_up');
-    expect(pair).toHaveProperty('frame1');
-    expect(pair).toHaveProperty('frame2');
+describe('Still image support — length=1 means no cycling', () => {
+  it('bicycle_crunch returns exactly 1 frame', () => {
+    expect(getActiveFrames('bicycle_crunch')).toHaveLength(1);
   });
 
-  it('frame1 of pair matches first element of getActiveFrames', () => {
-    const pair = getActiveFramePair('dead_bug');
-    const frames = getActiveFrames('dead_bug');
-    expect(pair.frame1.md_1x).toBe(frames[0].md_1x);
+  it('bicycle_crunch frame is f2 (its only on-disk file)', () => {
+    const frames = getActiveFrames('bicycle_crunch');
+    expect(frames[0].md_1x).toContain('bicycle_crunch_bilateral_f2_');
   });
 
-  it('frame2 of pair matches second element of getActiveFrames', () => {
-    const pair = getActiveFramePair('dead_bug');
-    const frames = getActiveFrames('dead_bug');
-    expect(pair.frame2.md_1x).toBe(frames[1].md_1x);
+  it('dead_hang returns 1 frame (piggyback on hanging_leg_raise f1)', () => {
+    const frames = getActiveFrames('dead_hang');
+    expect(frames).toHaveLength(1);
+    expect(frames[0].md_1x).toContain('hanging_leg_raise_bilateral_f1_');
+  });
+
+  it('side_plank left returns 1 frame (piggyback on side_plank_reach left f1)', () => {
+    const frames = getActiveFrames('side_plank', 'left');
+    expect(frames).toHaveLength(1);
+    expect(frames[0].md_1x).toContain('side_plank_reach_left_f1_');
+  });
+
+  it('side_plank right returns 1 frame (piggyback on side_plank_reach right f1)', () => {
+    const frames = getActiveFrames('side_plank', 'right');
+    expect(frames).toHaveLength(1);
+    expect(frames[0].md_1x).toContain('side_plank_reach_right_f1_');
+  });
+
+  it('bird_dog left returns 1 frame', () => {
+    expect(getActiveFrames('bird_dog', 'left')).toHaveLength(1);
+  });
+
+  it('bird_dog right returns 1 frame', () => {
+    expect(getActiveFrames('bird_dog', 'right')).toHaveLength(1);
   });
 });
 
 // ─── isPlaceholder contract ───────────────────────────────────────────────────
 
 describe('isPlaceholder correctness', () => {
-  it('reverse_lunge with side=left is NOT a placeholder (has real stage3 images)', () => {
-    const meta = getExerciseFrames('reverse_lunge', 'left');
-    expect(meta.isPlaceholder).toBe(false);
+  it('reverse_lunge with side=left is NOT a placeholder', () => {
+    expect(getExerciseFrames('reverse_lunge', 'left').isPlaceholder).toBe(false);
   });
 
   it('reverse_lunge with side=right is NOT a placeholder', () => {
-    const meta = getExerciseFrames('reverse_lunge', 'right');
-    expect(meta.isPlaceholder).toBe(false);
+    expect(getExerciseFrames('reverse_lunge', 'right').isPlaceholder).toBe(false);
   });
 
   it('reverse_lunge without side is NOT a placeholder', () => {
-    const meta = getExerciseFrames('reverse_lunge');
-    expect(meta.isPlaceholder).toBe(false);
+    expect(getExerciseFrames('reverse_lunge').isPlaceholder).toBe(false);
   });
 
   it('unknown exercise IS a placeholder', () => {
-    const meta = getExerciseFrames('nonexistent_exercise');
-    expect(meta.isPlaceholder).toBe(true);
+    expect(getExerciseFrames('nonexistent_exercise').isPlaceholder).toBe(true);
   });
 });
 
 // ─── N-frame cycling contract ─────────────────────────────────────────────────
 
 describe('N-frame cycling contract (guards Detail / Player parity)', () => {
-  it('frameCount for dead_bug is 4, so valid indices are 0,1,2,3', () => {
+  it('dead_bug frameCount is 4, valid indices are 0,1,2,3', () => {
     const frameCount = getActiveFrames('dead_bug').length;
     const visited = new Set<number>();
     let i = 0;
@@ -211,25 +223,14 @@ describe('N-frame cycling contract (guards Detail / Player parity)', () => {
     expect(visited).toEqual(new Set([0, 1, 2, 3]));
   });
 
-  it('hardcoded toggle (i===0 ? 1 : 0) fails for 4-frame exercises', () => {
-    const frameCount = getActiveFrames('dead_bug').length;
-    const hardcodedToggle = (i: number) => (i === 0 ? 1 : 0);
-    const correctCycle   = (i: number) => (i + 1) % frameCount;
-
-    let hardcoded = 0;
-    let correct = 0;
-    const hardcodedVisited = new Set<number>();
-    const correctVisited   = new Set<number>();
-
-    for (let tick = 0; tick < 8; tick++) {
-      hardcodedVisited.add(hardcoded);
-      correctVisited.add(correct);
-      hardcoded = hardcodedToggle(hardcoded);
-      correct   = correctCycle(correct);
+  it('still image (frameCount=1) cycle stays at index 0', () => {
+    const frameCount = getActiveFrames('bicycle_crunch').length;
+    expect(frameCount).toBe(1);
+    let i = 0;
+    for (let tick = 0; tick < 5; tick++) {
+      i = (i + 1) % frameCount;
     }
-
-    expect(hardcodedVisited).toEqual(new Set([0, 1]));
-    expect(correctVisited).toEqual(new Set([0, 1, 2, 3]));
+    expect(i).toBe(0);
   });
 });
 

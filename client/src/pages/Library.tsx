@@ -13,7 +13,7 @@ import { muscleKey } from '@/lib/muscleKey';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
 import { useLocalePath } from '@/contexts/LangContext';
-import { getActiveFramePair, getExerciseFrames } from '@/lib/imageAssets';
+import { getActiveFrames, getExerciseFrames } from '@/lib/imageAssets';
 import { track } from '@/lib/analytics';
 
 const LIBRARY_CSS = `
@@ -64,7 +64,7 @@ function handleLibImgError(e: React.SyntheticEvent<HTMLImageElement>) {
 }
 
 function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
-  const framePair = getActiveFramePair(exercise.exercise_id);
+  const firstFrame = getActiveFrames(exercise.exercise_id)[0];
   const meta = getExerciseFrames(exercise.exercise_id);
   const [, navigate] = useLocation();
   const { t: te } = useTranslation('exercises');
@@ -105,8 +105,8 @@ function ExerciseCard({ exercise }: { exercise: (typeof EXERCISES)[0] }) {
       }}>
         <img
           data-testid="exercise-card-img"
-          src={framePair.frame1.md_1x}
-          srcSet={`${framePair.frame1.md_1x} 1x, ${framePair.frame1.md_2x} 2x`}
+          src={firstFrame.md_1x}
+          srcSet={`${firstFrame.md_1x} 1x, ${firstFrame.md_2x} 2x`}
           alt={te(`${exercise.exercise_id}.name`, exercise.name)}
           width={300}
           height={300}

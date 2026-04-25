@@ -1,5 +1,5 @@
 /**
- * Workout Renderer — Image Asset Mapping (v5)
+ * Workout Renderer — Image Asset Mapping (v6, N-frame)
  *
  * 4-slot responsive image system:
  *   md_1x  → 300px  (library cards / detail / player mobile, standard)
@@ -11,8 +11,9 @@
  * Generated WebP variants live in client/public/images/exercises/ (deployed).
  * Run `node tools/resize-frames.mjs` to regenerate.
  *
- * Unilateral exercises have separate left/right frame variants.
- * Non-unilateral exercises have a single neutral frame set.
+ * Each exercise (or unilateral side) maps to a FrameList — an array of 1..N
+ * ExerciseFrameSets. Length 1 = still image (no animation cycling). Length N
+ * = animated, cycle through frames.
  */
 
 const IMG = '/images/exercises';
@@ -24,23 +25,21 @@ export interface ExerciseFrameSet {
   lg_2x: string;   // 1024px
 }
 
-export interface ExerciseFramePair {
-  frame1: ExerciseFrameSet;
-  frame2: ExerciseFrameSet;
-}
+/** N-frame list. length=1 = still image, length>1 = animated. */
+export type FrameList = ExerciseFrameSet[];
 
-/** Bilateral exercise: one neutral frame pair */
+/** Bilateral exercise: one neutral frame list */
 export interface BilateralFrames {
   kind: 'bilateral';
-  neutral: ExerciseFramePair;
+  neutral: FrameList;
   isPlaceholder: boolean;
 }
 
-/** Unilateral exercise: separate left and right frame pairs */
+/** Unilateral exercise: separate left and right frame lists */
 export interface UnilateralFrames {
   kind: 'unilateral';
-  left: ExerciseFramePair;
-  right: ExerciseFramePair;
+  left: FrameList;
+  right: FrameList;
   isPlaceholder: boolean;
 }
 
@@ -59,133 +58,182 @@ function localSet(id: string, side: string, frame: number): ExerciseFrameSet {
   };
 }
 
-/** Build a bilateral frame pair (2 frames) */
-function bilateralPair(id: string): ExerciseFramePair {
-  return {
-    frame1: localSet(id, 'bilateral', 1),
-    frame2: localSet(id, 'bilateral', 2),
-  };
-}
-
-/** Build a unilateral side pair (2 frames for one side) */
-function unilateralSidePair(id: string, side: 'left' | 'right'): ExerciseFramePair {
-  return {
-    frame1: localSet(id, side, 1),
-    frame2: localSet(id, side, 2),
-  };
-}
-
-/** Build a single-frame entry (same image for both frames) */
-function singleFramePair(id: string, side: string, frame: number): ExerciseFramePair {
-  const fs = localSet(id, side, frame);
-  return { frame1: fs, frame2: fs };
+/**
+ * Build a frame list. Pass a number N for sequential f1..fN, or an explicit
+ * index array for non-sequential cases (still images, piggybacks).
+ */
+function frames(id: string, side: string, n: number | number[]): FrameList {
+  const indices = typeof n === 'number'
+    ? Array.from({ length: n }, (_, i) => i + 1)
+    : n;
+  return indices.map(i => localSet(id, side, i));
 }
 
 // ─── Bilateral exercises ────────────────────────────────────────────────────
-const BILATERAL_REAL: Record<string, ExerciseFramePair> = {
-  ab_rollout:                  bilateralPair('ab_rollout'),
-  assisted_pull_up:            bilateralPair('assisted_pull_up'),
-  band_pull_apart:             bilateralPair('band_pull_apart'),
-  battle_rope_wave:            bilateralPair('battle_rope_wave'),
-  bear_crawl:                  bilateralPair('bear_crawl'),
-  bicep_curl:                  bilateralPair('bicep_curl'),
-  bicycle_crunch:              singleFramePair('bicycle_crunch', 'bilateral', 2),
-  bodyweight_squat:            bilateralPair('bodyweight_squat'),
-  box_jump:                    bilateralPair('box_jump'),
-  butt_kicks:                  bilateralPair('butt_kicks'),
-  cable_crunch:                bilateralPair('cable_crunch'),
-  calf_raise:                  bilateralPair('calf_raise'),
-  close_grip_press:            bilateralPair('close_grip_press'),
-  db_bench_press:              bilateralPair('db_bench_press'),
-  db_floor_press:              bilateralPair('db_floor_press'),
-  db_rdl:                      bilateralPair('db_rdl'),
-  db_shoulder_press:           bilateralPair('db_shoulder_press'),
-  db_thruster:                 bilateralPair('db_thruster'),
-  dead_bug:                    bilateralPair('dead_bug'),
-  decline_push_up:             bilateralPair('decline_push_up'),
-  diamond_push_up:             bilateralPair('diamond_push_up'),
-  dip:                         bilateralPair('dips'),
-  farmer_carry:                bilateralPair('farmer_carry'),
-  flutter_kick:                bilateralPair('flutter_kick'),
-  front_raise:                 bilateralPair('front_raise'),
-  goblet_squat:                bilateralPair('goblet_squat'),
-  glute_bridge:                bilateralPair('glute_bridge'),
-  hanging_knee_raise:          bilateralPair('hanging_knee_raise'),
-  hanging_leg_raise:           bilateralPair('hanging_leg_raise'),
-  dead_hang:                   singleFramePair('hanging_leg_raise', 'bilateral', 1),
-  high_knees:                  bilateralPair('high_knees'),
-  hip_thrust:                  bilateralPair('hip_thrust'),
-  hollow_hold:                 bilateralPair('hollow_hold'),
-  incline_db_press:            bilateralPair('incline_db_press'),
-  incline_push_up:             bilateralPair('incline_push_up'),
-  jump_rope:                   bilateralPair('jump_rope'),
-  kb_clean:                    bilateralPair('kb_clean'),
-  kb_front_squat:              bilateralPair('kb_front_squat'),
-  kb_swing:                    bilateralPair('kb_swing'),
-  lateral_raise:               bilateralPair('lateral_raise'),
-  lying_leg_raise:             bilateralPair('lying_leg_raise'),
-  mountain_climber:            bilateralPair('mountain_climber'),
-  overhead_tricep_extension:   bilateralPair('overhead_tricep_extension'),
-  pike_push_up:                bilateralPair('pike_push_up'),
-  pull_up:                     bilateralPair('pull_up'),
-  reverse_crunch:              bilateralPair('reverse_crunch'),
-  rowing_machine:              bilateralPair('rowing_machine'),
-  russian_twist:               bilateralPair('russian_twist'),
-  skater_jump:                 bilateralPair('skater_jump'),
-  sled_pull:                   bilateralPair('sled_pull'),
-  sled_push:                   bilateralPair('sled_push'),
-  squat_jump:                  bilateralPair('squat_jump'),
-  sumo_deadlift:               bilateralPair('sumo_deadlift'),
-  sumo_squat:                  bilateralPair('sumo_squat'),
-  superman_hold:               bilateralPair('superman_hold'),
-  toe_touch_crunch:            bilateralPair('toe_touch_crunch'),
-  v_up:                        bilateralPair('v_up'),
-  wall_sit:                    bilateralPair('wall_sit'),
-  upright_row:              bilateralPair('upright_row'),
-  hammer_curl:              bilateralPair('hammer_curl'),
-  plank:                    bilateralPair('plank'),
-  toes_to_bar:              bilateralPair('toes_to_bar'),
-  rear_delt_raise:          bilateralPair('rear_delt_raise'),
-  neutral_grip_pull_up:     bilateralPair('neutral_grip_pull_up'),
-  tricep_dip:               bilateralPair('tricep_dip'),
-  db_row:                   bilateralPair('db_row'),
-  burpee:                   bilateralPair('burpee'),
-  lat_pulldown:             bilateralPair('lat_pulldown'),
-  clean_and_press:          bilateralPair('clean_and_press'),
-  chin_up:                  bilateralPair('chin_up'),
-  inverted_row:             bilateralPair('inverted_row'),
-  scapular_pull_up:         bilateralPair('scapular_pull_up'),
-  face_pull:                bilateralPair('face_pull'),
-  push_up:                  bilateralPair('push_up'),
-  band_lateral_walk:        bilateralPair('band_lateral_walk'),
-  super_slow_jog:           bilateralPair('super_slow_jog'),
-  jumping_jack:             bilateralPair('jumping_jack'),
-  half_burpee:              bilateralPair('half_burpee'),
+const BILATERAL_REAL: Record<string, FrameList> = {
+  ab_rollout:                  frames('ab_rollout', 'bilateral', 2),
+  assisted_pull_up:            frames('assisted_pull_up', 'bilateral', 2),
+  band_pull_apart:             frames('band_pull_apart', 'bilateral', 2),
+  battle_rope_wave:            frames('battle_rope_wave', 'bilateral', 2),
+  bear_crawl:                  frames('bear_crawl', 'bilateral', 2),
+  bicep_curl:                  frames('bicep_curl', 'bilateral', 2),
+  bicycle_crunch:              frames('bicycle_crunch', 'bilateral', [2]), // still
+  bodyweight_squat:            frames('bodyweight_squat', 'bilateral', 2),
+  box_jump:                    frames('box_jump', 'bilateral', 2),
+  butt_kicks:                  frames('butt_kicks', 'bilateral', 2),
+  cable_crunch:                frames('cable_crunch', 'bilateral', 2),
+  calf_raise:                  frames('calf_raise', 'bilateral', 2),
+  close_grip_press:            frames('close_grip_press', 'bilateral', 2),
+  db_bench_press:              frames('db_bench_press', 'bilateral', 2),
+  db_floor_press:              frames('db_floor_press', 'bilateral', 2),
+  db_rdl:                      frames('db_rdl', 'bilateral', 2),
+  db_shoulder_press:           frames('db_shoulder_press', 'bilateral', 2),
+  db_thruster:                 frames('db_thruster', 'bilateral', 2),
+  dead_bug:                    frames('dead_bug', 'bilateral', 4),
+  decline_push_up:             frames('decline_push_up', 'bilateral', 2),
+  diamond_push_up:             frames('diamond_push_up', 'bilateral', 2),
+  dip:                         frames('dips', 'bilateral', 2),
+  farmer_carry:                frames('farmer_carry', 'bilateral', 2),
+  flutter_kick:                frames('flutter_kick', 'bilateral', 4),
+  front_raise:                 frames('front_raise', 'bilateral', 2),
+  goblet_squat:                frames('goblet_squat', 'bilateral', 2),
+  glute_bridge:                frames('glute_bridge', 'bilateral', 2),
+  hanging_knee_raise:          frames('hanging_knee_raise', 'bilateral', 2),
+  hanging_leg_raise:           frames('hanging_leg_raise', 'bilateral', 2),
+  dead_hang:                   frames('hanging_leg_raise', 'bilateral', [1]), // still, piggyback
+  high_knees:                  frames('high_knees', 'bilateral', 2),
+  hip_thrust:                  frames('hip_thrust', 'bilateral', 2),
+  hollow_hold:                 frames('hollow_hold', 'bilateral', 2),
+  incline_db_press:            frames('incline_db_press', 'bilateral', 2),
+  incline_push_up:             frames('incline_push_up', 'bilateral', 2),
+  jump_rope:                   frames('jump_rope', 'bilateral', 2),
+  kb_clean:                    frames('kb_clean', 'bilateral', 2),
+  kb_front_squat:              frames('kb_front_squat', 'bilateral', 2),
+  kb_swing:                    frames('kb_swing', 'bilateral', 2),
+  lateral_raise:               frames('lateral_raise', 'bilateral', 2),
+  lying_leg_raise:             frames('lying_leg_raise', 'bilateral', 2),
+  mountain_climber:            frames('mountain_climber', 'bilateral', 4),
+  overhead_tricep_extension:   frames('overhead_tricep_extension', 'bilateral', 2),
+  pike_push_up:                frames('pike_push_up', 'bilateral', 2),
+  pull_up:                     frames('pull_up', 'bilateral', 2),
+  reverse_crunch:              frames('reverse_crunch', 'bilateral', 2),
+  rowing_machine:              frames('rowing_machine', 'bilateral', 2),
+  russian_twist:               frames('russian_twist', 'bilateral', 2),
+  skater_jump:                 frames('skater_jump', 'bilateral', 4),
+  sled_pull:                   frames('sled_pull', 'bilateral', 2),
+  sled_push:                   frames('sled_push', 'bilateral', 2),
+  squat_jump:                  frames('squat_jump', 'bilateral', 2),
+  sumo_deadlift:               frames('sumo_deadlift', 'bilateral', 2),
+  sumo_squat:                  frames('sumo_squat', 'bilateral', 2),
+  superman_hold:               frames('superman_hold', 'bilateral', 2),
+  toe_touch_crunch:            frames('toe_touch_crunch', 'bilateral', 2),
+  v_up:                        frames('v_up', 'bilateral', 2),
+  wall_sit:                    frames('wall_sit', 'bilateral', 2),
+  upright_row:                 frames('upright_row', 'bilateral', 2),
+  hammer_curl:                 frames('hammer_curl', 'bilateral', 2),
+  plank:                       frames('plank', 'bilateral', 2),
+  toes_to_bar:                 frames('toes_to_bar', 'bilateral', 2),
+  rear_delt_raise:             frames('rear_delt_raise', 'bilateral', 2),
+  neutral_grip_pull_up:        frames('neutral_grip_pull_up', 'bilateral', 2),
+  tricep_dip:                  frames('tricep_dip', 'bilateral', 2),
+  db_row:                      frames('db_row', 'bilateral', 2),
+  burpee:                      frames('burpee', 'bilateral', 5),
+  lat_pulldown:                frames('lat_pulldown', 'bilateral', 2),
+  clean_and_press:             frames('clean_and_press', 'bilateral', 5),
+  chin_up:                     frames('chin_up', 'bilateral', 2),
+  inverted_row:                frames('inverted_row', 'bilateral', 2),
+  scapular_pull_up:            frames('scapular_pull_up', 'bilateral', 2),
+  face_pull:                   frames('face_pull', 'bilateral', 2),
+  push_up:                     frames('push_up', 'bilateral', 2),
+  band_lateral_walk:           frames('band_lateral_walk', 'bilateral', 8),
+  super_slow_jog:              frames('super_slow_jog', 'bilateral', 2),
+  jumping_jack:                frames('jumping_jack', 'bilateral', 4),
+  half_burpee:                 frames('half_burpee', 'bilateral', 4),
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
 // ─── Unilateral exercises ───────────────────────────────────────────────────
-const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: ExerciseFramePair }> = {
-  arnold_press:            { left: unilateralSidePair('arnold_press', 'left'),              right: unilateralSidePair('arnold_press', 'right') },
-  bird_dog:                { left: singleFramePair('bird_dog', 'left', 1),               right: singleFramePair('bird_dog', 'bilateral', 1) },
-  bulgarian_split_squat:   { left: unilateralSidePair('bulgarian_split_squat', 'left'),   right: unilateralSidePair('bulgarian_split_squat', 'right') },
-  curtsy_lunge:            { left: unilateralSidePair('curtsy_lunge', 'left'),            right: unilateralSidePair('curtsy_lunge', 'right') },
-  forward_lunge:           { left: unilateralSidePair('forward_lunge', 'left'),           right: unilateralSidePair('forward_lunge', 'right') },
-  lateral_lunge:           { left: unilateralSidePair('lateral_lunge', 'left'),           right: unilateralSidePair('lateral_lunge', 'right') },
-  lunge_jump:              { left: unilateralSidePair('lunge_jump', 'left'),              right: unilateralSidePair('lunge_jump', 'right') },
-  reverse_lunge:           { left: unilateralSidePair('reverse_lunge', 'left'),           right: unilateralSidePair('reverse_lunge', 'right') },
-  side_plank:              { left: singleFramePair('side_plank_reach', 'left', 1),        right: singleFramePair('side_plank_reach', 'right', 1) },
-  side_plank_reach:        { left: unilateralSidePair('side_plank_reach', 'left'),        right: unilateralSidePair('side_plank_reach', 'right') },
-  single_leg_calf_raise:   { left: unilateralSidePair('single_leg_calf_raise', 'left'),   right: unilateralSidePair('single_leg_calf_raise', 'right') },
-  single_leg_glute_bridge: { left: unilateralSidePair('single_leg_glute_bridge', 'left'), right: unilateralSidePair('single_leg_glute_bridge', 'right') },
-  single_leg_rdl:          { left: unilateralSidePair('single_leg_rdl', 'left'),          right: unilateralSidePair('single_leg_rdl', 'right') },
-  step_up:                 { left: unilateralSidePair('step_up', 'left'),                 right: unilateralSidePair('step_up', 'right') },
-  suitcase_carry:          { left: unilateralSidePair('suitcase_carry', 'left'),          right: unilateralSidePair('suitcase_carry', 'right') },
-  walking_lunge:           { left: unilateralSidePair('walking_lunge', 'left'),           right: unilateralSidePair('walking_lunge', 'right') },
-  woodchopper:             { left: unilateralSidePair('woodchopper', 'left'),             right: unilateralSidePair('woodchopper', 'right') },
-  kb_snatch:                { left: unilateralSidePair('kb_snatch', 'left'),    right: unilateralSidePair('kb_snatch', 'right') },
-  single_arm_db_row:        { left: unilateralSidePair('single_arm_db_row', 'left'),  right: unilateralSidePair('single_arm_db_row', 'right') },
-  concentration_curl:       { left: unilateralSidePair('concentration_curl', 'left'), right: unilateralSidePair('concentration_curl', 'right') },
+const UNILATERAL_REAL: Record<string, { left: FrameList; right: FrameList }> = {
+  arnold_press: {
+    left:  frames('arnold_press', 'left', 2),
+    right: frames('arnold_press', 'right', 2),
+  },
+  bird_dog: {
+    left:  frames('bird_dog', 'left', [1]),       // still
+    right: frames('bird_dog', 'bilateral', [1]),  // still, piggyback
+  },
+  bulgarian_split_squat: {
+    left:  frames('bulgarian_split_squat', 'left', 2),
+    right: frames('bulgarian_split_squat', 'right', 2),
+  },
+  curtsy_lunge: {
+    left:  frames('curtsy_lunge', 'left', 8),
+    right: frames('curtsy_lunge', 'right', 8),
+  },
+  forward_lunge: {
+    left:  frames('forward_lunge', 'left', 4),
+    right: frames('forward_lunge', 'right', 4),
+  },
+  lateral_lunge: {
+    left:  frames('lateral_lunge', 'left', 4),
+    right: frames('lateral_lunge', 'right', 4),
+  },
+  lunge_jump: {
+    left:  frames('lunge_jump', 'left', 2),
+    right: frames('lunge_jump', 'right', 2),
+  },
+  reverse_lunge: {
+    left:  frames('reverse_lunge', 'left', 4),
+    right: frames('reverse_lunge', 'right', 4),
+  },
+  side_plank: {
+    left:  frames('side_plank_reach', 'left',  [1]), // still, piggyback
+    right: frames('side_plank_reach', 'right', [1]), // still, piggyback
+  },
+  side_plank_reach: {
+    left:  frames('side_plank_reach', 'left', 2),
+    right: frames('side_plank_reach', 'right', 2),
+  },
+  single_leg_calf_raise: {
+    left:  frames('single_leg_calf_raise', 'left', 2),
+    right: frames('single_leg_calf_raise', 'right', 2),
+  },
+  single_leg_glute_bridge: {
+    left:  frames('single_leg_glute_bridge', 'left', 2),
+    right: frames('single_leg_glute_bridge', 'right', 2),
+  },
+  single_leg_rdl: {
+    left:  frames('single_leg_rdl', 'left', 2),
+    right: frames('single_leg_rdl', 'right', 2),
+  },
+  step_up: {
+    left:  frames('step_up', 'left', 2),
+    right: frames('step_up', 'right', 2),
+  },
+  suitcase_carry: {
+    left:  frames('suitcase_carry', 'left', 2),
+    right: frames('suitcase_carry', 'right', 2),
+  },
+  walking_lunge: {
+    left:  frames('walking_lunge', 'left', 3),
+    right: frames('walking_lunge', 'right', 3),
+  },
+  woodchopper: {
+    left:  frames('woodchopper', 'left', 2),
+    right: frames('woodchopper', 'right', 2),
+  },
+  kb_snatch: {
+    left:  frames('kb_snatch', 'left', 2),
+    right: frames('kb_snatch', 'right', 2),
+  },
+  single_arm_db_row: {
+    left:  frames('single_arm_db_row', 'left', 2),
+    right: frames('single_arm_db_row', 'right', 2),
+  },
+  concentration_curl: {
+    left:  frames('concentration_curl', 'left', 2),
+    right: frames('concentration_curl', 'right', 2),
+  },
   // ─── UNILATERAL_DEPLOY_ANCHOR ──────────────────────────────────────────────
 };
 
@@ -193,185 +241,43 @@ const UNILATERAL_REAL: Record<string, { left: ExerciseFramePair; right: Exercise
 const PLACEHOLDER_UNILATERAL = new Set<string>([]);
 
 // ─── Fallback placeholder for bilateral exercises without real images ────────
-const BILATERAL_PLACEHOLDER: ExerciseFramePair = bilateralPair('incline_push_up');
+const BILATERAL_PLACEHOLDER: FrameList = frames('incline_push_up', 'bilateral', 2);
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
 /**
- * Get animation frames for an exercise.
+ * Get animation frames metadata for an exercise.
  * @param exerciseId  The exercise_id string
  * @param side        'left' | 'right' — only used for unilateral exercises
  */
 export function getExerciseFrames(exerciseId: string, side?: 'left' | 'right'): ExerciseFrames {
-  // Unilateral path
   if (UNILATERAL_REAL[exerciseId]) {
     const entry = UNILATERAL_REAL[exerciseId];
-    const isPlaceholder = PLACEHOLDER_UNILATERAL.has(exerciseId);
     return {
       kind: 'unilateral',
       left: entry.left,
       right: entry.right,
-      isPlaceholder,
-      // Convenience: expose the active side's frames as neutral for backwards compat
-      ...{ neutral: entry[side ?? 'left'] },
-    } as UnilateralFrames;
+      isPlaceholder: PLACEHOLDER_UNILATERAL.has(exerciseId),
+    };
   }
 
-  // Bilateral path
   if (BILATERAL_REAL[exerciseId]) {
     return { kind: 'bilateral', neutral: BILATERAL_REAL[exerciseId], isPlaceholder: false };
   }
 
-  // Fallback placeholder
   return { kind: 'bilateral', neutral: BILATERAL_PLACEHOLDER, isPlaceholder: true };
 }
 
 /**
- * Get the active frame pair for rendering — handles both bilateral and unilateral.
- * For unilateral exercises, pass the current side.
+ * Get the active frame list for an exercise. For unilateral, defaults to left.
+ * Returns length 1..N. length=1 means still image (no cycling).
  */
-export function getActiveFramePair(exerciseId: string, side?: 'left' | 'right'): ExerciseFramePair {
-  const frames = getExerciseFrames(exerciseId, side);
-  if (frames.kind === 'unilateral') {
-    return frames[side ?? 'left'];
+export function getActiveFrames(exerciseId: string, side?: 'left' | 'right'): FrameList {
+  const meta = getExerciseFrames(exerciseId, side);
+  if (meta.kind === 'unilateral') {
+    return meta[side ?? 'left'];
   }
-  return frames.neutral;
-}
-
-// ─── Extra frames for exercises with > 2 animation frames ────────────────────
-const EXTRA_FRAMES: Record<string, {
-  neutral?: ExerciseFrameSet[];
-  left?: ExerciseFrameSet[];
-  right?: ExerciseFrameSet[];
-}> = {
-  dead_bug: {
-    neutral: [
-      localSet('dead_bug', 'bilateral', 3),
-      localSet('dead_bug', 'bilateral', 4),
-    ],
-  },
-  reverse_lunge: {
-    left: [
-      localSet('reverse_lunge', 'left', 3),
-      localSet('reverse_lunge', 'left', 4),
-    ],
-    right: [
-      localSet('reverse_lunge', 'right', 3),
-      localSet('reverse_lunge', 'right', 4),
-    ],
-  },
-  flutter_kick: {
-    neutral: [
-      localSet('flutter_kick', 'bilateral', 3),
-      localSet('flutter_kick', 'bilateral', 4),
-    ],
-  },
-  forward_lunge: {
-    left: [
-      localSet('forward_lunge', 'left', 3),
-      localSet('forward_lunge', 'left', 4),
-    ],
-    right: [
-      localSet('forward_lunge', 'right', 3),
-      localSet('forward_lunge', 'right', 4),
-    ],
-  },
-  walking_lunge: {
-    left: [localSet('walking_lunge', 'left', 3)],
-    right: [localSet('walking_lunge', 'right', 3)],
-  },
-  lateral_lunge: {
-    left: [
-      localSet('lateral_lunge', 'left', 3),
-      localSet('lateral_lunge', 'left', 4),
-    ],
-    right: [
-      localSet('lateral_lunge', 'right', 3),
-      localSet('lateral_lunge', 'right', 4),
-    ],
-  },
-  curtsy_lunge: {
-    left: [
-      localSet('curtsy_lunge', 'left', 3),
-      localSet('curtsy_lunge', 'left', 4),
-      localSet('curtsy_lunge', 'left', 5),
-      localSet('curtsy_lunge', 'left', 6),
-      localSet('curtsy_lunge', 'left', 7),
-      localSet('curtsy_lunge', 'left', 8),
-    ],
-    right: [
-      localSet('curtsy_lunge', 'right', 3),
-      localSet('curtsy_lunge', 'right', 4),
-      localSet('curtsy_lunge', 'right', 5),
-      localSet('curtsy_lunge', 'right', 6),
-      localSet('curtsy_lunge', 'right', 7),
-      localSet('curtsy_lunge', 'right', 8),
-    ],
-  },
-  skater_jump: {
-    neutral: [
-      localSet('skater_jump', 'bilateral', 3),
-      localSet('skater_jump', 'bilateral', 4),
-    ],
-  },
-  burpee: {
-    neutral: [
-      localSet('burpee', 'bilateral', 3),
-      localSet('burpee', 'bilateral', 4),
-      localSet('burpee', 'bilateral', 5),
-    ],
-  },
-  clean_and_press: {
-    neutral: [
-      localSet('clean_and_press', 'bilateral', 3),
-      localSet('clean_and_press', 'bilateral', 4),
-      localSet('clean_and_press', 'bilateral', 5),
-    ],
-  },
-  band_lateral_walk: {
-    neutral: [
-      localSet('band_lateral_walk', 'bilateral', 3),
-      localSet('band_lateral_walk', 'bilateral', 4),
-      localSet('band_lateral_walk', 'bilateral', 5),
-      localSet('band_lateral_walk', 'bilateral', 6),
-      localSet('band_lateral_walk', 'bilateral', 7),
-      localSet('band_lateral_walk', 'bilateral', 8),
-    ],
-  },
-  jumping_jack: {
-    neutral: [
-      localSet('jumping_jack', 'bilateral', 3),
-      localSet('jumping_jack', 'bilateral', 4),
-    ],
-  },
-  half_burpee: {
-    neutral: [
-      localSet('half_burpee', 'bilateral', 3),
-      localSet('half_burpee', 'bilateral', 4),
-    ],
-  },
-  mountain_climber: {
-    neutral: [
-      localSet('mountain_climber', 'bilateral', 3),
-      localSet('mountain_climber', 'bilateral', 4),
-    ],
-  },
-  // ─── EXTRA_FRAMES_DEPLOY_ANCHOR ──────────────────────────────────────────────
-};
-
-/**
- * Get all animation frames for an exercise as a flat array.
- * 2-frame exercises return [frame1, frame2]; 4-frame exercises return [f1,f2,f3,f4].
- */
-export function getActiveFrames(exerciseId: string, side?: 'left' | 'right'): ExerciseFrameSet[] {
-  const pair = getActiveFramePair(exerciseId, side);
-  const base: ExerciseFrameSet[] = [pair.frame1, pair.frame2];
-  const extra = EXTRA_FRAMES[exerciseId];
-  if (!extra) return base;
-  const extras = (side === 'left' || side === 'right')
-    ? (extra[side] ?? extra.neutral)
-    : (extra.neutral ?? extra.left ?? extra.right); // no side: neutral → left → right
-  return extras ? [...base, ...extras] : base;
+  return meta.neutral;
 }
 
 export function hasRealImage(exerciseId: string): boolean {

@@ -285,9 +285,11 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     // through Next/Prev/Skip operations. Call clearElapsedTimer() explicitly on reset/complete.
   }, [clearCountdown, clearFrameTimer]);
 
-  // Start frame animation independently of countdown
+  // Start frame animation independently of countdown.
+  // Still images (frameCount <= 1) skip the timer entirely — no cycling needed.
   const startFrameAnimation = useCallback(() => {
     clearFrameTimer();
+    if (stateRef.current.frameCount <= 1) return;
     frameTimerRef.current = setInterval(() => {
       setState(prev => ({ ...prev, frameIndex: (prev.frameIndex + 1) % prev.frameCount }));
     }, FRAME_SWITCH_INTERVAL);
