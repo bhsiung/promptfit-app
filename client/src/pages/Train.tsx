@@ -463,8 +463,8 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
             </div>
           </div>
           {isCountdown && state.nextStepName && (() => {
-            const nextStepIdx = state.currentStepIndex + 1;
-            const nextStepData = plan?.steps[nextStepIdx];
+            // During pre-workout countdown, currentStepIndex points to the upcoming first step.
+            const nextStepData = plan?.steps[state.currentStepIndex];
             if (!nextStepData) return null;
             const nextExName = te(`${nextStepData.exercise_id}.name`, { defaultValue: nextStepData.exercise_id });
             const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';

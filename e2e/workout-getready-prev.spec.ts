@@ -62,6 +62,26 @@ test.describe('Get Ready Screen Checklist', () => {
     expect(checklistText?.toLowerCase()).toContain('push');
     expect(checklistText?.toLowerCase()).toContain('plank');
   });
+
+  test('E-GetReady2: countdown overlay "First Up" shows the FIRST exercise, not the second', async ({ page }) => {
+    // Regression: countdown overlay was reading plan.steps[currentStepIndex + 1],
+    // which displayed exercise #2 (e.g. "Plank") instead of #1 (e.g. "Push-Up").
+    const encoded = encodeWorkout(workoutC);
+    await page.goto(`${BASE_URL}/workout#data=${encoded}`);
+
+    await startWorkout(page);
+
+    // Skip button is part of the countdown overlay — wait for the overlay.
+    const skipBtn = page.getByTestId('skip-countdown-btn');
+    await expect(skipBtn).toBeVisible({ timeout: 5000 });
+
+    // The "First Up" line should match the first exercise in the workout (push_up),
+    // not the second (plank).
+    const overlay = skipBtn.locator('..');
+    const overlayText = (await overlay.textContent()) ?? '';
+    expect(overlayText.toLowerCase()).toContain('push');
+    expect(overlayText.toLowerCase()).not.toContain('plank');
+  });
 });
 
 test.describe('Prev Button — Elapsed Non-Decreasing', () => {
