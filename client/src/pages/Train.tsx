@@ -13,6 +13,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { parseWorkoutFromUrl, validateWorkoutPlan, WorkoutPlan } from '@/lib/workoutSchema';
+import { selectCountdownFirstUpStep } from '@/lib/countdownStep';
 import { useWorkoutPlayer, START_COUNTDOWN_SEC } from '@/hooks/useWorkoutPlayer';
 import { track } from '@/lib/analytics';
 import { useWakeLock } from '@/hooks/useWakeLock';
@@ -463,8 +464,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
             </div>
           </div>
           {isCountdown && state.nextStepName && (() => {
-            // During pre-workout countdown, currentStepIndex points to the upcoming first step.
-            const nextStepData = plan?.steps[state.currentStepIndex];
+            const nextStepData = selectCountdownFirstUpStep(plan, state.currentStepIndex);
             if (!nextStepData) return null;
             const nextExName = te(`${nextStepData.exercise_id}.name`, { defaultValue: nextStepData.exercise_id });
             const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';
