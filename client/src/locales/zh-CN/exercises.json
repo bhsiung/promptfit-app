@@ -731,5 +731,60 @@
     "name": "坐姿腿后伸展",
     "description": "一腿伸直、另一腿屈膝收进来，从髋部向前折向伸直腿。",
     "pro_tips": ["从髋关节折，不要靠驼背。"]
+  },
+  "doorway_chest": {
+    "name": "门框胸大肌伸展",
+    "description": "前臂贴门框、身体向另一边转，把胸打开。",
+    "pro_tips": ["手肘 90 度、肩膀高度；用身体转，不是用手。"]
+  },
+  "cross_body_shoulder": {
+    "name": "胸前肩膀伸展",
+    "description": "一手伸直横过胸前，另一手扣住手肘向内拉。",
+    "pro_tips": ["两边肩膀保持平，不要耸肩。"]
+  },
+  "overhead_triceps": {
+    "name": "头上三头肌伸展",
+    "description": "一手弯肘举过头、手向肩胛中间摸，另一手扣住手肘下压。",
+    "pro_tips": ["核心收紧，腰别凹下去。"]
+  },
+  "wall_biceps": {
+    "name": "靠墙二头肌伸展",
+    "description": "一手掌心贴墙在身体后方，身体向另一边转伸展二头肌。",
+    "pro_tips": ["手保持伸直、肩膀高度；慢慢转。"]
+  },
+  "wrist_flexor": {
+    "name": "手腕屈肌伸展",
+    "description": "手伸直掌心朝上，另一手把指尖向下扳。",
+    "pro_tips": ["手肘锁直，才会孤立到前臂。"]
+  },
+  "wrist_extensor": {
+    "name": "手腕伸肌伸展",
+    "description": "手伸直掌心朝下，另一手把手背向下压。",
+    "pro_tips": ["前臂感觉到拉就好，别压到手腕关节。"]
+  },
+  "neck_side": {
+    "name": "颈部侧伸展",
+    "description": "头向肩膀倾，另一手轻扣头顶帮忙拉深。",
+    "pro_tips": ["只倾不转；对侧肩膀向下压住。"]
+  },
+  "thread_the_needle": {
+    "name": "穿针式",
+    "description": "从四足跪姿，一手穿过身体下方，肩膀贴地。",
+    "pro_tips": ["髋部保持在膝盖正上方，不是婴儿式。"]
+  },
+  "eagle_arms": {
+    "name": "老鹰手",
+    "description": "双臂手肘交叠，前臂相缠，掌心相对（Garudasana arms）。",
+    "pro_tips": ["手肘抬到肩高；肩膀向下压不要靠耳。"]
+  },
+  "side_lat": {
+    "name": "站姿侧弯",
+    "description": "一手过头向侧边伸，身体侧弯拉开阔背肌。",
+    "pro_tips": ["纯侧弯，别前倾或扭。"]
+  },
+  "gomukhasana_arms": {
+    "name": "牛面式手",
+    "description": "一手过头从背后伸下，另一手绕背后伸上，双手在肩胛中间扣住。",
+    "pro_tips": ["扣不到就用毛巾或瑜伽带辅助，别硬扣。"]
   }
 }

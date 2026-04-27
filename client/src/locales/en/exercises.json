@@ -533,5 +533,60 @@
     "name": "Seated Hamstring Stretch",
     "description": "Sit with one leg extended and the other tucked in, hinge forward over the long leg.",
     "pro_tips": ["Hinge from the hips; don't round the spine."]
+  },
+  "doorway_chest": {
+    "name": "Doorway Chest Stretch",
+    "description": "Bent arm against a doorframe, rotate your body away to open the chest.",
+    "pro_tips": ["Keep the elbow at 90° and shoulder height; rotate from the torso."]
+  },
+  "cross_body_shoulder": {
+    "name": "Cross-Body Shoulder Stretch",
+    "description": "Pull a straight arm horizontally across the chest; opposite hand cradles the elbow.",
+    "pro_tips": ["Keep shoulders level — don't shrug the working shoulder up."]
+  },
+  "overhead_triceps": {
+    "name": "Overhead Triceps Stretch",
+    "description": "One arm bent overhead, hand between the shoulder blades; the other hand presses the elbow.",
+    "pro_tips": ["Keep ribs down and core engaged; don't arch the lower back."]
+  },
+  "wall_biceps": {
+    "name": "Wall Biceps Stretch",
+    "description": "Palm flat on a wall behind you, rotate the body away to stretch the biceps.",
+    "pro_tips": ["Keep the arm straight and at shoulder height; rotate slowly."]
+  },
+  "wrist_flexor": {
+    "name": "Wrist Flexor Stretch",
+    "description": "Arm extended, palm up; gently pull the fingers down toward the floor.",
+    "pro_tips": ["Keep the elbow locked straight to isolate the forearm."]
+  },
+  "wrist_extensor": {
+    "name": "Wrist Extensor Stretch",
+    "description": "Arm extended, palm down; gently pull the back of the hand down toward the floor.",
+    "pro_tips": ["Press only as far as feels comfortable in the forearm — never the wrist joint."]
+  },
+  "neck_side": {
+    "name": "Lateral Neck Stretch",
+    "description": "Tilt your ear toward your shoulder; opposite hand gently guides the head deeper.",
+    "pro_tips": ["Tilt only — don't rotate the head. Keep the opposite shoulder pulled down."]
+  },
+  "thread_the_needle": {
+    "name": "Thread the Needle",
+    "description": "From all-fours, thread one arm under the chest with the shoulder grounded on the mat.",
+    "pro_tips": ["Keep hips lifted over the knees — this is not child's pose."]
+  },
+  "eagle_arms": {
+    "name": "Eagle Arms",
+    "description": "Cross arms at the elbows, wrap the forearms, palms meet (Garudasana arms).",
+    "pro_tips": ["Lift the elbows to shoulder height; pull shoulders down away from the ears."]
+  },
+  "side_lat": {
+    "name": "Standing Side Bend",
+    "description": "Reach one arm overhead and bend laterally to stretch the lats and side body.",
+    "pro_tips": ["Bend purely sideways — don't lean forward or twist."]
+  },
+  "gomukhasana_arms": {
+    "name": "Cow Face Pose Arms",
+    "description": "One arm overhead reaches down behind the back; the other reaches up to clasp hands between the shoulder blades.",
+    "pro_tips": ["Use a strap if hands don't meet — don't force the clasp."]
   }
 }

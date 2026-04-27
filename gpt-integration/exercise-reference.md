@@ -139,7 +139,18 @@ Never invent, guess, or modify an ID. If unavailable, substitute the closest saf
 | 105 | `low_lunge_stretch` | Low Lunge Stretch | Bodyweight |
 | 106 | `wall_calf_stretch` | Wall Calf Stretch | Wall, Bodyweight |
 | 107 | `seated_hamstring_stretch` | Seated Hamstring Stretch | Bodyweight |
+| 108 | `doorway_chest` | Doorway Chest Stretch | Doorway, Bodyweight |
+| 109 | `cross_body_shoulder` | Cross-Body Shoulder Stretch | Bodyweight |
+| 110 | `overhead_triceps` | Overhead Triceps Stretch | Bodyweight |
+| 111 | `wall_biceps` | Wall Biceps Stretch | Wall, Bodyweight |
+| 112 | `wrist_flexor` | Wrist Flexor Stretch | Bodyweight |
+| 113 | `wrist_extensor` | Wrist Extensor Stretch | Bodyweight |
+| 114 | `neck_side` | Lateral Neck Stretch | Bodyweight |
+| 115 | `thread_the_needle` | Thread the Needle | Bodyweight |
+| 116 | `eagle_arms` | Eagle Arms | Bodyweight |
+| 117 | `side_lat` | Standing Side Bend | Bodyweight |
+| 118 | `gomukhasana_arms` | Cow Face Pose Arms | Bodyweight |
 
 ---
 
-**Total: 107 exercises across 6 categories**
+**Total: 118 exercises across 6 categories**
