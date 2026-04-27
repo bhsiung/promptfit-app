@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { selectCountdownFirstUpStep } from './countdownStep';
+import { selectFirstUpStep } from './countdownStep';
 import type { WorkoutPlan } from './workoutSchema';
 
 const plan: WorkoutPlan = {
@@ -25,28 +25,24 @@ const plan: WorkoutPlan = {
   ],
 };
 
-describe('selectCountdownFirstUpStep', () => {
+describe('selectFirstUpStep', () => {
   it('regression: pre-workout countdown returns the FIRST step (index 0), not the second', () => {
     // Bug: countdown overlay used plan.steps[currentStepIndex + 1],
     // which displayed exercise #2 (plank) instead of #1 (push_up).
-    const step = selectCountdownFirstUpStep(plan, 0);
+    const step = selectFirstUpStep(plan);
     expect(step?.exercise_id).toBe('push_up');
     expect(step?.exercise_id).not.toBe('plank');
   });
 
-  it('returns the step at the given index for non-zero positions', () => {
-    expect(selectCountdownFirstUpStep(plan, 1)?.exercise_id).toBe('plank');
-  });
-
   it('returns null when plan is null', () => {
-    expect(selectCountdownFirstUpStep(null, 0)).toBeNull();
+    expect(selectFirstUpStep(null)).toBeNull();
   });
 
   it('returns null when plan is undefined', () => {
-    expect(selectCountdownFirstUpStep(undefined, 0)).toBeNull();
+    expect(selectFirstUpStep(undefined)).toBeNull();
   });
 
-  it('returns null when index is out of range', () => {
-    expect(selectCountdownFirstUpStep(plan, 99)).toBeNull();
+  it('returns null when plan has no steps', () => {
+    expect(selectFirstUpStep({ title: 'Empty', steps: [] })).toBeNull();
   });
 });

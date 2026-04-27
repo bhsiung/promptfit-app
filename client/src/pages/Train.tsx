@@ -13,7 +13,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { parseWorkoutFromUrl, validateWorkoutPlan, WorkoutPlan } from '@/lib/workoutSchema';
-import { selectCountdownFirstUpStep } from '@/lib/countdownStep';
+import { selectFirstUpStep } from '@/lib/countdownStep';
 import { useWorkoutPlayer, START_COUNTDOWN_SEC } from '@/hooks/useWorkoutPlayer';
 import { track } from '@/lib/analytics';
 import { useWakeLock } from '@/hooks/useWakeLock';
@@ -464,14 +464,14 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
             </div>
           </div>
           {isCountdown && state.nextStepName && (() => {
-            const nextStepData = selectCountdownFirstUpStep(plan, state.currentStepIndex);
-            if (!nextStepData) return null;
-            const nextExName = te(`${nextStepData.exercise_id}.name`, { defaultValue: nextStepData.exercise_id });
+            const firstUpStep = selectFirstUpStep(plan);
+            if (!firstUpStep) return null;
+            const firstUpName = te(`${firstUpStep.exercise_id}.name`, { defaultValue: firstUpStep.exercise_id });
             const sideLabel = state.nextStepSide ? `, ${tp(`rest.side${state.nextStepSide === 'left' ? 'Left' : 'Right'}`)}` : '';
-            const displayName = nextExName + sideLabel;
+            const displayName = firstUpName + sideLabel;
             return (
-              <div className="text-center mb-8">
-                <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>{tp('countdown.firstUp')}</p>
+              <div role="group" aria-labelledby="countdown-first-up-label" className="text-center mb-8">
+                <p id="countdown-first-up-label" className="text-xs uppercase tracking-widest mb-1" style={{ color: 'rgba(249,245,238,0.35)', letterSpacing: '0.2em' }}>{tp('countdown.firstUp')}</p>
                 <p className="text-lg" style={{ color: '#F9F5EE', fontSize: 22, fontWeight: 400 }}>{displayName}</p>
               </div>
             );

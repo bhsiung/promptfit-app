@@ -71,16 +71,12 @@ test.describe('Get Ready Screen Checklist', () => {
 
     await startWorkout(page);
 
-    // Skip button is part of the countdown overlay — wait for the overlay.
-    const skipBtn = page.getByTestId('skip-countdown-btn');
-    await expect(skipBtn).toBeVisible({ timeout: 5000 });
-
-    // The "First Up" line should match the first exercise in the workout (push_up),
-    // not the second (plank).
-    const overlay = skipBtn.locator('..');
-    const overlayText = (await overlay.textContent()) ?? '';
-    expect(overlayText.toLowerCase()).toContain('push');
-    expect(overlayText.toLowerCase()).not.toContain('plank');
+    // Query the First Up section by its accessible name (role="group" + aria-labelledby).
+    // Tightly scoped: assertions only see this block, not the entire overlay.
+    const firstUp = page.getByRole('group', { name: /first up/i });
+    await expect(firstUp).toBeVisible({ timeout: 5000 });
+    await expect(firstUp).toContainText(/push/i);
+    await expect(firstUp).not.toContainText(/plank/i);
   });
 });
 

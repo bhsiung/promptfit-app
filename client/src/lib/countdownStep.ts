@@ -2,15 +2,20 @@ import type { WorkoutPlan, WorkoutStep } from './workoutSchema';
 
 /**
  * Returns the step shown in the pre-workout countdown overlay's
- * "First Up" line. During the pre-workout countdown, `currentStepIndex`
- * is already the upcoming first step (0 by default), so this is a
- * direct lookup — NOT `currentStepIndex + 1` (which would skip to the
- * second exercise; see regression covered by countdownStep.test.ts).
+ * "First Up" line — always the first step in the plan.
+ *
+ * The pre-workout countdown only fires once at the start of a workout,
+ * before any progression has occurred (see `useWorkoutPlayer.startWorkout`),
+ * so the "first up" exercise is unambiguously `plan.steps[0]`.
+ *
+ * Historical note: the inline call site previously used
+ * `plan.steps[currentStepIndex + 1]`, which displayed exercise #2
+ * during the initial countdown (currentStepIndex was already 0).
+ * Regression coverage lives in countdownStep.test.ts.
  */
-export function selectCountdownFirstUpStep(
+export function selectFirstUpStep(
   plan: WorkoutPlan | null | undefined,
-  currentStepIndex: number,
 ): WorkoutStep | null {
   if (!plan) return null;
-  return plan.steps[currentStepIndex] ?? null;
+  return plan.steps[0] ?? null;
 }
