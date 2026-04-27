@@ -493,5 +493,45 @@
     "name": "半波比",
     "description": "蹲下去、跳到棒式、再跳回來站起來，不做伏地挺身也不跳。",
     "pro_tips": ["跳到棒式的時候控制好，屁股不要塌下去。"]
+  },
+  "standing_quad_stretch": {
+    "name": "站姿股四頭伸展",
+    "description": "單腳站，把另一腳的腳跟往屁股拉。",
+    "pro_tips": ["膝蓋靠攏，腰不要凹下去。"]
+  },
+  "standing_forward_fold": {
+    "name": "站姿前彎",
+    "description": "雙腳與髖同寬，從髖關節對折，讓上半身自然垂下。",
+    "pro_tips": ["腿後側緊就微彎膝；頭放鬆讓它垂著。"]
+  },
+  "pigeon_pose": {
+    "name": "鴿式",
+    "description": "從四足跪姿開始，一條小腿往前橫放，另一腿往後伸直。",
+    "pro_tips": ["先把骨盆擺正再下沉，前髖保持水平。"]
+  },
+  "figure_4_stretch": {
+    "name": "4 字伸展",
+    "description": "仰躺，把一腳腳踝放在另一腿大腿上，再把下面那腿拉向胸口。",
+    "pro_tips": ["上面那腳的腳掌記得勾起來，保護膝蓋。"]
+  },
+  "butterfly_stretch": {
+    "name": "蝴蝶式",
+    "description": "坐姿挺背，腳掌相對、膝蓋自然往兩側打開，從髖前傾。",
+    "pro_tips": ["先把脊椎拉長再前傾，膝蓋不要硬壓。"]
+  },
+  "low_lunge_stretch": {
+    "name": "低弓步伸展",
+    "description": "從弓步姿勢，後膝輕輕落地，髖部往前推開髂腰肌。",
+    "pro_tips": ["尾骨稍微內收，伸展感會更深。"]
+  },
+  "wall_calf_stretch": {
+    "name": "靠牆小腿伸展",
+    "description": "雙手扶牆，一腳往後踩，後腿打直、腳跟踩穩地板。",
+    "pro_tips": ["後腳跟用力往下壓地板，記得換邊。"]
+  },
+  "seated_hamstring_stretch": {
+    "name": "坐姿腿後伸展",
+    "description": "一腿伸直、另一腿屈膝收進來，從髖部往前折向伸直腿。",
+    "pro_tips": ["從髖關節折，不要靠駝背。"]
   }
 }

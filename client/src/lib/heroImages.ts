@@ -124,6 +124,16 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   jumping_jack: '/exercise-jumping-jack-hero.jpg',
   half_burpee: '/exercise-half-burpee-hero.jpg',
   band_lateral_walk: '/exercise-band-lateral-walk-hero.jpg',
+
+  // stretch
+  standing_quad_stretch: '/exercise-standing-quad-stretch-hero.jpg',
+  standing_forward_fold: '/exercise-standing-forward-fold-hero.jpg',
+  pigeon_pose: '/exercise-pigeon-pose-hero.jpg',
+  figure_4_stretch: '/exercise-figure-4-stretch-hero.jpg',
+  butterfly_stretch: '/exercise-butterfly-stretch-hero.jpg',
+  low_lunge_stretch: '/exercise-low-lunge-stretch-hero.jpg',
+  wall_calf_stretch: '/exercise-wall-calf-stretch-hero.jpg',
+  seated_hamstring_stretch: '/exercise-seated-hamstring-stretch-hero.jpg',
 };
 
 /** Returns the hero image path for an exercise, falling back to HERO_FALLBACK. */

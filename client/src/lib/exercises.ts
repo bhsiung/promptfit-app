@@ -1,10 +1,10 @@
 /**
  * Workout Renderer — Exercise Database
- * Full 99 exercise definitions with metadata for display and TTS.
+ * Full 107 exercise definitions with metadata for display and TTS.
  * MET values sourced from Compendium of Physical Activities (Ainsworth et al.)
  */
 
-export type ExerciseCategory = 'lower' | 'push' | 'pull' | 'core' | 'conditioning';
+export type ExerciseCategory = 'lower' | 'push' | 'pull' | 'core' | 'conditioning' | 'stretch';
 
 export interface ExerciseInfo {
   exercise_id: string;
@@ -28,6 +28,7 @@ export const CATEGORY_MET_FALLBACK: Record<ExerciseCategory, number> = {
   pull: 4.0,
   core: 3.5,
   conditioning: 7.0,
+  stretch: 2.5,
 };
 
 export const EXERCISES: ExerciseInfo[] = [
@@ -750,6 +751,70 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: true,
   },
 
+  // ─── STRETCHES (Run #034 — lower body) ──────────────────────────────────────
+  {
+    exercise_id: 'standing_quad_stretch', name: 'Standing Quad Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Stand on one leg, bend the other knee, pull foot toward butt with same-side hand, hold.',
+    primary_muscles: ['Quads'], secondary_muscles: ['Hip Flexors'],
+    equipment: ['Bodyweight'], pro_tips: ['Keep knees together and hips square; squeeze the glute on the bent leg.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'standing_forward_fold', name: 'Standing Forward Fold', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Stand, hinge at hips, fold torso over legs, let hands hang toward floor, head heavy.',
+    primary_muscles: ['Hamstrings'], secondary_muscles: ['Erectors', 'Calves'],
+    equipment: ['Bodyweight'], pro_tips: ['Soft micro-bend in knees if hamstrings are tight; relax neck.'],
+    hasAnimation: true,
+  },
+  {
+    exercise_id: 'pigeon_pose', name: 'Pigeon Pose', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Sit with one leg bent in front (shin across body), other leg extended straight back, hips square.',
+    primary_muscles: ['Glutes'], secondary_muscles: ['Hip Flexors'],
+    equipment: ['Bodyweight'], pro_tips: ['Square hips toward the floor; don\'t collapse to one side.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'figure_4_stretch', name: 'Figure-4 Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Lying on back, cross one ankle over opposite thigh, pull thigh toward chest.',
+    primary_muscles: ['Glutes'], secondary_muscles: [],
+    equipment: ['Bodyweight'], pro_tips: ['Keep head and shoulders relaxed on floor; breathe deeply.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'butterfly_stretch', name: 'Butterfly Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Sit upright, soles of feet pressed together, knees out to sides, hold feet.',
+    primary_muscles: ['Adductors'], secondary_muscles: [],
+    equipment: ['Bodyweight'], pro_tips: ['Sit tall — don\'t round the back; let knees drop naturally, no forcing.'],
+    hasAnimation: true,
+  },
+  {
+    exercise_id: 'low_lunge_stretch', name: 'Low Lunge Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Kneeling lunge — front knee 90°, back knee on floor, press hips forward to stretch hip flexor.',
+    primary_muscles: ['Hip Flexors'], secondary_muscles: ['Quads', 'Glutes'],
+    equipment: ['Bodyweight'], pro_tips: ['Tuck the tailbone slightly to deepen the front-of-hip stretch.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'wall_calf_stretch', name: 'Wall Calf Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Face wall, hands on wall, one leg back straight with heel pressed down, lean forward.',
+    primary_muscles: ['Calves'], secondary_muscles: [],
+    equipment: ['Bodyweight'], pro_tips: ['Back heel must stay down — it\'s the whole stretch. Keep back leg fully straight.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'seated_hamstring_stretch', name: 'Seated Hamstring Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Sit, one leg straight, other foot to inner thigh, fold forward over straight leg.',
+    primary_muscles: ['Hamstrings'], secondary_muscles: ['Erectors'],
+    equipment: ['Bodyweight'], pro_tips: ['Lead with the chest, not the head — hinge at hips, keep spine long.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseInfo>(
@@ -776,4 +841,5 @@ export const CATEGORY_CONFIG: Record<ExerciseCategory, { label: string; color: s
   pull: { label: 'Pull', color: '#AF52DE' },
   core: { label: 'Core', color: '#FF9500' },
   conditioning: { label: 'Conditioning', color: '#FF3B30' },
+  stretch: { label: 'Stretch', color: '#5AC8FA' },
 };

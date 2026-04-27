@@ -17,7 +17,8 @@
     "push": "推类",
     "pull": "拉类",
     "core": "核心",
-    "conditioning": "体能"
+    "conditioning": "体能",
+    "stretch": "拉伸"
   },
   "equipment": {
     "none": "不需器材",

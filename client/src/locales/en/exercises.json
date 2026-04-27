@@ -493,5 +493,45 @@
     "name": "Half Burpee",
     "description": "Squat down, jump feet back to plank, jump feet in, stand \u2014 no push-up, no jump.",
     "pro_tips": ["Control the plank landing; don't let hips sag."]
+  },
+  "standing_quad_stretch": {
+    "name": "Standing Quad Stretch",
+    "description": "Stand on one leg, pull the other heel toward your glute, knees together.",
+    "pro_tips": ["Keep knees stacked; don't arch the lower back."]
+  },
+  "standing_forward_fold": {
+    "name": "Standing Forward Fold",
+    "description": "Feet hip-width, hinge at the hips and let your torso fall toward the floor.",
+    "pro_tips": ["Soft knees if hamstrings are tight; let the head hang heavy."]
+  },
+  "pigeon_pose": {
+    "name": "Pigeon Pose",
+    "description": "From all-fours, bring one shin forward across the mat and extend the other leg back.",
+    "pro_tips": ["Square the hips before sinking; keep the front hip level."]
+  },
+  "figure_4_stretch": {
+    "name": "Figure-4 Stretch",
+    "description": "Lie on your back, cross one ankle over the opposite thigh, pull the bottom thigh toward your chest.",
+    "pro_tips": ["Flex the crossed foot to protect the knee."]
+  },
+  "butterfly_stretch": {
+    "name": "Butterfly Stretch",
+    "description": "Sit tall, soles of feet together, let the knees fall open and gently hinge from the hips.",
+    "pro_tips": ["Lengthen the spine before folding; don't force the knees down."]
+  },
+  "low_lunge_stretch": {
+    "name": "Low Lunge Stretch",
+    "description": "From a lunge, drop the back knee and sink hips forward to open the hip flexor.",
+    "pro_tips": ["Tuck the tailbone slightly to deepen the front-of-hip stretch."]
+  },
+  "wall_calf_stretch": {
+    "name": "Wall Calf Stretch",
+    "description": "Hands on a wall, step one foot back, keep heel down and back leg straight.",
+    "pro_tips": ["Press the back heel firmly into the floor; switch sides."]
+  },
+  "seated_hamstring_stretch": {
+    "name": "Seated Hamstring Stretch",
+    "description": "Sit with one leg extended and the other tucked in, hinge forward over the long leg.",
+    "pro_tips": ["Hinge from the hips; don't round the spine."]
   }
 }

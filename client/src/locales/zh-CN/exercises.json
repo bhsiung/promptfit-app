@@ -691,5 +691,45 @@
     "pro_tips": [
       "到平板支撑的时候控制好落地，屁股别塌下去。"
     ]
+  },
+  "standing_quad_stretch": {
+    "name": "站姿股四头伸展",
+    "description": "单脚站，把另一脚脚跟拉向屁股。",
+    "pro_tips": ["膝盖靠拢，腰别凹下去。"]
+  },
+  "standing_forward_fold": {
+    "name": "站姿前屈",
+    "description": "双脚与髋同宽，从髋关节对折，让上身自然垂下。",
+    "pro_tips": ["腿后侧紧就微屈膝；脑袋放松让它垂着。"]
+  },
+  "pigeon_pose": {
+    "name": "鸽式",
+    "description": "从四足跪姿开始，一条小腿向前横放，另一腿向后伸直。",
+    "pro_tips": ["先把骨盆摆正再下沉，前髋保持水平。"]
+  },
+  "figure_4_stretch": {
+    "name": "4字伸展",
+    "description": "仰躺，把一脚脚踝放在另一腿大腿上，再把下面那腿拉向胸口。",
+    "pro_tips": ["上面那脚脚掌记得勾起来，保护膝盖。"]
+  },
+  "butterfly_stretch": {
+    "name": "蝴蝶式",
+    "description": "坐姿挺背，脚掌相对、膝盖自然向两侧打开，从髋前倾。",
+    "pro_tips": ["先把脊椎拉长再前倾，膝盖别硬压。"]
+  },
+  "low_lunge_stretch": {
+    "name": "低弓步伸展",
+    "description": "从弓步姿势，后膝轻轻落地，髋部向前推开髂腰肌。",
+    "pro_tips": ["尾骨稍微内收，伸展感会更深。"]
+  },
+  "wall_calf_stretch": {
+    "name": "靠墙小腿伸展",
+    "description": "双手扶墙，一脚向后踩，后腿伸直、脚跟踩稳地板。",
+    "pro_tips": ["后脚跟用力下压地板，记得换边。"]
+  },
+  "seated_hamstring_stretch": {
+    "name": "坐姿腿后伸展",
+    "description": "一腿伸直、另一腿屈膝收进来，从髋部向前折向伸直腿。",
+    "pro_tips": ["从髋关节折，不要靠驼背。"]
   }
 }

@@ -17,7 +17,8 @@
     "push": "Push",
     "pull": "Pull",
     "core": "Core",
-    "conditioning": "Conditioning"
+    "conditioning": "Conditioning",
+    "stretch": "Stretch"
   },
   "equipment": {
     "none": "None",

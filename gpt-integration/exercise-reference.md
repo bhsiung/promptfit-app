@@ -127,6 +127,19 @@ Never invent, guess, or modify an ID. If unavailable, substitute the closest saf
 | 98 | `jumping_jack` | Jumping Jack | Bodyweight |
 | 99 | `half_burpee` | Half Burpee | Bodyweight |
 
+## Stretch (8)
+
+| # | exercise_id | Name | Equipment |
+|---|-------------|------|-----------|
+| 100 | `standing_quad_stretch` | Standing Quad Stretch | Bodyweight |
+| 101 | `standing_forward_fold` | Standing Forward Fold | Bodyweight |
+| 102 | `pigeon_pose` | Pigeon Pose | Bodyweight |
+| 103 | `figure_4_stretch` | Figure-4 Stretch | Bodyweight |
+| 104 | `butterfly_stretch` | Butterfly Stretch | Bodyweight |
+| 105 | `low_lunge_stretch` | Low Lunge Stretch | Bodyweight |
+| 106 | `wall_calf_stretch` | Wall Calf Stretch | Wall, Bodyweight |
+| 107 | `seated_hamstring_stretch` | Seated Hamstring Stretch | Bodyweight |
+
 ---
 
-**Total: 99 exercises across 5 categories**
+**Total: 107 exercises across 6 categories**

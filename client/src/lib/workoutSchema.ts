@@ -42,6 +42,10 @@ export const ALLOWED_EXERCISE_IDS = [
   'db_thruster', 'clean_and_press', 'farmer_carry', 'suitcase_carry',
   'bear_crawl', 'super_slow_jog', 'sled_push', 'sled_pull',
   'rowing_machine', 'jump_rope',
+  // Stretch (8)
+  'standing_quad_stretch', 'standing_forward_fold', 'pigeon_pose',
+  'figure_4_stretch', 'butterfly_stretch', 'low_lunge_stretch',
+  'wall_calf_stretch', 'seated_hamstring_stretch',
 ] as const;
 
 export type ExerciseId = typeof ALLOWED_EXERCISE_IDS[number];

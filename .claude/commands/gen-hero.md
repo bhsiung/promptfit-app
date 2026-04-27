@@ -23,21 +23,25 @@ Look up `category` in `exercises.ts`, then apply:
 |----------|-----------|--------|
 | `push` | Male | Fit man, dark charcoal/gray t-shirt or tank, dark shorts, barefoot |
 | `pull` | Male | Fit man, dark charcoal/gray t-shirt or tank, dark shorts, barefoot |
-| `lower` | Female | Fit woman, teal/turquoise sports bra, dark charcoal leggings, barefoot |
-| `core` | Female | Fit woman, teal/turquoise sports bra, dark charcoal leggings, barefoot |
-| `conditioning` | Female | Fit woman, teal/turquoise sports bra, dark charcoal leggings, barefoot |
+| `lower` | Female | Fit woman, **muted teal racerback sports bra** (slightly desaturated turquoise, NOT bright teal), dark charcoal leggings, barefoot, hair in messy bun ponytail, defined abs, calm focused expression |
+| `core` | Female | Same canonical female (see above) |
+| `conditioning` | Female | Same canonical female (see above) |
+| `stretch` | Female | Same canonical female (see above). Add yoga vibe — calm, soft golden-hour light, gray yoga mat prominent. |
+
+**Reference for canonical character + staging:** `client/public/exercise-v-up-hero.webp` — match this woman's hair, top color/cut, body type, and the room aesthetic exactly across all female-character heroes.
 
 ---
 
 ## Setting (consistent across all images)
 
 - Warm home gym / home studio
-- Hardwood wood floor
-- Warm cream/beige walls
-- Tall window on **left** with linen/sheer curtains, soft natural daylight
-- Wooden shelving in background with dumbbells, kettlebells, water bottle, small plants
-- Gray yoga mat
+- **Wide-plank hardwood floor (visible warm grain)**
+- Warm cream/beige plaster walls
+- **Tall window with sheer linen curtain** (left or right depending on subject orientation), **golden-hour light spilling in**
+- **Low wooden shelf** with dumbbells, kettlebell, foam roller, water bottle, **monstera plant in terracotta pot**
+- **Dark gray yoga mat** under subject
 - For exercises needing specific equipment (cable machine, pull-up bar, bench, parallel bars etc.) — include that equipment naturally, keep home gym aesthetic
+- **Reference exemplar:** `client/public/exercise-v-up-hero.webp`
 
 ---
 
