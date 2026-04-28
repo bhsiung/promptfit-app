@@ -815,14 +815,6 @@ export const EXERCISES: ExerciseInfo[] = [
     unilateral: true,
   },
   {
-    exercise_id: 'doorway_chest', name: 'Doorway Chest Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
-    description: 'Bent arm against doorframe, rotate body away to open the chest.',
-    primary_muscles: ['Pectorals'], secondary_muscles: ['Anterior Deltoid'],
-    equipment: ['Bodyweight'], pro_tips: ['Keep the elbow at 90° and shoulder height; rotate from the torso, not the arm.'],
-    hasAnimation: true,
-    unilateral: true,
-  },
-  {
     exercise_id: 'cross_body_shoulder', name: 'Cross-Body Shoulder Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
     description: 'Pull straight arm horizontally across the chest, hold elbow with the other hand.',
     primary_muscles: ['Posterior Deltoid'], secondary_muscles: ['Rhomboids'],
@@ -855,14 +847,6 @@ export const EXERCISES: ExerciseInfo[] = [
     unilateral: true,
   },
   {
-    exercise_id: 'wrist_extensor', name: 'Wrist Extensor Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
-    description: 'Arm extended, palm down; gently pull the back of the hand down toward the floor.',
-    primary_muscles: ['Wrist Extensors'], secondary_muscles: ['Forearms'],
-    equipment: ['Bodyweight'], pro_tips: ['Press only as far as feels comfortable in the forearm — never the wrist joint.'],
-    hasAnimation: true,
-    unilateral: true,
-  },
-  {
     exercise_id: 'neck_side', name: 'Lateral Neck Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
     description: 'Tilt ear toward shoulder; opposite hand gently guides head deeper.',
     primary_muscles: ['Upper Trapezius'], secondary_muscles: ['Levator Scapulae'],
@@ -884,6 +868,7 @@ export const EXERCISES: ExerciseInfo[] = [
     primary_muscles: ['Posterior Deltoid'], secondary_muscles: ['Rhomboids', 'Upper Trapezius'],
     equipment: ['Bodyweight'], pro_tips: ['Lift the elbows to shoulder height; pull the shoulders down away from the ears.'],
     hasAnimation: true,
+    unilateral: true,
   },
   {
     exercise_id: 'side_lat', name: 'Standing Side Bend', category: 'stretch', met: 2.5, sec_per_rep: 30,

@@ -151,7 +151,6 @@ const BILATERAL_REAL: Record<string, FrameList> = {
   half_burpee:                 frames('half_burpee', 'bilateral', 4),
   standing_forward_fold:       frames('standing_forward_fold', 'bilateral', [1]), // still
   butterfly_stretch:           frames('butterfly_stretch', 'bilateral', [1]),     // still
-  eagle_arms:                  frames('eagle_arms', 'bilateral', [1]),  // still
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
@@ -261,14 +260,13 @@ const UNILATERAL_REAL: Record<string, { left: FrameList; right: FrameList }> = {
     left:  frames('seated_hamstring_stretch', 'left',  [1]), // still
     right: frames('seated_hamstring_stretch', 'right', [1]),
   },
-  doorway_chest:            { left: frames('doorway_chest', 'left',          [1]), right: frames('doorway_chest', 'right',          [1]) },  // still
   cross_body_shoulder:      { left: frames('cross_body_shoulder', 'left',    [1]), right: frames('cross_body_shoulder', 'right',    [1]) },  // still
   overhead_triceps:         { left: frames('overhead_triceps', 'left',       [1]), right: frames('overhead_triceps', 'right',       [1]) },  // still
   wall_biceps:              { left: frames('wall_biceps', 'left',            [1]), right: frames('wall_biceps', 'right',            [1]) },  // still
   wrist_flexor:             { left: frames('wrist_flexor', 'left',           [1]), right: frames('wrist_flexor', 'right',           [1]) },  // still
-  wrist_extensor:           { left: frames('wrist_extensor', 'left',         [1]), right: frames('wrist_extensor', 'right',         [1]) },  // still
   neck_side:                { left: frames('neck_side', 'left',              [1]), right: frames('neck_side', 'right',              [1]) },  // still
   thread_the_needle:        { left: frames('thread_the_needle', 'left',      [1]), right: frames('thread_the_needle', 'right',      [1]) },  // still
+  eagle_arms:               { left: frames('eagle_arms', 'left',             [1]), right: frames('eagle_arms', 'right',             [1]) },  // still
   side_lat:                 { left: frames('side_lat', 'left',               [1]), right: frames('side_lat', 'right',               [1]) },  // still
   gomukhasana_arms:         { left: frames('gomukhasana_arms', 'left',       [1]), right: frames('gomukhasana_arms', 'right',       [1]) },  // still
   // ─── UNILATERAL_DEPLOY_ANCHOR ──────────────────────────────────────────────

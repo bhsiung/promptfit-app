@@ -566,11 +566,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://promptfit.coach/exercise/doorway_chest</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://promptfit.coach/exercise/cross_body_shoulder</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -587,11 +582,6 @@
   </url>
   <url>
     <loc>https://promptfit.coach/exercise/wrist_flexor</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://promptfit.coach/exercise/wrist_extensor</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

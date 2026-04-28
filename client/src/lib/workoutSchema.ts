@@ -47,9 +47,9 @@ export const ALLOWED_EXERCISE_IDS = [
   'figure_4_stretch', 'butterfly_stretch', 'low_lunge_stretch',
   'wall_calf_stretch', 'seated_hamstring_stretch',
   // Stretch — upper / cervical / wrist (Run #035)
-  'doorway_chest', 'cross_body_shoulder', 'overhead_triceps',
-  'wall_biceps', 'wrist_flexor', 'wrist_extensor', 'neck_side',
-  'thread_the_needle', 'eagle_arms', 'side_lat', 'gomukhasana_arms',
+  'cross_body_shoulder', 'overhead_triceps', 'wall_biceps',
+  'wrist_flexor', 'neck_side', 'thread_the_needle',
+  'eagle_arms', 'side_lat', 'gomukhasana_arms',
 ] as const;
 
 export type ExerciseId = typeof ALLOWED_EXERCISE_IDS[number];

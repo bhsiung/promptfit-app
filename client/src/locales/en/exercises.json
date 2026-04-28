@@ -534,11 +534,6 @@
     "description": "Sit with one leg extended and the other tucked in, hinge forward over the long leg.",
     "pro_tips": ["Hinge from the hips; don't round the spine."]
   },
-  "doorway_chest": {
-    "name": "Doorway Chest Stretch",
-    "description": "Bent arm against a doorframe, rotate your body away to open the chest.",
-    "pro_tips": ["Keep the elbow at 90° and shoulder height; rotate from the torso."]
-  },
   "cross_body_shoulder": {
     "name": "Cross-Body Shoulder Stretch",
     "description": "Pull a straight arm horizontally across the chest; opposite hand cradles the elbow.",
@@ -558,11 +553,6 @@
     "name": "Wrist Flexor Stretch",
     "description": "Arm extended, palm up; gently pull the fingers down toward the floor.",
     "pro_tips": ["Keep the elbow locked straight to isolate the forearm."]
-  },
-  "wrist_extensor": {
-    "name": "Wrist Extensor Stretch",
-    "description": "Arm extended, palm down; gently pull the back of the hand down toward the floor.",
-    "pro_tips": ["Press only as far as feels comfortable in the forearm — never the wrist joint."]
   },
   "neck_side": {
     "name": "Lateral Neck Stretch",

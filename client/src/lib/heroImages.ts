@@ -135,12 +135,10 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   wall_calf_stretch: '/exercise-wall-calf-stretch-hero.jpg',
   seated_hamstring_stretch: '/exercise-seated-hamstring-stretch-hero.jpg',
   // stretch — upper / cervical / wrist (Run #035)
-  doorway_chest: '/exercise-doorway-chest-hero.jpg',
   cross_body_shoulder: '/exercise-cross-body-shoulder-hero.jpg',
   overhead_triceps: '/exercise-overhead-triceps-hero.jpg',
   wall_biceps: '/exercise-wall-biceps-hero.jpg',
   wrist_flexor: '/exercise-wrist-flexor-hero.jpg',
-  wrist_extensor: '/exercise-wrist-extensor-hero.jpg',
   neck_side: '/exercise-neck-side-hero.jpg',
   thread_the_needle: '/exercise-thread-the-needle-hero.jpg',
   eagle_arms: '/exercise-eagle-arms-hero.jpg',
