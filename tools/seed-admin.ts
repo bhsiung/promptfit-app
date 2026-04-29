@@ -49,7 +49,7 @@ async function main() {
   // Escape single quotes in hash (shouldn't have any, but safe)
   const safeHash = passwordHash.replace(/'/g, "''");
 
-  const sql = `INSERT OR IGNORE INTO users (id, email, password_hash, display_name, tier) VALUES ('${id}', '${email}', '${safeHash}', 'Admin', 'pro');`;
+  const sql = `INSERT INTO users (id, email, password_hash, display_name, tier) VALUES ('${id}', '${email}', '${safeHash}', 'Admin', 'pro') ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash;`;
 
   const { execSync } = await import("child_process");
   const flag = isRemote ? "--remote" : "--local";
