@@ -691,5 +691,60 @@
     "pro_tips": [
       "到平板支撑的时候控制好落地，屁股别塌下去。"
     ]
+  },
+  "pelvic_tilt": {
+    "name": "骨盆后倾",
+    "description": "仰卧屈膝，轻轻让骨盆后倾，把下背贴到地板，再放松还原。",
+    "pro_tips": ["动作幅度小一点，下沉时呼气。"]
+  },
+  "cat_cow": {
+    "name": "猫牛式",
+    "description": "四肢着地，配合呼吸交替弓背（猫）和塌背抬头（牛）。",
+    "pro_tips": ["跟着呼吸走：吸气牛式，呼气猫式。"]
+  },
+  "standing_forward_fold": {
+    "name": "站姿前屈",
+    "description": "站直，从髋部折叠向前，让头和手臂自然下垂。",
+    "pro_tips": ["腿后侧紧的话可以微屈膝，把身体交给重力。"]
+  },
+  "butterfly_stretch": {
+    "name": "蝴蝶式",
+    "description": "坐姿脚掌相对，膝盖向两侧打开，身体轻轻向前倾。",
+    "pro_tips": ["别强压膝盖，用胸口带头，不是用头去够。"]
+  },
+  "standing_quad_stretch": {
+    "name": "站姿股四头肌拉伸",
+    "description": "单脚站立，把另一边的脚踝拉向臀部，两膝并拢。",
+    "pro_tips": ["膝盖并拢，拉伸侧夹紧屁股，拉得更深。"]
+  },
+  "pigeon_pose": {
+    "name": "鸽子式",
+    "description": "从四肢着地把一条小腿横放在身前，另一条腿向后伸直，身体趴向前腿。",
+    "pro_tips": ["髋部尽量正对地面，髋部翘起就在下面垫个垫子。"]
+  },
+  "figure_4_stretch": {
+    "name": "4字拉伸",
+    "description": "仰卧把脚踝搭在另一边膝盖上，把下方大腿往胸口拉。",
+    "pro_tips": ["头和肩膀放松贴地，不要紧张。"]
+  },
+  "low_lunge_stretch": {
+    "name": "低弓步拉伸",
+    "description": "弓步姿势，后膝着地，髋部向前向下沉，拉伸髋屈肌。",
+    "pro_tips": ["骨盆稍微后倾会拉得更深，下背别过度反弓。"]
+  },
+  "hip_flexor_stretch": {
+    "name": "髋屈肌拉伸",
+    "description": "半跪姿势，后膝着地，髋部向前推，拉伸髋部前侧。",
+    "pro_tips": ["骨盆后倾才能解锁拉伸感，后侧屁股要夹紧。"]
+  },
+  "wall_calf_stretch": {
+    "name": "靠墙小腿拉伸",
+    "description": "双手撑墙，一只脚向后退一步，脚跟踩实地面，拉伸小腿和跟腱。",
+    "pro_tips": ["后腿伸直拉腓肠肌；屈膝拉比目鱼肌。"]
+  },
+  "seated_hamstring_stretch": {
+    "name": "坐姿腿后侧拉伸",
+    "description": "坐姿一条腿伸直，另一只脚靠在大腿内侧，身体俯向伸直的腿。",
+    "pro_tips": ["从髋部折叠，不是弯背。够小腿或脚就好，不用非够脚趾。"]
   }
 }

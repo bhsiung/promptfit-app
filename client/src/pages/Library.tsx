@@ -183,7 +183,7 @@ export default function Library() {
 
   const categories: Array<{ key: ExerciseCategory | 'all'; label: string; count: number }> = [
     { key: 'all', label: t('all'), count: EXERCISES.length },
-    ...(['lower', 'push', 'pull', 'core', 'conditioning'] as ExerciseCategory[]).map(cat => ({
+    ...(['lower', 'push', 'pull', 'core', 'conditioning', 'mobility'] as ExerciseCategory[]).map(cat => ({
       key: cat,
       label: tc('categories.' + cat, { defaultValue: CATEGORY_CONFIG[cat].label }),
       count: EXERCISES.filter(e => e.category === cat).length,

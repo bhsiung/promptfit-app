@@ -493,5 +493,60 @@
     "name": "半波比",
     "description": "蹲下去、跳到棒式、再跳回來站起來，不做伏地挺身也不跳。",
     "pro_tips": ["跳到棒式的時候控制好，屁股不要塌下去。"]
+  },
+  "pelvic_tilt": {
+    "name": "骨盆後傾",
+    "description": "仰躺屈膝，輕輕讓骨盆後傾，把下背貼到地板，再放鬆還原。",
+    "pro_tips": ["動作幅度小一點，下沉的時候吐氣。"]
+  },
+  "cat_cow": {
+    "name": "貓牛式",
+    "description": "四肢著地，配合呼吸交替弓背（貓）和塌背抬頭（牛）。",
+    "pro_tips": ["跟著呼吸：吸氣牛式，吐氣貓式。"]
+  },
+  "standing_forward_fold": {
+    "name": "站姿前彎",
+    "description": "站直，從髖部折疊往前彎，讓頭和手臂自然垂下。",
+    "pro_tips": ["大腿後側緊就微微彎膝，把身體交給重力。"]
+  },
+  "butterfly_stretch": {
+    "name": "蝴蝶式",
+    "description": "坐姿腳掌相對，膝蓋往兩側打開，身體輕輕往前傾。",
+    "pro_tips": ["不要硬壓膝蓋，用胸口帶頭，不是用頭去搆。"]
+  },
+  "standing_quad_stretch": {
+    "name": "站姿股四頭拉伸",
+    "description": "單腳站立，把另一邊的腳踝拉向屁股，兩膝對齊。",
+    "pro_tips": ["兩膝併攏，拉伸側夾緊屁股，拉得更深。"]
+  },
+  "pigeon_pose": {
+    "name": "鴿子式",
+    "description": "從四肢著地把一條小腿橫放身前，另一條腿往後伸直，身體趴向前腿。",
+    "pro_tips": ["髖部盡量正對地面，髖部翹起就墊個墊子在下面。"]
+  },
+  "figure_4_stretch": {
+    "name": "4字拉伸",
+    "description": "仰躺把腳踝搭在另一邊膝蓋上，把下方大腿往胸口拉。",
+    "pro_tips": ["頭和肩膀放鬆貼地，不要緊張。"]
+  },
+  "low_lunge_stretch": {
+    "name": "低弓箭步拉伸",
+    "description": "弓箭步姿勢，後膝著地，髖部往前往下沉，拉伸髖屈肌。",
+    "pro_tips": ["骨盆稍微後傾會拉得更深，下背不要過度反弓。"]
+  },
+  "hip_flexor_stretch": {
+    "name": "髖屈肌拉伸",
+    "description": "半跪姿勢，後膝著地，髖部往前推，拉伸髖部前側。",
+    "pro_tips": ["骨盆後傾才能解鎖拉伸感，後側屁股要夾緊。"]
+  },
+  "wall_calf_stretch": {
+    "name": "靠牆小腿拉伸",
+    "description": "雙手撐牆，一隻腳往後退一步，腳跟踩實地面，拉伸小腿和跟腱。",
+    "pro_tips": ["後腿伸直拉腓腸肌；彎膝拉比目魚肌。"]
+  },
+  "seated_hamstring_stretch": {
+    "name": "坐姿腿後側拉伸",
+    "description": "坐姿一條腿伸直，另一隻腳靠在大腿內側，身體俯向伸直的腿。",
+    "pro_tips": ["從髖部折疊，不是彎背。搆小腿或腳就好，不用硬要搆腳趾。"]
   }
 }

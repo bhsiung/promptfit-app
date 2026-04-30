@@ -151,6 +151,8 @@ const BILATERAL_REAL: Record<string, FrameList> = {
   half_burpee:                 frames('half_burpee', 'bilateral', 4),
   standing_forward_fold:       frames('standing_forward_fold', 'bilateral', [1]), // still
   butterfly_stretch:           frames('butterfly_stretch', 'bilateral', [1]),     // still
+  pelvic_tilt:                 frames('pelvic_tilt', 'bilateral', [1]),           // still
+  cat_cow:                     frames('cat_cow', 'bilateral', [1]),               // still
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
@@ -259,6 +261,10 @@ const UNILATERAL_REAL: Record<string, { left: FrameList; right: FrameList }> = {
   seated_hamstring_stretch: {
     left:  frames('seated_hamstring_stretch', 'left',  [1]), // still
     right: frames('seated_hamstring_stretch', 'right', [1]),
+  },
+  hip_flexor_stretch: {
+    left:  frames('hip_flexor_stretch', 'left',  [1]), // still
+    right: frames('hip_flexor_stretch', 'right', [1]),
   },
   // ─── UNILATERAL_DEPLOY_ANCHOR ──────────────────────────────────────────────
 };

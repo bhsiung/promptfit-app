@@ -1,10 +1,10 @@
 /**
  * Workout Renderer — Exercise Database
- * Full 99 exercise definitions with metadata for display and TTS.
+ * Full 110 exercise definitions with metadata for display and TTS.
  * MET values sourced from Compendium of Physical Activities (Ainsworth et al.)
  */
 
-export type ExerciseCategory = 'lower' | 'push' | 'pull' | 'core' | 'conditioning';
+export type ExerciseCategory = 'lower' | 'push' | 'pull' | 'core' | 'conditioning' | 'mobility';
 
 export interface ExerciseInfo {
   exercise_id: string;
@@ -28,6 +28,7 @@ export const CATEGORY_MET_FALLBACK: Record<ExerciseCategory, number> = {
   pull: 4.0,
   core: 3.5,
   conditioning: 7.0,
+  mobility: 2.3,
 };
 
 export const EXERCISES: ExerciseInfo[] = [
@@ -750,6 +751,92 @@ export const EXERCISES: ExerciseInfo[] = [
     hasAnimation: true,
   },
 
+  // ─── MOBILITY / STRETCHING (11) ─────────────────────────────────────────────
+  {
+    exercise_id: 'pelvic_tilt', name: 'Pelvic Tilt', category: 'mobility', met: 2.0, sec_per_rep: 3,
+    description: 'On back, knees bent, gently tilt pelvis to flatten low back to floor, release.',
+    primary_muscles: ['Core'], secondary_muscles: ['Glutes', 'Lower Back'],
+    equipment: ['Bodyweight'], pro_tips: ['Small movement; exhale as you tilt.'],
+    hasAnimation: false,
+  },
+  {
+    exercise_id: 'cat_cow', name: 'Cat-Cow', category: 'mobility', met: 2.3, sec_per_rep: 4,
+    description: 'On all fours, alternate rounding spine (cat) and arching it (cow) with breath.',
+    primary_muscles: ['Spine'], secondary_muscles: ['Core', 'Shoulders'],
+    equipment: ['Bodyweight'], pro_tips: ['Move with breath: inhale to cow, exhale to cat.'],
+    hasAnimation: false,
+  },
+  {
+    exercise_id: 'standing_forward_fold', name: 'Standing Forward Fold', category: 'mobility', met: 2.3, sec_per_rep: 15,
+    description: 'Stand tall, hinge at hips, fold forward, let head and arms hang heavy.',
+    primary_muscles: ['Hamstrings'], secondary_muscles: ['Lower Back', 'Calves'],
+    equipment: ['Bodyweight'], pro_tips: ['Soft knees if hamstrings are tight; let gravity do the work.'],
+    hasAnimation: false,
+  },
+  {
+    exercise_id: 'butterfly_stretch', name: 'Butterfly Stretch', category: 'mobility', met: 2.0, sec_per_rep: 15,
+    description: 'Seated, soles of feet together, knees fall open, hinge forward gently.',
+    primary_muscles: ['Adductors'], secondary_muscles: ['Hips', 'Lower Back'],
+    equipment: ['Bodyweight'], pro_tips: ['Don\'t force knees down; lead with chest, not head.'],
+    hasAnimation: false,
+  },
+  {
+    exercise_id: 'standing_quad_stretch', name: 'Standing Quad Stretch', category: 'mobility', met: 2.3, sec_per_rep: 15,
+    description: 'Stand on one leg, pull opposite ankle toward glute, knees aligned.',
+    primary_muscles: ['Quads'], secondary_muscles: ['Hip Flexors'],
+    equipment: ['Bodyweight'], pro_tips: ['Keep knees together; squeeze glute of stretching leg for deeper stretch.'],
+    hasAnimation: false,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'pigeon_pose', name: 'Pigeon Pose', category: 'mobility', met: 2.3, sec_per_rep: 20,
+    description: 'From all fours, bring one shin forward across body, extend opposite leg back, fold over front leg.',
+    primary_muscles: ['Glutes', 'Hips'], secondary_muscles: ['Hip Flexors', 'Lower Back'],
+    equipment: ['Bodyweight'], pro_tips: ['Square hips toward floor; use a cushion under hip if it lifts.'],
+    hasAnimation: false,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'figure_4_stretch', name: 'Figure-4 Stretch', category: 'mobility', met: 2.0, sec_per_rep: 15,
+    description: 'On back, ankle crossed over opposite knee, pull bottom thigh toward chest.',
+    primary_muscles: ['Glutes', 'Hips'], secondary_muscles: ['Lower Back'],
+    equipment: ['Bodyweight'], pro_tips: ['Keep head and shoulders relaxed on the floor.'],
+    hasAnimation: false,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'low_lunge_stretch', name: 'Low Lunge Stretch', category: 'mobility', met: 2.3, sec_per_rep: 15,
+    description: 'Lunge with rear knee on floor, hips sink forward and down to stretch hip flexor.',
+    primary_muscles: ['Hip Flexors'], secondary_muscles: ['Quads', 'Glutes'],
+    equipment: ['Bodyweight'], pro_tips: ['Tuck pelvis slightly to deepen stretch; don\'t over-arch low back.'],
+    hasAnimation: false,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'hip_flexor_stretch', name: 'Hip Flexor Stretch', category: 'mobility', met: 2.0, sec_per_rep: 15,
+    description: 'Half-kneeling, drive hips forward with rear knee down to stretch front of hip.',
+    primary_muscles: ['Hip Flexors'], secondary_muscles: ['Quads'],
+    equipment: ['Bodyweight'], pro_tips: ['Posterior pelvic tilt unlocks the stretch; squeeze rear glute.'],
+    hasAnimation: false,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'wall_calf_stretch', name: 'Wall Calf Stretch', category: 'mobility', met: 2.0, sec_per_rep: 15,
+    description: 'Hands on wall, step one foot back, press heel down to stretch calf and Achilles.',
+    primary_muscles: ['Calves'], secondary_muscles: ['Achilles', 'Hamstrings'],
+    equipment: ['Bodyweight'], pro_tips: ['Back leg stays straight for gastrocnemius; bend knee for soleus.'],
+    hasAnimation: false,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'seated_hamstring_stretch', name: 'Seated Hamstring Stretch', category: 'mobility', met: 2.0, sec_per_rep: 15,
+    description: 'Seated, one leg extended, opposite foot to inner thigh, hinge forward over extended leg.',
+    primary_muscles: ['Hamstrings'], secondary_muscles: ['Lower Back', 'Calves'],
+    equipment: ['Bodyweight'], pro_tips: ['Hinge from hips, not spine; reach for shin or foot, not toe.'],
+    hasAnimation: false,
+    unilateral: true,
+  },
+
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseInfo>(
@@ -776,4 +863,5 @@ export const CATEGORY_CONFIG: Record<ExerciseCategory, { label: string; color: s
   pull: { label: 'Pull', color: '#AF52DE' },
   core: { label: 'Core', color: '#FF9500' },
   conditioning: { label: 'Conditioning', color: '#FF3B30' },
+  mobility: { label: 'Mobility', color: '#5AC8FA' },
 };

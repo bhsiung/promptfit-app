@@ -42,6 +42,10 @@ export const ALLOWED_EXERCISE_IDS = [
   'db_thruster', 'clean_and_press', 'farmer_carry', 'suitcase_carry',
   'bear_crawl', 'super_slow_jog', 'sled_push', 'sled_pull',
   'rowing_machine', 'jump_rope',
+  // Mobility / Stretching (11)
+  'pelvic_tilt', 'cat_cow', 'standing_forward_fold', 'butterfly_stretch',
+  'standing_quad_stretch', 'pigeon_pose', 'figure_4_stretch', 'low_lunge_stretch',
+  'hip_flexor_stretch', 'wall_calf_stretch', 'seated_hamstring_stretch',
 ] as const;
 
 export type ExerciseId = typeof ALLOWED_EXERCISE_IDS[number];
@@ -164,7 +168,7 @@ export interface WorkoutStep {
   /** Step category. Use "work" for main exercises, "warmup"/"core" for blocks. */
   type: StepType;
 
-  /** Exercise identifier. Must be one of the 99 allowed IDs. */
+  /** Exercise identifier. Must be one of the 110 allowed IDs. */
   exercise_id: ExerciseId;
 
   /**

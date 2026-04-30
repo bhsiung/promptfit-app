@@ -105,6 +105,10 @@ const ALLOWED_EXERCISE_IDS = [
   "squat_jump","step_up","suitcase_carry","sumo_deadlift","sumo_squat",
   "super_slow_jog","superman_hold","toe_touch_crunch","toes_to_bar","tricep_dip",
   "upright_row","v_up","walking_lunge","wall_sit","woodchopper",
+  // Mobility / Stretching
+  "butterfly_stretch","cat_cow","figure_4_stretch","hip_flexor_stretch","low_lunge_stretch",
+  "pelvic_tilt","pigeon_pose","seated_hamstring_stretch","standing_forward_fold",
+  "standing_quad_stretch","wall_calf_stretch",
 ];
 
 // ─── Gemini tool declarations ──────────────────────────────────────────────

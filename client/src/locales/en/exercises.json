@@ -493,5 +493,60 @@
     "name": "Half Burpee",
     "description": "Squat down, jump feet back to plank, jump feet in, stand \u2014 no push-up, no jump.",
     "pro_tips": ["Control the plank landing; don't let hips sag."]
+  },
+  "pelvic_tilt": {
+    "name": "Pelvic Tilt",
+    "description": "On back, knees bent, gently tilt pelvis to flatten low back to floor, release.",
+    "pro_tips": ["Small movement; exhale as you tilt."]
+  },
+  "cat_cow": {
+    "name": "Cat-Cow",
+    "description": "On all fours, alternate rounding spine (cat) and arching it (cow) with breath.",
+    "pro_tips": ["Move with breath: inhale to cow, exhale to cat."]
+  },
+  "standing_forward_fold": {
+    "name": "Standing Forward Fold",
+    "description": "Stand tall, hinge at hips, fold forward, let head and arms hang heavy.",
+    "pro_tips": ["Soft knees if hamstrings are tight; let gravity do the work."]
+  },
+  "butterfly_stretch": {
+    "name": "Butterfly Stretch",
+    "description": "Seated, soles of feet together, knees fall open, hinge forward gently.",
+    "pro_tips": ["Don't force knees down; lead with chest, not head."]
+  },
+  "standing_quad_stretch": {
+    "name": "Standing Quad Stretch",
+    "description": "Stand on one leg, pull opposite ankle toward glute, knees aligned.",
+    "pro_tips": ["Keep knees together; squeeze glute of stretching leg for deeper stretch."]
+  },
+  "pigeon_pose": {
+    "name": "Pigeon Pose",
+    "description": "From all fours, bring one shin forward across body, extend opposite leg back, fold over front leg.",
+    "pro_tips": ["Square hips toward floor; use a cushion under hip if it lifts."]
+  },
+  "figure_4_stretch": {
+    "name": "Figure-4 Stretch",
+    "description": "On back, ankle crossed over opposite knee, pull bottom thigh toward chest.",
+    "pro_tips": ["Keep head and shoulders relaxed on the floor."]
+  },
+  "low_lunge_stretch": {
+    "name": "Low Lunge Stretch",
+    "description": "Lunge with rear knee on floor, hips sink forward and down to stretch hip flexor.",
+    "pro_tips": ["Tuck pelvis slightly to deepen stretch; don't over-arch low back."]
+  },
+  "hip_flexor_stretch": {
+    "name": "Hip Flexor Stretch",
+    "description": "Half-kneeling, drive hips forward with rear knee down to stretch front of hip.",
+    "pro_tips": ["Posterior pelvic tilt unlocks the stretch; squeeze rear glute."]
+  },
+  "wall_calf_stretch": {
+    "name": "Wall Calf Stretch",
+    "description": "Hands on wall, step one foot back, press heel down to stretch calf and Achilles.",
+    "pro_tips": ["Back leg stays straight for gastrocnemius; bend knee for soleus."]
+  },
+  "seated_hamstring_stretch": {
+    "name": "Seated Hamstring Stretch",
+    "description": "Seated, one leg extended, opposite foot to inner thigh, hinge forward over extended leg.",
+    "pro_tips": ["Hinge from hips, not spine; reach for shin or foot, not toe."]
   }
 }
