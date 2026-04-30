@@ -21,6 +21,7 @@ import {
   normalizeExerciseId,
   sanitizeWorkoutStep,
   preparePlanForStorage,
+  CREATE_WORKOUT_TOOL,
   type PDPContext,
 } from "./chatService";
 
@@ -470,5 +471,46 @@ describe("buildSystemPrompt", () => {
     // the user writes back in another.
     const p = buildSystemPrompt("ja");
     expect(p.toLowerCase()).toContain("follow their lead");
+  });
+});
+
+describe("CREATE_WORKOUT_TOOL — exercise allow-list", () => {
+  // Regression: chatService used to maintain a hardcoded ALLOWED_EXERCISE_IDS
+  // list separate from workoutSchema.ts, which fell behind every time we added
+  // new exercises (most recently the 17 stretches in Run #034 + #035). Gemini
+  // saw the stale list in the tool description and never proposed stretches
+  // even though the validator accepted them. Lock the canonical schema list
+  // as the single source of truth.
+  function getExerciseIdDescription(): string {
+    const props = (CREATE_WORKOUT_TOOL.parameters.properties as Record<string, unknown>);
+    const steps = props.steps as Record<string, unknown>;
+    const items = steps.items as Record<string, unknown>;
+    const itemProps = items.properties as Record<string, unknown>;
+    const exId = itemProps.exercise_id as Record<string, unknown>;
+    return exId.description as string;
+  }
+
+  it("includes lower-body stretches added in Run #034", () => {
+    const desc = getExerciseIdDescription();
+    expect(desc).toContain("standing_quad_stretch");
+    expect(desc).toContain("pigeon_pose");
+    expect(desc).toContain("butterfly_stretch");
+    expect(desc).toContain("seated_hamstring_stretch");
+  });
+
+  it("includes upper / cervical / wrist stretches added in Run #035", () => {
+    const desc = getExerciseIdDescription();
+    expect(desc).toContain("cross_body_shoulder");
+    expect(desc).toContain("neck_side");
+    expect(desc).toContain("wrist_flexor");
+    expect(desc).toContain("thread_the_needle");
+    expect(desc).toContain("gomukhasana_arms");
+  });
+
+  it("includes core compound exercises (existing canonical list)", () => {
+    const desc = getExerciseIdDescription();
+    expect(desc).toContain("bodyweight_squat");
+    expect(desc).toContain("push_up");
+    expect(desc).toContain("kb_swing");
   });
 });

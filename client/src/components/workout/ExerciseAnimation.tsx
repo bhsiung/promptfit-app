@@ -34,6 +34,29 @@ function getSrcSetForSize(frame: ExerciseFrameSet, size: number): { src: string;
   return { src: frame.md_1x, srcSet: `${frame.md_1x} 1x, ${frame.md_2x} 2x` };
 }
 
+/**
+ * Resolve the active frame index, clamped to the rendered frames array.
+ *
+ * Why this exists: the animation card is reused during REST to preview the
+ * next exercise. The parent (`useWorkoutPlayer`) cycles `frameIndex` based
+ * on the CURRENT step's frame count, not the next step's. When the upcoming
+ * exercise has fewer frames (most stretches are 1-frame stills), the raw
+ * index can land on a slot no frame owns, so all frames render at opacity 0
+ * and the card goes blank for half the cycle. The user reported this as
+ * "frame 1 missing, only frame 2 shows" — a flicker that erases the
+ * preview between rest beats.
+ *
+ * Modulo here keeps the resolved index inside `[0, framesLength)` even when
+ * the caller's count is stale or mid-transition.
+ */
+export function resolveFrameIndex(rawIndex: number, framesLength: number): number {
+  if (framesLength <= 0) return 0;
+  if (framesLength === 1) return 0;
+  // JS modulo on negatives can be negative — guard so we always land in range.
+  const wrapped = ((rawIndex % framesLength) + framesLength) % framesLength;
+  return wrapped;
+}
+
 interface ExerciseAnimationProps {
   exerciseId: string;
   frameIndex: number; // 0..N-1
@@ -56,6 +79,7 @@ export function ExerciseAnimation({
   const { t: tp } = useTranslation('train');
   const frames = getActiveFrames(exerciseId, side);
   const meta = getExerciseFrames(exerciseId, side);
+  const activeIndex = resolveFrameIndex(frameIndex, frames.length);
 
   return (
     <div
@@ -95,7 +119,7 @@ export function ExerciseAnimation({
               willChange: 'opacity',
               transform: 'translateZ(0)',
               transition: 'opacity 250ms ease-in-out',
-              opacity: frameIndex === i && isPlaying ? 1 : 0,
+              opacity: activeIndex === i && isPlaying ? 1 : 0,
             }}
           />
         );

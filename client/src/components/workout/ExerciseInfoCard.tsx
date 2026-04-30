@@ -134,7 +134,7 @@ export function ExerciseInfoCard({
                   color: '#B09878', margin: '0 0 6px 0',
                   letterSpacing: '0.05em', textTransform: 'uppercase',
                 }}>
-                  {t('rest.nextUp', { defaultValue: 'Next up' })}
+                  {t('rest.nextUpLabel', { defaultValue: 'Next up:' })}
                 </p>
               )}
               <h2

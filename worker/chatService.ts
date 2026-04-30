@@ -84,31 +84,14 @@ const GEMINI_MODEL = "gemini-2.5-flash";
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 // ─── Allowed exercise IDs ───────────────────────────────────────────────────
-const ALLOWED_EXERCISE_IDS = [
-  "ab_rollout","arnold_press","assisted_pull_up","band_lateral_walk","band_pull_apart",
-  "battle_rope_wave","bear_crawl","bicep_curl","bicycle_crunch","bird_dog",
-  "bodyweight_squat","box_jump","bulgarian_split_squat","burpee","butt_kicks",
-  "cable_crunch","calf_raise","chin_up","clean_and_press","close_grip_press",
-  "concentration_curl","curtsy_lunge","db_bench_press","db_floor_press","db_rdl",
-  "db_row","db_shoulder_press","db_thruster","dead_bug","dead_hang",
-  "decline_push_up","diamond_push_up","dip","face_pull","farmer_carry",
-  "flutter_kick","forward_lunge","front_raise","glute_bridge","goblet_squat",
-  "half_burpee","hammer_curl","hanging_knee_raise","hanging_leg_raise","high_knees",
-  "hip_thrust","hollow_hold","incline_db_press","incline_push_up","inverted_row",
-  "jump_rope","jumping_jack","kb_clean","kb_front_squat","kb_snatch",
-  "kb_swing","lat_pulldown","lateral_lunge","lateral_raise","lunge_jump",
-  "lying_leg_raise","mountain_climber","neutral_grip_pull_up","overhead_tricep_extension",
-  "pike_push_up","plank","pull_up","push_up","rear_delt_raise","renegade_row",
-  "reverse_crunch","reverse_lunge","rowing_machine","russian_twist","scapular_pull_up",
-  "side_plank","side_plank_reach","single_arm_db_row","single_leg_calf_raise",
-  "single_leg_glute_bridge","single_leg_rdl","skater_jump","sled_pull","sled_push",
-  "squat_jump","step_up","suitcase_carry","sumo_deadlift","sumo_squat",
-  "super_slow_jog","superman_hold","toe_touch_crunch","toes_to_bar","tricep_dip",
-  "upright_row","v_up","walking_lunge","wall_sit","woodchopper",
-];
+// Single source of truth lives in client/src/lib/workoutSchema.ts. The Gemini
+// tool description below is generated from it so adding a new exercise to the
+// schema automatically teaches the coach about it — no second list to keep
+// in sync. Sorted alphabetically for stable diffs in the rendered description.
+const ALLOWED_EXERCISE_IDS = [...SCHEMA_ALLOWED_IDS].sort();
 
 // ─── Gemini tool declarations ──────────────────────────────────────────────
-const CREATE_WORKOUT_TOOL = {
+export const CREATE_WORKOUT_TOOL = {
   name: "createWorkoutPlan",
   description: "Create a playable workout plan with animated demos and timers. Call this when the user wants a workout.",
   parameters: {

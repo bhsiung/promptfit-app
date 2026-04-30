@@ -22,6 +22,8 @@ When adding, removing, or renaming exercises, **every item must be addressed.**
 | 10 | Update hardcoded exercise counts | `About.tsx`, `exercises.ts`, `workoutSchema.ts` | grep for old count |
 | 11 | Build & verify | — | `pnpm build && wrangler dev` |
 
+**Note on Gemini coach awareness:** the in-app Gemini coach reads its allow-list directly from `client/src/lib/workoutSchema.ts` (`ALLOWED_EXERCISE_IDS`) — adding the ID to step 2 above is enough. There is no second list to maintain in `worker/chatService.ts` (locked down by `worker/chatService.test.ts > CREATE_WORKOUT_TOOL — exercise allow-list`).
+
 ## Removing an exercise
 
 | # | What | Where |
