@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "dev": "wrangler dev --ip 0.0.0.0",
     "dev:vite": "vite dev --config vite.config.ts",
