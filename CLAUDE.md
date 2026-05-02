@@ -98,15 +98,15 @@ Never remove proto pages. They're permanent design artifacts at `/proto/demo{x}`
 
 | Agent | Skill | Role |
 |-------|-------|------|
+| Sophia | `yolo` | Main orchestrator (繁中) |
 | Dev | `/dev` | Fullstack implementation |
 | Kyle | `/kyle` | Code review, consistency |
 | Alex | `/alex` | QA verification |
 | Janice | `/janice` | UX design, fitness |
 | Mia | `/mia` | Marketing, content |
 | Raj | `/raj` | Architecture, SRE |
-| Xenia | `/xenia` | Crew coordinator |
 
-For complex multi-agent goals: `/harness "goal description"`
+For complex multi-agent goals: launch Sophia (`yolo`) — she runs the TDD harness and delegates to the worker crew in parallel.
 
 ### Utility skills
 
