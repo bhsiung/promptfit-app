@@ -5,10 +5,11 @@
  */
 
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
-import { useLocation } from 'wouter';
+import { useLocation, useSearch } from 'wouter';
 import { useTranslation } from 'react-i18next';
 
 import { EXERCISES, CATEGORY_CONFIG, type ExerciseCategory } from '@/lib/exercises';
+import { readFilterFromSearch, buildFilterUrl } from '@/lib/libraryFilter';
 import { muscleKey } from '@/lib/muscleKey';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
@@ -155,8 +156,27 @@ export default function Library() {
   const { t: te } = useTranslation('exercises');
   const { t: tc } = useTranslation('common');
   const lp = useLocalePath();
-  const [activeCategory, setActiveCategory] = useState<ExerciseCategory | 'all'>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const search = useSearch();
+  const initial = readFilterFromSearch(search);
+  const [activeCategory, setActiveCategory] = useState<ExerciseCategory | 'all'>(initial.cat);
+  const [searchQuery, setSearchQuery] = useState(initial.q);
+
+  // Sync URL → state. wouter v3 monkey-patches history.replaceState and re-fires its
+  // location event, so this effect *does* run after every keystroke from the write effect
+  // below. The `prev === next` bailout is what breaks the cycle — load-bearing, not a perf nit.
+  useEffect(() => {
+    const next = readFilterFromSearch(search);
+    setActiveCategory(prev => (prev === next.cat ? prev : next.cat));
+    setSearchQuery(prev => (prev === next.q ? prev : next.q));
+  }, [search]);
+
+  // Sync state → URL whenever filter state changes. replaceState avoids polluting history
+  // (every keystroke would otherwise add a back-button entry).
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const url = buildFilterUrl(window.location.pathname, activeCategory, searchQuery);
+    window.history.replaceState(null, '', url);
+  }, [activeCategory, searchQuery]);
 
   const filtered = useMemo(() => {
     return EXERCISES.filter(ex => {
