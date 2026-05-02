@@ -7,6 +7,10 @@ dist/
 build/
 *.dist
 
+# Wrangler local state + dev asset stash (see tools/dev.mjs)
+.wrangler/
+.dist-stash/
+
 # Environment variables
 .env
 .env.local
