@@ -35,22 +35,14 @@ pnpm dev
 
 That's it. Visit `http://localhost:8787`. LAN access from your phone via `http://<your-mac-ip>:8787` (the wrapper binds `0.0.0.0`).
 
-**What `pnpm dev` actually does** (`tools/dev.mjs`):
-
-1. Detects orphan stash from a SIGKILL'd prior run → restores
-2. Stashes `dist/public/{audio,images}/` → `.dist-stash/` (drops file count from ~21k to ~340)
-3. Spawns `wrangler dev --ip 0.0.0.0`
-4. Forwards SIGINT/SIGTERM/SIGHUP to wrangler
-5. On exit: restores the stash atomically
-
-**Why the stash?** Wrangler's `[assets]` watcher (chokidar v4 internally) leaks fds when the dir has 10k+ files. PromptFit's `audio/` (TTS) + `images/` (frames) push us past the limit on macOS. Hidden behind the wrapper so daily UX is unchanged. Build/deploy use the full `dist/public/` — only local dev swaps.
+**What `pnpm dev` actually does:** runs `wrangler dev --ip 0.0.0.0`. Wrangler is patched via `patches/wrangler@4.87.0.patch` (auto-applied by pnpm install) to make its `[assets]` watcher ignore `audio/` + `images/` subdirs. Without the patch, chokidar leaks directory fds and miniflare's spawn dies with EBADF when `dist/public` has 10K+ files (PromptFit hit this with TTS audio + exercise frames).
 
 **Edge cases:**
 
 - **Code change doesn't reflect** → wrangler hot-reloads worker code, but if you changed `client/` source you need to re-run `pnpm build` (or `pnpm build:client`) to refresh `dist/`.
-- **Process killed with `kill -9`** → stash stays in `.dist-stash/`. Next `pnpm dev` auto-recovers. If you really need to bail manually: `mv .dist-stash/* dist/public/ && rmdir .dist-stash`.
-- **Two `pnpm dev` at once** → don't. One will yank the other's stash. (Followup: PID lockfile.)
+- **Audio / images changes don't hot-reload** → by design (the patch tells chokidar to skip those dirs). Refresh the page in the browser.
 - **Port collision on 8787** → another wrangler still alive: `pkill -9 -f wrangler && pkill -9 -f workerd`.
+- **Wrangler bump** → patch is pinned to a specific version (`patches/wrangler@4.87.0.patch`). After bumping wrangler, re-run `pnpm patch wrangler@<new>` and re-apply the chokidar `ignored` change. See the patch for the exact diff.
 
 ---
 

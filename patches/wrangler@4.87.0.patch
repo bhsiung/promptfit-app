@@ -1,0 +1,19 @@
+diff --git a/wrangler-dist/cli.js b/wrangler-dist/cli.js
+index e23454a396db0b27534fe19e00fd09f0e0458bf9..3fa64209a01dd9ce05578b455b777de373d58809 100644
+--- a/wrangler-dist/cli.js
++++ b/wrangler-dist/cli.js
+@@ -315144,7 +315144,13 @@ var init_BundlerController = __esm({
+         if (config.assets?.directory) {
+           this.#assetsWatcher = watch(config.assets.directory, {
+             persistent: true,
+-            ignoreInitial: true
++            ignoreInitial: true,
++            // PromptFit local-patch: ignore heavy media subtrees so chokidar
++            // doesn't leak directory fds into miniflare's spawn (EBADF on
++            // macOS when dist/public has 10k+ files). Hot-reload still works
++            // for code/HTML/CSS at the top of dist/public; audio/images
++            // changes need a manual page refresh, which is fine.
++            ignored: (p) => /\/(audio|images)(\/|$)/.test(p)
+           }).on("all", async (eventName, filePath) => {
+             const message = getAssetChangeMessage(eventName, filePath);
+             logger.debug(`\u{1F300} ${message}...`);
