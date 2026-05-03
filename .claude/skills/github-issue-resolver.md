@@ -2,10 +2,15 @@
 
 Triage and act on open GitHub issues for PromptFit. Three modes: **clean**, **summarize**, **work**. Bear invokes this skill, you decide which mode based on what they asked for; if ambiguous, ask.
 
+**Sibling tools (don't reinvent):**
+- To **create** new issues from raw feedback (GPT coach, wife test, Telegram, analytics) → use `/synth` instead.
+- To **ship** a fix (PR or direct merge with the proper e2e gate / hotfix path / footer) → call `/bear-helper:ship-it`. Mode C below delegates to it.
+- To auto-create PRs from cron-detected production alerts → that's `auto-issue-pr` (separate flow, not for human-filed issues).
+
 This skill assumes:
 - The repo is `bhsiung/promptfit-app` (use `gh` CLI for everything GitHub-related — see CLAUDE.md)
-- You've already read `CLAUDE.md`, `.claude/skills/onboarding.md`, and the project memory before starting
-- Pre-commit `/kyle` and post-task `/alex` rules still apply
+- You've already read `CLAUDE.md`, `.claude/skills/onboarding.md`, and `~/.claude/projects/-Users-bearhsiung-promptfit-app/memory/MEMORY.md` before starting
+- Pre-commit `/kyle` and post-task `/alex` rules still apply (CLAUDE.md mandate)
 
 ---
 
@@ -18,6 +23,8 @@ This skill assumes:
 ```bash
 gh issue list --state open --limit 200 --json number,title,labels,createdAt,updatedAt,body,comments
 ```
+
+If 200 is hit (rare for PromptFit but possible), narrow with `--label` or paginate with `--search 'updated:>YYYY-MM-DD'`.
 
 ### 2. Categorize each into one of:
 
@@ -41,18 +48,28 @@ gh issue list --state open --limit 200 --json number,title,labels,createdAt,upda
 
 ### 4. Close approved issues
 
+Use `--reason` so GitHub records *why* (shows up as 🟣 completed vs 🔴 not planned in the UI):
+
 ```bash
-gh issue close <number> -c "Closing — <one-line reason with commit/PR link>. Reopen if you still hit this on a fresh build."
+# Bug genuinely fixed
+gh issue close <number> --reason completed \
+  -c "Closing — fixed in <commit-sha or PR #N>. Reopen if you still hit this on a fresh build."
+
+# Off-strategy / won't-do (e.g., conflicts with pure-player philosophy)
+gh issue close <number> --reason "not planned" \
+  -c "Closing as not planned — <one-line reason>. Open a discussion if you want to revisit."
 ```
 
-For dupes:
+For dupes, use the explicit duplicate flag so GitHub records the relationship in the dup graph:
+
 ```bash
-gh issue close <number> -c "Duplicate of #<canonical>. Tracking there."
+gh issue close <number> --reason "not planned" --duplicate-of <canonical> \
+  -c "Duplicate of #<canonical>. Tracking there."
 ```
 
 ### 5. Update memory if you found patterns
 
-If multiple issues all traced to the same root cause (e.g., 3 TTS conflicts all from the same bug), drop a note in `.claude/projects/.../memory/` so the next person sees it.
+If multiple issues all traced to the same root cause (e.g., 3 TTS conflicts all from the same bug), drop a note in `~/.claude/projects/-Users-bearhsiung-promptfit-app/memory/` so the next person sees it.
 
 ---
 
@@ -108,7 +125,7 @@ Add a one-line **risk read** per item where obvious: `(low — single file)`, `(
 | Behavior change | additive | refactor | breaking |
 | Scope clarity | crisp repro | partial repro | "feels off" |
 
-**Avoid (defer to Bear):** anything touching auth, payments, schema migrations, the workout state machine, the timer, TTS playback, or the cumulative-load flake'd tests.
+**For Mode C only — avoid (defer to Bear):** when picking an issue to fix, skip anything touching auth, payments, schema migrations, the workout state machine, the timer, TTS playback, or the cumulative-load flake'd tests. (Modes A and B can still triage / summarize these — just don't auto-pick them in C.)
 
 ### 2. Pick
 
@@ -126,34 +143,24 @@ Follow the project's TDD workflow (CLAUDE.md → Workflow):
 2. Write the failing test first (`client/src/lib/*.test.ts` for pure logic, `e2e/*.spec.ts` for flows)
 3. Implement the minimum fix to pass
 4. Run `pnpm test` + `pnpm check` + the targeted e2e
-5. **Spawn `/kyle` before committing** — no exceptions
-6. Commit with a message that links the issue: `Fixes #88` or `Closes #88` so GitHub auto-closes on merge to main
+5. **Spawn `/kyle` before committing** — CLAUDE.md mandate, no exceptions
+6. **If you modified tests, also spawn `/alex`** for independent QA verification (CLAUDE.md rule)
+7. Make sure the PR body (or commit message if direct-merge) contains `Closes #<n>` so GitHub auto-closes on merge to main
 
-### 4. Open a PR or push to main
+### 4. Hand off to ship-it
 
-Bear's preferences from the onboarding skill:
-- For most fixes: branch + PR (clean review trail)
-- For trivial / urgent: direct merge to main (CI auto-deploys)
+Don't reinvent the ship flow. Call `/bear-helper:ship-it` and let it handle:
+- Branch vs direct-merge decision (route 1 normal vs hotfix)
+- Pre-push e2e gate (or `--no-verify` with rationale, if cumulative-load flakes are tripping it — see memory)
+- The required `Co-Authored-By` footer
 
-Default to PR unless the issue is genuinely tiny (1-line typo / asset). Format the PR body as:
+Pass it the context: which issue you're closing, the test plan, the risk read from step 1.
 
-```
-Closes #<n>.
-
-## Summary
-<1-3 lines>
-
-## Test plan
-- [x] Added unit test in <path>:<line>
-- [x] Manual repro of issue scenario
-- [x] /kyle reviewed
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-```
+If `/bear-helper:ship-it` is not available in this session, fall back to a manual `git push origin <branch> && gh pr create` with `Closes #<n>` in the body — but flag to Bear that you took the manual path.
 
 ### 5. After merge / close
 
-Comment on the issue with the resolving commit/PR link if the auto-close didn't add enough context. Update memory if the fix revealed a pattern (e.g., a shared bug class).
+If GitHub's auto-close didn't add enough context (e.g., the PR body was sparse), drop a follow-up comment on the issue with the resolving commit/PR link. Update memory if the fix revealed a pattern (e.g., a shared bug class spawning multiple issues).
 
 ---
 
@@ -164,7 +171,7 @@ Comment on the issue with the resolving commit/PR link if the auto-close didn't 
 - **Never close on assumption** — if you're not sure, ask Bear. Resurrecting a wrongly-closed issue is more annoying than leaving one open another week.
 - **Don't fix more than one issue per PR** unless they're literally the same root cause. One PR = one issue makes review and revert clean.
 - **Respect existing fixmes / known-bad lists** — if an issue describes the cumulative-load e2e flake, don't try to "fix" it casually. See `project_e2e_flaky_tests` memory.
-- **Bear's `.dev.vars` and seeded admin** — needed for some e2e tests (auth-chat-flow). Don't push if these tests fail because of missing seed; ask Bear to seed first or run `ADMIN_PASSWORD=12345678 npx tsx tools/seed-admin.ts`.
+- **Bear's `.dev.vars` and seeded admin** — needed for some e2e tests (auth-chat-flow). Don't push if these tests fail because of missing seed. The seed password the auth tests expect is hard-coded in `e2e/auth-chat-flow.spec.ts` (currently `12345678`); read it from there rather than guessing, then run `ADMIN_PASSWORD=<that> npx tsx tools/seed-admin.ts`. If `.dev.vars` is missing entirely, ask Bear before fabricating one.
 
 ---
 
