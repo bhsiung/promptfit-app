@@ -102,6 +102,10 @@
     "normal": "一般",
     "coach": "教練"
   },
+  "music": {
+    "on": "音樂開",
+    "off": "音樂關"
+  },
   "notFound": {
     "title": "找不到頁面",
     "code": "404",

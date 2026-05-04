@@ -102,6 +102,10 @@
     "normal": "Normal",
     "coach": "Coach"
   },
+  "music": {
+    "on": "Music on",
+    "off": "Music off"
+  },
   "notFound": {
     "title": "Page Not Found",
     "code": "404",

@@ -45,6 +45,7 @@ import {
   isSpeechSupported,
   COMMON_DURATIONS,
   COMMON_REPS,
+  addTTSPlaybackListener,
 } from './tts';
 
 // ─── Mock voiceMode ──────────────────────────────────────────────────────────
@@ -631,6 +632,91 @@ describe('announceCountdown', () => {
     mockVoiceMode = 'mute';
     announceCountdown(3);
     expect(audioInstances).toHaveLength(0);
+  });
+});
+
+describe('addTTSPlaybackListener', () => {
+  it('fires onStart before playback and onEnd on the ended event', () => {
+    const onStart = vi.fn();
+    const onEnd = vi.fn();
+    const unsub = addTTSPlaybackListener({ onStart, onEnd });
+
+    announceCountdown(3);
+    expect(onStart).toHaveBeenCalledOnce();
+    expect(audioInstances).toHaveLength(1);
+
+    // Fire the ended handler the production code registered
+    const endedCalls = audioInstances[0].addEventListener.mock.calls.filter(
+      ([event]) => event === 'ended',
+    );
+    expect(endedCalls.length).toBeGreaterThan(0);
+    endedCalls[0][1]();
+    expect(onEnd).toHaveBeenCalledOnce();
+
+    unsub();
+  });
+
+  it('fires onEnd via cancelSpeech', () => {
+    const onEnd = vi.fn();
+    const unsub = addTTSPlaybackListener({ onEnd });
+    announceCountdown(3);
+    cancelSpeech();
+    expect(onEnd).toHaveBeenCalledOnce();
+    unsub();
+  });
+
+  it('unsubscribe stops further notifications', () => {
+    const onStart = vi.fn();
+    const unsub = addTTSPlaybackListener({ onStart });
+    unsub();
+    announceCountdown(3);
+    expect(onStart).not.toHaveBeenCalled();
+  });
+
+  it('fires onEnd when the second clip in a playClipThen chain ends', () => {
+    const onEnd = vi.fn();
+    const unsub = addTTSPlaybackListener({ onEnd });
+
+    // Unilateral announcement triggers playClipThen
+    announceExercise('Push Up', 'reps', 10, undefined, 'push_up', 'left');
+    expect(audioInstances).toHaveLength(1);
+
+    // Fire ended on the first clip → playClipThen creates the second Audio
+    const firstEnded = audioInstances[0].addEventListener.mock.calls.find(
+      ([e]) => e === 'ended',
+    )?.[1];
+    expect(firstEnded).toBeDefined();
+    firstEnded!();
+    expect(audioInstances).toHaveLength(2);
+
+    // Now fire ended on the second clip
+    const secondEnded = audioInstances[1].addEventListener.mock.calls.find(
+      ([e]) => e === 'ended',
+    )?.[1];
+    expect(secondEnded).toBeDefined();
+    secondEnded!();
+    expect(onEnd).toHaveBeenCalled();
+
+    unsub();
+  });
+
+  it('fires onEnd when audio errors out (clip 404, etc.)', () => {
+    const onStart = vi.fn();
+    const onEnd = vi.fn();
+    const unsub = addTTSPlaybackListener({ onStart, onEnd });
+
+    announceCountdown(3);
+    expect(onStart).toHaveBeenCalledOnce();
+
+    // Fire the registered 'error' handler — simulates audio load failure
+    const errorCalls = audioInstances[0].addEventListener.mock.calls.filter(
+      ([event]) => event === 'error',
+    );
+    expect(errorCalls.length).toBeGreaterThan(0);
+    errorCalls[0][1]();
+    expect(onEnd).toHaveBeenCalledOnce();
+
+    unsub();
   });
 });
 

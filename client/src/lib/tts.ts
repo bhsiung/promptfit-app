@@ -357,6 +357,33 @@ export function buildGetReadyText(seconds: number, firstExerciseName?: string): 
   return base;
 }
 
+// ─── TTS playback listeners ──────────────────────────────────────────────────
+// Other audio sources (e.g. background music) can subscribe to TTS lifecycle
+// events to "duck" their volume while a coach cue plays.
+
+export interface TTSPlaybackListener {
+  onStart?: () => void;
+  onEnd?: () => void;
+}
+
+const _ttsListeners: TTSPlaybackListener[] = [];
+
+/** Subscribe to TTS playback lifecycle. Returns an unsubscribe function. */
+export function addTTSPlaybackListener(listener: TTSPlaybackListener): () => void {
+  _ttsListeners.push(listener);
+  return () => {
+    const idx = _ttsListeners.indexOf(listener);
+    if (idx >= 0) _ttsListeners.splice(idx, 1);
+  };
+}
+
+function notifyTTSStart(): void {
+  for (const l of _ttsListeners) l.onStart?.();
+}
+function notifyTTSEnd(): void {
+  for (const l of _ttsListeners) l.onEnd?.();
+}
+
 // ─── Audio clip playback (primary path) ──────────────────────────────────────
 
 let _currentAudio: HTMLAudioElement | null = null;
@@ -379,13 +406,21 @@ function playClip(src: string): void {
   const audio = new Audio(src);
   _currentAudio = audio;
   ttsDebug({ type: 'play', src, voiceMode: getVoiceMode(), lang: _currentLang });
-  /* v8 ignore next 3 -- defensive error logging, triggered by browser Audio errors */
+  /* v8 ignore next 4 -- defensive error logging, triggered by browser Audio errors */
   audio.addEventListener('error', () => {
     ttsDebug({ type: 'error', src, reason: `Audio load failed (${audio.error?.code ?? 'unknown'})`, lang: _currentLang });
+    if (_currentAudio === audio) _currentAudio = null;
+    notifyTTSEnd();
   });
+  audio.addEventListener('ended', () => {
+    if (_currentAudio === audio) _currentAudio = null;
+    notifyTTSEnd();
+  });
+  notifyTTSStart();
   /* v8 ignore next 3 -- defensive error logging */
   audio.play().catch((err) => {
     ttsDebug({ type: 'error', src, reason: err.message, lang: _currentLang });
+    notifyTTSEnd();
   });
 }
 
@@ -407,28 +442,41 @@ function playClipThen(src: string, thenSrc: string): void {
   const audio = new Audio(src);
   _currentAudio = audio;
   ttsDebug({ type: 'play', src, voiceMode: getVoiceMode(), lang: _currentLang });
-  /* v8 ignore next 3 -- defensive error logging, triggered by browser Audio errors */
+  /* v8 ignore next 4 -- defensive error logging, triggered by browser Audio errors */
   audio.addEventListener('error', () => {
     ttsDebug({ type: 'error', src, reason: `Audio load failed (${audio.error?.code ?? 'unknown'})`, lang: _currentLang });
+    if (_currentAudio === audio) _currentAudio = null;
+    notifyTTSEnd();
   });
   audio.addEventListener('ended', () => {
     if (getVoiceMode() !== 'mute') {
       const next = new Audio(thenSrc);
       _currentAudio = next;
       ttsDebug({ type: 'play', src: thenSrc, voiceMode: getVoiceMode(), lang: _currentLang });
-      /* v8 ignore next 3 -- defensive error logging */
+      /* v8 ignore next 4 -- defensive error logging */
       next.addEventListener('error', () => {
         ttsDebug({ type: 'error', src: thenSrc, reason: `Audio load failed (${next.error?.code ?? 'unknown'})`, lang: _currentLang });
+        if (_currentAudio === next) _currentAudio = null;
+        notifyTTSEnd();
+      });
+      next.addEventListener('ended', () => {
+        if (_currentAudio === next) _currentAudio = null;
+        notifyTTSEnd();
       });
       /* v8 ignore next 3 -- defensive error logging */
       next.play().catch((err) => {
         ttsDebug({ type: 'error', src: thenSrc, reason: err.message, lang: _currentLang });
+        notifyTTSEnd();
       });
+    } else {
+      notifyTTSEnd();
     }
   });
+  notifyTTSStart();
   /* v8 ignore next 3 -- defensive error logging */
   audio.play().catch((err) => {
     ttsDebug({ type: 'error', src, reason: err.message, lang: _currentLang });
+    notifyTTSEnd();
   });
 }
 
@@ -436,6 +484,7 @@ export function cancelSpeech(): void {
   if (_currentAudio) {
     _currentAudio.pause();
     _currentAudio = null;
+    notifyTTSEnd();
   }
 }
 

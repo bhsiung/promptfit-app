@@ -102,6 +102,10 @@
     "normal": "标准",
     "coach": "私教"
   },
+  "music": {
+    "on": "音乐开",
+    "off": "音乐关"
+  },
   "notFound": {
     "title": "页面没找到",
     "code": "404",

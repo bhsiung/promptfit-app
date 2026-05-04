@@ -22,6 +22,7 @@ import { ExerciseInfoCard } from '@/components/workout/ExerciseInfoCard';
 import { CompletionScreen } from '@/components/workout/CompletionScreen';
 import { PostWorkoutFeedback } from '@/components/workout/PostWorkoutFeedback';
 import { VoicePicker, MuteButton } from '@/components/workout/VoicePicker';
+import { MusicToggle } from '@/components/workout/MusicToggle';
 import { AlertCircle, CheckCircle2, Dumbbell, Flame, Loader2, Play } from 'lucide-react';
 import { getExercise } from '@/lib/exercises';
 import { estimateCalories, formatCalories } from '@/lib/calories';
@@ -31,6 +32,9 @@ import SiteLogo from '@/components/SiteLogo';
 import { muscleKey } from '@/lib/muscleKey';
 import type { VoiceMode } from '@/lib/voiceMode';
 import { getVoiceMode } from '@/lib/voiceMode';
+import type { MusicMode } from '@/lib/musicMode';
+import { getMusicMode } from '@/lib/musicMode';
+import { useWorkoutMusic } from '@/hooks/useWorkoutMusic';
 import { setTTSLang } from '@/lib/tts';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
@@ -77,6 +81,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' });
   const [showFeedback, setShowFeedback] = useState(true);
   const [voiceMode, setVoiceMode] = useState<VoiceMode>(() => getVoiceMode());
+  const [musicMode, setMusicModeState] = useState<MusicMode>(() => getMusicMode());
 
   // Only fetch data in browser (client-side only)
   useEffect(() => {
@@ -151,6 +156,14 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
     reset,
     totalSteps,
   } = useWorkoutPlayer(plan, voiceMode);
+
+  // Drive background music from the player's phase + current exercise.
+  // The hook handles ducking for TTS automatically.
+  useWorkoutMusic({
+    status: state.status,
+    exerciseId: state.currentStep?.exercise_id,
+    mode: musicMode,
+  });
 
   const isMobile = useIsMobile();
   const animSize = isMobile ? 300 : 512;
@@ -317,7 +330,10 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
       <div id="main" className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
         <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
           <SiteLogo size={40} />
-          <VoicePicker voiceMode={voiceMode} onVoiceModeChange={setVoiceMode} />
+          <div className="flex items-center gap-2">
+            <MusicToggle mode={musicMode} onChange={setMusicModeState} />
+            <VoicePicker voiceMode={voiceMode} onVoiceModeChange={setVoiceMode} />
+          </div>
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-6 overflow-y-auto min-h-0">
@@ -496,7 +512,10 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
       {/* Header — minimal logo + voice picker (no stepper) */}
       <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
         <SiteLogo size={40} />
-        <VoicePicker voiceMode={voiceMode} onVoiceModeChange={setVoiceMode} />
+        <div className="flex items-center gap-2">
+          <MusicToggle mode={musicMode} onChange={setMusicModeState} />
+          <VoicePicker voiceMode={voiceMode} onVoiceModeChange={setVoiceMode} />
+        </div>
       </header>
 
       {/* Workout-level progress bar */}
