@@ -4,6 +4,7 @@ Triage and act on open GitHub issues for PromptFit. Three modes: **clean**, **su
 
 **Sibling tools (don't reinvent):**
 - To **create** new issues from raw feedback (GPT coach, wife test, Telegram, analytics) → use `/synth` instead.
+- To **file a single issue** from a one-off observation Bear describes in prose → call `/create-issue`. Mode A may invoke this in the rare case it discovers a real bug not yet filed.
 - To **ship** a fix (PR or direct merge with the proper e2e gate / hotfix path / footer) → call `/bear-helper:ship-it`. Mode C below delegates to it.
 - To auto-create PRs from cron-detected production alerts → that's `auto-issue-pr` (separate flow, not for human-filed issues).
 
