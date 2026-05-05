@@ -54,12 +54,14 @@ export interface UseWorkoutMusicArgs {
 
 export function useWorkoutMusic({ status, exerciseId, mode }: UseWorkoutMusicArgs): void {
   useEffect(() => {
-    const player = getPlayer();
-
+    // When music is off, don't construct the player or subscribe to TTS —
+    // just stop whatever was already playing (if anything).
     if (mode === 'off') {
-      player.stop();
+      _player?.stop();
       return;
     }
+
+    const player = getPlayer();
 
     switch (status) {
       case 'idle':
