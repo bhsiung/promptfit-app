@@ -44,6 +44,15 @@ import workoutA from './fixtures/workout-a-reps.json' assert { type: 'json' };
 import workoutB from './fixtures/workout-b-timer.json' assert { type: 'json' };
 import workoutC from './fixtures/workout-c-sets.json' assert { type: 'json' };
 import workoutD from './fixtures/workout-d-unilateral.json' assert { type: 'json' };
+import { injectTTSMock } from './helpers/tts-mock';
+
+// ── Global setup ─────────────────────────────────────────────────────────────
+// Mock TTS for every test in this file. Real Audio() creation + /audio/*.mp3
+// fetches were the cumulative load that degraded wrangler past test #65.
+// See memory: project_e2e_flaky_tests.md.
+test.beforeEach(async ({ page }) => {
+  await injectTTSMock(page);
+});
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -146,7 +155,6 @@ test.describe('Timer Timeline — Workout A (Reps)', () => {
 
 test.describe('Timer Timeline — Workout B (Timer)', () => {
   test('B-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
-    test.fixme(true, 'Cumulative-load flake — passes alone but suite degrades wrangler/miniflare past test #65 → next tests timeout. See memory: project_e2e_flaky_tests.');
     await loadWorkout(page, workoutB);
     await startWorkout(page);
     await skipCountdownIfVisible(page);
@@ -178,7 +186,6 @@ test.describe('Timer Timeline — Workout B (Timer)', () => {
 
 test.describe('Timer Timeline — Workout C (Sets)', () => {
   test('C-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
-    test.fixme(true, 'Cumulative-load flake — passes alone but suite degrades wrangler/miniflare past test #65 → next tests timeout. See memory: project_e2e_flaky_tests.');
     await loadWorkout(page, workoutC);
     await startWorkout(page);
     await skipCountdownIfVisible(page);
@@ -223,7 +230,6 @@ test.describe('Timer Timeline — Workout C (Sets)', () => {
 
 test.describe('Timer Timeline — Workout D (Unilateral)', () => {
   test('D-Timer: elapsed at each checkpoint matches expected range', async ({ page }) => {
-    test.fixme(true, 'Cumulative-load flake — passes alone but suite degrades wrangler/miniflare past test #65 → next tests timeout. See memory: project_e2e_flaky_tests.');
     await loadWorkout(page, workoutD);
     await startWorkout(page);
     await skipCountdownIfVisible(page);

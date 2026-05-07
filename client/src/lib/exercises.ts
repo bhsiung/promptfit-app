@@ -1,6 +1,6 @@
 /**
  * Workout Renderer — Exercise Database
- * Full 107 exercise definitions with metadata for display and TTS.
+ * Full 127 exercise definitions with metadata for display and TTS.
  * MET values sourced from Compendium of Physical Activities (Ainsworth et al.)
  */
 
@@ -885,6 +885,89 @@ export const EXERCISES: ExerciseInfo[] = [
     equipment: ['Bodyweight'], pro_tips: ['Use a strap if hands don\'t meet — don\'t force the clasp.'],
     hasAnimation: true,
     unilateral: true,
+  },
+  // ─── Run #035 (re-introduced) — Doorway pec stretch, bilateral ──────────
+  {
+    exercise_id: 'doorway_chest', name: 'Doorway Chest Stretch', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Stand in a doorway with both arms in a goal-post (90/90) shape, forearms pressed against the side panels. Step forward to open both pecs.',
+    primary_muscles: ['Pectorals'], secondary_muscles: ['Anterior Deltoid', 'Biceps'],
+    equipment: ['Bodyweight'], pro_tips: ['Keep elbows at shoulder height — both forearms vertical and flush against the door jambs.'],
+    hasAnimation: true,
+  },
+  // ─── Run #036 — Core / spine static stretches (6) ─────────────────────────
+  {
+    exercise_id: 'cobra_pose', name: 'Cobra Pose', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Lying face-down, press hands under shoulders to gently lift chest into a low backbend; hips stay grounded.',
+    primary_muscles: ['Erector Spinae'], secondary_muscles: ['Pectorals', 'Abs'],
+    equipment: ['Yoga Mat'], pro_tips: ['Keep elbows soft and shoulders away from ears — this is a low cobra, not a full upward dog.'],
+    hasAnimation: true,
+  },
+  {
+    exercise_id: 'seated_spinal_twist', name: 'Seated Spinal Twist', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Seated with one leg crossed over the other, gently rotate the torso to look over the top shoulder.',
+    primary_muscles: ['Obliques'], secondary_muscles: ['Erector Spinae', 'Glutes'],
+    equipment: ['Yoga Mat'], pro_tips: ['Lengthen the spine UP before rotating — twist comes from the spine, not the neck.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'child_pose', name: "Child's Pose", category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Kneel with hips back on heels, fold forward and rest forehead on the mat with arms extended in front.',
+    primary_muscles: ['Lats'], secondary_muscles: ['Erector Spinae', 'Glutes'],
+    equipment: ['Yoga Mat'], pro_tips: ['Knees can be wide or together — let the chest melt down between the thighs.'],
+    hasAnimation: true,
+  },
+  {
+    exercise_id: 'knee_to_chest', name: 'Knee-to-Chest Pose', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Lying on back, hug both knees in toward the chest to release the lower back.',
+    primary_muscles: ['Erector Spinae'], secondary_muscles: ['Glutes', 'Hamstrings'],
+    equipment: ['Yoga Mat'], pro_tips: ['Keep head, shoulders, and lower back grounded — let gravity do the work.'],
+    hasAnimation: true,
+  },
+  {
+    exercise_id: 'side_bend', name: 'Seated Side Bend', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Seated cross-legged, raise one arm overhead and arc laterally to the opposite side, lengthening the side body.',
+    primary_muscles: ['Obliques'], secondary_muscles: ['Lats', 'Quadratus Lumborum'],
+    equipment: ['Yoga Mat'], pro_tips: ['Both sit bones stay rooted on the mat — don\'t lift the hip on the lifting-arm side.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'happy_baby', name: 'Happy Baby Pose', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'Lying on back, draw knees wide toward armpits and grip the outer edges of the feet to open the hips.',
+    primary_muscles: ['Adductors'], secondary_muscles: ['Glutes', 'Erector Spinae'],
+    equipment: ['Yoga Mat'], pro_tips: ['Sacrum stays heavy on the mat — don\'t let the lower back arch up.'],
+    hasAnimation: true,
+  },
+  // ─── Run #037 — Dynamic flow stretches (4) ───────────────────────────────
+  {
+    exercise_id: 'cat_cow', name: 'Cat-Cow Flow', category: 'stretch', met: 2.5, sec_per_rep: 30,
+    description: 'On hands and knees, alternate between rounding the spine up (cat) and arching it down with chest lifted (cow).',
+    primary_muscles: ['Erector Spinae'], secondary_muscles: ['Abs', 'Pectorals'],
+    equipment: ['Yoga Mat'], pro_tips: ['Move slowly with the breath — inhale into cow, exhale into cat.'],
+    hasAnimation: true,
+  },
+  {
+    exercise_id: 'downward_dog_to_updog', name: 'Down Dog to Up Dog Flow', category: 'stretch', met: 3.0, sec_per_rep: 30,
+    description: 'Flow between downward-facing dog (inverted V) and upward-facing dog (chest open, hips low).',
+    primary_muscles: ['Hamstrings'], secondary_muscles: ['Lats', 'Pectorals', 'Abs'],
+    equipment: ['Yoga Mat'], pro_tips: ['Press the floor away in down dog; lift the chest forward in up dog without crunching the lower back.'],
+    hasAnimation: true,
+  },
+  {
+    exercise_id: 'worlds_greatest_stretch', name: "World's Greatest Stretch", category: 'stretch', met: 3.0, sec_per_rep: 30,
+    description: 'From a low lunge with hands inside the front foot, rotate the torso open and reach the top arm to the ceiling.',
+    primary_muscles: ['Hip Flexors'], secondary_muscles: ['Adductors', 'Pectorals', 'Erector Spinae'],
+    equipment: ['Yoga Mat'], pro_tips: ['Drive the back leg straight and active — the rotation comes from the thoracic spine.'],
+    hasAnimation: true,
+    unilateral: true,
+  },
+  {
+    exercise_id: 'windmill', name: 'Standing Windmill', category: 'stretch', met: 3.0, sec_per_rep: 30,
+    description: 'Wide stance, alternate touching opposite hand to opposite foot while the other arm reaches up to the sky.',
+    primary_muscles: ['Hamstrings'], secondary_muscles: ['Obliques', 'Erector Spinae'],
+    equipment: ['Yoga Mat'], pro_tips: ['Keep both legs straight and feet planted — rotation comes from the spine and hips.'],
+    hasAnimation: true,
   },
 
 ];

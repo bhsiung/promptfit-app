@@ -233,11 +233,13 @@ function extractExercises(filePath: string): ExerciseData[] {
   const src = fs.readFileSync(filePath, 'utf8');
   const results: ExerciseData[] = [];
 
-  // Match exercise blocks — extract id, name, and first pro_tip
-  const blockRe = /\{\s*exercise_id:\s*'(\w+)',\s*name:\s*'([^']+)'[\s\S]*?pro_tips:\s*\['([^']*)'/g;
+  // Match exercise blocks — extract id, name (single or double quoted), and first pro_tip
+  const blockRe = /\{\s*exercise_id:\s*'(\w+)',\s*name:\s*(?:'([^']+)'|"([^"]+)")[\s\S]*?pro_tips:\s*\[(?:'([^']*)'|"([^"]*)")/g;
   let m: RegExpExecArray | null;
   while ((m = blockRe.exec(src)) !== null) {
-    results.push({ id: m[1], name: m[2], tip: m[3] || null, description: null });
+    const name = m[2] ?? m[3];
+    const tip = m[4] ?? m[5];
+    results.push({ id: m[1], name, tip: tip || null, description: null });
   }
   return results;
 }

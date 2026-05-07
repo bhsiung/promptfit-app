@@ -151,6 +151,16 @@ const BILATERAL_REAL: Record<string, FrameList> = {
   half_burpee:                 frames('half_burpee', 'bilateral', 4),
   standing_forward_fold:       frames('standing_forward_fold', 'bilateral', [1]), // still
   butterfly_stretch:           frames('butterfly_stretch', 'bilateral', [1]),     // still
+  // Run #036 — core/spine static stretches (single_frame, F1=F2)
+  cobra_pose:               frames('cobra_pose', 'bilateral', [1]),       // still
+  child_pose:               frames('child_pose', 'bilateral', [1]),       // still
+  knee_to_chest:            frames('knee_to_chest', 'bilateral', [1]),    // still
+  happy_baby:               frames('happy_baby', 'bilateral', [1]),       // still
+  // Run #037 — dynamic flow stretches (multi-frame)
+  cat_cow:                  frames('cat_cow', 'bilateral', 2),
+  downward_dog_to_updog:    frames('downward_dog_to_updog', 'bilateral', 2),
+  windmill:                 frames('windmill', 'bilateral', [1, 3, 2, 3]), // 4-step cycle: F1 (twist L) → F3 (T-pose) → F2 (twist R) → F3 (T-pose)
+  doorway_chest:            frames('doorway_chest', 'bilateral', [1]),    // still — Run #035 re-introduced as bilateral 90/90
   // ─── DEPLOY_ANCHOR ─────────────────────────────────────────────────────────
 };
 
@@ -269,6 +279,11 @@ const UNILATERAL_REAL: Record<string, { left: FrameList; right: FrameList }> = {
   eagle_arms:               { left: frames('eagle_arms', 'left',             [1]), right: frames('eagle_arms', 'right',             [1]) },  // still
   side_lat:                 { left: frames('side_lat', 'left',               [1]), right: frames('side_lat', 'right',               [1]) },  // still
   gomukhasana_arms:         { left: frames('gomukhasana_arms', 'left',       [1]), right: frames('gomukhasana_arms', 'right',       [1]) },  // still
+  // Run #036 unilateral static (single_frame)
+  seated_spinal_twist:      { left: frames('seated_spinal_twist', 'left', [1]),    right: frames('seated_spinal_twist', 'right', [1]) },     // still
+  side_bend:                { left: frames('side_bend', 'left', [1]),               right: frames('side_bend', 'right', [1]) },               // still
+  // Run #037 unilateral 2-frame
+  worlds_greatest_stretch:  { left: frames('worlds_greatest_stretch', 'left', 2),  right: frames('worlds_greatest_stretch', 'right', 2) },
   // ─── UNILATERAL_DEPLOY_ANCHOR ──────────────────────────────────────────────
 };
 

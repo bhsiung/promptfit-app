@@ -144,6 +144,20 @@ export const HERO_IMAGE_MAP: Record<string, string> = {
   eagle_arms: '/exercise-eagle-arms-hero.jpg',
   side_lat: '/exercise-side-lat-hero.jpg',
   gomukhasana_arms: '/exercise-gomukhasana-arms-hero.jpg',
+  // Run #035 re-introduced
+  doorway_chest: '/exercise-doorway-chest-hero.jpg',
+  // Run #036 — core / spine static (6)
+  cobra_pose: '/exercise-cobra-pose-hero.jpg',
+  seated_spinal_twist: '/exercise-seated-spinal-twist-hero.jpg',
+  child_pose: '/exercise-child-pose-hero.jpg',
+  knee_to_chest: '/exercise-knee-to-chest-hero.jpg',
+  side_bend: '/exercise-side-bend-hero.jpg',
+  happy_baby: '/exercise-happy-baby-hero.jpg',
+  // Run #037 — dynamic flow (4)
+  cat_cow: '/exercise-cat-cow-hero.jpg',
+  downward_dog_to_updog: '/exercise-downward-dog-to-updog-hero.jpg',
+  worlds_greatest_stretch: '/exercise-worlds-greatest-stretch-hero.jpg',
+  windmill: '/exercise-windmill-hero.jpg',
 };
 
 /** Returns the hero image path for an exercise, falling back to HERO_FALLBACK. */

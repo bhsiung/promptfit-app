@@ -122,6 +122,10 @@ playwright-report/
 test-results/
 .claude/worktrees/
 .claude/harness/
+.claude/janice/sunday-studio-spec.md
 .telegram-bot-token
 .google-api-key
 gsc-credentials.json
+
+# Marketing video scratch (frames + voiceovers, regenerated locally)
+.video-assets/

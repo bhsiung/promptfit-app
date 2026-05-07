@@ -42,14 +42,19 @@ export const ALLOWED_EXERCISE_IDS = [
   'db_thruster', 'clean_and_press', 'farmer_carry', 'suitcase_carry',
   'bear_crawl', 'super_slow_jog', 'sled_push', 'sled_pull',
   'rowing_machine', 'jump_rope',
-  // Stretch (19)
+  // Stretch — lower body (Run #034 — 8)
   'standing_quad_stretch', 'standing_forward_fold', 'pigeon_pose',
   'figure_4_stretch', 'butterfly_stretch', 'low_lunge_stretch',
   'wall_calf_stretch', 'seated_hamstring_stretch',
-  // Stretch — upper / cervical / wrist (Run #035)
+  // Stretch — upper / cervical / wrist (Run #035 — 10, includes doorway_chest re-introduced)
   'cross_body_shoulder', 'overhead_triceps', 'wall_biceps',
   'wrist_flexor', 'neck_side', 'thread_the_needle',
-  'eagle_arms', 'side_lat', 'gomukhasana_arms',
+  'eagle_arms', 'side_lat', 'gomukhasana_arms', 'doorway_chest',
+  // Stretch — core / spine static (Run #036 — 6)
+  'cobra_pose', 'seated_spinal_twist', 'child_pose',
+  'knee_to_chest', 'side_bend', 'happy_baby',
+  // Stretch — dynamic flow (Run #037 — 4)
+  'cat_cow', 'downward_dog_to_updog', 'worlds_greatest_stretch', 'windmill',
 ] as const;
 
 export type ExerciseId = typeof ALLOWED_EXERCISE_IDS[number];

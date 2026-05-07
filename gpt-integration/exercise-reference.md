@@ -127,7 +127,7 @@ Never invent, guess, or modify an ID. If unavailable, substitute the closest saf
 | 98 | `jumping_jack` | Jumping Jack | Bodyweight |
 | 99 | `half_burpee` | Half Burpee | Bodyweight |
 
-## Stretch (8)
+## Stretch (28)
 
 | # | exercise_id | Name | Equipment |
 |---|-------------|------|-----------|
@@ -148,7 +148,18 @@ Never invent, guess, or modify an ID. If unavailable, substitute the closest saf
 | 114 | `eagle_arms` | Eagle Arms | Bodyweight |
 | 115 | `side_lat` | Standing Side Bend | Bodyweight |
 | 116 | `gomukhasana_arms` | Cow Face Pose Arms | Bodyweight |
+| 117 | `doorway_chest` | Doorway Chest Stretch | Bodyweight |
+| 118 | `cobra_pose` | Cobra Pose | Yoga Mat |
+| 119 | `seated_spinal_twist` | Seated Spinal Twist | Yoga Mat |
+| 120 | `child_pose` | Child's Pose | Yoga Mat |
+| 121 | `knee_to_chest` | Knee-to-Chest Pose | Yoga Mat |
+| 122 | `side_bend` | Seated Side Bend | Yoga Mat |
+| 123 | `happy_baby` | Happy Baby Pose | Yoga Mat |
+| 124 | `cat_cow` | Cat-Cow Flow | Yoga Mat |
+| 125 | `downward_dog_to_updog` | Down Dog to Up Dog Flow | Yoga Mat |
+| 126 | `worlds_greatest_stretch` | World's Greatest Stretch | Yoga Mat |
+| 127 | `windmill` | Standing Windmill | Yoga Mat |
 
 ---
 
-**Total: 116 exercises across 6 categories**
+**Total: 127 exercises across 6 categories**

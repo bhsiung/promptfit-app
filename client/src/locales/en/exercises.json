@@ -578,5 +578,60 @@
     "name": "Cow Face Pose Arms",
     "description": "One arm overhead reaches down behind the back; the other reaches up to clasp hands between the shoulder blades.",
     "pro_tips": ["Use a strap if hands don't meet — don't force the clasp."]
+  },
+  "doorway_chest": {
+    "name": "Doorway Chest Stretch",
+    "description": "Stand in a doorway with both arms in a goal-post (90/90) shape, forearms pressed against the side panels. Step forward to open both pecs.",
+    "pro_tips": ["Keep elbows at shoulder height — both forearms vertical and flush against the door jambs."]
+  },
+  "cobra_pose": {
+    "name": "Cobra Pose",
+    "description": "Lying face-down, press hands under shoulders to gently lift chest into a low backbend; hips stay grounded.",
+    "pro_tips": ["Keep elbows soft and shoulders away from ears — this is a low cobra, not a full upward dog."]
+  },
+  "seated_spinal_twist": {
+    "name": "Seated Spinal Twist",
+    "description": "Seated with one leg crossed over the other, gently rotate the torso to look over the top shoulder.",
+    "pro_tips": ["Lengthen the spine UP before rotating — twist comes from the spine, not the neck."]
+  },
+  "child_pose": {
+    "name": "Child's Pose",
+    "description": "Kneel with hips back on heels, fold forward and rest forehead on the mat with arms extended in front.",
+    "pro_tips": ["Knees can be wide or together — let the chest melt down between the thighs."]
+  },
+  "knee_to_chest": {
+    "name": "Knee-to-Chest Pose",
+    "description": "Lying on back, hug both knees in toward the chest to release the lower back.",
+    "pro_tips": ["Keep head, shoulders, and lower back grounded — let gravity do the work."]
+  },
+  "side_bend": {
+    "name": "Seated Side Bend",
+    "description": "Seated cross-legged, raise one arm overhead and arc laterally to the opposite side, lengthening the side body.",
+    "pro_tips": ["Both sit bones stay rooted on the mat — don't lift the hip on the lifting-arm side."]
+  },
+  "happy_baby": {
+    "name": "Happy Baby Pose",
+    "description": "Lying on back, draw knees wide toward armpits and grip the outer edges of the feet to open the hips.",
+    "pro_tips": ["Sacrum stays heavy on the mat — don't let the lower back arch up."]
+  },
+  "cat_cow": {
+    "name": "Cat-Cow Flow",
+    "description": "On hands and knees, alternate between rounding the spine up (cat) and arching it down with chest lifted (cow).",
+    "pro_tips": ["Move slowly with the breath — inhale into cow, exhale into cat."]
+  },
+  "downward_dog_to_updog": {
+    "name": "Down Dog to Up Dog Flow",
+    "description": "Flow between downward-facing dog (inverted V) and upward-facing dog (chest open, hips low).",
+    "pro_tips": ["Press the floor away in down dog; lift the chest forward in up dog without crunching the lower back."]
+  },
+  "worlds_greatest_stretch": {
+    "name": "World's Greatest Stretch",
+    "description": "From a low lunge with hands inside the front foot, rotate the torso open and reach the top arm to the ceiling.",
+    "pro_tips": ["Drive the back leg straight and active — the rotation comes from the thoracic spine."]
+  },
+  "windmill": {
+    "name": "Standing Windmill",
+    "description": "Wide stance, alternate touching opposite hand to opposite foot while the other arm reaches up to the sky.",
+    "pro_tips": ["Keep both legs straight and feet planted — rotation comes from the spine and hips."]
   }
 }
