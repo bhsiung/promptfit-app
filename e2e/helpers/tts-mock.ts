@@ -49,6 +49,12 @@ export async function injectTTSMock(page: Page): Promise<void> {
     //     instantly under the mock, scheduling the next, ad infinitum until
     //     the JS stack blows).
     //   - Async via queueMicrotask so chained TTS doesn't recurse synchronously.
+    //
+    // pause() / removeEventListener() must clear onended so a queued microtask
+    // does NOT fire after a real HTMLAudioElement would have suppressed 'ended'.
+    // Real Audio: pause() prevents 'ended' from firing. Without this, a test
+    // that cancels mid-clip (cancelSpeech / playClip replacement) would see a
+    // stale onended fire and trigger a chained clip the app already cancelled.
     (window as any).Audio = class MockAudio {
       src: string;
       onended: (() => void) | null = null;
@@ -57,16 +63,19 @@ export async function injectTTSMock(page: Page): Promise<void> {
         (window as any).__ttsLog.push(this.src);
         const isTTS = this.src.includes('/audio/tts/');
         if (isTTS && this.onended) {
-          const cb = this.onended;
-          queueMicrotask(() => cb());
+          // Snapshot onended at play-time; re-check on the microtask so pause()
+          // that nulls onended in the meantime cancels the callback.
+          queueMicrotask(() => { if (this.onended) this.onended(); });
         }
         return Promise.resolve();
       }
-      pause() {}
+      pause() { this.onended = null; }
       addEventListener(evt: string, fn: () => void) {
         if (evt === 'ended') this.onended = fn;
       }
-      removeEventListener() {}
+      removeEventListener(evt: string, fn: () => void) {
+        if (evt === 'ended' && this.onended === fn) this.onended = null;
+      }
     };
   });
 }
