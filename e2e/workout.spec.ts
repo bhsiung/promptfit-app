@@ -825,6 +825,111 @@ test.describe('WorkoutPlayer — Rest Screen Redesign', () => {
     // We should now be on the next exercise
     await waitForExerciseName(page, 3000);
   });
+
+  // E-Rest3/4/5: Rest screen controls (pause toggle, prev rewind, pause→prev).
+  // Without these, rest only had a working "skip" (next) — pause was effectively
+  // a delayed next and prev was disabled. Memory: project_e2e_flaky_tests.md.
+
+  test('E-Rest3: pause during rest freezes timer; resume continues; eventually advances', async ({ page }) => {
+    await loadWorkout(page, workoutB);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+    await waitForExerciseName(page, 8000);
+
+    // Skip to rest (rest is 2s — long enough to observe but tight, so act quickly)
+    await page.getByTestId('next-exercise-btn').click();
+    await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 3000 });
+
+    // Toggle button shows Pause (active timer)
+    const toggle = page.getByTestId('play-pause-btn');
+    await expect(toggle).toHaveAttribute('data-state', 'pause', { timeout: 1000 });
+
+    // Pause the rest timer
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('data-state', 'play', { timeout: 500 });
+
+    // Wait longer than the 2s rest — without pause, rest would have completed and
+    // we'd be on the next exercise. Rest-label must STILL be visible (frozen).
+    await page.waitForTimeout(2500);
+    await expect(page.getByTestId('rest-label')).toBeVisible();
+
+    // Resume — timer continues, rest soon completes, next exercise loads
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('data-state', 'pause', { timeout: 500 });
+    await expect(page.getByTestId('rest-label')).not.toBeVisible({ timeout: 4000 });
+    await waitForExerciseName(page, 3000);
+  });
+
+  test('E-Rest4: prev during rest restarts the just-finished exercise', async ({ page }) => {
+    await loadWorkout(page, workoutA);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+
+    // First exercise: push_up
+    await waitForExerciseName(page);
+    const firstName = (await page.getByTestId('exercise-name').textContent())?.toLowerCase() ?? '';
+    expect(firstName).toContain('push');
+
+    // Skip to rest (after push_up)
+    await page.getByTestId('next-exercise-btn').click();
+    await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 3000 });
+
+    // Prev must be enabled during rest (was disabled before this change)
+    const prevBtn = page.getByTestId('prev-exercise-btn');
+    await expect(prevBtn).toBeEnabled();
+    await prevBtn.click();
+
+    // Rest dismissed, push_up restarted (NOT advanced to bodyweight_squat)
+    await expect(page.getByTestId('rest-label')).not.toBeVisible({ timeout: 1000 });
+    await waitForExerciseName(page, 3000);
+    const afterName = (await page.getByTestId('exercise-name').textContent())?.toLowerCase() ?? '';
+    expect(afterName).toContain('push');
+    expect(afterName).not.toMatch(/squat|bodyweight/);
+  });
+
+  test('E-Rest6: pause-then-next during rest still skips rest → next exercise loads', async ({ page }) => {
+    // Regression guard: skipRest used to only handle status==='rest', so tapping
+    // Next while paused-from-rest was a silent no-op. Per user contract,
+    // "next is the same as what we have now" must hold in BOTH rest sub-states.
+    await loadWorkout(page, workoutA);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+    await waitForExerciseName(page);
+
+    // Enter rest after push_up, then pause
+    await page.getByTestId('next-exercise-btn').click();
+    await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 3000 });
+    await page.getByTestId('play-pause-btn').click();
+    await expect(page.getByTestId('rest-label')).toBeVisible(); // frozen, still visible
+
+    // Tap Next while paused — rest must dismiss and the next exercise loads
+    await page.getByTestId('next-exercise-btn').click();
+    await expect(page.getByTestId('rest-label')).not.toBeVisible({ timeout: 1000 });
+    await waitForExerciseName(page, 3000);
+    const name = (await page.getByTestId('exercise-name').textContent())?.toLowerCase() ?? '';
+    expect(name).toMatch(/squat|bodyweight/); // bodyweight_squat is workoutA step 2
+  });
+
+  test('E-Rest5: pause-then-prev during rest also restarts the just-finished exercise', async ({ page }) => {
+    await loadWorkout(page, workoutA);
+    await startWorkout(page);
+    await skipCountdownIfVisible(page);
+    await waitForExerciseName(page);
+
+    await page.getByTestId('next-exercise-btn').click();
+    await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 3000 });
+
+    // Pause first
+    await page.getByTestId('play-pause-btn').click();
+    await expect(page.getByTestId('rest-label')).toBeVisible(); // still frozen on screen
+
+    // Now prev — should still rewind to push_up (paused-from-rest counts as rest)
+    await page.getByTestId('prev-exercise-btn').click();
+    await expect(page.getByTestId('rest-label')).not.toBeVisible({ timeout: 1000 });
+    await waitForExerciseName(page, 3000);
+    const name = (await page.getByTestId('exercise-name').textContent())?.toLowerCase() ?? '';
+    expect(name).toContain('push');
+  });
 });
 
 // ── Unilateral Rest Preview Tests ───────────────────────────────────────────

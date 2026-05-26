@@ -2,8 +2,10 @@
  * Get Ready Screen Checklist + Prev Elapsed E2E Tests
  *
  * E-GetReady1: Get Ready screen shows exercise checklist with correct names
- * E-Prev1: Press prev mid-exercise → goes back to previous exercise,
- *           elapsed is monotonically non-decreasing (never goes backward)
+ * E-Prev1:     Prev during rest rewinds to the just-finished exercise and
+ *              resets elapsed to that exercise's base position. (The
+ *              non-decreasing invariant still holds for prev during normal
+ *              playback — covered by D2 in workout.spec.ts.)
  */
 
 import { test, expect, type Page } from '@playwright/test';
@@ -80,56 +82,49 @@ test.describe('Get Ready Screen Checklist', () => {
   });
 });
 
-test.describe('Prev Button — Elapsed Non-Decreasing', () => {
-  test('E-Prev1: prev mid-exercise → back to previous exercise, elapsed does not decrease', async ({ page }) => {
-    // Use workout B: plank(3s) → rest(2s) → mountain_climber(2s)
+test.describe('Prev Button — Elapsed Semantics', () => {
+  test('E-Prev1: prev during rest rewinds to the just-finished exercise and resets elapsed to its start', async ({ page }) => {
+    // Use workout B: plank(3s) → rest(2s) → mountain_climber(2s).
+    //
+    // Prev-during-rest semantic (rest-controls fix): tapping prev while resting
+    // restarts the just-finished move. Elapsed is intentionally allowed to
+    // decrease here — the user is rewinding. (Outside rest, the non-decreasing
+    // invariant still holds; that's covered by the playing→prev path in
+    // workout.spec.ts D2 etc.)
     const encoded = encodeWorkout(workoutB);
     await page.goto(`${BASE_URL}/workout#data=${encoded}`);
 
     await startWorkout(page);
     await skipCountdown(page);
 
-    // Wait for plank to start
+    // Wait for plank to start, let elapsed accumulate a bit
     await expect(page.getByTestId('exercise-name')).toHaveText(/plank/i, { timeout: 8000 });
-
-    // Wait 1s so elapsed has a non-zero value
     await page.waitForTimeout(1500);
-    const elapsedAtPlank = await getElapsed(page);
-    expect(elapsedAtPlank).toBeGreaterThanOrEqual(0);
 
-    // Click next to skip plank → go to rest
+    // Skip plank → enter rest
     await page.getByTestId('next-exercise-btn').click();
-
-    // Wait for rest state
     await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 5000 });
     const elapsedAtRest = await getElapsed(page);
+    expect(elapsedAtRest).toBeGreaterThanOrEqual(3); // jumped to plank end
 
-    // elapsed should have jumped to plank end position (≥ plank duration = 3s)
-    expect(elapsedAtRest).toBeGreaterThanOrEqual(3);
-
-    // Now click PREV to go back to plank
+    // Prev during rest — rewinds to plank start
     const prevBtn = page.getByTestId('prev-exercise-btn');
-    await expect(prevBtn).toBeVisible({ timeout: 3000 });
+    await expect(prevBtn).toBeEnabled();
     await prevBtn.click();
 
-    // Should be back on plank
     await expect(page.getByTestId('exercise-name')).toHaveText(/plank/i, { timeout: 5000 });
-
-    // elapsed after prev should NOT be less than elapsed at rest
-    // (elapsed is monotonically non-decreasing — it never goes backward)
     const elapsedAfterPrev = await getElapsed(page);
-    expect(elapsedAfterPrev).toBeGreaterThanOrEqual(elapsedAtRest - 1); // allow 1s tolerance
+    // plank base position is 0; allow tiny tolerance for the 1s tick
+    expect(elapsedAfterPrev).toBeLessThanOrEqual(1);
 
-    // Continue: let plank finish naturally or skip again → rest → climber → complete
+    // Continue normally: skip plank, skip rest, reach climber, complete
     await page.getByTestId('next-exercise-btn').click();
     await expect(page.getByTestId('rest-label')).toBeVisible({ timeout: 5000 });
     await page.getByTestId('next-exercise-btn').click();
     await expect(page.getByTestId('exercise-name')).toHaveText(/mountain|climber/i, { timeout: 5000 });
-
-    // Wait for complete screen
     await expect(page.getByTestId('complete-screen')).toBeVisible({ timeout: 15000 });
 
-    // Final elapsed should be ≥ total workout time (7s) since we went back and replayed plank
+    // Final elapsed reflects the second pass — total ≥ plank(3) + rest(2) + climber(2) = 7
     const elapsedFinal = await getElapsed(page);
     expect(elapsedFinal).toBeGreaterThanOrEqual(7);
   });

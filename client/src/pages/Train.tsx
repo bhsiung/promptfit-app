@@ -14,7 +14,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'rea
 import { useLocation } from 'wouter';
 import { parseWorkoutFromUrl, validateWorkoutPlan, WorkoutPlan } from '@/lib/workoutSchema';
 import { selectFirstUpStep } from '@/lib/countdownStep';
-import { useWorkoutPlayer, START_COUNTDOWN_SEC } from '@/hooks/useWorkoutPlayer';
+import { useWorkoutPlayer, START_COUNTDOWN_SEC, isInRestPhase } from '@/hooks/useWorkoutPlayer';
 import { track } from '@/lib/analytics';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { ExerciseAnimation } from '@/components/workout/ExerciseAnimation';
@@ -411,14 +411,21 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
   const cdProgress = isCountdown ? state.countdownRemaining / START_COUNTDOWN_SEC : 0;
 
   const { currentStep, timeRemaining, totalTime, isLastThreeSeconds, frameIndex, status, currentSet, totalSets, workoutElapsed, workoutTotal, side } = state;
-  const isPlaying = status === 'playing';
-  const isResting = status === 'rest';
+  // Visual rest persists when paused mid-rest so the freeze feels intentional
+  // (otherwise the rest card vanishes the instant the user taps pause).
+  // Uses the shared isInRestPhase predicate so UI + hook callbacks stay in sync.
+  const isResting = isInRestPhase(status, state.pausedFrom);
+  // Toggle "active" state — true when a countdown is running (exercise OR rest).
+  // When isPlaying is true, the centre control shows Pause and freezes the
+  // running timer. When false (paused/idle/countdown), it shows Play.
+  const isPlaying = status === 'playing' || status === 'rest';
   const workoutRemaining = Math.max(0, workoutTotal - workoutElapsed);
   const workoutProgress = workoutTotal > 0 ? Math.min(1, workoutElapsed / workoutTotal) : 0;
 
   // Sets-aware canGoPrev/canGoNext
-  // During rest, next button acts as skip rest (always enabled)
-  const canGoPrev = state.currentStepIndex > 0 || currentSet > 1;
+  // During rest, both prev (rewind to just-finished move) and next (skip rest)
+  // are always enabled — the user can always undo or skip a rest break.
+  const canGoPrev = isResting ? true : (state.currentStepIndex > 0 || currentSet > 1);
   const canGoNext = isResting ? true : (state.currentStepIndex < totalSteps - 1 || currentSet < totalSets);
 
   return (

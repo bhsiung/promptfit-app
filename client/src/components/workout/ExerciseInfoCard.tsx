@@ -25,6 +25,10 @@ interface ExerciseInfoCardProps {
   timeRemaining?: number;
   totalTime?: number;
   isLastThree?: boolean;
+  /** True when the workout is actively progressing — exercise countdown OR
+   *  rest countdown. When true, the centre control shows Pause and tapping
+   *  it freezes whichever timer is running. False during paused/idle/countdown
+   *  → control shows Play. */
   isPlaying?: boolean;
   canGoPrev?: boolean;
   canGoNext?: boolean;
@@ -230,6 +234,8 @@ export function ExerciseInfoCard({
           </button>
 
           <button
+            data-testid="play-pause-btn"
+            data-state={isPlaying ? 'pause' : 'play'}
             onClick={isPlaying ? onPause : onPlay}
             aria-label={isPlaying ? tCommon('a11y.pauseWorkout') : tCommon('a11y.playWorkout')}
             style={{

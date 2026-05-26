@@ -144,6 +144,84 @@ export interface PlayerState {
   // Pending navigation (for rest screens)
   pendingNextSet?: number;     // next set to load when rest finishes
   pendingNextIndex?: number;   // next step index to load when rest finishes
+  // Pause origin — lets resume() restore the right phase.
+  // 'rest' means: resume should re-enter rest with stashedRestRemaining seconds.
+  // 'playing' means: resume should restart exercise countdown (legacy behavior).
+  pausedFrom?: 'playing' | 'rest';
+  stashedRestRemaining?: number; // rest seconds left when paused — only set when pausedFrom='rest'
+}
+
+// ─── Pure predicates for rest-screen controls ────────────────────────────────
+// Extracted for unit testing (see useWorkoutPlayer.restControls.test.ts).
+
+/**
+ * Whether the player is conceptually "in rest" — true when actively resting OR
+ * when paused mid-rest. Every callsite that mirrors a UI-derived `isResting`
+ * flag (next button = skipRest, prev = redo just-finished, rest screen visual)
+ * MUST use this predicate so paused-from-rest stays a coherent sub-state.
+ */
+export function isInRestPhase(
+  status: PlaybackStatus,
+  pausedFrom?: 'playing' | 'rest',
+): boolean {
+  return status === 'rest' || (status === 'paused' && pausedFrom === 'rest');
+}
+
+export interface PauseSnapshot {
+  pausedFrom: 'playing' | 'rest';
+  stashedRestRemaining?: number;
+}
+
+/**
+ * Decide what to stash when the user presses pause.
+ * Returns null when the current status doesn't support pausing.
+ */
+export function computePauseSnapshot(
+  status: PlaybackStatus,
+  timeRemaining: number,
+): PauseSnapshot | null {
+  if (status === 'rest') return { pausedFrom: 'rest', stashedRestRemaining: timeRemaining };
+  if (status === 'playing') return { pausedFrom: 'playing' };
+  return null;
+}
+
+/** Which status to flip to on resume, based on what we were paused from. */
+export function computeResumeStatus(pausedFrom: 'playing' | 'rest'): PlaybackStatus {
+  return pausedFrom === 'rest' ? 'rest' : 'playing';
+}
+
+export interface PrevTarget {
+  stepIndex: number;
+  setNumber: number;
+  /** true when the user is intentionally rewinding past their current position
+   *  (rest → redo just-finished move). Tells loadStep to allow backward elapsed. */
+  resetElapsed: boolean;
+}
+
+/**
+ * Decide where prev should go.
+ *  - During rest (incl. paused-from-rest): restart the just-finished step + set + side
+ *    (the "very last move"). Paused-from-rest counts because the user is still
+ *    looking at the rest screen visually — pressing prev there should rewind the
+ *    just-finished move, not the previous step.
+ *  - During playing or paused-from-playing: standard rewind — set 1 of current
+ *    step, or back a step.
+ *  - At the very start (step 0, set 1, not in rest): null (nothing to rewind to).
+ */
+export function computePrevTarget(state: {
+  status: PlaybackStatus;
+  currentStepIndex: number;
+  currentSet: number;
+  pausedFrom?: 'playing' | 'rest';
+}): PrevTarget | null {
+  if (isInRestPhase(state.status, state.pausedFrom)) {
+    return { stepIndex: state.currentStepIndex, setNumber: state.currentSet, resetElapsed: true };
+  }
+  const targetIndex = state.currentSet > 1
+    ? state.currentStepIndex
+    : Math.max(0, state.currentStepIndex - 1);
+  if (targetIndex === state.currentStepIndex && state.currentSet === 1) return null;
+  return { stepIndex: targetIndex, setNumber: 1, resetElapsed: false };
 }
 
 const FRAME_SWITCH_INTERVAL = 600; // ms between animation frames
@@ -631,15 +709,80 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     }, 1000);
   }, [loadStep, clearAllTimers, clearCountdown, clearElapsedTimer, startElapsedTimer]);
 
+  /** Re-arm just the rest countdown ticker (no TTS announce, no totalTime reset).
+   *  Used by resume() to continue a paused rest from the stashed remaining time.
+   *  The 3-2-1 countdown still fires for the final seconds (dedup'd via announcedRef). */
+  const resumeRestTimer = useCallback((remainingSec: number, onDone: () => void) => {
+    clearCountdown();
+    let r = remainingSec;
+    countdownRef.current = setInterval(() => {
+      r -= 1;
+      if (r <= 3 && r > 0 && !announcedRef.current.has(`rest_cd_${r}`)) {
+        announcedRef.current.add(`rest_cd_${r}`);
+        announceCountdown(r);
+      }
+      if (r <= 0) {
+        clearCountdown();
+        onDone();
+      } else {
+        setState(prev => ({ ...prev, timeRemaining: r }));
+      }
+    }, 1000);
+  }, [clearCountdown]);
+
   const pause = useCallback(() => {
+    const snapshot = computePauseSnapshot(stateRef.current.status, stateRef.current.timeRemaining);
+    if (!snapshot) return; // cannot pause from idle/countdown/completed/paused
     clearAllTimers();
     cancelSpeech();
-    setState(prev => ({ ...prev, status: 'paused' }));
+    setState(prev => ({
+      ...prev,
+      status: 'paused',
+      pausedFrom: snapshot.pausedFrom,
+      stashedRestRemaining: snapshot.stashedRestRemaining,
+    }));
   }, [clearAllTimers]);
 
   const resume = useCallback(() => {
-    setState(prev => ({ ...prev, status: 'playing' }));
-  }, []);
+    const current = stateRef.current;
+    const pausedFrom = current.pausedFrom ?? 'playing';
+    const nextStatus = computeResumeStatus(pausedFrom);
+
+    if (nextStatus === 'rest') {
+      // Re-enter rest and continue the countdown from the stashed remaining time.
+      // Rebuild onDone from pendingNext{Set,Index} stored in state — same callbacks
+      // that startRestCountdown originally received when rest was entered.
+      const steps = stepsRef.current;
+      const stepIndex = current.currentStepIndex;
+      const remaining = current.stashedRestRemaining ?? current.timeRemaining;
+      let onDone: () => void;
+      if (current.pendingNextSet !== undefined) {
+        const nextSet = current.pendingNextSet;
+        onDone = () => loadStep(stepIndex, true, nextSet);
+      } else if (current.pendingNextIndex !== undefined) {
+        const nextIndex = current.pendingNextIndex;
+        onDone = () => loadStep(nextIndex, true, 1);
+      } else {
+        // No pending target (shouldn't happen) — fall back to advancing the step list
+        const nextIndex = stepIndex + 1;
+        onDone = nextIndex < steps.length
+          ? () => loadStep(nextIndex, true, 1)
+          : () => setState(prev => ({ ...prev, status: 'completed' }));
+      }
+      setState(prev => ({
+        ...prev,
+        status: 'rest',
+        timeRemaining: remaining,
+        pausedFrom: undefined,
+        stashedRestRemaining: undefined,
+      }));
+      resumeRestTimer(remaining, onDone);
+      return;
+    }
+
+    // pausedFrom === 'playing' — restore previous behavior
+    setState(prev => ({ ...prev, status: 'playing', pausedFrom: undefined }));
+  }, [loadStep, resumeRestTimer]);
 
   /** Sets-aware next: advance set first, then step */
   const next = useCallback(() => {
@@ -722,7 +865,7 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     if (currentState.status === 'countdown') {
       resolvedStep = steps[0];
       resolvedSet = 1;
-    } else if (currentState.status === 'rest') {
+    } else if (isInRestPhase(currentState.status, currentState.pausedFrom)) {
       if (currentState.pendingNextSet !== undefined) {
         resolvedStep = steps[currentState.currentStepIndex];
         resolvedSet = currentState.pendingNextSet;
@@ -761,11 +904,13 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
           side: step._side,
           pendingNextSet: undefined,
           pendingNextIndex: undefined,
+          pausedFrom: undefined,
+          stashedRestRemaining: undefined,
           workoutElapsed: 0, // timeline position at start of first exercise
         };
       }
 
-      if (prev.status !== 'rest') return prev;
+      if (!isInRestPhase(prev.status, prev.pausedFrom)) return prev;
 
       // Determine which step/set to load next
       let nextStepIndex = prev.currentStepIndex;
@@ -809,12 +954,16 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
         totalSets,
         side: step._side,
         pendingNextSet: undefined,
-        workoutElapsed: jumpElapsed,
         pendingNextIndex: undefined,
+        pausedFrom: undefined,
+        stashedRestRemaining: undefined,
+        workoutElapsed: jumpElapsed,
       };
     });
 
-    // Start elapsed timer if skipping from countdown (first exercise begins now)
+    // Start elapsed timer if skipping from countdown (first exercise begins now).
+    // From rest or paused-rest, the elapsed interval is still alive (clearAllTimers
+    // intentionally skips it) — the new 'playing' status alone resumes ticking.
     if (currentState.status === 'countdown') {
       startElapsedTimer();
     }
@@ -836,29 +985,38 @@ export function useWorkoutPlayer(plan: WorkoutPlan | null, voiceMode: VoiceMode 
     }
   }, [clearAllTimers]);
 
-  /** Always go directly to the beginning of the previous step (set 1), never via rest */
+  /** Sets-aware previous.
+   *  - During rest: restart the just-finished move (same step + set + side), cancelling the rest.
+   *    Elapsed is allowed to go backward (resetElapsed) since the user is intentionally rewinding.
+   *  - Otherwise: go back to set 1 of current step, or back a step. minElapsed clamps so
+   *    elapsed never rewinds while still moving through the workout normally.
+   */
   const previous = useCallback(() => {
     const steps = stepsRef.current;
     if (!steps.length) return;
 
-    setState(prev => {
-      // Determine target: if past set 1, go back to set 1 of current step; else go to previous step
-      const targetIndex = prev.currentSet > 1
-        ? prev.currentStepIndex
-        : Math.max(0, prev.currentStepIndex - 1);
-
-      if (targetIndex === prev.currentStepIndex && prev.currentSet === 1) return prev; // already at first step
-
-      // Capture current elapsed before going back — loadStep will use it as minElapsed
-      const currentElapsed = prev.workoutElapsed;
-
-      // Use setTimeout to call loadStep outside of setState
-      // Pass currentElapsed as minElapsed so elapsed never goes backward
-      setTimeout(() => loadStep(targetIndex, true, 1, currentElapsed), 0);
-
-      return prev; // loadStep will update state via its own setState
+    const current = stateRef.current;
+    const target = computePrevTarget({
+      status: current.status,
+      currentStepIndex: current.currentStepIndex,
+      currentSet: current.currentSet,
+      pausedFrom: current.pausedFrom,
     });
-  }, [loadStep]);
+    if (!target) return; // already at start
+
+    if (target.resetElapsed) {
+      // Rest → redo: cancel rest timers + TTS, jump elapsed back to start of this step+set.
+      clearAllTimers();
+      cancelSpeech();
+      announcedRef.current.clear();
+      loadStep(target.stepIndex, true, target.setNumber, 0);
+      return;
+    }
+
+    // Normal rewind: preserve elapsed via minElapsed so progress never appears to undo.
+    const currentElapsed = current.workoutElapsed;
+    loadStep(target.stepIndex, true, target.setNumber, currentElapsed);
+  }, [loadStep, clearAllTimers]);
 
   const reset = useCallback(() => {
     clearAllTimers();
