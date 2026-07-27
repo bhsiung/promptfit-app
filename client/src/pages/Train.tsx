@@ -327,7 +327,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
   // ── Idle: show Start screen ────────────────────────────────────────────────
   if (state.status === 'idle' && plan) {
     return (
-      <div id="main" className="h-dvh bg-[#F9F5EE] flex flex-col overflow-hidden">
+      <div id="main" className="min-h-dvh bg-[#F9F5EE] flex flex-col overflow-y-auto">
         <header className="flex-none flex items-center justify-between px-5 pt-4 pb-2">
           <SiteLogo size={40} />
           <div className="flex items-center gap-2">
@@ -336,7 +336,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
           </div>
         </header>
 
-        <div className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-6 overflow-y-auto min-h-0">
+        <div className="flex-1 flex flex-col items-center justify-center px-8 pb-8 text-center gap-6">
           <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ background: 'rgba(139,111,71,0.1)' }}>
             <Dumbbell className="w-10 h-10" style={{ color: '#7A5F3A' }} />
           </div>
@@ -379,7 +379,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
             className="w-full max-w-xs text-left"
             style={{
               borderRadius: 16, background: 'rgba(249,245,238,0.8)', backdropFilter: 'blur(8px)',
-              border: '1px solid #DDD0BA', overflow: 'auto', maxHeight: '40vh',
+              border: '1px solid #DDD0BA',
             }}
           >
             {plan.steps.map((step, i) => {

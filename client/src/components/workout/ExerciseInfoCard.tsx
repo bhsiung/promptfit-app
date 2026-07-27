@@ -157,18 +157,12 @@ export function ExerciseInfoCard({
                     ? `${nextStepName}，${nextStepSide === 'left' ? t('rest.sideLeft', { defaultValue: 'Left' }) : t('rest.sideRight', { defaultValue: 'Right' })}`
                     : nextStepName
                   : displayName}
+                {!isResting && step.reps ? (
+                  <span data-testid="reps-label" style={{ color: '#B09878', fontWeight: 400 }}>
+                    {' '}{t('exerciseInfo.reps', { count: step.reps })}
+                  </span>
+                ) : null}
               </h2>
-              {!isResting && step.reps && (
-                <p
-                  data-testid="reps-label"
-                  style={{
-                    fontSize: 12, fontWeight: 500,
-                    color: '#B09878', margin: '6px 0 0',
-                  }}
-                >
-                  {t('exerciseInfo.reps', { count: step.reps })}
-                </p>
-              )}
             </div>
           </div>
         )}

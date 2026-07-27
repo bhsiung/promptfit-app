@@ -74,7 +74,7 @@
   },
   "exerciseInfo": {
     "set": "第 {{current}} 組 / 共 {{total}} 組",
-    "reps": "{{count}} 下",
+    "reps": "× {{count}} 下",
     "preview": "預覽"
   },
   "chat": {

@@ -206,11 +206,11 @@ test.describe('WorkoutPlayer — Reps Mode (Workout A)', () => {
     await skipCountdownIfVisible(page);
     await waitForExerciseName(page);
 
-    // Workout A has reps: 3 — reps-label should be visible
+    // Workout A's first step (push_up) has reps: 3 — the rep count is appended to the exercise name (e.g. "Push-Up × 3")
     const repsLabel = page.getByTestId('reps-label');
     await expect(repsLabel).toBeVisible({ timeout: 5000 });
     const text = await repsLabel.textContent();
-    expect(text).toContain('3 reps');
+    expect(text).toContain('× 3');
   });
 });
 
