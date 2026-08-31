@@ -52,6 +52,8 @@
   },
   "error": {
     "planNotFound": "找不到訓練計畫",
+    "planLinkInvalid": "這個連結不是我們發的",
+    "planLinkInvalidHint": "系統沒壞，是連結本身不對",
     "invalidPlan": "課表好像壞掉了",
     "errorsFound": "發現 {{count}} 個錯誤",
     "errorsFound_plural": "發現 {{count}} 個錯誤"

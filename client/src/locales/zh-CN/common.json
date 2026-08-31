@@ -113,6 +113,7 @@
   },
   "errors": {
     "planNotFound": "课表找不到了，可能过期了。再出一套？",
+    "planLinkInvalid": "这个链接不是 PromptFit 生成的，所以后面没有课表。多半是教练还没把课表建好就先把链接给你了——让它重新出一次，就会拿到正常的链接。",
     "serverError": "服务器开小差了 ({{status}})，再试一次？",
     "networkError": "网络断了？检查一下连接再试试。"
   },

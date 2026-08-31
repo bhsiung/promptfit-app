@@ -3,10 +3,10 @@
  * Adapted for Cloudflare Workers (Web Crypto API + @upstash/redis HTTP)
  */
 import { Redis } from "@upstash/redis";
+// Alphabet + length live in client/src/lib/planId.ts so the minting side (here)
+// and the validating side (worker/index.ts) can never drift.
+import { PLAN_ID_ALPHABET as BASE62, PLAN_ID_LENGTH } from "../client/src/lib/planId";
 
-// ─── Base62 ──────────────────────────────────────────────────────────────────
-const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-const PLAN_ID_LENGTH = 22;
 const TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
 
 function bufferToBase62(buf: Uint8Array): string {

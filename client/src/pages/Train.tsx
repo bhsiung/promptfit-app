@@ -59,7 +59,10 @@ export default function Train() {
 type LoadState =
   | { status: 'loading' }
   | { status: 'no_data' }
-  | { status: 'error'; errors: Array<{ path: string; message: string }>; isNotFound?: boolean }
+  // `kind` distinguishes the two dead-link cases the API now separates:
+  //   'notFound'    — well-formed id, plan expired/evicted → "regenerate" is right
+  //   'malformedId' — id can never have existed → the link was fabricated upstream
+  | { status: 'error'; errors: Array<{ path: string; message: string }>; kind?: 'notFound' | 'malformedId' }
   | { status: 'ready'; plan: WorkoutPlan };
 
 /** Format seconds as mm:ss */
@@ -95,10 +98,22 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
       fetch(`/api/get-plan/${encodeURIComponent(planId)}`)
         .then(async (res) => {
           if (res.status === 404) {
+            // The worker tells us WHY via a `reason` discriminator in the body.
+            // We deliberately don't shape-check the id client-side before
+            // fetching: the request is what produces the server-side signal that
+            // let us find this bug in the first place.
+            const reason = await res
+              .json()
+              .then((b) => (b as { reason?: string })?.reason)
+              .catch(() => undefined);
+            const malformed = reason === 'malformed_id';
             setLoadState({
               status: 'error',
-              errors: [{ path: 'planId', message: tc('errors.planNotFound') }],
-              isNotFound: true,
+              errors: [{
+                path: 'planId',
+                message: tc(malformed ? 'errors.planLinkInvalid' : 'errors.planNotFound'),
+              }],
+              kind: malformed ? 'malformedId' : 'notFound',
             });
             return;
           }
@@ -271,7 +286,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
   if (loadState.status === 'no_data') return <NoDataScreen />;
 
   if (loadState.status === 'error') return (
-    <ErrorScreen errors={loadState.errors} isNotFound={loadState.isNotFound} isAuthenticated={isAuthenticated} />
+    <ErrorScreen errors={loadState.errors} kind={loadState.kind} isAuthenticated={isAuthenticated} />
   );
 
   const estimatedCalories = plan ? estimateCalories(plan.steps, 70) : 0;
@@ -730,12 +745,21 @@ function NoDataScreen() {
   );
 }
 
-function ErrorScreen({ errors, isNotFound, isAuthenticated }: { errors: Array<{ path: string; message: string }>; isNotFound?: boolean; isAuthenticated?: boolean }) {
+function ErrorScreen({ errors, kind, isAuthenticated }: { errors: Array<{ path: string; message: string }>; kind?: 'notFound' | 'malformedId'; isAuthenticated?: boolean }) {
   const { t } = useTranslation('train');
   const { t: tc } = useTranslation('common');
+  const isNotFound = kind === 'notFound';
+  // A fabricated link is not a validation failure — showing the monospace
+  // `planId` chip and "1 error found" made it read like a server fault, which is
+  // exactly the wrong diagnosis. Plain prose instead.
+  const isBadLink = kind === 'malformedId';
   return (
     <TrainShell>
-      <div className="w-full max-w-md rounded-2xl p-6 text-left" style={{ background: '#FDFAF5', border: '1px solid #DDD0BA' }}>
+      <div
+        data-testid={isBadLink ? 'plan-link-invalid' : undefined}
+        className="w-full max-w-md rounded-2xl p-6 text-left"
+        style={{ background: '#FDFAF5', border: '1px solid #DDD0BA' }}
+      >
         <div className="flex items-center gap-3 mb-4">
           <div style={{
             width: 40, height: 40, borderRadius: '50%', flexShrink: 0,
@@ -744,23 +768,33 @@ function ErrorScreen({ errors, isNotFound, isAuthenticated }: { errors: Array<{ 
           }}>
             <AlertCircle style={{ width: 18, height: 18, color: '#C04A35' }} />
           </div>
-          <div>
+          {/* min-w-0: without it this flex item sizes to max-content and a long
+           *  title (CJK, which has no spaces to break on) overflows the card. */}
+          <div className="min-w-0">
             <h2 style={{ fontWeight: 500, fontSize: 18, color: '#2C2018' }}>
-              {isNotFound ? t('error.planNotFound') : t('error.invalidPlan')}
+              {isBadLink ? t('error.planLinkInvalid') : isNotFound ? t('error.planNotFound') : t('error.invalidPlan')}
             </h2>
             <p style={{ fontSize: 11, color: '#7D6340' }}>
-              {t(errors.length !== 1 ? 'error.errorsFound_plural' : 'error.errorsFound', { count: errors.length })}
+              {isBadLink
+                ? t('error.planLinkInvalidHint')
+                : t(errors.length !== 1 ? 'error.errorsFound_plural' : 'error.errorsFound', { count: errors.length })}
             </p>
           </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 180, overflowY: 'auto' }}>
-          {errors.map((err, i) => (
-            <div key={i} style={{ background: 'rgba(192,74,53,0.06)', borderRadius: 10, padding: '10px 12px' }}>
-              <p style={{ fontFamily: 'monospace', fontSize: 11, color: '#C04A35', marginBottom: 3 }}>{err.path}</p>
-              <p style={{ fontSize: 12, color: '#7A5F3A' }}>{err.message}</p>
-            </div>
-          ))}
-        </div>
+        {isBadLink ? (
+          <p style={{ fontSize: 13, lineHeight: 1.7, color: '#7A5F3A', fontWeight: 300 }}>
+            {tc('errors.planLinkInvalid')}
+          </p>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 180, overflowY: 'auto' }}>
+            {errors.map((err, i) => (
+              <div key={i} style={{ background: 'rgba(192,74,53,0.06)', borderRadius: 10, padding: '10px 12px' }}>
+                <p style={{ fontFamily: 'monospace', fontSize: 11, color: '#C04A35', marginBottom: 3 }}>{err.path}</p>
+                <p style={{ fontSize: 12, color: '#7A5F3A' }}>{err.message}</p>
+              </div>
+            ))}
+          </div>
+        )}
         {/* Authed users get bounced straight back to the lobby coach so they
          *  can ask for a tweak. Guests keep the original home CTA. */}
         <div style={{ marginTop: 16 }}>
@@ -772,7 +806,7 @@ function ErrorScreen({ errors, isNotFound, isAuthenticated }: { errors: Array<{ 
             }}>
               {isAuthenticated
                 ? tc('actions.backToCoach', { defaultValue: 'Back to Coach' })
-                : (isNotFound ? tc('actions.generateNew') : tc('actions.tryAgain'))}
+                : (isNotFound || isBadLink ? tc('actions.generateNew') : tc('actions.tryAgain'))}
             </button>
           </Link>
         </div>

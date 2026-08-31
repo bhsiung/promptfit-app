@@ -533,6 +533,13 @@ test.describe('Regression — Bug Fixes', () => {
     expect(planId).toBeTruthy();
     expect(planId.length).toBe(22);
 
+    // A well-formed id that was never stored is "expired/evicted", NOT malformed.
+    // Flip one char of a real id to stay in the Base62 alphabet at the right length.
+    const absentId = (planId[0] === 'z' ? 'y' : 'z') + planId.slice(1);
+    const absent = await page.request.get(`/api/get-plan/${absentId}`);
+    expect(absent.status()).toBe(404);
+    expect((await absent.json()).reason).toBe('not_found');
+
     // Navigate to workout via /train?id= URL (the canonical route)
     await page.goto(`/train?id=${planId}`);
 

@@ -52,6 +52,8 @@
   },
   "error": {
     "planNotFound": "课表找不到了",
+    "planLinkInvalid": "这个链接不是我们发的",
+    "planLinkInvalidHint": "系统没坏，是链接本身不对",
     "invalidPlan": "课表好像有问题",
     "errorsFound": "有 {{count}} 个问题",
     "errorsFound_plural": "有 {{count}} 个问题"

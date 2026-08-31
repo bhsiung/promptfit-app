@@ -113,6 +113,7 @@
   },
   "errors": {
     "planNotFound": "Plan not found or expired. Please regenerate your workout.",
+    "planLinkInvalid": "This link didn't come from PromptFit, so there's no workout behind it. Your coach probably didn't finish creating the plan before sending it — just ask it to create the workout again and you'll get a fresh link.",
     "serverError": "Server error ({{status}}). Please try again.",
     "networkError": "Network error. Please check your connection and retry."
   },

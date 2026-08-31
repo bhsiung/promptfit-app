@@ -3,6 +3,7 @@ import { cors } from "hono/cors";
 import { validateWorkoutPlan } from "../client/src/lib/workoutSchema";
 import { validateFeedback, FEEDBACK_SOURCES, type FeedbackPayload } from "../client/src/lib/feedback";
 import { storePlan, fetchPlan } from "./planService";
+import { isValidPlanIdShape } from "../client/src/lib/planId";
 import { sendMessage, getSession, initiateChat, type InitiateTrigger } from "./chatService";
 import { login, validateSession, destroySession, buildSessionCookie, buildClearSessionCookie, getSessionUser, SessionStoreUnavailableError } from "./authService";
 import { parseSessionCookie } from "../client/src/lib/auth";
@@ -137,13 +138,54 @@ app.post("/api/tts-alert", async (c) => {
 });
 
 // ── GET /api/get-plan/:id ────────────────────────────────────────────────────
+// Two distinct 404s, because they have different causes and different advice:
+//
+//   reason: "malformed_id" — the id can't be one we minted (not 22 Base62 chars),
+//     so no plan by that name has ever existed. Seen in the wild when a GPT coach
+//     hands the user a play link WITHOUT having called createWorkoutPlan first and
+//     invents the id. Telling that user to "regenerate an expired workout" sends
+//     them debugging a backend that is perfectly healthy.
+//   reason: "not_found" — well-formed, so it plausibly existed and has aged out of
+//     Redis (30-day TTL) or been evicted. Regenerating IS the right advice.
+//
+// The status stays 404 for BOTH. A malformed path param is arguably a 400, but
+// (a) the only consumer, pages/Train.tsx, branches on `res.status === 404` and any
+// user still holding a cached JS bundle would fall into its generic "Server error
+// (400)" screen — strictly worse copy than today; (b) 404 is not a lie: the
+// resource named by the path does not exist. The discriminator goes in the body,
+// where adding it is backwards-compatible.
 app.get("/api/get-plan/:id", async (c) => {
+  const log = c.get('_logger' as any) as ReturnType<typeof createLogger> | undefined;
+  const requestId = crypto.randomUUID();
   const { id } = c.req.param();
+
+  // Shape check first — it short-circuits before Redis, so a flood of fabricated
+  // links costs zero Upstash calls. It is NOT free: each one is a LogFlare ingest
+  // event on a public unauthenticated route. Watch the volume.
+  if (!isValidPlanIdShape(id)) {
+    // warn, not error: nothing is broken server-side. Named so it does NOT end in
+    // `_error` — tools/health-check.py treats that suffix as a 5xx.
+    log?.warn('plan_id_malformed', {
+      requestId,
+      // Kept short for readability. This is not a containment boundary: the
+      // logger already ships the full untruncated `url` in requestMeta.
+      planId: id.slice(0, 64),
+      idLength: id.length,
+    });
+    return c.json(
+      { error: "This link was not created by PromptFit", reason: "malformed_id" },
+      404
+    );
+  }
+
   try {
     const plan = await fetchPlan(id, c.env.REDIS_URL, c.env.REDIS_TOKEN);
 
     if (!plan) {
-      return c.json({ error: "Plan not found or expired" }, 404);
+      // info, not warn: a 30-day TTL expiring is the system working as designed.
+      // Logged purely so we can count how often a coach hands out a dead link.
+      log?.info('plan_not_found', { requestId, planId: id });
+      return c.json({ error: "Plan not found or expired", reason: "not_found" }, 404);
     }
 
     return c.json(plan, 200, {
@@ -152,7 +194,10 @@ app.get("/api/get-plan/:id", async (c) => {
       Expires: "0",
     });
   } catch (err) {
-    console.error(`plan_fetch_error [${id}]:`, err);
+    // Was console.error only, so a genuine Redis outage on the app's main entry
+    // path never reached LogFlare. The `_error` suffix puts it in health-check.py's
+    // 5xx bucket, which is exactly where a Redis failure belongs.
+    log?.error('plan_fetch_error', { requestId, planId: id, error: (err as Error).message });
     return c.json({ error: "Internal server error" }, 500);
   }
 });

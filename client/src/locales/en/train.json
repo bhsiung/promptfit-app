@@ -52,6 +52,8 @@
   },
   "error": {
     "planNotFound": "Plan Not Found",
+    "planLinkInvalid": "Hmm, That Link Isn't Ours",
+    "planLinkInvalidHint": "Nothing's broken — the link just isn't a real one",
     "invalidPlan": "Invalid Workout Plan",
     "errorsFound": "{{count}} error found",
     "errorsFound_plural": "{{count}} errors found"

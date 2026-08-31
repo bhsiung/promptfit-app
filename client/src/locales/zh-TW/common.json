@@ -113,6 +113,7 @@
   },
   "errors": {
     "planNotFound": "課表找不到了，可能過期了。再產一個吧！",
+    "planLinkInvalid": "這個連結不是 PromptFit 產生的，所以後面沒有課表。應該是教練還沒把課表建好就先把連結丟給你了——叫它重新產一次，就會拿到正常的連結。",
     "serverError": "伺服器鬧脾氣了 ({{status}})，再試一次？",
     "networkError": "網路斷了？檢查一下連線再試試。"
   },

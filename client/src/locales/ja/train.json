@@ -52,6 +52,8 @@
   },
   "error": {
     "planNotFound": "プランが見つかりません",
+    "planLinkInvalid": "うちのリンクじゃないみたい",
+    "planLinkInvalidHint": "壊れてないよ、リンクがニセモノなだけ",
     "invalidPlan": "ワークアウトプランが無効です",
     "errorsFound": "{{count}} 件のエラーが見つかりました",
     "errorsFound_plural": "{{count}} 件のエラーが見つかりました"
