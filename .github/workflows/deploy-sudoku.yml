@@ -1,0 +1,23 @@
+name: Deploy Sudoku to Cloudflare Workers
+
+# Lives only on the deploy-sudoku branch. Push here (or re-run) to deploy
+# bhsiung/sudoku@levels as the "sudoku" Worker using this repo's Cloudflare secrets.
+on:
+  push:
+    branches: [deploy-sudoku]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bhsiung/sudoku
+          ref: levels
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx --yes wrangler@3.99.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
