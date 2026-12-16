@@ -681,6 +681,7 @@ function TrainInner({ isAuthenticated = false }: { isAuthenticated?: boolean } =
               onPrev={previous}
               nextStepName={isResting ? state.nextStepName : undefined}
               nextStepSide={isResting ? state.nextStepSide : undefined}
+              nextStepReps={isResting ? state.nextStepReps : undefined}
               nextStepCategory={isResting && state.nextStepExerciseId ? getExercise(state.nextStepExerciseId)?.category : undefined}
             />
           </div>

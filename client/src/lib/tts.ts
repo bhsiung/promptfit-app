@@ -125,10 +125,9 @@ function nearestIn(value: number, arr: number[]): number | null {
 
 /** Resolve the best pre-generated clip for an exercise start announcement. */
 export function resolveExerciseStartClip(exerciseId: string, durationSec: number, reps?: number): string {
-  // Prefer reps clip if reps are specified
+  // Prefer reps clip if reps are specified — only use exact match so voice never contradicts screen reps
   if (reps !== undefined) {
-    const nearestRep = nearestIn(reps, COMMON_REPS);
-    if (nearestRep !== null) return `/audio/tts/${exerciseId}_${nearestRep}r${langSuffix()}.mp3`;
+    if (COMMON_REPS.includes(reps)) return `/audio/tts/${exerciseId}_${reps}r${langSuffix()}.mp3`;
     return `/audio/tts/${exerciseId}${langSuffix()}.mp3`;
   }
   const nearestDur = nearestIn(durationSec, COMMON_DURATIONS);
@@ -216,9 +215,8 @@ export function resolveAnnouncementDuration(
   let clipKey: string | null = null;
 
   if (reps !== undefined) {
-    const nearestRep = nearestIn(reps, COMMON_REPS);
-    if (nearestRep !== null) {
-      clipKey = `${exerciseId}_${nearestRep}r${langSuffix()}`;
+    if (COMMON_REPS.includes(reps)) {
+      clipKey = `${exerciseId}_${reps}r${langSuffix()}`;
     }
   } else {
     const nearestDur = nearestIn(durationSec, COMMON_DURATIONS);

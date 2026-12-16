@@ -18,6 +18,7 @@ import {
 } from "../client/src/lib/i18n";
 
 import { createLogger } from './logger';
+import { handleMcpRequest } from './mcp';
 
 type Bindings = {
   REDIS_URL: string;
@@ -57,6 +58,18 @@ app.use('*', async (c, next) => {
 });
 
 app.use("/api/*", cors());
+app.use("/mcp", cors());
+
+// ── ALL /mcp — Stateless MCP Streamable HTTP endpoint ────────────────────────
+app.all("/mcp", (c) => {
+  const host = c.req.header("x-forwarded-host") || c.req.header("host") || "";
+  const proto = c.req.header("x-forwarded-proto") || "https";
+  const baseUrl =
+    host && !host.startsWith("localhost") && !host.startsWith("127.")
+      ? `${proto}://${host}`
+      : "https://promptfit.coach";
+  return handleMcpRequest(c.req.raw, c.env, baseUrl);
+});
 
 // ── POST /api/get-plan-id ────────────────────────────────────────────────────
 app.post("/api/get-plan-id", async (c) => {

@@ -41,6 +41,18 @@ interface ExerciseInfoCardProps {
   nextStepName?: string;
   nextStepSide?: ExerciseSide;
   nextStepCategory?: string;
+  nextStepReps?: number;
+}
+
+/** Resolve which rep count (if any) should be shown on the exercise card. */
+export function resolveDisplayedReps(
+  isResting: boolean,
+  stepReps?: number,
+  nextStepName?: string,
+  nextStepReps?: number,
+): number | undefined {
+  const reps = isResting ? (nextStepName ? nextStepReps : undefined) : stepReps;
+  return reps && reps > 0 ? reps : undefined;
 }
 
 export function ExerciseInfoCard({
@@ -59,6 +71,7 @@ export function ExerciseInfoCard({
   nextStepName,
   nextStepSide,
   nextStepCategory,
+  nextStepReps,
   onPlay,
   onPause,
   onPrev,
@@ -73,6 +86,7 @@ export function ExerciseInfoCard({
   const baseName = translatedName || step.label || internalStep._displayName || exercise?.name || step.exercise_id.replace(/_/g, ' ');
   const sideLabel = side === 'left' ? t('rest.sideLeft', { defaultValue: 'Left' }) : side === 'right' ? t('rest.sideRight', { defaultValue: 'Right' }) : '';
   const displayName = sideLabel ? `${baseName}，${sideLabel}` : baseName;
+  const displayedReps = resolveDisplayedReps(isResting, step.reps, nextStepName, nextStepReps);
 
   const hasMultipleSets = totalSets !== undefined && totalSets > 1;
   const setLabel = hasMultipleSets && currentSet ? t('exerciseInfo.set', { current: currentSet, total: totalSets }) : null;
@@ -157,9 +171,9 @@ export function ExerciseInfoCard({
                     ? `${nextStepName}，${nextStepSide === 'left' ? t('rest.sideLeft', { defaultValue: 'Left' }) : t('rest.sideRight', { defaultValue: 'Right' })}`
                     : nextStepName
                   : displayName}
-                {!isResting && step.reps ? (
+                {displayedReps ? (
                   <span data-testid="reps-label" style={{ color: '#B09878', fontWeight: 400 }}>
-                    {' '}{t('exerciseInfo.reps', { count: step.reps })}
+                    {' '}{t('exerciseInfo.reps', { count: displayedReps })}
                   </span>
                 ) : null}
               </h2>
