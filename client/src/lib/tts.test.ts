@@ -284,9 +284,10 @@ describe('resolveExerciseStartClip', () => {
     expect(resolveExerciseStartClip('push_up', 45, 12)).toBe('/audio/tts/push_up_12r.mp3');
   });
 
-  it('rounds reps to nearest common value', () => {
-    expect(resolveExerciseStartClip('push_up', 45, 7)).toBe('/audio/tts/push_up_8r.mp3');
-    expect(resolveExerciseStartClip('push_up', 45, 11)).toBe('/audio/tts/push_up_10r.mp3');
+  it('falls back to name-only clip when reps is not in COMMON_REPS (avoids wrong rep count)', () => {
+    expect(resolveExerciseStartClip('push_up', 45, 7)).toBe('/audio/tts/push_up.mp3');
+    expect(resolveExerciseStartClip('push_up', 45, 11)).toBe('/audio/tts/push_up.mp3');
+    expect(resolveExerciseStartClip('push_up', 45, 14)).toBe('/audio/tts/push_up.mp3');
   });
 
   it('falls back to name-only clip for uncommon duration', () => {
@@ -355,6 +356,12 @@ describe('resolveAnnouncementDuration', () => {
     // 100 reps is way outside COMMON_REPS — should fall back to base
     const dur = resolveAnnouncementDuration('push_up', 0, 100);
     expect(dur).toBeGreaterThan(0);
+  });
+
+  it('uses base exercise clip (not nearest rep clip) when reps is not in COMMON_REPS', () => {
+    const baseDur = resolveAnnouncementDuration('push_up', 0);
+    const uncommonRepDur = resolveAnnouncementDuration('push_up', 0, 14);
+    expect(uncommonRepDur).toBe(baseDur);
   });
 
   it('uses base exercise clip if duration out of range', () => {
