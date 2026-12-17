@@ -91,7 +91,21 @@ describe("MCP endpoint handler", () => {
     ]);
   });
 
-  it("calls list_exercises with optional query filter", async () => {
+  it("calls list_exercises with and without query filter", async () => {
+    const allRes = await handleMcpRequest(
+      makeReq({
+        jsonrpc: "2.0",
+        id: 40,
+        method: "tools/call",
+        params: { name: "list_exercises" },
+      }),
+      baseEnv
+    );
+    const allJson = (await allRes.json()) as any;
+    expect(allJson.result.isError).toBeFalsy();
+    const allParsed = JSON.parse(allJson.result.content[0].text);
+    expect(allParsed.count).toBeGreaterThan(50);
+
     const res = await handleMcpRequest(
       makeReq({
         jsonrpc: "2.0",
@@ -222,17 +236,21 @@ describe("MCP endpoint handler", () => {
     expect(res.status).toBe(400);
     const json = (await res.json()) as any;
     expect(json.error.code).toBe(-32600);
+
+    const nullRes = await handleMcpRequest(makeReq(null), baseEnv);
+    expect(nullRes.status).toBe(400);
+    expect(((await nullRes.json()) as any).error.code).toBe(-32600);
   });
 
   it("returns -32602 for unknown tool and unknown resource", async () => {
     const toolRes = await handleMcpRequest(
-      makeReq({ jsonrpc: "2.0", id: 13, method: "tools/call", params: { name: "nope" } }),
+      makeReq({ jsonrpc: "2.0", id: 13, method: "tools/call" }),
       baseEnv
     );
     expect(((await toolRes.json()) as any).error.code).toBe(-32602);
 
     const resRes = await handleMcpRequest(
-      makeReq({ jsonrpc: "2.0", id: 14, method: "resources/read", params: { uri: "promptfit://nope" } }),
+      makeReq({ jsonrpc: "2.0", id: 14, method: "resources/read" }),
       baseEnv
     );
     expect(((await resRes.json()) as any).error.code).toBe(-32602);
@@ -368,7 +386,11 @@ describe("MCP endpoint handler", () => {
         method: "tools/call",
         params: {
           name: "submit_feedback",
-          arguments: { category: "bug", message: "Something broke during workout", source: "site" },
+          arguments: {
+            category: "bug",
+            message: "Something broke during workout and this message is over sixty characters long",
+            source: "site",
+          },
         },
       }),
       baseEnv
