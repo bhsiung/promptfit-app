@@ -192,14 +192,11 @@ export default function SiteHeader() {
             </a>
           ) : (
             <a
-              href={GPT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('cta_open_chatgpt_click', { location: 'header_mobile' })}
+              href={lp('/mcp-guide')}
               className="site-header-icon-link"
-              aria-label={t('nav.openInChatGPT')}
+              aria-label={t('nav.mcpGuide', { defaultValue: 'MCP Guide' })}
             >
-              <ExternalLink style={{ width: 20, height: 20 }} />
+              <ArrowRight style={{ width: 20, height: 20 }} />
             </a>
           )}
         </nav>
