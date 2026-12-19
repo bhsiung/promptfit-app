@@ -3,14 +3,12 @@
  * Design: Morning Linen — frosted glass, logo + nav
  */
 
-import { LayoutGrid, BookOpen, ExternalLink, LogIn, LogOut, Dumbbell } from 'lucide-react';
+import { LayoutGrid, BookOpen, ArrowRight, LogIn, LogOut, Dumbbell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SiteLogo from './SiteLogo';
 import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
 import { useAuth } from '@/contexts/AuthContext';
-
-const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
 const CSS = `
   .site-header {
@@ -158,12 +156,9 @@ export default function SiteHeader() {
             ><Dumbbell style={{ width: 12, height: 12 }} />{t('nav.train')}</a>
           ) : (
             <a
-              href={GPT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('cta_open_chatgpt_click', { location: 'header' })}
+              href={lp('/mcp-guide')}
               className="site-header-cta"
-            ><ExternalLink style={{ width: 12, height: 12 }} />{t('nav.openInChatGPT')}</a>
+            ><ArrowRight style={{ width: 12, height: 12 }} />{t('nav.mcpGuide', { defaultValue: 'MCP Guide' })}</a>
           )}
         </nav>
         {/* Mobile nav — icon-only to avoid logo overflow. Same ordering rule:
@@ -197,14 +192,11 @@ export default function SiteHeader() {
             </a>
           ) : (
             <a
-              href={GPT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('cta_open_chatgpt_click', { location: 'header_mobile' })}
+              href={lp('/mcp-guide')}
               className="site-header-icon-link"
-              aria-label={t('nav.openInChatGPT')}
+              aria-label={t('nav.mcpGuide', { defaultValue: 'MCP Guide' })}
             >
-              <ExternalLink style={{ width: 20, height: 20 }} />
+              <ArrowRight style={{ width: 20, height: 20 }} />
             </a>
           )}
         </nav>

@@ -1,9 +1,9 @@
 {
   "hero": {
-    "tagline": "Your AI personal trainer",
-    "heading": "A personal trainer\nthat fits your life.",
-    "description": "Tell your AI coach your goal, schedule, and equipment — get a structured workout you can start immediately. It remembers your history, adapts to how you feel, and helps you actually progress. Free player. Pro coaching. No app needed.",
-    "ctaTalk": "Talk to Your Coach in ChatGPT",
+    "tagline": "MCP Server + Workout Player",
+    "heading": "Any AI writes the plan.\nPromptFit plays it.",
+    "description": "Connect your favorite AI agent via MCP — get a structured workout you can start immediately with animated demos, voice cues, and automatic timers. Free forever. No app needed.",
+    "ctaTalk": "Connect via MCP",
     "ctaCoach": "Talk to Your Coach",
     "ctaPrograms": "Browse Workout Programs"
   },
@@ -13,25 +13,25 @@
     "body": "Most fitness apps give you a library and call it a day. PromptFit is two things stitched together: an AI coach who plans your training, and a player that runs the workout — animated demos, voice cues, automatic timers. The coach knows what you did. The player knows what comes next. You just move."
   },
   "howItWorks": {
-    "label": "How Free works",
-    "heading": "Bring your own ChatGPT.\nWe'll handle the workout.",
-    "subheading": "Free forever, no account needed. ChatGPT plans, PromptFit plays — you swap between the two each session.",
-    "step1Title": "Tell your coach what you need",
-    "step1Desc": "\"30 min full body, dumbbells only, bad knee\" — your coach knows your history and builds around it.",
+    "label": "How it works",
+    "heading": "Bring your own AI.\nWe'll handle the workout.",
+    "subheading": "Free forever, no account needed. Your AI plans via MCP, PromptFit plays.",
+    "step1Title": "Tell your AI what you need",
+    "step1Desc": "\"30 min full body, dumbbells only, bad knee\" — your AI knows your history and builds around it.",
     "step2Title": "Get a structured plan",
     "step2Desc": "Exercises, sets, rest, progression — built for your level and goals. One tap to launch.",
     "step3Title": "Follow along",
     "step3Desc": "Animated demos, voice cues, automatic timers. Just follow the screen and move.",
     "step4Title": "Report back, get better",
-    "step4Desc": "Tell your coach how it felt. Your next session adjusts — harder, easier, different focus.",
-    "visual1Label": "Ask ChatGPT",
-    "visual1Caption": "Tell ChatGPT what you want — muscles, duration, equipment, intensity. ChatGPT will ask to share your request with promptfit.coach to build the plan. That's expected — we only receive your workout description, nothing personal.",
-    "visual2Label": "ChatGPT builds the plan",
-    "visual2Caption": "ChatGPT generates a full workout and links it directly to PromptFit — one tap to launch.",
+    "step4Desc": "Tell your AI how it felt. Your next session adjusts — harder, easier, different focus.",
+    "visual1Label": "Ask your AI",
+    "visual1Caption": "Tell your AI assistant what you want — muscles, duration, equipment, intensity. It connects to PromptFit's MCP server to build the plan. We only receive your workout structure, nothing personal.",
+    "visual2Label": "AI builds the plan via MCP",
+    "visual2Caption": "Your AI generates a full workout and links it directly to PromptFit — one tap to launch.",
     "visual3Label": "Review the workout",
     "visual3Caption": "See every exercise, set, and duration at a glance. Then hit Start Workout when you're ready.",
     "visual4Label": "Move",
-    "visual4Caption": "Animated exercise demos, precise timers, automatic rest breaks. Done? Go back to the same ChatGPT conversation — 'incline push-ups were too easy.' Your coach remembers and adjusts your next workout.",
+    "visual4Caption": "Animated exercise demos, precise timers, automatic rest breaks. Done? Tell your AI how it felt — 'incline push-ups were too easy.' Your AI remembers and adjusts your next workout.",
     "stepLabel": "Step {{n}}"
   },
   "proSection": {
@@ -53,7 +53,7 @@
     "adapts": "Adapts every session",
     "adaptsDesc": "Sore from yesterday? Short on time? Tell your coach — your next workout adjusts.",
     "free": "Free to play",
-    "freeDesc": "The workout player is free forever. Use it with ChatGPT, Claude, or any AI. Pro unlocks coaching."
+    "freeDesc": "The workout player and MCP server are free forever — use them with Claude, ChatGPT, Cursor, Antigravity, or any AI."
   },
   "whoItsFor": {
     "label": "Sound familiar?",
@@ -70,7 +70,7 @@
     "notForLabel": "Not ideal for",
     "bestFor1": "People who know what they want but need structure",
     "bestFor2": "Home or hotel gym users who want variety without subscriptions",
-    "bestFor3": "ChatGPT users looking for action-connected tools",
+    "bestFor3": "AI users looking for MCP-connected fitness tools",
     "bestFor4": "Anyone who wants to start working out in 60 seconds",
     "story5": "I start strong every January but lose momentum by February.",
     "answer5": "Pro tracks your weekly plan and notices when you miss a day. Your coach checks in, adjusts the schedule, and keeps you on track — like having someone who actually cares whether you showed up.",
@@ -102,44 +102,44 @@
     "heading": "Got questions?",
     "items": [
       {
-        "q": "Do I need a ChatGPT Plus subscription?",
-        "a": "No. PromptFit works with the free tier of ChatGPT. You just need a ChatGPT account to generate workouts. You can also try a sample workout directly on this page without any account."
+        "q": "Which AI assistants work with PromptFit?",
+        "a": "Any AI agent or chat client that supports MCP (Model Context Protocol) — such as Claude, ChatGPT, Cursor, or Antigravity. You can also try sample workouts directly on this page without any AI."
       },
       {
         "q": "What data does PromptFit receive?",
-        "a": "Only your workout description — things like muscles, duration, and equipment. We never see your ChatGPT conversation, email, or any personal information. Workout plans are stored temporarily (30 days) and are not linked to any user."
+        "a": "Only your workout structure — exercises, sets, and durations. We never see your AI conversation, email, or any personal information. Workout plans are stored temporarily (30 days) and are not linked to any user."
       },
       {
-        "q": "Can I use it without ChatGPT?",
-        "a": "Yes. Browse the exercise library to explore all exercises, or try the sample workout on this page. ChatGPT is just the fastest way to generate a custom workout."
+        "q": "Can I use it without an AI assistant?",
+        "a": "Yes. Browse the exercise library or preset programs to start a workout right away. Connecting an AI via MCP is just the fastest way to generate a custom session."
       },
       {
         "q": "Does it work on mobile?",
         "a": "Yes. PromptFit runs entirely in your browser — phone, tablet, or desktop. No app install needed."
       },
       {
-        "q": "Is there a free version?",
-        "a": "Yes. The workout player, exercise library, and preset programs are free forever — no account needed. Generate custom workouts via ChatGPT, Claude, or any MCP-compatible AI. Pro adds an embedded AI coach with personalized plans and progress tracking for $10/month."
+        "q": "Is it free?",
+        "a": "Yes. The workout player, MCP server, exercise library, and preset programs are completely free — no membership, subscription, or account needed."
       },
       {
         "q": "How are workouts generated?",
-        "a": "ChatGPT builds a structured workout plan based on your description and sends it to PromptFit's API. PromptFit validates the exercises against a curated library of movements, then renders the workout with animated demos, countdown timers, and voice cues."
+        "a": "Your AI assistant builds a structured workout plan and sends it to PromptFit's MCP server. PromptFit validates the exercises against a curated library of movements, then renders the workout with animated demos, countdown timers, and voice cues."
       },
       {
-        "q": "How does the coach know my fitness level?",
-        "a": "When you first chat, the coach asks about your goals and experience. If your level isn't clear, it may suggest a quick fitness check — like how many push-ups you can do or how long you can hold a plank. From there, every workout is built for where you actually are."
+        "q": "How does my AI know my fitness level?",
+        "a": "Tell your AI assistant your goals, equipment, and experience in chat. It can adjust reps, sets, and rest times across sessions as you give it feedback."
       },
       {
-        "q": "Can the coach remember me and improve over time?",
-        "a": "Yes. Keep using the same ChatGPT conversation — it's your training log. After each workout, tell your coach how it felt: 'incline push-ups were too easy' or 'my knee hurt during lunges.' Your coach remembers and calibrates your next session. It can even tell you to skip a workout and sleep instead."
+        "q": "Can my AI remember me and improve over time?",
+        "a": "Yes. Keep training in the same AI conversation or workspace — tell your AI how a session felt ('incline push-ups were too easy' or 'my knee hurt during lunges') and it will calibrate your next workout via MCP."
       },
       {
-        "q": "What's the difference between Free and Pro?",
-        "a": "Free lets you generate workouts via ChatGPT and play them here with animated demos and timers. Pro adds an AI coach built directly into the site — no switching apps. Your Pro coach does a fitness assessment, builds weekly plans, tracks your progress, and adapts every session based on your feedback."
+        "q": "How do I connect my AI agent?",
+        "a": "Point your MCP client to https://promptfit.coach/mcp or paste https://promptfit.coach/mcp-guide into your AI chat. No API key or account is required."
       },
       {
-        "q": "Can I try Pro before paying?",
-        "a": "Yes. Sign up and get a few free messages to try the coach. If you like it, subscribe to unlock full access. Cancel anytime — no commitments."
+        "q": "Can I create workouts with sets and reps?",
+        "a": "Yes. Each step supports sets, reps, duration_sec, set_rest_sec (rest between sets), and rest_after_sec (rest before the next exercise)."
       }
     ]
   },

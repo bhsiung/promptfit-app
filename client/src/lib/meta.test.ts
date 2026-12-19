@@ -149,4 +149,11 @@ describe('renderMetaTagsHtml', () => {
     expect(html).not.toContain('og:image');
     expect(html).not.toContain('twitter:image');
   });
+
+  it('returns meta for /mcp-guide', () => {
+    const meta = getMetaForRoute('/mcp-guide', 'https://promptfit.coach', 'en');
+    expect(meta).not.toBeNull();
+    expect(meta!.canonical).toBe('https://promptfit.coach/mcp-guide');
+    expect(meta!.title).toContain('MCP Guide');
+  });
 });

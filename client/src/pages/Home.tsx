@@ -3,8 +3,8 @@
  * Design: Morning Linen — Warm cream · Cormorant serif · Editorial
  */
 
-import { useEffect } from 'react';
-import { LayoutGrid, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { LayoutGrid, Sparkles, ArrowRight, Copy, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
@@ -18,14 +18,13 @@ import { EXERCISES } from '@/lib/exercises';
 // Bundle size delta ~30KB min+gzip; acceptable for the UX/CLS win.
 import WhatItIsSection from '@/components/home/WhatItIsSection';
 import HowItWorksSection from '@/components/HowItWorksSection';
-import ProSection from '@/components/home/ProSection';
 import SampleWorkoutSection from '@/components/home/SampleWorkoutSection';
 import WhoItsForSection from '@/components/home/WhoItsForSection';
 import TrustSignals from '@/components/home/TrustSignals';
-import PricingSection from '@/components/home/PricingSection';
 import FAQSection from '@/components/home/FAQSection';
 
-const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
+const MCP_START_PROMPT =
+  'Read https://promptfit.coach/mcp-guide and use the PromptFit MCP server (https://promptfit.coach/mcp) to build me a 10-minute workout, then give me the play link.';
 
 const CSS = `
   .home-header {
@@ -89,7 +88,18 @@ export default function Home() {
   const tc = useTranslation('common').t;
   const lp = useLocalePath();
   const { isAuthenticated } = useAuth();
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
   useEffect(() => { track('landing_page_view'); }, []);
+
+  const handleCopyPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(MCP_START_PROMPT);
+      setCopiedPrompt(true);
+      setTimeout(() => setCopiedPrompt(false), 2000);
+    } catch {
+      // Clipboard may be unavailable in non-secure contexts
+    }
+  };
 
   return (
     <main id="main" style={{
@@ -123,9 +133,73 @@ export default function Home() {
           {t('hero.description')}
         </p>
 
-        {/* CTA buttons — kept identical logic; just centered */}
+        {/* Copyable MCP prompt box + Browse Programs */}
+        <div
+          data-testid="home-mcp-prompt"
+          style={{
+            maxWidth: 640,
+            margin: '0 auto 24px',
+            background: '#FDFAF5',
+            border: '1px solid #DDD0BA',
+            borderRadius: 14,
+            padding: '16px 18px',
+            textAlign: 'left',
+          }}
+        >
+          <p style={{ fontSize: 12, color: '#7D6340', margin: '0 0 8px', fontWeight: 500 }}>
+            {t('hero.mcpPromptInstruction', {
+              defaultValue: 'Paste this into any AI chat (Claude, ChatGPT, Cursor, Antigravity) to generate a workout:',
+            })}
+          </p>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'stretch', flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              readOnly
+              aria-label={t('hero.mcpPromptLabel', { defaultValue: 'AI agent prompt' })}
+              value={MCP_START_PROMPT}
+              onClick={e => e.currentTarget.select()}
+              style={{
+                flex: '1 1 260px',
+                background: '#F3EDE3',
+                border: '1px solid #DDD0BA',
+                borderRadius: 8,
+                padding: '10px 12px',
+                fontSize: 12,
+                color: '#2C2018',
+              }}
+            />
+            <button
+              type="button"
+              onClick={handleCopyPrompt}
+              style={{
+                background: '#2C2018',
+                color: '#F9F5EE',
+                border: 'none',
+                borderRadius: 8,
+                padding: '10px 16px',
+                fontSize: 13,
+                fontWeight: 500,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              {copiedPrompt ? <Check style={{ width: 14, height: 14 }} /> : <Copy style={{ width: 14, height: 14 }} />}
+              {copiedPrompt
+                ? t('hero.copied', { defaultValue: 'Copied' })
+                : t('hero.copyPrompt', { defaultValue: 'Copy Prompt' })}
+            </button>
+          </div>
+          <div style={{ marginTop: 8, fontSize: 12 }}>
+            <a href={lp('/mcp-guide')} style={{ color: '#7A5F3A', textDecoration: 'underline' }}>
+              {t('hero.mcpGuideLink', { defaultValue: 'MCP setup guide for AI agents →' })}
+            </a>
+          </div>
+        </div>
+
         <div className="home-cta-btns">
-          {isAuthenticated ? (
+          {isAuthenticated && (
             <a
               href={lp('/train')}
               onClick={() => track('cta_coach_click', { location: 'hero' })}
@@ -139,22 +213,6 @@ export default function Home() {
             >
               <Sparkles style={{ width: 14, height: 14 }} />
               {t('hero.ctaCoach')}
-            </a>
-          ) : (
-            <a
-              href={GPT_URL}
-              target="_blank" rel="noopener noreferrer"
-              onClick={() => track('cta_open_chatgpt_click', { location: 'hero' })}
-              style={{
-                background: '#2C2018', color: '#F9F5EE', borderRadius: 12,
-                padding: '14px 32px',
-                fontSize: 14, fontWeight: 500, letterSpacing: '0.04em',
-                textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
-                boxShadow: '0 4px 24px rgba(44,32,24,0.22)',
-              }}
-            >
-              <ExternalLink style={{ width: 14, height: 14 }} />
-              {t('hero.ctaTalk')}
             </a>
           )}
           <a
@@ -198,16 +256,10 @@ export default function Home() {
           <HowItWorksSection />
         </div>
 
-        {/* 4. What Pro adds — embedded coach + value pillars */}
-        <div><ProSection /></div>
-
-        {/* 5. Who it's for */}
+        {/* 4. Who it's for */}
         <div><WhoItsForSection /></div>
 
-        {/* 6. Pricing comparison */}
-        <div><PricingSection /></div>
-
-        {/* 7. FAQ */}
+        {/* 5. FAQ */}
         <div><FAQSection /></div>
 
         {/* 8. Trust signals — final reassurance before CTA */}
@@ -294,10 +346,7 @@ export default function Home() {
               ><Sparkles style={{ width: 14, height: 14 }} />{t('hero.ctaCoach')}</a>
             ) : (
               <a
-                href={GPT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track('cta_open_chatgpt_click', { location: 'bottom_cta' })}
+                href={lp('/mcp-guide')}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
                   padding: '12px 28px', borderRadius: 10,
@@ -306,7 +355,7 @@ export default function Home() {
                   fontSize: 14, fontWeight: 500,
                   textDecoration: 'none', transition: 'all .15s',
                 }}
-              ><ExternalLink style={{ width: 14, height: 14 }} />{tc('nav.openInChatGPT')}</a>
+              ><ArrowRight style={{ width: 14, height: 14 }} />{t('hero.mcpCta', { defaultValue: 'Connect via MCP' })}</a>
             )}
           </div>
         </div>

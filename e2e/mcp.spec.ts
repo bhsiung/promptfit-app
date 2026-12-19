@@ -138,4 +138,20 @@ test.describe('MCP endpoint (/mcp)', () => {
     expect(getJson.result.isError).toBeFalsy();
     expect(JSON.parse(getJson.result.content[0].text).title).toBe('MCP E2E Smoke');
   });
+
+  test('/mcp-guide page renders MCP endpoint and its example payload works live', async ({ page, request }) => {
+    await page.goto('/mcp-guide');
+    await expect(page.getByTestId('mcp-endpoint-url')).toHaveText('https://promptfit.coach/mcp');
+    const exampleText = await page.getByTestId('mcp-example-json').textContent();
+    expect(exampleText).toBeTruthy();
+
+    if (!process.env.E2E_BOT_SCOPE) {
+      const rpcRes = await mcpPost(request, JSON.parse(exampleText!));
+      expect(rpcRes.status()).toBe(200);
+      const rpcJson = await rpcRes.json();
+      expect(rpcJson.result.isError).toBeFalsy();
+      const { id } = JSON.parse(rpcJson.result.content[0].text);
+      expect(id).toHaveLength(22);
+    }
+  });
 });

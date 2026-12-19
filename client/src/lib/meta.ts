@@ -50,6 +50,7 @@ export function getMetaForRoute(pathname: string, origin: string, lang: Supporte
   if (pathname === '/about') return aboutMeta(origin, lang);
   if (pathname === '/privacy') return privacyMeta(origin, lang);
   if (pathname === '/terms') return termsMeta(origin, lang);
+  if (pathname === '/mcp-guide') return mcpGuideMeta(origin, lang);
 
   // Exercise detail: /exercise/:id
   const exerciseMatch = pathname.match(/^\/exercise\/([^/]+)$/);
@@ -189,7 +190,7 @@ function aboutMeta(origin: string, lang: SupportedLanguage): PageMeta {
   const tAbout = getT(lang, 'about');
   return {
     title: `${tAbout('heading', { defaultValue: 'About' })} — ${SITE_NAME}`,
-    description: tAbout('content', { defaultValue: 'Learn how PromptFit turns ChatGPT conversations into guided workouts with animated demos and voice cues.' }),
+    description: tAbout('content', { defaultValue: 'Learn how PromptFit connects any AI agent via MCP to guided workouts with animated demos and voice cues.' }),
     canonical: `${origin}/about`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
@@ -213,6 +214,16 @@ function termsMeta(origin: string, lang: SupportedLanguage): PageMeta {
     title: `${tTerms('heading', { defaultValue: 'Terms of Service' })} — ${SITE_NAME}`,
     description: tTerms('acceptanceDesc', { defaultValue: 'PromptFit terms of service — usage rules and legal information.' }),
     canonical: `${origin}/terms`,
+    ogImage: `${origin}/social-card.png`,
+    ogType: 'website',
+  };
+}
+
+function mcpGuideMeta(origin: string, _lang: SupportedLanguage): PageMeta {
+  return {
+    title: `MCP Guide — ${SITE_NAME}`,
+    description: 'Connect any AI agent to PromptFit via Model Context Protocol (MCP) at https://promptfit.coach/mcp to generate interactive guided workouts.',
+    canonical: `${origin}/mcp-guide`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
   };
