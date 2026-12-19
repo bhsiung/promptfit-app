@@ -32,7 +32,7 @@ const SERVER_INFO = { name: "promptfit-mcp", version: "1.0.0" };
 const GITHUB_REPO = "bhsiung/promptfit-app";
 const MAX_PLAN_BYTES = 64 * 1024;
 
-const TOOLS = [
+export const TOOLS = [
   {
     name: "create_workout_plan",
     description:
@@ -104,7 +104,7 @@ const TOOLS = [
   },
 ] as const;
 
-const RESOURCES = [
+export const RESOURCES = [
   {
     uri: "promptfit://exercises",
     name: "PromptFit Exercise Reference",

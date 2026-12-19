@@ -10,9 +10,9 @@ import { useLocalePath } from '@/contexts/LangContext';
 import Footer from '@/components/Footer';
 import SiteLogo from '@/components/SiteLogo';
 
-const MCP_ENDPOINT = 'https://promptfit.coach/mcp';
+export const MCP_ENDPOINT = 'https://promptfit.coach/mcp';
 
-const CLIENT_CONFIG_SNIPPET = `{
+export const CLIENT_CONFIG_SNIPPET = `{
   "mcpServers": {
     "promptfit": {
       "type": "http",
@@ -21,7 +21,7 @@ const CLIENT_CONFIG_SNIPPET = `{
   }
 }`;
 
-const CREATE_PLAN_EXAMPLE = `{
+export const CREATE_PLAN_EXAMPLE = `{
   "jsonrpc": "2.0",
   "id": 1,
   "method": "tools/call",
