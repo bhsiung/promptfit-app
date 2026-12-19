@@ -16,6 +16,7 @@ export default function Footer() {
 
   const links: [string, string][] = [
     [t('footer.about'), lp('/about')],
+    [t('footer.mcp', { defaultValue: 'MCP' }), lp('/mcp-guide')],
     [t('footer.privacy'), lp('/privacy')],
     [t('footer.terms'), lp('/terms')],
   ];
