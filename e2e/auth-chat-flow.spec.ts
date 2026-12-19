@@ -417,13 +417,13 @@ test.describe('Chat API follows site locale', () => {
 });
 
 test.describe('Header CTA swap', () => {
-  test('unauthenticated header shows "Open in ChatGPT" CTA', async ({ page }) => {
+  test('unauthenticated header shows "MCP Guide" CTA', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1000);
     const cta = page.locator('.site-header-cta').first();
     await expect(cta).toBeVisible();
     const href = await cta.getAttribute('href');
-    expect(href).toContain('chatgpt.com');
+    expect(href).toContain('/mcp-guide');
   });
 
   test('authenticated header swaps CTA to /train', async ({ page }) => {
@@ -433,7 +433,7 @@ test.describe('Header CTA swap', () => {
     await expect(cta).toBeVisible();
     const href = await cta.getAttribute('href');
     expect(href).toContain('/train');
-    expect(href).not.toContain('chatgpt.com');
+    expect(href).not.toContain('/mcp-guide');
   });
 });
 
@@ -445,11 +445,10 @@ test.describe('Homepage CTA respects auth state', () => {
     expect(href).toContain('/train');
   });
 
-  test('homepage hero CTA links to ChatGPT when not authenticated', async ({ page }) => {
+  test('homepage hero shows copyable MCP prompt box when not authenticated', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1000);
-    const heroCta = page.locator('.home-cta-btns a').first();
-    const href = await heroCta.getAttribute('href');
-    expect(href).toContain('chatgpt.com');
+    await expect(page.getByTestId('home-mcp-prompt')).toBeVisible();
+    await expect(page.getByTestId('home-mcp-prompt').locator('input')).toHaveValue(/promptfit\.coach\/mcp/);
   });
 });

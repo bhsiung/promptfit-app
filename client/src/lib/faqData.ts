@@ -6,8 +6,8 @@ export const FAQS = [
     a: 'Most apps give you the same routine for everyone. PromptFit is a coaching conversation — you tell your AI coach your goals, equipment, schedule, and how you feel today. It builds a workout around you, and gets smarter the more you use it.',
   },
   {
-    q: 'Do I need a ChatGPT account?',
-    a: 'A free ChatGPT account lets you talk to your AI coach and get personalized workouts. You can also try sample workouts on this page without any account.',
+    q: 'Which AI assistants can I use?',
+    a: 'Any AI agent or chat client that supports MCP (Model Context Protocol) — such as Claude, ChatGPT, Cursor, or Antigravity. You can also try sample workouts directly on this page without any AI.',
   },
   {
     q: 'Does the coach actually remember my history?',

@@ -7,15 +7,13 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { Play, Loader2, Clock, Dumbbell, Gauge, ExternalLink } from 'lucide-react';
+import { Play, Loader2, Clock, Dumbbell, Gauge, ArrowRight } from 'lucide-react';
 import { PRESET_WORKOUTS, PROGRAM_CATEGORIES, getProgramCardImage, type ProgramCategory, type PresetWorkout } from '@/lib/presetWorkouts';
 import { getExercise } from '@/lib/exercises';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
 import { useLocalePath } from '@/contexts/LangContext';
 import { track } from '@/lib/analytics';
-
-const GPT_URL = 'https://chatgpt.com/g/g-69a6a7084d3081919b2a1b8477087141-promptfit';
 
 /** Map raw equipment strings from preset data to common.json translation keys */
 function equipmentKey(raw: string): string {
@@ -322,10 +320,7 @@ export default function Programs() {
             <p style={{ margin: 0 }}>"{t('custom.example3')}"</p>
           </div>
           <a
-            href={GPT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track('programs_gpt_cta_click')}
+            href={lp('/mcp-guide')}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
               padding: '14px 32px', borderRadius: 12,
@@ -333,7 +328,7 @@ export default function Programs() {
               fontSize: 14, fontWeight: 500,
               textDecoration: 'none', transition: 'all .15s',
             }}
-          ><ExternalLink style={{ width: 14, height: 14 }} />{tc('nav.talkToCoach')}</a>
+          ><ArrowRight style={{ width: 14, height: 14 }} />{tc('nav.mcpGuide', { defaultValue: 'Connect via MCP' })}</a>
         </div>
       </div>
       </main>

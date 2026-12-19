@@ -260,7 +260,13 @@ export default function McpGuide() {
             </ul>
           </Section>
 
-          <Section title={t('mcpGuide.exampleTitle', { defaultValue: '5. Example JSON-RPC Request' })}>
+          <Section title={t('mcpGuide.exampleTitle', { defaultValue: '5. Example JSON-RPC Request (10 Reps × 3 Sets)' })}>
+            <p>
+              {t('mcpGuide.setsExplain', {
+                defaultValue:
+                  'To create a workout in sets (e.g., 10 reps for 3 sets), set sets: 3, reps: 10, set_rest_sec for rest between sets, and rest_after_sec for rest before the next exercise:',
+              })}
+            </p>
             <CodeBlock code={CREATE_PLAN_EXAMPLE} testId="mcp-example-json" />
           </Section>
         </div>

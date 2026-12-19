@@ -190,7 +190,7 @@ function aboutMeta(origin: string, lang: SupportedLanguage): PageMeta {
   const tAbout = getT(lang, 'about');
   return {
     title: `${tAbout('heading', { defaultValue: 'About' })} — ${SITE_NAME}`,
-    description: tAbout('content', { defaultValue: 'Learn how PromptFit turns ChatGPT conversations into guided workouts with animated demos and voice cues.' }),
+    description: tAbout('content', { defaultValue: 'Learn how PromptFit connects any AI agent via MCP to guided workouts with animated demos and voice cues.' }),
     canonical: `${origin}/about`,
     ogImage: `${origin}/social-card.png`,
     ogType: 'website',
