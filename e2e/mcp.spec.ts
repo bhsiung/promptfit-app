@@ -138,4 +138,10 @@ test.describe('MCP endpoint (/mcp)', () => {
     expect(getJson.result.isError).toBeFalsy();
     expect(JSON.parse(getJson.result.content[0].text).title).toBe('MCP E2E Smoke');
   });
+
+  test('/mcp-guide page renders MCP endpoint and agent instructions', async ({ page }) => {
+    await page.goto('/mcp-guide');
+    await expect(page.getByTestId('mcp-endpoint-url')).toHaveText('https://promptfit.coach/mcp');
+    await expect(page.getByTestId('mcp-example-json')).toContainText('create_workout_plan');
+  });
 });

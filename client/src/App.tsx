@@ -29,6 +29,7 @@ import About from './pages/About';
 import Programs from './pages/Programs';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import McpGuide from './pages/McpGuide';
 
 // Client-only components
 const TrainChat = lazy(() => import('./components/TrainChat'));
@@ -114,6 +115,7 @@ function AppRouter() {
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/mcp-guide" component={McpGuide} />
       <Route path="/login">{() => <Suspense fallback={null}><Login /></Suspense>}</Route>
       <Route path="/signup">{() => <Suspense fallback={null}><Signup /></Suspense>}</Route>
       <Route path="/proto">{() => <Suspense fallback={null}><PlayerProto /></Suspense>}</Route>
